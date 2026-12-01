@@ -1,0 +1,243 @@
+
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<title>Admin Photo Upload | AUM EDUHUB</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e8;color:#20304a;font-family:system-ui,"Noto Sans Malayalam",sans-serif}
+header{background:#172b4d;color:white;text-align:center;padding:25px 12px;border-bottom:5px solid #c9a45c}
+h1{margin:0;color:#ffe3a1;font-size:25px}
+main{max-width:650px;margin:22px auto;padding:0 14px 35px}
+.panel{background:white;border:1px solid #e3d7bf;border-radius:15px;padding:18px;margin-bottom:15px}
+label{display:block;font-weight:700;margin:14px 0 7px}
+input{font:inherit}
+input[type=email]{width:100%;padding:12px;border:1px solid #cbd6e5;border-radius:9px}
+input[type=file]{width:100%;padding:12px;background:#f8fafd;border:1px dashed #9aabc0;border-radius:9px}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#172b4d;color:white;font-weight:800;margin-top:12px}
+.btn:disabled{opacity:.5}
+.muted{color:#68778d;font-size:13px;line-height:1.7}
+.status{min-height:25px;font-weight:700;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{border:1px solid #e3e8ef;border-radius:10px;overflow:hidden}
+.item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.item button{width:100%;border:0;background:#fff0f0;color:#9c2525;padding:10px;font-weight:700}
+.hidden{display:none!important}
+a{color:#172b4d}
+</style>
+</head>
+<body>
+<header>
+<h1>AUM EDUHUB</h1>
+<p>ഫോട്ടോ ഗാലറി അഡ്മിൻ</p>
+</header>
+
+<main>
+<section class="panel" id="login">
+<h2>അഡ്മിൻ പ്രവേശനം</h2>
+<p class="muted">അംഗീകൃത Gmail-ലേക്ക് ലോഗിൻ ലിങ്ക് അയക്കും. ഈ ഇമെയിലിന് മാത്രമാണ് അഡ്മിൻ അനുമതി.</p>
+<label for="email">Admin Email</label>
+<input id="email" type="email" value="shahuldarimi984@gmail.com" autocomplete="email">
+<button class="btn" id="send">ലോഗിൻ ലിങ്ക് അയക്കുക</button>
+<p class="status" id="loginStatus"></p>
+</section>
+
+<section class="panel hidden" id="app">
+<h2>പുതിയ ഫോട്ടോകൾ അപ്‌ലോഡ് ചെയ്യുക</h2>
+<label for="photos">ഫോണിലെ Gallery-യിൽനിന്ന് ഫോട്ടോകൾ തിരഞ്ഞെടുക്കുക</label>
+<input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<p class="muted">JPG, PNG, WEBP ചിത്രങ്ങൾ മാത്രം. ഓരോ ചിത്രവും പരമാവധി 8 MB.</p>
+<button class="btn" id="upload">ഫോട്ടോകൾ അപ്‌ലോഡ് ചെയ്യുക</button>
+<p class="status" id="status"></p>
+
+<h2>അപ്‌ലോഡ് ചെയ്ത ചിത്രങ്ങൾ</h2>
+<div class="grid" id="items"></div>
+<button class="btn" id="logout">പുറത്തുകടക്കുക</button>
+</section>
+
+<p class="muted">
+<a href="gallery.html">പൊതു ഫോട്ടോ ഗാലറി കാണുക</a> ·
+<a href="index.html">പ്രധാന പേജ്</a>
+</p>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+const SUPABASE_URL='https://nryrifmwzzdxwlxwencv.supabase.co';
+const SUPABASE_KEY='sb_publishable_3yBW4LtifO9DmRN14rm85A_yqV8vm2c';
+const ADMIN_EMAIL='shahuldarimi984@gmail.com';
+const BUCKET='madrasa-gallery';
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+
+function message(id,text){
+ $(id).textContent=text;
+}
+
+async function checkAdmin(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error)throw error;
+ if(!session)return;
+
+ const email=(session.user.email||'').toLowerCase();
+ if(email!==ADMIN_EMAIL){
+  await db.auth.signOut();
+  message('loginStatus','ഈ ഇമെയിലിന് അഡ്മിൻ അനുമതിയില്ല.');
+  return;
+ }
+
+ $('login').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ await loadPhotos();
+}
+
+async function loadPhotos(){
+ const box=$('items');
+ box.replaceChildren();
+
+ const {data,error}=await db.storage.from(BUCKET).list('',{
+  limit:200,
+  sortBy:{column:'created_at',order:'desc'}
+ });
+
+ if(error)throw error;
+
+ const photos=(data||[]).filter(file=>
+  file.name&&!file.name.startsWith('.')
+ );
+
+ if(!photos.length){
+  box.textContent='ഇതുവരെ ഫോട്ടോകൾ അപ്‌ലോഡ് ചെയ്തിട്ടില്ല.';
+  return;
+ }
+
+ photos.forEach(file=>{
+  const url=db.storage.from(BUCKET).getPublicUrl(file.name).data.publicUrl;
+
+  const card=document.createElement('div');
+  card.className='item';
+
+  const img=document.createElement('img');
+  img.src=url;
+  img.alt='മദ്രസാ ചിത്രം';
+  img.loading='lazy';
+
+  const del=document.createElement('button');
+  del.textContent='ഫോട്ടോ നീക്കം ചെയ്യുക';
+
+  del.onclick=async()=>{
+   if(!confirm('ഈ ഫോട്ടോ ഗാലറിയിൽനിന്ന് നീക്കം ചെയ്യട്ടേ?'))return;
+   del.disabled=true;
+
+   const {error}=await db.storage.from(BUCKET).remove([file.name]);
+
+   if(error){
+    alert('നീക്കം ചെയ്യാനായില്ല: '+error.message);
+    del.disabled=false;
+   }else{
+    await loadPhotos();
+   }
+  };
+
+  card.append(img,del);
+  box.append(card);
+ });
+}
+
+$('send').onclick=async()=>{
+ const email=$('email').value.trim().toLowerCase();
+
+ if(email!==ADMIN_EMAIL){
+  message('loginStatus','അനുവദിച്ച അഡ്മിൻ ഇമെയിൽ മാത്രം ഉപയോഗിക്കുക.');
+  return;
+ }
+
+ $('send').disabled=true;
+ message('loginStatus','ലോഗിൻ ലിങ്ക് അയക്കുന്നു...');
+
+ const {error}=await db.auth.signInWithOtp({
+  email:ADMIN_EMAIL,
+  options:{emailRedirectTo:location.href}
+ });
+
+ message('loginStatus',error
+  ?'ലിങ്ക് അയക്കാനായില്ല: '+error.message
+  :'Gmail തുറന്ന് Supabase അയച്ച ലോഗിൻ ലിങ്കിൽ അമർത്തുക.'
+ );
+
+ $('send').disabled=false;
+};
+
+$('upload').onclick=async()=>{
+ const files=Array.from($('photos').files);
+
+ if(!files.length){
+  message('status','ആദ്യം ഫോട്ടോകൾ തിരഞ്ഞെടുക്കുക.');
+  return;
+ }
+
+ $('upload').disabled=true;
+ let count=0;
+
+ try{
+  for(const file of files){
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    throw new Error(file.name+' അനുവദനീയമായ ചിത്ര ഫോർമാറ്റല്ല.');
+   }
+
+   if(file.size>8*1024*1024){
+    throw new Error(file.name+' 8 MB-ൽ കൂടുതലാണ്.');
+   }
+
+   const ext=file.type==='image/png'?'png':
+    file.type==='image/webp'?'webp':'jpg';
+
+   const name=Date.now()+'-'+
+    Math.random().toString(36).slice(2,9)+'.'+ext;
+
+   const {error}=await db.storage.from(BUCKET).upload(name,file,{
+    contentType:file.type,
+    upsert:false
+   });
+
+   if(error)throw error;
+   count++;
+   message('status',count+' / '+files.length+' ഫോട്ടോകൾ അപ്‌ലോഡ് ചെയ്തു...');
+  }
+
+  $('photos').value='';
+  message('status',count+' ഫോട്ടോകൾ വിജയകരമായി അപ്‌ലോഡ് ചെയ്തു.');
+  await loadPhotos();
+
+ }catch(error){
+  message('status','പ്രശ്നം: '+error.message);
+ }finally{
+  $('upload').disabled=false;
+ }
+};
+
+$('logout').onclick=async()=>{
+ await db.auth.signOut();
+ location.reload();
+};
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(session){
+  setTimeout(()=>checkAdmin().catch(e=>message('status',e.message)),0);
+ }
+});
+
+checkAdmin().catch(e=>message('loginStatus',e.message));
+
+})();
+</script>
+</body>
+</html>
