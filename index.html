@@ -384,7 +384,11 @@ async function loadStudyGuideLessons(cls,key,label){
    box.append(card);
   });
   studySubjectNote.textContent=label+' · '+data.length+' പഠനസാമഗ്രികൾ';
- }catch(e){box.append(studyElement('div','subject-panel','പഠനസാമഗ്രികൾ ഇപ്പോൾ ലഭ്യമല്ല.'));studySubjectNote.textContent=label}
+ }catch(e){
+  const detail=e?.message||String(e||'Unknown error');
+  box.append(studyElement('div','subject-panel','പഠനസാമഗ്രികൾ ലോഡ് ചെയ്യാനായില്ല: '+detail));
+  studySubjectNote.textContent=label+' · '+studyClassCode(cls)+' / '+key;
+ }
 }
 if(studyClassGrid){studyClassGrid.addEventListener('click',e=>{const b=e.target.closest('button[data-class]');if(!b)return;const cls=b.dataset.class;studyClassGrid.hidden=true;studySubjectPanel.hidden=true;studySubjectView.hidden=false;studySelectedClass.textContent=cls;setStudySubjects(cls);studySubjectNote.textContent='ഒരു വിഷയം തിരഞ്ഞെടുക്കുക';});}
 document.getElementById('studyBackClasses').addEventListener('click',()=>{studySubjectView.hidden=true;studyClassGrid.hidden=false;studySubjectPanel.hidden=false;studySubjectPanel.textContent='SELECT A CLASS TO CONTINUE';});
