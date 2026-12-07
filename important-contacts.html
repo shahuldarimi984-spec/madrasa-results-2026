@@ -15,8 +15,8 @@ header .eyebrow{font-size:12px;letter-spacing:2px;color:#f3d99f;font-weight:800}
 header h1{margin:8px 0 4px;font-size:clamp(24px,5vw,34px);color:#ffe3a1}
 header p{margin:0;font-size:14px;color:#e8edf5}
 main{width:min(920px,100%);margin:auto;padding:18px}
-main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span{display:none}
-main.school-mode .detail{margin-top:0}
+main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span{display:none}
+main.school-mode .detail,main.gov-mode .detail{margin-top:0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
 .toolbar a{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:10px 15px;border-radius:11px;font-weight:750;font-size:14px}
 .intro{background:#fff;border:1px solid #e7dcc5;border-radius:17px;padding:17px 19px;box-shadow:0 8px 24px #172b4d0b;margin-bottom:18px;line-height:1.8}
@@ -66,7 +66,7 @@ footer{text-align:center;padding:24px 12px 32px;color:#77849a;font-size:12px}
 const info={
  org:["സംഘടനാ ഓഫീസുകൾ","ഈ വിഭാഗത്തിൽ സംഘടനയുടെ പ്രധാന ഓഫീസുകൾ, താമരശ്ശേരി മദ്രസാ റേഞ്ച് ഓഫീസ്, മറ്റ് ബന്ധപ്പെട്ട ഓഫീസുകൾ എന്നിവയുടെ പേരുകൾ, വിലാസങ്ങൾ, ഭാരവാഹികളുടെ വിവരങ്ങൾ, സ്ഥിരീകരിച്ച ഫോൺ നമ്പറുകൾ എന്നിവ ചേർക്കും."],
  hospital:["ആശുപത്രികൾ","പാനക്കോട് പരിസരത്തുള്ള ആശുപത്രികൾ, പ്രാഥമികാരോഗ്യ കേന്ദ്രങ്ങൾ, അവയുടെ ഫോൺ നമ്പറുകൾ, വിലാസങ്ങൾ എന്നിവ സ്ഥിരീകരിച്ച ശേഷം ഇവിടെ ചേർക്കും."],
- gov:["ഗവൺമെന്റ് ഓഫീസുകളും ജനപ്രതിനിധികളും","പഞ്ചായത്ത് പ്രസിഡന്റ്, വാർഡ് മെമ്പർ, എം.എൽ.എ. എന്നിവരുടെ പേരും ഔദ്യോഗികമായി പ്രസിദ്ധീകരിച്ച ഫോൺ നമ്പറുകളും ഉൾപ്പെടെ പഞ്ചായത്ത് ഓഫീസ്, വില്ലേജ് ഓഫീസ്, കെ.എസ്.ഇ.ബി. ഇലക്ട്രിസിറ്റി ഓഫീസ് തുടങ്ങിയ സർക്കാർ സ്ഥാപനങ്ങളുടെ വിവരങ്ങൾ ഇവിടെ ചേർക്കും."],
+ gov:["Government Offices","Select an office to view its contact details."],
  schools:["സമീപത്തുള്ള സ്കൂളുകൾ","സമീപ പ്രദേശങ്ങളിലെ സ്കൂളുകളുടെ പേരുകൾ, വിലാസങ്ങൾ, ഓഫീസ് ഫോൺ നമ്പറുകൾ എന്നിവ സ്ഥിരീകരിച്ച ശേഷം ഇവിടെ ചേർക്കും."],
  travel:["യാത്രാ സൗകര്യങ്ങൾ","റെയിൽവേ ടിക്കറ്റ് ബുക്കിങ്, KSRTC ഓൺലൈൻ ബുക്കിങ്, ഔദ്യോഗിക യാത്രാ വിവരങ്ങൾ എന്നിവയുടെ പരിശോധിച്ച ലിങ്കുകൾ ഇവിടെ ചേർക്കും."]
 };
@@ -99,6 +99,45 @@ const schoolData = [
 {name:"A.M.L.P. School, Kizhakkoth New",area:"Kizhakkoth",email:"kizhakkothnewamlps01@gmail.com"},
 {name:"Ishaath Public School, Poonoor",area:"Poonoor (included on request)",phones:["0496 2648524","9037218009"],email:"ipspoonoor@gmail.com"}
 ];
+const governmentData = [
+{name:"Koduvally Municipality Office",area:"Koduvally",phones:["0495 2210238"],email:"koduvallymunicipality@gmail.com",website:"https://koduvallymunicipality.lsgkerala.gov.in/"},
+{name:"Thamarassery Grama Panchayat Office",area:"Thamarassery",phones:["0495 2222252"],email:"thamarasserygp@gmail.com",website:"https://thamarasserypanchayat.lsgkerala.gov.in/"},
+{name:"Kattippara Grama Panchayat Office",area:"Kattippara",phones:["0495 2270900"],email:"kattipparagpo@gmail.com",website:"https://kattipparapanchayat.lsgkerala.gov.in/"},
+{name:"Koduvally Village Office",area:"Koduvally",phones:["8547616142"],email:"Vo-koduvally.rev@kerala.gov.in"},
+{name:"Kattippara Village Office",area:"Kattippara",phones:["8547618467"],email:"vo-kattippara.rev@kerala.gov"},
+{name:"KSEB Electrical Section",area:"Koduvally",phones:["0495 2210212","9496010743"]},
+{name:"KSEB Electrical Section",area:"Thamarassery",phones:["0495 2222270","9496010752"]},
+{name:"Krishi Bhavan",area:"Thamarassery",phones:["0495 2223828","9495685445"]},
+{name:"Taluk Supply Office",area:"Thamarassery",phones:["9188527399"]},
+{name:"Sub Registrar Office",area:"Thamarassery",phones:["8075373972"]},
+{name:"Town Employment Exchange",area:"Thamarassery",phones:["9446737411"]},
+{name:"Range Forest Office",area:"Thamarassery",phones:["9074093490"]},
+{name:"PWD Road Section",area:"Thamarassery",phones:["7594971196"]},
+{name:"Soil Conservation Office",area:"Thamarassery",phones:["9447236156"]},
+{name:"Matsya Bhavan",area:"Thamarassery",phones:["7306386635"]},
+{name:"Diary Extension Service Unit",area:"Koduvally / Thamarassery",phones:["9048036123"]},
+{name:"Veterinary Dispensary",area:"Thamarassery",phones:["8089266744"]},
+{name:"Ayurveda Dispensary",area:"Narangad, Thamarassery",phones:["8089266744"]},
+{name:"Koduvally Block Panchayat Office",area:"Koduvally Block",phones:["8281040624"],email:"bdokdykkd@gmail.com"}
+];
+function showGovernmentList(){
+ document.querySelector("main").classList.add("gov-mode");
+ document.getElementById("detailTitle").textContent="Government Offices";
+ const content=document.getElementById("detailContent");
+ content.innerHTML='<p class="notice">Select an office name to view its contact number and email address.</p><style>.gov-list{list-style:none;padding:0;margin:12px 0}.gov-list li{margin:7px 0}.gov-select{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:#fff;border:1px solid #e5dccb;border-radius:12px;text-align:left;font:inherit;color:#172b4d;cursor:pointer}.gov-no{flex:0 0 30px;height:30px;border-radius:9px;background:#f5eddb;display:grid;place-items:center;font-weight:800;color:#76551b}.gov-name{font-weight:700;font-size:14px;line-height:1.5}.gov-area{display:block;color:#78849a;font-size:11px;font-weight:500}.gov-contact{display:none;margin-top:15px;padding:16px;border:1px solid #e6dcc8;border-radius:14px;background:#fffdf7}.gov-contact.active{display:block}.gov-contact h3{margin:14px 0 8px;color:#172b4d;font-size:17px}.gov-contact p{margin:7px 0;line-height:1.7;font-size:14px;overflow-wrap:anywhere}.gov-contact a{color:#174f8a;text-decoration:none}.back-gov{border:0;border-radius:9px;background:#172b4d;color:#fff;padding:9px 12px;font-weight:700;margin-top:8px}</style><ol class="gov-list">' + governmentData.map((s,i)=>'<li><button type="button" class="gov-select" data-gov-index="' + i + '"><span class="gov-no">' + (i+1) + '</span><span class="gov-name">' + s.name + '<span class="gov-area">' + s.area + '</span></span></button></li>').join("") + '</ol><section class="gov-contact" id="govContact"></section>';
+ content.querySelectorAll(".gov-select").forEach(button=>button.addEventListener("click",()=>{
+  const s=governmentData[Number(button.dataset.govIndex)];
+  content.querySelector(".gov-list").style.display="none";
+  const panel=document.getElementById("govContact");
+  const phones=s.phones&&s.phones.length?s.phones.map(p=>'<p>Phone: <a href="tel:' + p.replace(/[^+0-9]/g,"") + '">' + p + '</a></p>').join(""):"<p>Phone: Not available / needs confirmation</p>";
+  const email=s.email?'<p>Email: <a href="mailto:' + s.email + '">' + s.email + '</a></p>':"";
+  const website=s.website?'<p>Website: <a href="' + s.website + '" target="_blank" rel="noopener">Official website</a></p>':"";
+  panel.innerHTML='<button type="button" class="back-gov" id="backGovList">← ഓഫീസുകളുടെ പട്ടികയിലേക്ക്</button><h3>' + s.name + '</h3><p><b>Area:</b> ' + s.area + '</p>' + phones + email + website;
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("backGovList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".gov-list").style.display="";document.getElementById("detailTitle").textContent="Government Offices";});
+ }));
+}
 function showSchoolList(){
  document.querySelector("main").classList.add("school-mode");
  document.getElementById("detailTitle").textContent="School Directory";
@@ -142,11 +181,12 @@ document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=
  const item=info[btn.dataset.id];document.getElementById("detailTitle").textContent=item[0];
  const content=document.getElementById("detailContent");
  if(btn.dataset.id==="schools"){showSchoolList();}
+ else if(btn.dataset.id==="gov"){showGovernmentList();}
  else {content.innerHTML='<div class="notice" id="detailNotice"></div>';document.getElementById("detailNotice").textContent=item[1];}
  detail.classList.add("active");
  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }));
-document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("school-mode");});
+document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("school-mode","gov-mode");});
 </script>
 </body>
 </html>
