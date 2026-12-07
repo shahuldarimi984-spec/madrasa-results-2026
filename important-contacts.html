@@ -56,7 +56,7 @@ footer{text-align:center;padding:24px 12px 32px;color:#77849a;font-size:12px}
  </section>
  <section class="detail" id="detail" aria-live="polite">
   <div class="detail-head"><h2 id="detailTitle">വിഭാഗം</h2><button type="button" id="closeDetail">അടയ്ക്കുക ✕</button></div>
-  <div class="detail-body"><div class="notice" id="detailNotice"></div></div>
+  <div class="detail-body"><div id="detailContent"><div class="notice" id="detailNotice"></div></div></div>
  </section>
 </main>
 <footer>ASASUL ULOOM HIGHER SECONDARY MADRASA · PANAKKODE</footer>
@@ -69,9 +69,60 @@ const info={
  travel:["യാത്രാ സൗകര്യങ്ങൾ","റെയിൽവേ ടിക്കറ്റ് ബുക്കിങ്, KSRTC ഓൺലൈൻ ബുക്കിങ്, ഔദ്യോഗിക യാത്രാ വിവരങ്ങൾ എന്നിവയുടെ പരിശോധിച്ച ലിങ്കുകൾ ഇവിടെ ചേർക്കും."]
 };
 const detail=document.getElementById("detail");
+const schoolsHTML = `
+<div class="notice" style="margin-bottom:14px">ആദ്യം നമ്മുടെ ജെ.ഐ. ഇംഗ്ലീഷ് സ്കൂൾ. തുടർന്ന് കൊടുവള്ളി, താമരശ്ശേരി, കിഴക്കോത്ത് പ്രദേശങ്ങളിലെ സ്കൂളുകൾ. പൂനൂരിലെ ഇഷാഅത്ത് പബ്ലിക് സ്കൂളും പ്രത്യേകമായി ഉൾപ്പെടുത്തിയിട്ടുണ്ട്.</div>
+<style>
+.school-group{margin:18px 0}.school-group h3{color:#172b4d;border-left:4px solid #c9a45c;padding:5px 10px;font-size:17px;margin:0 0 10px}
+.school-item{border:1px solid #e6dcc8;border-radius:13px;padding:12px 14px;margin:9px 0;background:#fff}
+.school-item.ours{border:2px solid #c9a45c;background:#fffdf6}
+.school-item h4{margin:0 0 6px;color:#172b4d;font-size:15px}
+.school-item p{margin:4px 0;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.school-item a{color:#174f8a;text-decoration:none}
+.school-item .ours-label{display:inline-block;background:#f5eddb;color:#76551b;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:6px}
+</style>
+<div class="school-group">
+<h3>നമ്മുടെ സ്ഥാപനം</h3>
+<div class="school-item ours"><span class="ours-label">നമ്മുടെ സ്കൂൾ · ഒന്നാമതായി</span><h4>ജെ.ഐ. ഇംഗ്ലീഷ് സ്കൂൾ, പനക്കോട്</h4><p>ഫോൺ: <a href="tel:+919961300767">+91 99613 00767</a></p><p>ഫോൺ: <a href="tel:+919496029780">+91 94960 29780</a></p><p>ഇമെയിൽ: <a href="mailto:jischoolpanakkode@gmail.com">jischoolpanakkode@gmail.com</a></p></div>
+</div>
+<div class="school-group"><h3>കൊടുവള്ളി നഗരസഭ</h3>
+<div class="school-item"><h4>കെ.എം.ഒ. ഹയർ സെക്കൻഡറി സ്കൂൾ</h4><p>ഫോൺ: <a href="tel:04952210005">0495 2210005</a>, <a href="tel:04952210551">0495 2210551</a></p><p>ഇമെയിൽ: <a href="mailto:kmohsskdy@gmail.com">kmohsskdy@gmail.com</a></p></div>
+<div class="school-item"><h4>എ.എം.എൽ.പി. സ്കൂൾ, പരമ്പത്ത്കാവ്</h4><p>ഫോൺ: <a href="tel:04952213570">0495 2213570</a></p><p>ഇമെയിൽ: <a href="mailto:amlpsparambathkave@gmail.com">amlpsparambathkave@gmail.com</a></p></div>
+<div class="school-item"><h4>പാലക്കുട്ടി എ.എം.എൽ.പി. സ്കൂൾ</h4><p>ഫോൺ: <a href="tel:04952210571">0495 2210571</a></p></div>
+<div class="school-item"><h4>മണിപ്പുറം എ.യു.പി. സ്കൂൾ</h4><p>ഫോൺ: <a href="tel:04952210603">0495 2210603</a></p><p>ഇമെയിൽ: <a href="mailto:aupsmanipuram@gmail.com">aupsmanipuram@gmail.com</a></p></div>
+<div class="school-item"><h4>ഗവൺമെന്റ് ഹയർ സെക്കൻഡറി സ്കൂൾ, കൊടുവള്ളി</h4><p>ഫോൺ / ഇമെയിൽ: സ്ഥിരീകരിക്കാനുണ്ട്</p></div>
+<div class="school-item"><h4>സിറാജ് ഇംഗ്ലീഷ് മീഡിയം സ്കൂൾ</h4><p>ഫോൺ / ഇമെയിൽ: സ്ഥിരീകരിക്കാനുണ്ട്</p></div>
+<div class="school-item"><h4>ക്രസന്റ് ഇംഗ്ലീഷ് സ്കൂൾ, കളരാന്തിരി</h4><p>ഫോൺ: <a href="tel:04952214385">0495 2214385</a></p></div>
+</div>
+<div class="school-group"><h3>താമരശ്ശേരി ഗ്രാമപഞ്ചായത്ത്</h3>
+<div class="school-item"><h4>നുസ്റത്ത് ഇംഗ്ലീഷ് മീഡിയം ഹൈസ്കൂൾ, പരപ്പൻപൊയിൽ</h4><p>ഫോൺ: <a href="tel:04952223811">0495 2223811</a></p><p>ഇമെയിൽ: <a href="mailto:nirhsparappanpoyil@gmail.com">nirhsparappanpoyil@gmail.com</a></p></div>
+<div class="school-item"><h4>ഗവൺമെന്റ് യു.പി. സ്കൂൾ, താമരശ്ശേരി</h4><p>ഫോൺ: <a href="tel:04952223686">0495 2223686</a></p></div>
+<div class="school-item"><h4>ഗവൺമെന്റ് യു.പി. സ്കൂൾ, പള്ളിപ്പുറം</h4><p>ഫോൺ: <a href="tel:04952224824">0495 2224824</a></p></div>
+<div class="school-item"><h4>അൽഫോൻസ നഴ്സറി ആൻഡ് എൽ.പി. സ്കൂൾ</h4><p>ഫോൺ: <a href="tel:8593092436">8593092436</a></p><p>ഇമെയിൽ: <a href="mailto:alphonsaemstsy@gmail.com">alphonsaemstsy@gmail.com</a></p></div>
+<div class="school-item"><h4>എ.എൽ.പി. സ്കൂൾ, പള്ളിപ്പുറം</h4><p>ഫോൺ: <a href="tel:04952224823">0495 2224823</a></p><p>ഇമെയിൽ: <a href="mailto:alpspallippuram@gmail.com">alpspallippuram@gmail.com</a></p></div>
+<div class="school-item"><h4>ചാവറ ഇംഗ്ലീഷ് മീഡിയം സ്കൂൾ</h4><p>ഫോൺ: <a href="tel:7559819338">7559819338</a></p></div>
+<div class="school-item"><h4>എ.എം.എൽ.പി. സ്കൂൾ, പൂനൂർ</h4><p>ഫോൺ: <a href="tel:04952222099">0495 2222099</a></p></div>
+<div class="school-item"><h4>എ.എം.എൽ.പി. സ്കൂൾ, ഏർപ്പോണ</h4><p>ഫോൺ: <a href="tel:8086577015">8086577015</a></p></div>
+<div class="school-item"><h4>എ.എൽ.പി. സ്കൂൾ, വേഴുപ്പൂർ</h4><p>ഫോൺ: <a href="tel:9747665948">9747665948</a></p></div>
+</div>
+<div class="school-group"><h3>കിഴക്കോത്ത് ഗ്രാമപഞ്ചായത്ത്</h3>
+<div class="school-item"><h4>ഗവൺമെന്റ് യു.പി. സ്കൂൾ, എളേറ്റിൽ</h4><p>ഫോൺ: <a href="tel:04952200180">0495 2200180</a></p><p>ഇമെയിൽ: <a href="mailto:gmupselettil@gmail.com">gmupselettil@gmail.com</a></p></div>
+<div class="school-item"><h4>എ.എം.എൽ.പി. സ്കൂൾ, എളേറ്റിൽ ഈസ്റ്റ്</h4><p>ഫോൺ: <a href="tel:8086566512">8086566512</a></p><p>ഇമെയിൽ: <a href="mailto:hmamlpselettileast@gmail.com">hmamlpselettileast@gmail.com</a></p></div>
+<div class="school-item"><h4>എ.എം.എൽ.പി. സ്കൂൾ, എളേറ്റിൽ നോർത്ത്</h4><p>ഫോൺ: <a href="tel:04952200800">0495 2200800</a></p><p>ഇമെയിൽ: <a href="mailto:amlpsenorth@gmail.com">amlpsenorth@gmail.com</a></p></div>
+<div class="school-item"><h4>എ.എം.എൽ.പി. സ്കൂൾ, പന്നൂർ ഈസ്റ്റ്</h4><p>ഫോൺ: <a href="tel:04952212055">0495 2212055</a></p></div>
+<div class="school-item"><h4>എ.എം.എൽ.പി. സ്കൂൾ, പന്നൂർ വെസ്റ്റ്</h4><p>ഫോൺ: <a href="tel:04952212056">0495 2212056</a></p></div>
+<div class="school-item"><h4>വാദി ഹുസ്ന എ.എൽ.പി. സ്കൂൾ</h4><p>ഫോൺ: <a href="tel:8606626433">8606626433</a></p></div>
+<div class="school-item"><h4>എ.എം.എൽ.പി. സ്കൂൾ, കിഴക്കോത്ത് ന്യൂ</h4><p>ഇമെയിൽ: <a href="mailto:kizhakkothnewamlps01@gmail.com">kizhakkothnewamlps01@gmail.com</a></p></div>
+</div>
+<div class="school-group"><h3>പ്രദേശത്തിന് പുറത്താണെങ്കിലും ഉൾപ്പെടുത്തിയ സ്കൂൾ</h3>
+<div class="school-item"><h4>ഇഷാഅത്ത് പബ്ലിക് സ്കൂൾ, പൂനൂർ</h4><p>ഫോൺ: <a href="tel:04962648524">0496 2648524</a>, <a href="tel:9037218009">9037218009</a></p><p>ഇമെയിൽ: <a href="mailto:ipspoonoor@gmail.com">ipspoonoor@gmail.com</a></p></div>
+</div>
+`;
 document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=>{
  const item=info[btn.dataset.id];document.getElementById("detailTitle").textContent=item[0];
- document.getElementById("detailNotice").textContent=item[1];detail.classList.add("active");
+ const content=document.getElementById("detailContent");
+ if(btn.dataset.id==="schools"){content.innerHTML=schoolsHTML;}
+ else {content.innerHTML='<div class="notice" id="detailNotice"></div>';document.getElementById("detailNotice").textContent=item[1];}
+ detail.classList.add("active");
  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }));
 document.getElementById("closeDetail").addEventListener("click",()=>detail.classList.remove("active"));
