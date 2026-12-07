@@ -15,8 +15,8 @@ header .eyebrow{font-size:12px;letter-spacing:2px;color:#f3d99f;font-weight:800}
 header h1{margin:8px 0 4px;font-size:clamp(24px,5vw,34px);color:#ffe3a1}
 header p{margin:0;font-size:14px;color:#e8edf5}
 main{width:min(920px,100%);margin:auto;padding:18px}
-main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span,main.hospital-mode .intro,main.hospital-mode .grid,main.hospital-mode .toolbar>span,main.travel-mode .intro,main.travel-mode .grid,main.travel-mode .toolbar>span{display:none}
-main.school-mode .detail,main.gov-mode .detail,main.hospital-mode .detail,main.travel-mode .detail{margin-top:0}
+main.org-mode .intro,main.org-mode .grid,main.org-mode .toolbar>span,main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span,main.hospital-mode .intro,main.hospital-mode .grid,main.hospital-mode .toolbar>span,main.travel-mode .intro,main.travel-mode .grid,main.travel-mode .toolbar>span{display:none}
+main.org-mode .detail,main.school-mode .detail,main.gov-mode .detail,main.hospital-mode .detail,main.travel-mode .detail{margin-top:0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
 .toolbar a{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:10px 15px;border-radius:11px;font-weight:750;font-size:14px}
 .intro{background:#fff;border:1px solid #e7dcc5;border-radius:17px;padding:17px 19px;box-shadow:0 8px 24px #172b4d0b;margin-bottom:18px;line-height:1.8}
@@ -177,6 +177,44 @@ function showHospitalList(){
   document.getElementById("backHospitalList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".hospital-list").style.display="";document.getElementById("detailTitle").textContent="Hospitals & Health Centres";});
  }));
 }
+function showOrganizationDirectory(){
+ document.querySelector("main").classList.add("org-mode");
+ document.getElementById("detailTitle").textContent="സംഘടനാ ഓഫീസുകൾ";
+ const content=document.getElementById("detailContent");
+ const sections=[
+  {name:"റിസപ്ഷൻ, പൊതുവായവ",phones:["0494 2400 256"]},
+  {name:"ജനറൽ മാനേജർ",phones:["7736 527 333"]},
+  {name:"ഫാളില, ഫളീല",phones:["7736 576 333"]},
+  {name:"അസ്മി",phones:["9995 874 256","8593 900 256"]},
+  {name:"സുന്നി അഫ്കാർ",phones:["0494 2400 938","8281 170 938"]},
+  {name:"ലീഗൽ സെൽ",phones:["9946 888 444","9562 667 880"]},
+  {name:"SNEC",phones:["7012007272","8590555455"]},
+  {name:"Samastha E Learning",phones:["8590518541"]},
+  {name:"Samastha Book Depot",phones:["9577300700","0495 2300642"]}
+ ];
+ content.innerHTML=`
+ <section class="org-board">
+  <h2>സമസ്ത കേരള ഇസ്‌ലാം മത വിദ്യാഭ്യാസ ബോർഡ്</h2>
+  <p class="org-hours"><strong>ഓഫീസ് സമയം:</strong> രാവിലെ 9 മുതൽ ഉച്ചയ്ക്ക് 1 വരെ, ഉച്ചയ്ക്ക് 2 മുതൽ വൈകിട്ട് 5 വരെ<br><strong>ഞായറാഴ്ച അവധി</strong><br><span>ഓഫീസ് സമയത്ത് മാത്രം വിളിക്കുക</span></p>
+  <ol class="org-list">${sections.map((s,i)=>`<li><div class="org-row"><span class="org-no">${i+1}</span><div class="org-info"><strong>${s.name}</strong><div class="org-phones">${s.phones.map(p=>`<a href="tel:${p.replace(/[^+0-9]/g,"")}">${p}</a>`).join(" <span>·</span> ")}</div></div></div></li>`).join("")}</ol>
+ </section>
+ <style>
+ .org-board{background:#fff;border:1px solid #e6dcc8;border-radius:16px;padding:17px;box-shadow:0 7px 20px #172b4d0b}
+ .org-board h2{margin:0 0 12px;text-align:center;color:#172b4d;font-size:20px;line-height:1.55}
+ .org-hours{margin:0 0 16px;padding:12px;border-radius:12px;background:#fff7e6;text-align:center;line-height:1.8;font-size:13px;color:#604b28}
+ .org-hours span{font-weight:700}
+ .org-list{list-style:none;padding:0;margin:0;counter-reset:org}
+ .org-list li{padding:11px 2px;border-bottom:1px solid #eee7da}
+ .org-list li:last-child{border-bottom:0}
+ .org-row{display:flex;align-items:flex-start;gap:12px}
+ .org-no{flex:0 0 30px;height:30px;border-radius:9px;background:#f5eddb;color:#76551b;display:grid;place-items:center;font-weight:800}
+ .org-info{min-width:0;flex:1}
+ .org-info strong{display:block;color:#172b4d;font-size:15px;margin:2px 0 6px}
+ .org-phones{display:flex;flex-wrap:wrap;gap:5px 9px;font-size:14px;line-height:1.7}
+ .org-phones a{color:#174f8a;text-decoration:none;font-weight:700}
+ .org-phones span{color:#a5a5a5}
+ </style>`;
+}
 function showGovernmentList(){
  document.querySelector("main").classList.add("gov-mode");
  document.getElementById("detailTitle").textContent="Government Offices";
@@ -237,7 +275,7 @@ function showSchoolList(){
 document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=>{
  const item=info[btn.dataset.id];document.getElementById("detailTitle").textContent=item[0];
  const content=document.getElementById("detailContent");
- if(btn.dataset.id==="schools"){showSchoolList();}
+ if(btn.dataset.id==="org"){showOrganizationDirectory();}\n else if(btn.dataset.id==="schools"){showSchoolList();}
  else if(btn.dataset.id==="gov"){showGovernmentList();}
  else if(btn.dataset.id==="hospital"){showHospitalList();}
  else if(btn.dataset.id==="travel"){showTravelDirectory();}
@@ -245,7 +283,7 @@ document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=
  detail.classList.add("active");
  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }));
-document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("school-mode","gov-mode","hospital-mode","travel-mode");});
+document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("org-mode","school-mode","gov-mode","hospital-mode","travel-mode");});
 </script>
 </body>
 </html>
