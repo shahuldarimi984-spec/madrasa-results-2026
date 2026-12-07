@@ -14,6 +14,25 @@
 <section class="panel"><h2>Send a New Message</h2><label for="audience">Send To</label><select id="audience"><option value="ALL">All Classes’ Parents</option><option value="CLASS">All Parents in a Class</option><option value="STUDENT">A Student’s Parent</option></select><div id="classWrap" class="hidden"><label for="classCode">Select Class</label><select id="classCode"><option value="">Select Class</option></select></div><div id="studentWrap" class="hidden"><label for="studentKey">Select Student</label><select id="studentKey" disabled><option value="">Select Class First</option></select></div><label for="message">Message / Instruction</label><textarea id="message" maxlength="3000" placeholder="Write a message for parents"></textarea><p class="small hint">The Head Teacher can message all classes and students. Class Teachers can message only their assigned classes and students. Supabase enforces the final permissions.</p><button class="primary" id="sendBtn">Send Message</button><p id="status" role="status" aria-live="polite"></p></section>
 <section class="panel"><h2>Sent Messages</h2><p class="small">Messages and instructions sent by teachers to parents.</p><div id="sentList"><div class="empty">Loading...</div></div><button class="secondary" id="refreshBtn">Refresh</button></section>
 <section class="panel"><h2>Parent Comments · രക്ഷിതാക്കളുടെ അഭിപ്രായങ്ങൾ</h2><p class="small">പുതിയ അഭിപ്രായം ഓറഞ്ച് നിറത്തിലും വായിച്ച അഭിപ്രായം പച്ച നിറത്തിലും കാണാം.</p><div id="parentCommentsList"><div class="empty">Loading parent comments...</div></div><button class="secondary" id="parentCommentsRefreshBtn" type="button">Refresh Comments</button></section>
+
+<section class="panel" id="studyAdminPanel">
+<h2>📚 Madrasa Study Guide · പഠനസഹായി</h2>
+<p class="small">Head Teacher: എല്ലാ ക്ലാസുകളും · Class Teacher: ചുമതലയിലുള്ള ക്ലാസുകൾ മാത്രം. വീഡിയോ, ഓഡിയോ, PDF, ചിത്രങ്ങൾ എന്നിവ ചേർക്കാം.</p>
+<div class="row">
+<div><label for="sgClass">Select Class</label><select id="sgClass"><option value="">Select Class</option></select></div>
+<div><label for="sgSubject">Select Subject</label><select id="sgSubject"><option value="">Select Subject</option></select></div>
+</div>
+<label for="sgTitle">പാഠത്തിന്റെ പേര്</label><input id="sgTitle" maxlength="180" placeholder="ഉദാ: ഒന്നാം പാഠം">
+<label for="sgDescription">ചെറിയ വിവരണം (ഐച്ഛികം)</label><textarea id="sgDescription" rows="2" placeholder="പാഠത്തെക്കുറിച്ചുള്ള കുറിപ്പ്"></textarea>
+<label for="sgType">ഫയൽ തരം</label><select id="sgType"><option value="video">വീഡിയോ</option><option value="audio">ഓഡിയോ</option><option value="pdf">PDF പഠനക്കുറിപ്പ്</option><option value="image">ചിത്രം</option></select>
+<label for="sgFile">ഫയൽ തിരഞ്ഞെടുക്കുക</label><input id="sgFile" type="file" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/webm,application/pdf,image/jpeg,image/png,image/webp,image/gif">
+<p class="small">പരമാവധി ഫയൽ വലുപ്പം 100 MB. വീഡിയോ/ഓഡിയോയുടെ ഫോർമാറ്റ് ഉപകരണത്തിൽ പ്ലേ ചെയ്യാവുന്നതായിരിക്കണം.</p>
+<button class="primary" id="sgUploadBtn" type="button">Upload Study Material</button>
+<p id="sgStatus" role="status" aria-live="polite"></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h2 style="font-size:17px">അപ്‌ലോഡ് ചെയ്ത പഠനസാമഗ്രികൾ</h2>
+<div id="sgLessons"><div class="empty">ക്ലാസ് തിരഞ്ഞെടുക്കുക.</div></div>
+</section>
 <section class="panel" id="tenDayPanel"><h2>10-Day Daily Work Report</h2><p class="small">Generate a complete class report for 10 consecutive days. Each day's score is converted to 10 marks. Missing reports count as zero. The final score is out of 100.</p><div class="row"><div><label for="reportClass">Select Class</label><select id="reportClass"><option value="">Select Class</option></select></div><div><label for="reportStart">Start Date</label><input id="reportStart" type="date"></div></div><button class="primary" id="loadReportBtn">Generate 10-Day Report</button><p id="reportStatus" role="status" aria-live="polite"></p><div id="reportPreview" class="hidden"><div class="report-summary" id="reportSummary"></div><div class="table-wrap" id="reportTableWrap"></div><div class="winner-box"><h3>🏆 Class Top 3 Winners</h3><div id="classWinnersList"></div></div><div class="report-actions"><button class="primary" id="printReportBtn">Download Class PDF</button></div><p class="small">PDF contains all active students, daily scores, total marks and the class Top 3 winners.</p></div></section>
 <section class="panel hidden" id="grandPanel"><h2>🏆 Madrasa Grand Winners</h2><p class="small">The first-place winner(s) from each of the 12 classes will be compared using the same 10-day period and normalized score out of 100. Students sharing first place are all included.</p><label for="grandStart">Select 10-Day Period Start Date</label><input id="grandStart" type="date"><p class="small">Choose the first date of the 10-day period. This date is independent of the class report date above.</p><button class="gold-button" id="grandBtn">Generate Madrasa Grand Winners PDF</button><p id="grandStatus" role="status" aria-live="polite"></p></section>
 </section></main>
@@ -29,7 +48,7 @@ function fillStudents(){let c=$('classCode').value,l=studentsForClass(c);setOpti
 async function loadProfile(){let {data:{user},error}=await db.auth.getUser();if(error||!user)throw Error('Please sign in again');let {data,error:e}=await db.rpc('daily_work_teacher_get_profile');if(e)throw e;let p=Array.isArray(data)?data[0]:data;if(!p)throw Error('This account does not have active teacher access');if(!['HEAD_TEACHER','CLASS_TEACHER'].includes(p.role))throw Error('Invalid teacher role');teacher=p;$('teacherName').textContent=p.display_name||'Teacher';$('teacherRole').textContent=p.role==='HEAD_TEACHER'?'Head Teacher':'Class Teacher';$('teacherScope').textContent=p.role==='HEAD_TEACHER'?'Message access for all classes':'Message access for your assigned classes';$('audience').querySelector('option[value="ALL"]').disabled=p.role!=='HEAD_TEACHER';if(p.role==='CLASS_TEACHER')$('audience').value='CLASS';$('grandPanel').classList.toggle('hidden',p.role!=='HEAD_TEACHER')}
 async function loadTargets(){let {data,error}=await db.rpc('daily_work_teacher_get_targets');if(error)throw error;targets=data||[];classMap.clear();studentMap.clear();targets.forEach(t=>{classMap.set(t.class_code,t.class_name);if(t.student_key)studentMap.set(t.student_key,t.student_name)});let c=classesForTeacher();setOptions($('classCode'),c,'Select Class',classLabel,x=>x.class_code);if(!c.length)throw Error('No classes are assigned to this teacher account')}
 async function enterApp(){
-  if (window.AUMPush) window.AUMPush.addButton({db,actorType:'teacher',container:$('app')});await loadProfile();await loadTargets();setupReportClasses();$('loginPanel').classList.add('hidden');$('app').classList.remove('hidden');audienceUI();await Promise.all([loadNotes(),loadParentComments()])}
+  if (window.AUMPush) window.AUMPush.addButton({db,actorType:'teacher',container:$('app')});await loadProfile();await loadTargets();setupReportClasses();setupStudyAdmin();$('loginPanel').classList.add('hidden');$('app').classList.remove('hidden');audienceUI();await Promise.all([loadNotes(),loadParentComments()])}
 $('audience').addEventListener('change',audienceUI);$('classCode').addEventListener('change',()=>{if($('audience').value==='STUDENT')fillStudents()});
 $('loginBtn').addEventListener('click',async()=>{$('loginBtn').disabled=true;say('loginStatus','Signing in...');try{let {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await enterApp();say('loginStatus','')}catch(e){say('loginStatus',e.message||'Sign-in failed')}finally{$('loginBtn').disabled=false}});
 $('sendBtn').addEventListener('click',async()=>{let a=$('audience').value,c=a==='ALL'?null:($('classCode').value||null),k=a==='STUDENT'?($('studentKey').value||null):null,m=$('message').value.trim();if(!m)return say('status','Please enter a message');if(a!=='ALL'&&!c)return say('status','Select Class');if(a==='STUDENT'&&!k)return say('status','Select Student');if(a==='CLASS'&&!classMap.has(c))return say('status','You are not authorized to select this class');if(a==='STUDENT'&&!studentsForClass(c).some(s=>s.student_key===k))return say('status','You are not authorized to select this student');$('sendBtn').disabled=true;say('status','Sending message...');try{let {error}=await db.rpc('daily_work_teacher_send_note',{p_audience_type:a,p_class_code:c,p_student_key:k,p_message:m});if(error)throw error;$('message').value='';say('status','Message sent successfully.',true);await loadNotes()}catch(e){say('status',e.message||'Could not send the message')}finally{$('sendBtn').disabled=false}});
@@ -108,7 +127,91 @@ async function loadParentComments(){
 $('parentCommentsRefreshBtn').addEventListener('click',loadParentComments);
 
 $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();teacher=null;targets=[];reportRows=[];classWinners=[];$('app').classList.add('hidden');$('loginPanel').classList.remove('hidden');say('loginStatus','Signed out.',true)});
-function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function setupReportClasses(){let items=classesForTeacher().filter(x=>String(x.class_code)!=='1').map(x=>({class_code:x.class_code,label:classLabel(x)}));if(teacher&&teacher.role==='HEAD_TEACHER')items.unshift({class_code:'CLASS1',label:'STD 1'});setOptions($('reportClass'),items,'Select Class',x=>x.label,x=>x.class_code)}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const sgSubjects=[
+ ['quran','Qur’an · القرآن'],['hifz','Hifz · الحفظ'],['fiqh','Fiqh · الفقه'],
+ ['lisan','Lisan · لسان القرآن'],['thafseer','Thafseer · التفسير'],['duroos','Duroos · دروس الإحسان'],
+ ['thareekh','Thareekh · التاريخ'],['tadrib-tilawa','Tadrib Tilawa · تدريب التلاوة'],
+ ['aqeedah','Aqeedah · العقيدة'],['tajweed','Tajweed · التجويد'],
+ ['tafheem1','തഫ്ഹീമുത്തിലാവ – ഒന്നാം ഭാഗം'],['tafheem2','തഫ്ഹീമുത്തിലാവ – രണ്ടാം ഭാഗം'],
+ ['diniyyat','ദീനിയാത്തും അഖ്‌ലാഖും'],['duroos-arabimalayalam','ദുറൂസ് അറബി മലയാളം']
+];
+function setupStudyAdmin(){
+ const allowed=classesForTeacher();
+ setOptions($('sgClass'),allowed,'Select Class',classLabel,x=>x.class_code);
+ setOptions($('sgSubject'),sgSubjects,'Select Subject',x=>x[1],x=>x[0]);
+ $('sgClass').addEventListener('change',loadStudyLessons);
+ $('sgSubject').addEventListener('change',loadStudyLessons);
+ $('sgType').addEventListener('change',()=>{
+  const accepts={video:'video/*',audio:'audio/*',pdf:'.pdf,application/pdf',image:'image/*'};
+  $('sgFile').setAttribute('accept',accepts[$('sgType').value]);
+ });
+ $('sgUploadBtn').addEventListener('click',uploadStudyLesson);
+}
+function sgSay(message,ok=false){$('sgStatus').textContent=message;$('sgStatus').className=message?(ok?'good':'bad'):''}
+function sgEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sgTypeMimeOk(file,type){
+ const m=file.type||'';
+ if(type==='video')return m.startsWith('video/');
+ if(type==='audio')return m.startsWith('audio/');
+ if(type==='pdf')return m==='application/pdf'||file.name.toLowerCase().endsWith('.pdf');
+ if(type==='image')return m.startsWith('image/');
+ return false;
+}
+async function uploadStudyLesson(){
+ const cls=$('sgClass').value,subject=$('sgSubject').value,title=$('sgTitle').value.trim(),file=$('sgFile').files[0],type=$('sgType').value;
+ if(!cls||!classMap.has(cls))return sgSay('അനുവദിച്ച ക്ലാസ് തിരഞ്ഞെടുക്കുക.');
+ if(!subject)return sgSay('വിഷയം തിരഞ്ഞെടുക്കുക.');
+ if(!title)return sgSay('പാഠത്തിന്റെ പേര് നൽകുക.');
+ if(!file)return sgSay('അപ്‌ലോഡ് ചെയ്യാനുള്ള ഫയൽ തിരഞ്ഞെടുക്കുക.');
+ if(file.size>104857600)return sgSay('ഫയൽ 100 MB-ൽ താഴെയായിരിക്കണം.');
+ if(!sgTypeMimeOk(file,type))return sgSay('തിരഞ്ഞെടുത്ത ഫയൽ തരവും ഫയലിന്റെ ഫോർമാറ്റും പൊരുത്തപ്പെടുന്നില്ല.');
+ const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const path=cls+'/'+subject+'/'+crypto.randomUUID()+'.'+ext;
+ $('sgUploadBtn').disabled=true;sgSay('ഫയൽ അപ്‌ലോഡ് ചെയ്യുന്നു...');
+ try{
+  const {data:{user}}=await db.auth.getUser();if(!user)throw Error('Teacher login required');
+  const up=await db.storage.from('study-guide-media').upload(path,file,{contentType:file.type||undefined,upsert:false});
+  if(up.error)throw up.error;
+  const row={class_code:cls,subject_key:subject,title,description:$('sgDescription').value.trim()||null,media_type:type,storage_path:path,created_by:user.id,is_published:true};
+  const ins=await db.from('study_guide_lessons').insert(row);
+  if(ins.error){await db.storage.from('study-guide-media').remove([path]);throw ins.error}
+  $('sgTitle').value='';$('sgDescription').value='';$('sgFile').value='';
+  sgSay('പഠനസാമഗ്രി വിജയകരമായി ചേർത്തു.',true);await loadStudyLessons();
+ }catch(e){sgSay(e.message||'അപ്‌ലോഡ് പരാജയപ്പെട്ടു.')}
+ finally{$('sgUploadBtn').disabled=false}
+}
+async function loadStudyLessons(){
+ const cls=$('sgClass').value,subject=$('sgSubject').value,box=$('sgLessons');
+ if(!cls){box.innerHTML='<div class="empty">ക്ലാസ് തിരഞ്ഞെടുക്കുക.</div>';return}
+ box.textContent='Loading...';
+ try{
+  let q=db.from('study_guide_lessons').select('*').eq('class_code',cls).order('created_at',{ascending:false});
+  if(subject)q=q.eq('subject_key',subject);
+  const {data,error}=await q;if(error)throw error;
+  box.replaceChildren();
+  if(!data?.length){const e=document.createElement('div');e.className='empty';e.textContent='ഈ വിഭാഗത്തിൽ പഠനസാമഗ്രികളില്ല.';box.append(e);return}
+  data.forEach(item=>{
+   const card=document.createElement('article');card.className='note';
+   const title=document.createElement('strong');title.textContent=item.title;
+   const meta=document.createElement('div');meta.className='meta';meta.textContent=(sgSubjects.find(x=>x[0]===item.subject_key)?.[1]||item.subject_key)+' · '+item.media_type.toUpperCase();
+   const desc=document.createElement('p');desc.textContent=item.description||'';
+   const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Delete';
+   del.addEventListener('click',()=>deleteStudyLesson(item));
+   card.append(title,meta,desc,del);box.append(card);
+  });
+ }catch(e){box.textContent='പഠനസാമഗ്രികൾ ലോഡ് ചെയ്യാനായില്ല: '+(e.message||'')}
+}
+async function deleteStudyLesson(item){
+ if(!confirm('ഈ പഠനസാമഗ്രി നീക്കം ചെയ്യണോ?'))return;
+ try{
+  const {error}=await db.from('study_guide_lessons').delete().eq('id',item.id);if(error)throw error;
+  await db.storage.from('study-guide-media').remove([item.storage_path]);
+  sgSay('പഠനസാമഗ്രി നീക്കം ചെയ്തു.',true);await loadStudyLessons();
+ }catch(e){sgSay(e.message||'നീക്കം ചെയ്യാനായില്ല.')}
+}
+
+function setupReportClasses(){let items=classesForTeacher().filter(x=>String(x.class_code)!=='1').map(x=>({class_code:x.class_code,label:classLabel(x)}));if(teacher&&teacher.role==='HEAD_TEACHER')items.unshift({class_code:'CLASS1',label:'STD 1'});setOptions($('reportClass'),items,'Select Class',x=>x.label,x=>x.class_code)}
 function todayIST(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v={};parts.forEach(p=>v[p.type]=p.value);return v.year+'-'+v.month+'-'+v.day}
 function makeDates(s){let a=[],d=new Date(s+'T00:00:00Z');for(let i=0;i<10;i++){let x=new Date(d);x.setUTCDate(x.getUTCDate()+i);a.push(x.toISOString().slice(0,10))}return a}function dateLabel(s){let p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]:s}
 function prepareStudents(){let m=new Map();reportRows.forEach(r=>{let k=String(r.student_key);if(!m.has(k))m.set(k,{student_key:k,student_name:r.student_name,class_name:r.class_name,class_code:r.class_code,scores:{}});m.get(k).scores[r.report_date]=Number(r.score_out_of_10)||0});reportStudents=[...m.values()].sort((a,b)=>String(a.student_name).localeCompare(String(b.student_name),'ml'))}function scoreFor(s,d){return Number(s.scores[d]||0)}function totalFor(s){return reportDates.reduce((n,d)=>n+scoreFor(s,d),0)}
