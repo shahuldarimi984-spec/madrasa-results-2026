@@ -136,11 +136,27 @@ const sgSubjects=[
  ['tafheem1','തഫ്ഹീമുത്തിലാവ – ഒന്നാം ഭാഗം'],['tafheem2','തഫ്ഹീമുത്തിലാവ – രണ്ടാം ഭാഗം'],
  ['diniyyat','ദീനിയാത്തും അഖ്‌ലാഖും'],['duroos-arabimalayalam','ദുറൂസ് അറബി മലയാളം']
 ];
+let studyAdminReady=false;
+function sgSubjectsForClass(code){
+ const common=[['fiqh','Fiqh · الفقه'],['lisan','Lisan · لسان القرآن'],['duroos','Duroos · دروس الإحسان'],['thareekh','Thareekh · التاريخ']];
+ if(code==='1')return [['tafheem1','തഫ്ഹീമുത്തിലാവ – ഒന്നാം ഭാഗം'],['tafheem2','തഫ്ഹീമുത്തിലാവ – രണ്ടാം ഭാഗം'],['diniyyat','ദീനിയാത്തും അഖ്‌ലാഖും'],['duroos-arabimalayalam','ദുറൂസ് അറബി മലയാളം']];
+ if(code==='2')return [['quran','Qur’an · القرآن'],['hifz','Hifz · الحفظ'],['fiqh','Fiqh · الفقه'],['lisan','Lisan · لسان القرآن'],['aqeedah','Aqeedah · العقيدة'],['duroos','Duroos · دروس الإحسان']];
+ if(['3','4'].includes(code))return [['quran','Qur’an · القرآن'],['hifz','Hifz · الحفظ'],...common,['tadrib-tilawa','Tadrib Tilawa · تدريب التلاوة'],['aqeedah','Aqeedah · العقيدة']];
+ if(['5','6'].includes(code))return [['quran','Qur’an · القرآن'],['hifz','Hifz · الحفظ'],...common,['tajweed','Tajweed · التجويد']];
+ if(['7','8'].includes(code))return [['quran','Qur’an · القرآن'],['hifz','Hifz · الحفظ'],...common];
+ if(code==='9')return common;
+ return [['fiqh','Fiqh · الفقه'],['lisan','Lisan · لسان القرآن'],['thafseer','Thafseer · التفسير'],['duroos','Duroos · دروس الإحسان']];
+}
+function refreshStudySubjects(){
+ const code=$('sgClass').value;
+ setOptions($('sgSubject'),code?sgSubjectsForClass(code):[],'Select Subject',x=>x[1],x=>x[0]);
+}
 function setupStudyAdmin(){
+ if(studyAdminReady)return;studyAdminReady=true;
  const allowed=classesForTeacher();
  setOptions($('sgClass'),allowed,'Select Class',classLabel,x=>x.class_code);
- setOptions($('sgSubject'),sgSubjects,'Select Subject',x=>x[1],x=>x[0]);
- $('sgClass').addEventListener('change',loadStudyLessons);
+ refreshStudySubjects();
+ $('sgClass').addEventListener('change',()=>{refreshStudySubjects();loadStudyLessons()});
  $('sgSubject').addEventListener('change',loadStudyLessons);
  $('sgType').addEventListener('change',()=>{
   const accepts={video:'video/*',audio:'audio/*',pdf:'.pdf,application/pdf',image:'image/*'};
