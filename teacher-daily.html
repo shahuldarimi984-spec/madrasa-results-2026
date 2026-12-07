@@ -152,10 +152,10 @@ function refreshStudySubjects(){
  setOptions($('sgSubject'),code?sgSubjectsForClass(code):[],'Select Subject',x=>x[1],x=>x[0]);
 }
 function setupStudyAdmin(){
- if(studyAdminReady)return;studyAdminReady=true;
  const allowed=classesForTeacher();
  setOptions($('sgClass'),allowed,'Select Class',classLabel,x=>x.class_code);
  refreshStudySubjects();
+ if(studyAdminReady)return;studyAdminReady=true;
  $('sgClass').addEventListener('change',()=>{refreshStudySubjects();loadStudyLessons()});
  $('sgSubject').addEventListener('change',loadStudyLessons);
  $('sgType').addEventListener('change',()=>{
