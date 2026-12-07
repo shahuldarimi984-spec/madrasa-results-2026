@@ -161,6 +161,8 @@ button{font:inherit;cursor:pointer}
 @media(max-width:420px){#class8QuranGuide .qg-month{font-size:14px;padding:12px 5px}}
 
 
+#class8QuranGuide .qg-ayah-text{margin:14px 0;padding:22px 14px;border:1px solid #d9e8dc;border-radius:14px;background:#fbfdf9;color:#172b4d;text-align:center;direction:rtl;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(25px,6vw,36px);font-weight:600;line-height:2.15;white-space:normal;word-break:normal}
+#class8QuranGuide .qg-ayah-text:empty:before{content:"الآية تظهر هنا";color:#8a9b8e;font-size:20px}
 #class8QuranGuide .qg-ayah-number{font-size:21px;font-weight:900;color:#155b38;margin-bottom:6px}
 #class8QuranGuide .qg-panel[hidden],#class8QuranGuide .qg-months[hidden]{display:none!important}
 #class8QuranGuide .qg-speed{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
@@ -443,6 +445,7 @@ function openClass8QuranGuide(){
   const status=studyElement('div','qg-status','ആദ്യ ആയത്ത് പ്ലേ ചെയ്യാൻ PLAY അമർത്തുക.');
   status.id='qgStatus';
   const ayahMarker=studyElement('div','qg-ayah-number','ആയത്ത് 1');
+  const ayahText=studyElement('div','qg-ayah-text','');ayahText.lang='ar';ayahText.dir='rtl';ayahText.setAttribute('aria-live','polite');
   
   const controls=studyElement('div','qg-controls');
   const play=studyElement('button','','▶ PLAY');play.type='button';
@@ -455,9 +458,26 @@ function openClass8QuranGuide(){
   const back=studyElement('button','secondary','← മാസങ്ങൾ');back.type='button';
   speedWrap.append(speed);controls.append(play,prev,next,repeatLabel,repeat,speedWrap,back);
   const source=studyElement('p','qg-source','ഓഡിയോ: Sheikh Mahmoud Khalil Al-Husary (Murattal). EveryAyah.com-ൽ നിന്ന് നേരിട്ട് സ്ട്രീം ചെയ്യുന്നു; ഓഡിയോ ഫയലുകൾ ഇവിടെ പകർത്തിയിട്ടില്ല. ');const sourceLink=document.createElement('a');sourceLink.href='https://everyayah.com/';sourceLink.target='_blank';sourceLink.rel='noopener';sourceLink.textContent='EveryAyah.com';source.append(sourceLink);
-  panel.append(heading,range,ayahMarker,status,controls,source);
-  function updateStatus(prefix=''){
-   const v=ayahs[index];ayahMarker.textContent='۞ '+v[1]+' ۞';status.textContent=prefix+'ജുസ്അ് '+m.juz+' · '+(qgSurahNames[v[0]]||('സൂറത്ത് '+v[0]))+' ('+(index+1)+' / '+ayahs.length+')';
+  panel.append(heading,range,ayahMarker,ayahText,status,controls,source);
+  let ayahTextRequest=0;const ayahTextCache=new Map();
+  async function updateStatus(prefix=''){
+   const v=ayahs[index];const request=++ayahTextRequest;
+   ayahMarker.textContent='۞ '+v[1]+' ۞';status.textContent=prefix+'ജുസ്അ് '+m.juz+' · '+(qgSurahNames[v[0]]||('സൂറത്ത് '+v[0]))+' ('+(index+1)+' / '+ayahs.length+')';
+   ayahText.textContent='ആയത്തിന്റെ അറബി എഴുത്ത് ലഭ്യമാക്കുന്നു…';
+   const key=v[0]+':'+v[1];
+   try{
+    let text=ayahTextCache.get(key);
+    if(!text){
+     const response=await fetch('https://api.alquran.cloud/v1/ayah/'+key+'/quran-uthmani');
+     if(!response.ok)throw new Error('Text request failed');
+     const payload=await response.json();
+     if(payload.code!==200||!payload.data?.text)throw new Error('Ayah text unavailable');
+     text=payload.data.text;ayahTextCache.set(key,text);
+    }
+    if(request===ayahTextRequest)ayahText.textContent=text;
+   }catch(error){
+    if(request===ayahTextRequest)ayahText.textContent='അറബി എഴുത്ത് ഇപ്പോൾ ലഭ്യമല്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.';
+   }
   }
   function playCurrent(){
    const [surah,ayah]=ayahs[index];const url='https://everyayah.com/data/Husary_128kbps/'+String(surah).padStart(3,'0')+String(ayah).padStart(3,'0')+'.mp3';
