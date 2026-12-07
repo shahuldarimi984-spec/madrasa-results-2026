@@ -340,6 +340,7 @@ button{font:inherit;cursor:pointer}
     <section id="resultsSection" hidden class="paper"><div class="toolbar"><strong>അർദ്ധവാർഷിക പരീക്ഷാ ഫലം</strong><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button type="button" id="resultsAbout">മദ്രസ പരിചയപ്പെടാം</button><button type="button" id="backExam">BACK</button></div></div><iframe id="resultFrame" title="മദ്രസ പരീക്ഷാ ഫലം"></iframe></section>
   </main>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 <script>
 const home=document.getElementById('home');const content=document.getElementById('content');const about=document.getElementById('aboutSection');const exam=document.getElementById('examSection');const studyGuide=document.getElementById('studyGuideSection');const results=document.getElementById('resultsSection');const name=document.getElementById('sectionName');
 function openSection(which){home.style.display='none';content.style.display='block';if(about){about.hidden=which!=='about';about.style.display=which==='about'?'block':'none'}if(exam){exam.hidden=which!=='exam';exam.style.display=which==='exam'?'block':'none'}if(studyGuide){studyGuide.hidden=which!=='study-guide';studyGuide.style.display=which==='study-guide'?'block':'none'}if(results){results.hidden=true;results.style.display='none'}if(name)name.textContent=which==='about'?'OUR PANAKKODE':which==='study-guide'?'MADRASA STUDY GUIDE':'EXAM RESULT – HALF YEARLY EXAM';window.scrollTo(0,0)}
