@@ -31,7 +31,10 @@ button{font:inherit;cursor:pointer}
 .hotspot:focus-visible{outline:4px solid #ffbf36;outline-offset:3px;background:#ffffff20}
 .portal-grid{position:absolute;left:6%;top:39%;width:88%;height:31%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:9px;z-index:4;line-height:1.15}
 .portal-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:4px 6px;border:2px solid #e8ca83;border-radius:12px;background:linear-gradient(145deg,#173653,#0e2442);color:#fff;text-decoration:none;box-shadow:0 3px 10px #07182b55;font-weight:850;letter-spacing:.2px;font-size:clamp(10px,2.2vw,15px);line-height:1.2}
-.portal-tile:nth-child(2),.portal-tile:nth-child(5){background:linear-gradient(145deg,#8a6428,#533b19)}
+.portal-tile{background:linear-gradient(145deg,#102d49,#071a30);border-color:#e8c879;box-shadow:0 4px 12px #07182b70}
+.portal-tile:nth-child(even){background:linear-gradient(145deg,#684719,#382408);border-color:#f0cf78;box-shadow:0 4px 12px #38240870}
+.portal-tile small{color:#ffe8b5}
+.portal-tile:nth-child(even) small{color:#ffedc5}
 .portal-tile small{display:block;font-size:clamp(9px,1.8vw,11px);font-weight:700;color:#ffe7b1;line-height:1.25}
 
 .portal-tile:focus-visible{outline:4px solid #ffbf36;outline-offset:3px}
