@@ -15,6 +15,8 @@ header .eyebrow{font-size:12px;letter-spacing:2px;color:#f3d99f;font-weight:800}
 header h1{margin:8px 0 4px;font-size:clamp(24px,5vw,34px);color:#ffe3a1}
 header p{margin:0;font-size:14px;color:#e8edf5}
 main{width:min(920px,100%);margin:auto;padding:18px}
+main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span{display:none}
+main.school-mode .detail{margin-top:0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
 .toolbar a{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:10px 15px;border-radius:11px;font-weight:750;font-size:14px}
 .intro{background:#fff;border:1px solid #e7dcc5;border-radius:17px;padding:17px 19px;box-shadow:0 8px 24px #172b4d0b;margin-bottom:18px;line-height:1.8}
@@ -55,7 +57,7 @@ footer{text-align:center;padding:24px 12px 32px;color:#77849a;font-size:12px}
   <button class="card" data-id="travel"><span class="icon">🚆</span><span><strong>യാത്രാ സൗകര്യങ്ങൾ</strong><small>റെയിൽവേ, KSRTC ബുക്കിങ്, യാത്രാ വിവരങ്ങൾ</small></span><span class="arrow">›</span></button>
  </section>
  <section class="detail" id="detail" aria-live="polite">
-  <div class="detail-head"><h2 id="detailTitle">വിഭാഗം</h2><button type="button" id="closeDetail">അടയ്ക്കുക ✕</button></div>
+  <div class="detail-head"><h2 id="detailTitle">വിഭാഗം</h2><button type="button" id="closeDetail">← വിഭാഗങ്ങൾ</button></div>
   <div class="detail-body"><div id="detailContent"><div class="notice" id="detailNotice"></div></div></div>
  </section>
 </main>
@@ -98,6 +100,7 @@ const schoolData = [
 {name:"Ishaath Public School, Poonoor",area:"Poonoor (included on request)",phones:["0496 2648524","9037218009"],email:"ipspoonoor@gmail.com"}
 ];
 function showSchoolList(){
+ document.querySelector("main").classList.add("school-mode");
  document.getElementById("detailTitle").textContent="School Directory";
  const content=document.getElementById("detailContent");
  content.innerHTML=`
@@ -121,13 +124,14 @@ function showSchoolList(){
  <section class="contact-panel" id="schoolContact"></section>`;
  content.querySelectorAll(".school-select").forEach(button=>button.addEventListener("click",()=>{
   const s=schoolData[Number(button.dataset.schoolIndex)];
+  content.querySelector(".school-list").style.display="none";
   const panel=document.getElementById("schoolContact");
   const phones=s.phones?.length?s.phones.map(p=>`<p>Phone: <a href="tel:${p.replace(/[^+0-9]/g,"")}">${p}</a></p>`).join(""):"<p>Phone: Not available / needs confirmation</p>";
   const email=s.email?`<p>Email: <a href="mailto:${s.email}">${s.email}</a></p>`:"<p>Email: Not available / needs confirmation</p>";
   panel.innerHTML=`<h3>${s.name}</h3><p><b>Area:</b> ${s.area}</p>${phones}${email}<button type="button" class="back-list" id="backSchoolList">Back to school list</button>`;
   panel.classList.add("active");
   panel.scrollIntoView({behavior:"smooth",block:"nearest"});
-  document.getElementById("backSchoolList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";});
+  document.getElementById("backSchoolList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".school-list").style.display="";document.getElementById("detailTitle").textContent="School Directory";});
  }));
 }
 document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=>{
@@ -138,7 +142,7 @@ document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=
  detail.classList.add("active");
  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }));
-document.getElementById("closeDetail").addEventListener("click",()=>detail.classList.remove("active"));
+document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("school-mode");});
 </script>
 </body>
 </html>
