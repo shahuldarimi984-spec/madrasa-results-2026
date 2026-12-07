@@ -60,6 +60,7 @@ button{font:inherit;cursor:pointer}
 @media(max-width:480px){#studyGuideSection .subject-grid{gap:12px}#studyGuideSection .subject-card{min-height:132px;padding:14px 7px}#studyGuideSection .subject-card strong{font-size:20px}}
 @media(max-width:480px){.portal-grid{left:5%;width:90%;top:39%;height:31%;gap:7px}.portal-tile{border-radius:10px;padding:3px 4px;font-size:clamp(10px,2.5vw,13px)}.portal-tile small{font-size:clamp(9px,2.1vw,11px)}#studyGuideSection .class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #content{display:none;min-height:100vh}
+#aboutSection[hidden],#studyGuideSection[hidden],#examSection[hidden],#resultsSection[hidden]{display:none!important}
 .topline{height:7px;background:linear-gradient(90deg,var(--gold),#f4dfaa,var(--gold))}
 .toolbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .toolbar strong{font-size:14px}
@@ -319,7 +320,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <script>
 const home=document.getElementById('home');const content=document.getElementById('content');const about=document.getElementById('aboutSection');const exam=document.getElementById('examSection');const studyGuide=document.getElementById('studyGuideSection');const results=document.getElementById('resultsSection');const name=document.getElementById('sectionName');
-function openSection(which){home.style.display='none';content.style.display='block';if(about)about.hidden=which!=='about';if(exam)exam.hidden=which!=='exam';if(studyGuide)studyGuide.hidden=which!=='study-guide';if(results)results.hidden=true;if(name)name.textContent=which==='about'?'OUR PANAKKODE':which==='study-guide'?'MADRASA STUDY GUIDE':'EXAM RESULT – HALF YEARLY EXAM';window.scrollTo(0,0)}
+function openSection(which){home.style.display='none';content.style.display='block';if(about){about.hidden=which!=='about';about.style.display=which==='about'?'block':'none'}if(exam){exam.hidden=which!=='exam';exam.style.display=which==='exam'?'block':'none'}if(studyGuide){studyGuide.hidden=which!=='study-guide';studyGuide.style.display=which==='study-guide'?'block':'none'}if(results){results.hidden=true;results.style.display='none'}if(name)name.textContent=which==='about'?'OUR PANAKKODE':which==='study-guide'?'MADRASA STUDY GUIDE':'EXAM RESULT – HALF YEARLY EXAM';window.scrollTo(0,0)}
 document.getElementById('aboutLink').addEventListener('click',e=>{e.preventDefault();openSection('about')});
 document.getElementById('studyGuideLink').addEventListener('click',e=>{e.preventDefault();openSection('study-guide');studyClassGrid.hidden=false;studySubjectPanel.hidden=false;studySubjectView.hidden=true;studySubjectPanel.textContent='SELECT A CLASS TO CONTINUE';});
 document.getElementById('examLink').addEventListener('click',e=>{e.preventDefault();window.location.href='results-new-1.html'});
