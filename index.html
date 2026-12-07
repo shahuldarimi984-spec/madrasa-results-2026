@@ -454,13 +454,13 @@ function openClass8QuranGuide(){
   repeat.value='1';repeat.addEventListener('change',()=>{repeatTarget=Number(repeat.value)});
   const back=studyElement('button','secondary','← മാസങ്ങൾ');back.type='button';
   speedWrap.append(speed);controls.append(play,prev,next,repeatLabel,repeat,speedWrap,back);
-  const source=studyElement('p','qg-source','ഓഡിയോ: Sheikh Mahmoud Khalil Al-Husary (Mu’allim). EveryAyah.com-ൽ നിന്ന് നേരിട്ട് സ്ട്രീം ചെയ്യുന്നു; ഓഡിയോ ഫയലുകൾ ഇവിടെ പകർത്തിയിട്ടില്ല. ');const sourceLink=document.createElement('a');sourceLink.href='https://everyayah.com/';sourceLink.target='_blank';sourceLink.rel='noopener';sourceLink.textContent='EveryAyah.com';source.append(sourceLink);
+  const source=studyElement('p','qg-source','ഓഡിയോ: Sheikh Mahmoud Khalil Al-Husary (Murattal). EveryAyah.com-ൽ നിന്ന് നേരിട്ട് സ്ട്രീം ചെയ്യുന്നു; ഓഡിയോ ഫയലുകൾ ഇവിടെ പകർത്തിയിട്ടില്ല. ');const sourceLink=document.createElement('a');sourceLink.href='https://everyayah.com/';sourceLink.target='_blank';sourceLink.rel='noopener';sourceLink.textContent='EveryAyah.com';source.append(sourceLink);
   panel.append(heading,range,ayahMarker,status,controls,source);
   function updateStatus(prefix=''){
    const v=ayahs[index];ayahMarker.textContent='۞ '+v[1]+' ۞';status.textContent=prefix+'ജുസ്അ് '+m.juz+' · '+(qgSurahNames[v[0]]||('സൂറത്ത് '+v[0]))+' ('+(index+1)+' / '+ayahs.length+')';
   }
   function playCurrent(){
-   const [surah,ayah]=ayahs[index];const url='https://everyayah.com/data/Husary_Muallim_128kbps/'+String(surah).padStart(3,'0')+String(ayah).padStart(3,'0')+'.mp3';
+   const [surah,ayah]=ayahs[index];const url='https://everyayah.com/data/Husary_128kbps/'+String(surah).padStart(3,'0')+String(ayah).padStart(3,'0')+'.mp3';
    audio.src=url;audio.playbackRate=Number(speed.value);audio.load();audio.play().then(()=>{playing=true;play.textContent='❚❚ PAUSE';updateStatus('പ്ലേ ചെയ്യുന്നു: ')}).catch(()=>{playing=false;play.textContent='▶ PLAY';updateStatus('ഓഡിയോ ലഭ്യമാകുന്നില്ല: ')});
   }
   play.addEventListener('click',()=>{if(playing){audio.pause();playing=false;play.textContent='▶ PLAY';updateStatus('താൽക്കാലികമായി നിർത്തി: ')}else if(audio.src&&audio.currentTime>0){audio.play().then(()=>{playing=true;play.textContent='❚❚ PAUSE'}).catch(()=>updateStatus('ഓഡിയോ പ്ലേ ചെയ്യാനായില്ല: '))}else playCurrent()});
