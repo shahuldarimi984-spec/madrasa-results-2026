@@ -41,6 +41,23 @@ button{font:inherit;cursor:pointer}
 #studyGuideSection .class-grid button{border:1px solid #d6b76f;border-radius:12px;background:#172b4d;color:white;padding:14px 5px;font-weight:850;font-size:15px}
 #studyGuideSection .class-grid button:focus-visible{outline:3px solid #c9a45c;outline-offset:2px}
 #studyGuideSection .subject-panel{padding:18px;border:1px dashed #c9a45c;border-radius:13px;text-align:center;color:#172b4d;background:#fffaf0;line-height:1.7}
+#studyGuideSection .subject-view{margin-top:18px}
+#studyGuideSection .subject-view-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#079b70,#087b67);color:#fff}
+#studyGuideSection .subject-view-heading span{display:block;font-size:22px;font-weight:900}
+#studyGuideSection .subject-view-heading small{display:block;font-size:12px;font-weight:750;letter-spacing:1px;opacity:.9}
+#studyGuideSection .subject-view-heading button{border:1px solid #ffffff70;border-radius:10px;background:#ffffff20;color:#fff;padding:9px 12px;font-weight:800}
+#studyGuideSection .subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#studyGuideSection .subject-card{min-height:148px;border:0;border-radius:20px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 14px #24364b18;transition:transform .15s ease}
+#studyGuideSection .subject-card:active{transform:scale(.98)}
+#studyGuideSection .subject-card .subject-icon{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#ffffffa8;font-size:27px;font-weight:900}
+#studyGuideSection .subject-card strong{font-family:system-ui,"Noto Naskh Arabic",serif;font-size:23px;line-height:1.35}
+#studyGuideSection .subject-card b{font-size:16px;color:#263247}
+#studyGuideSection .subject-card.fiqh{background:#fff7df;color:#a85b00}
+#studyGuideSection .subject-card.lisan{background:#ffedf3;color:#a20d52}
+#studyGuideSection .subject-card.thafseer{background:#f6e8ff;color:#7524a8}
+#studyGuideSection .subject-card.duroos{background:#fff0e4;color:#bd4810}
+#studyGuideSection .subject-note{text-align:center;color:#65738a;font-size:13px;margin:14px 0 0}
+@media(max-width:480px){#studyGuideSection .subject-grid{gap:12px}#studyGuideSection .subject-card{min-height:132px;padding:14px 7px}#studyGuideSection .subject-card strong{font-size:20px}}
 @media(max-width:480px){.portal-grid{left:5%;width:90%;top:39%;height:31%;gap:7px}.portal-tile{border-radius:10px;padding:3px 4px;font-size:clamp(10px,2.5vw,13px)}.portal-tile small{font-size:clamp(9px,2.1vw,11px)}#studyGuideSection .class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #content{display:none;min-height:100vh}
 .topline{height:7px;background:linear-gradient(90deg,var(--gold),#f4dfaa,var(--gold))}
@@ -282,6 +299,16 @@ button{font:inherit;cursor:pointer}
             <button type="button" data-class="PLUS TWO">PLUS TWO</button>
           </div>
           <div class="subject-panel" id="studySubjectPanel" aria-live="polite">SELECT A CLASS TO CONTINUE</div>
+          <div class="subject-view" id="studySubjectView" hidden>
+            <div class="subject-view-heading"><div><span id="studySelectedClass">PLUS TWO</span><small>SELECT SUBJECT</small></div><button type="button" id="studyBackClasses">← CLASSES</button></div>
+            <div class="subject-grid">
+              <button type="button" class="subject-card fiqh" data-subject="Fiqh"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">الفقه</strong><b>Fiqh</b></button>
+              <button type="button" class="subject-card lisan" data-subject="Lisan"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">لسان القرآن</strong><b>Lisan</b></button>
+              <button type="button" class="subject-card thafseer" data-subject="Thafseer"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">التفسير</strong><b>Thafseer</b></button>
+              <button type="button" class="subject-card duroos" data-subject="Duroos"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">دروس الإحسان</strong><b>Duroos</b></button>
+            </div>
+            <p class="subject-note" id="studySubjectNote" aria-live="polite">ഒരു വിഷയം തിരഞ്ഞെടുക്കുക</p>
+          </div>
           <div class="actions"><button class="action" id="studyHomeButton" type="button">HOME</button></div>
         </div>
       </div>
@@ -295,7 +322,10 @@ const home=document.getElementById('home');const content=document.getElementById
 function openSection(which){home.style.display='none';content.style.display='block';if(about)about.hidden=which!=='about';if(exam)exam.hidden=which!=='exam';if(studyGuide)studyGuide.hidden=which!=='study-guide';if(results)results.hidden=true;if(name)name.textContent=which==='about'?'OUR PANAKKODE':which==='study-guide'?'MADRASA STUDY GUIDE':'EXAM RESULT – HALF YEARLY EXAM';window.scrollTo(0,0)}
 document.getElementById('aboutLink').addEventListener('click',e=>{e.preventDefault();openSection('about')});
 document.getElementById('examLink').addEventListener('click',e=>{e.preventDefault();window.location.href='results-new-1.html'});
-const studyClassGrid=document.getElementById('studyClassGrid');if(studyClassGrid){studyClassGrid.addEventListener('click',e=>{const b=e.target.closest('button[data-class]');if(!b)return;const panel=document.getElementById('studySubjectPanel');if(panel)panel.textContent=b.dataset.class+' — SUBJECTS WILL BE ADDED';});}
+const studyClassGrid=document.getElementById('studyClassGrid');const studySubjectView=document.getElementById('studySubjectView');const studySubjectPanel=document.getElementById('studySubjectPanel');const studySelectedClass=document.getElementById('studySelectedClass');const studySubjectNote=document.getElementById('studySubjectNote');
+if(studyClassGrid){studyClassGrid.addEventListener('click',e=>{const b=e.target.closest('button[data-class]');if(!b)return;const cls=b.dataset.class;if(['STD 10','PLUS ONE','PLUS TWO'].includes(cls)){studyClassGrid.hidden=true;studySubjectPanel.hidden=true;studySubjectView.hidden=false;studySelectedClass.textContent=cls;studySubjectNote.textContent='ഒരു വിഷയം തിരഞ്ഞെടുക്കുക';}else{studySubjectPanel.textContent=cls+' — SUBJECTS WILL BE ADDED';}});}
+document.getElementById('studyBackClasses').addEventListener('click',()=>{studySubjectView.hidden=true;studyClassGrid.hidden=false;studySubjectPanel.hidden=false;studySubjectPanel.textContent='SELECT A CLASS TO CONTINUE';});
+document.querySelectorAll('#studySubjectView .subject-card').forEach(btn=>btn.addEventListener('click',()=>{studySubjectNote.textContent=btn.dataset.subject+' — പഠനക്കുറിപ്പുകൾ ഉടൻ ചേർക്കുന്നതാണ്.';}));
 document.getElementById('studyHomeButton').addEventListener('click',()=>{content.style.display='none';home.style.display='block';window.scrollTo(0,0)});
 document.getElementById('homeButton').addEventListener('click',()=>{results.hidden=true;studyGuide.hidden=true;content.style.display='none';home.style.display='block';window.scrollTo(0,0)});
 function goToAbout(){home.style.display='none';content.style.display='block';about.hidden=false;exam.hidden=true;studyGuide.hidden=true;results.hidden=true;name.textContent='OUR PANAKKODE';window.scrollTo(0,0)}
