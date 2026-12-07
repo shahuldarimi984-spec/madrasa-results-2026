@@ -138,7 +138,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <div id="content">
   <div class="topline"></div>
-  <div class="toolbar"><strong id="sectionName">ASASUL ULOOM HIGHER SECONDARY MADRASA</strong><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button type="button" id="goAbout">മദ്രസ പരിചയപ്പെടാം</button><button type="button" id="homeButton">പോർട്ടലിലേക്ക്</button></div></div>
+  <div class="toolbar"><strong id="sectionName">ASASUL ULOOM HIGHER SECONDARY MADRASA</strong><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button type="button" id="homeButton">പോർട്ടലിലേക്ക്</button></div></div>
   <main class="wrap">
     <section id="studyGuideSection" hidden>
       <div class="paper">
@@ -332,7 +332,7 @@ document.querySelectorAll('#studySubjectView .subject-card').forEach(btn=>btn.ad
 document.getElementById('studyHomeButton').addEventListener('click',()=>{content.style.display='none';home.style.display='block';window.scrollTo(0,0)});
 document.getElementById('homeButton').addEventListener('click',()=>{results.hidden=true;studyGuide.hidden=true;content.style.display='none';home.style.display='block';window.scrollTo(0,0)});
 function goToAbout(){home.style.display='none';content.style.display='block';about.hidden=false;exam.hidden=true;studyGuide.hidden=true;results.hidden=true;name.textContent='OUR PANAKKODE';window.scrollTo(0,0)}
-document.getElementById('goAbout').addEventListener('click',goToAbout);document.getElementById('resultsAbout').addEventListener('click',goToAbout);
+const goAboutButton=document.getElementById('goAbout');if(goAboutButton)goAboutButton.addEventListener('click',goToAbout);document.getElementById('resultsAbout').addEventListener('click',goToAbout);
 document.getElementById('showResults').addEventListener('click',()=>{exam.hidden=true;results.hidden=false;const frame=document.getElementById('resultFrame');if(!frame.src||!frame.src.endsWith('/results-new-1.html'))frame.src='results-new-1.html';window.scrollTo(0,0)});
 document.getElementById('backExam').addEventListener('click',()=>{results.hidden=true;exam.hidden=false;window.scrollTo(0,0)});
 const updateNotice=document.getElementById('updateNotice');const updateText=document.getElementById('updateText');const updateButton=document.getElementById('updateButton');let waitingWorker=null;let reloadingForUpdate=false;
