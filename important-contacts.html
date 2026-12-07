@@ -22,7 +22,7 @@ main.org-mode .detail,main.school-mode .detail,main.gov-mode .detail,main.hospit
 .intro{background:#fff;border:1px solid #e7dcc5;border-radius:17px;padding:17px 19px;box-shadow:0 8px 24px #172b4d0b;margin-bottom:18px;line-height:1.8}
 .intro strong{color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:104px;padding:16px;background:#fff;border:1px solid #e6dcc8;border-radius:17px;box-shadow:0 7px 20px #172b4d0b;color:var(--ink);cursor:pointer;font:inherit;transition:transform .18s,border-color .18s}
+.card{display:flex;text-decoration:none;align-items:center;gap:14px;text-align:left;width:100%;min-height:104px;padding:16px;background:#fff;border:1px solid #e6dcc8;border-radius:17px;box-shadow:0 7px 20px #172b4d0b;color:var(--ink);cursor:pointer;font:inherit;transition:transform .18s,border-color .18s}
 .card:hover{transform:translateY(-2px);border-color:var(--gold)}
 .icon{flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:#f5eddb;color:var(--navy);display:grid;place-items:center;font-size:25px}
 .card strong{display:block;color:var(--navy);font-size:16px;margin-bottom:3px}
@@ -50,11 +50,285 @@ footer{text-align:center;padding:24px 12px 32px;color:#77849a;font-size:12px}
  <div class="toolbar"><span style="font-weight:800;color:#172b4d">സേവനങ്ങളും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും</span><a href="index.html">← ഹോം പേജിലേക്ക്</a></div>
  <section class="intro">നമ്മുടെ പ്രദേശത്തെ പ്രധാന സ്ഥാപനങ്ങളുടെയും സേവനങ്ങളുടെയും <strong>ഫോൺ നമ്പറുകൾ, വിലാസങ്ങൾ, ഔദ്യോഗിക വെബ്സൈറ്റ് / ബുക്കിങ് ലിങ്കുകൾ</strong> എന്നിവ ഇവിടെ വിഭാഗം തിരിച്ച് ലഭ്യമാക്കുന്നതാണ്.</section>
  <section class="grid" aria-label="കോൺടാക്ട് വിഭാഗങ്ങൾ">
-  <button class="card" data-id="org"><span class="icon">🏢</span><span><strong>സംഘടനാ ഓഫീസുകൾ</strong><small>സംഘടനാ ഓഫീസുകൾ, മദ്രസാ റേഞ്ച്, മറ്റ് ഓഫീസുകൾ</small></span><span class="arrow">›</span></button>
-  <button class="card" data-id="hospital"><span class="icon">🏥</span><span><strong>ആശുപത്രികൾ</strong><small>സമീപത്തുള്ള ആശുപത്രികളും ആരോഗ്യകേന്ദ്രങ്ങളും</small></span><span class="arrow">›</span></button>
-  <button class="card" data-id="gov"><span class="icon">🏛️</span><span><strong>ഗവൺമെന്റ് ഓഫീസുകൾ</strong><small>പഞ്ചായത്ത്, വില്ലേജ്, ഇലക്ട്രിസിറ്റി ഓഫീസ് തുടങ്ങിയവ</small></span><span class="arrow">›</span></button>
-  <button class="card" data-id="schools"><span class="icon">🎓</span><span><strong>സമീപത്തുള്ള സ്കൂളുകൾ</strong><small>സ്കൂളുകളുടെ പേരും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും</small></span><span class="arrow">›</span></button>
-  <button class="card" data-id="travel"><span class="icon">🚆</span><span><strong>യാത്രാ സൗകര്യങ്ങൾ</strong><small>റെയിൽവേ, KSRTC ബുക്കിങ്, യാത്രാ വിവരങ്ങൾ</small></span><span class="arrow">›</span></button>
+  <a class="card" href="contacts-org.html"><span class="icon">🏢</span><span><strong>സംഘടനാ ഓഫീസുകൾ</strong><small>സംഘടനാ ഓഫീസുകൾ, മദ്രസാ റേഞ്ച്, മറ്റ് ഓഫീസുകൾ</small></span><span class="arrow">›</span></a>
+  <a class="card" href="contacts-hospitals.html"><span class="icon">🏥</span><span><strong>ആശുപത്രികൾ</strong><small>സമീപത്തുള്ള ആശുപത്രികളും ആരോഗ്യകേന്ദ്രങ്ങളും</small></span><span class="arrow">›</span></a>
+  <a class="card" href="contacts-government.html"><span class="icon">🏛️</span><span><strong>ഗവൺമെന്റ് ഓഫീസുകൾ</strong><small>പഞ്ചായത്ത്, വില്ലേജ്, ഇലക്ട്രിസിറ്റി ഓഫീസ് തുടങ്ങിയവ</small></span><span class="arrow">›</span></a>
+  <a class="card" href="contacts-schools.html"><span class="icon">🎓</span><span><strong>സമീപത്തുള്ള സ്കൂളുകൾ</strong><small>സ്കൂളുകളുടെ പേരും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും</small></span><span class="arrow">›</span></a>
+  <a class="card" href="contacts-travel.html"><span class="icon">🚆</span><span><strong>യാത്രാ സൗകര്യങ്ങൾ</strong><small>റെയിൽവേ, KSRTC ബുക്കിങ്, യാത്രാ വിവരങ്ങൾ</small></span><span class="arrow">›</span></a>
+ </section>
+ <section class="detail" id="detail" aria-live="polite">
+  <div class="detail-head"><h2 id="detailTitle">വിഭാഗം</h2><button type="button" id="closeDetail">← വിഭാഗങ്ങൾ</button></div>
+  <div class="detail-body"><div id="detailContent"><div class="notice" id="detailNotice"></div></div></div>
+ </section>
+</main>
+<footer>ASASUL ULOOM HIGHER SECONDARY MADRASA · PANAKKODE</footer>
+<script>
+const info={
+ org:["സംഘടനാ ഓഫീസുകൾ","ഈ വിഭാഗത്തിൽ സംഘടനയുടെ പ്രധാന ഓഫീസുകൾ, താമരശ്ശേരി മദ്രസാ റേഞ്ച് ഓഫീസ്, മറ്റ് ബന്ധപ്പെട്ട ഓഫീസുകൾ എന്നിവയുടെ പേരുകൾ, വിലാസങ്ങൾ, ഭാരവാഹികളുടെ വിവരങ്ങൾ, സ്ഥിരീകരിച്ച ഫോൺ നമ്പറുകൾ എന്നിവ ചേർക്കും."],
+ hospital:["Hospitals & Health Centres","Select a hospital or health centre to view its contact details."],
+ gov:["Government Offices","Select an office to view its contact details."],
+ schools:["സമീപത്തുള്ള സ്കൂളുകൾ","സമീപ പ്രദേശങ്ങളിലെ സ്കൂളുകളുടെ പേരുകൾ, വിലാസങ്ങൾ, ഓഫീസ് ഫോൺ നമ്പറുകൾ എന്നിവ സ്ഥിരീകരിച്ച ശേഷം ഇവിടെ ചേർക്കും."],
+ travel:["Travel & Ticket Booking","Book train and KSRTC bus tickets online, and find nearby station and depot contact numbers."]
+};
+const detail=document.getElementById("detail");
+const schoolData = [
+{name:"J.I. English School, Panakkode",area:"Our Institution",phones:["+91 99613 00767","+91 94960 29780"],email:"jischoolpanakkode@gmail.com"},
+{name:"Nusrath English Medium High School, Parappanpoyil",area:"Thamarassery",phones:["0495 2223811"],email:"nirhsparappanpoyil@gmail.com"},
+{name:"K.M.O. Higher Secondary School, Koduvally",area:"Koduvally",phones:["0495 2210005","0495 2210551"],email:"kmohsskdy@gmail.com"},
+{name:"A.M.L.P. School, Parambathukavu",area:"Koduvally",phones:["0495 2213570"],email:"amlpsparambathkave@gmail.com"},
+{name:"Palakkutty A.M.L.P. School",area:"Koduvally",phones:["0495 2210571"]},
+{name:"Manippuram A.U.P. School",area:"Koduvally",phones:["0495 2210603"],email:"aupsmanipuram@gmail.com"},
+{name:"Government Higher Secondary School, Koduvally",area:"Koduvally"},
+{name:"Siraj English Medium School",area:"Koduvally"},
+{name:"Crescent English School, Kalaranthiri",area:"Koduvally",phones:["0495 2214385"]},
+{name:"Government V.H.S.S., Thamarassery",area:"Thamarassery",phones:["0495 2223011"]},
+{name:"Government U.P. School, Thamarassery",area:"Thamarassery",phones:["0495 2223686"]},
+{name:"Government U.P. School, Pallippuram",area:"Thamarassery",phones:["0495 2224824"]},
+{name:"Alphonsa Nursery and L.P. School, Thamarassery",area:"Thamarassery",phones:["8593092436"],email:"alphonsaemstsy@gmail.com"},
+{name:"A.L.P. School, Pallippuram",area:"Thamarassery",phones:["0495 2224823"],email:"alpspallippuram@gmail.com"},
+{name:"Chavara English Medium School",area:"Thamarassery",phones:["7559819338"]},
+{name:"A.M.L.P. School, Poonoor",area:"Thamarassery area",phones:["0495 2222099"]},
+{name:"A.M.L.P. School, Erppona",area:"Thamarassery",phones:["8086577015"]},
+{name:"A.L.P. School, Vezhuppur",area:"Thamarassery",phones:["9747665948"]},
+{name:"Government U.P. School, Eletil",area:"Kizhakkoth",phones:["0495 2200180"],email:"gmupselettil@gmail.com"},
+{name:"A.M.L.P. School, Eletil East",area:"Kizhakkoth",phones:["8086566512"],email:"hmamlpselettileast@gmail.com"},
+{name:"A.M.L.P. School, Eletil North",area:"Kizhakkoth",phones:["0495 2200800"],email:"amlpsenorth@gmail.com"},
+{name:"A.M.L.P. School, Pannur East",area:"Kizhakkoth",phones:["0495 2212055"]},
+{name:"A.M.L.P. School, Pannur West",area:"Kizhakkoth",phones:["0495 2212056"]},
+{name:"Wadi Husna A.L.P. School",area:"Kizhakkoth",phones:["8606626433"]},
+{name:"A.M.L.P. School, Kizhakkoth New",area:"Kizhakkoth",email:"kizhakkothnewamlps01@gmail.com"},
+{name:"Ishaath Public School, Poonoor",area:"Poonoor (included on request)",phones:["0496 2648524","9037218009"],email:"ipspoonoor@gmail.com"}
+];
+const governmentData = [
+{name:"Koduvally Municipality Office",area:"Koduvally",phones:["0495 2210238"],email:"koduvallymunicipality@gmail.com",website:"https://koduvallymunicipality.lsgkerala.gov.in/"},
+{name:"Thamarassery Grama Panchayat Office",area:"Thamarassery",phones:["0495 2222252"],email:"thamarasserygp@gmail.com",website:"https://thamarasserypanchayat.lsgkerala.gov.in/"},
+{name:"Kattippara Grama Panchayat Office",area:"Kattippara",phones:["0495 2270900"],email:"kattipparagpo@gmail.com",website:"https://kattipparapanchayat.lsgkerala.gov.in/"},
+{name:"Koduvally Village Office",area:"Koduvally",phones:["8547616142"],email:"Vo-koduvally.rev@kerala.gov.in"},
+{name:"Kattippara Village Office",area:"Kattippara",phones:["8547618467"],email:"vo-kattippara.rev@kerala.gov"},
+{name:"KSEB Electrical Section",area:"Koduvally",phones:["0495 2210212","9496010743"]},
+{name:"KSEB Electrical Section",area:"Thamarassery",phones:["0495 2222270","9496010752"]},
+{name:"Krishi Bhavan",area:"Thamarassery",phones:["0495 2223828","9495685445"]},
+{name:"Taluk Supply Office",area:"Thamarassery",phones:["9188527399"]},
+{name:"Sub Registrar Office",area:"Thamarassery",phones:["8075373972"]},
+{name:"Town Employment Exchange",area:"Thamarassery",phones:["9446737411"]},
+{name:"Range Forest Office",area:"Thamarassery",phones:["9074093490"]},
+{name:"PWD Road Section",area:"Thamarassery",phones:["7594971196"]},
+{name:"Soil Conservation Office",area:"Thamarassery",phones:["9447236156"]},
+{name:"Matsya Bhavan",area:"Thamarassery",phones:["7306386635"]},
+{name:"Diary Extension Service Unit",area:"Koduvally / Thamarassery",phones:["9048036123"]},
+{name:"Veterinary Dispensary",area:"Thamarassery",phones:["8089266744"]},
+{name:"Ayurveda Dispensary",area:"Narangad, Thamarassery",phones:["8089266744"]},
+{name:"Koduvally Block Panchayat Office",area:"Koduvally Block",phones:["8281040624"],email:"bdokdykkd@gmail.com"}
+];
+const hospitalData = [
+{name:"Taluk Hospital, Thamarassery",type:"Government Taluk Hospital",area:"Near Civil Station, Thamarassery",phones:["0495 2222098"]},
+{name:"Community Health Centre, Koduvally",type:"Government Community Health Centre",area:"Koduvally",phones:["0495 2214590"],email:"chckoduvally@gmail.com"},
+{name:"Primary Health Centre, Kattippara",type:"Government PHC / Family Health Centre",area:"Madarimukku-Kattippara Road, Kedavur",phones:["0496 2270335"],email:"phckattippara@gmail.com"},
+{name:"Community Health Centre / Dispensary, Parappanpoyil",type:"Government Health Centre",area:"Parappanpoyil",phones:["9447385349"]},
+{name:"Family Health Centre, Kizhakkoth",type:"Government Family Health Centre",area:"Elettil",phones:["0495 2201200"],email:"phckizhakkoth@gmail.com"},
+{name:"Mother Mary Hospital",type:"Private Hospital",area:"Kovilakam Road, Thamarassery",phones:["0495 2222492"]},
+{name:"Chavara Hospital",type:"Private Hospital",area:"Thamarassery-Koyilandy Road, Thamarassery",phones:["0495 2223060"]},
+{name:"Valley View Hospital",type:"Private Hospital",area:"Thamarassery",phones:["99462 18372"]},
+{name:"Saparya Ayurveda Hospital",type:"Ayurveda Hospital",area:"Citadel, Vezhuppur Road, Thamarassery",phones:["79026 69955"]},
+{name:"Abest Healthcare Clinic",type:"Private Medical Clinic",area:"Vezhupur Road, behind Old Bus Stand, Thamarassery",phones:["94971 63761"]},
+{name:"Prasanthi Clinic",type:"Medical Clinic",area:"SH29, Thamarassery",phones:["99959 31754"]},
+{name:"Holy Cross Hospital",type:"Private Hospital",area:"Punnakkadu, Kodenchery Road",phones:["0495 2236226"]}
+];
+const travelContacts = [
+{name:"Thamarassery KSRTC Depot",area:"Thamarassery",phone:"9188933811",email:"tsy@kerala.gov.in",note:"Official 24-hour depot enquiry"},
+{name:"Kozhikode KSRTC Depot",area:"Kozhikode",phone:"9188933809",email:"kkd@kerala.gov.in",note:"Official 24-hour depot enquiry"},
+{name:"Thiruvambady KSRTC Depot",area:"Thiruvambady",phone:"9188933812",email:"tdy@kerala.gov.in",note:"Official 24-hour depot enquiry"},
+{name:"Kozhikode Railway Station – Station Manager",area:"Kozhikode",phone:"0495 2304820",note:"Station Manager contact; for train enquiry use 139"},
+{name:"Kozhikode Railway Enquiry",area:"Kozhikode",phone:"139",note:"All-India railway enquiry helpline"},
+{name:"Kozhikode Railway Information Centre",area:"Kozhikode",phone:"0495 2701234",note:"Published railway information number"},
+{name:"KSRTC Online Reservation Helpdesk",area:"Kerala Statewide",phone:"0471 2463799",extraPhones:["9447071021","18005994011"],email:"rsnksrtc@kerala.gov.in",note:"24-hour e-ticket enquiry / reservation help"}
+];
+function showTravelDirectory(){
+ document.querySelector("main").classList.add("travel-mode");
+ document.getElementById("detailTitle").textContent="Travel & Ticket Booking";
+ const content=document.getElementById("detailContent");
+ content.innerHTML='<div class="notice">Thamarassery has no railway station of its own. The nearest major station for this area is Kozhikode; please check train availability before travelling.</div><div class="travel-links"><h3>Train Ticket Booking</h3><a class="travel-link" href="https://www.irctc.co.in/nget" target="_blank" rel="noopener">IRCTC Website – Book Train Tickets</a><a class="travel-link" href="https://play.google.com/store/apps/details?id=org.cris.aikyam" target="_blank" rel="noopener">RailOne App – Android</a><a class="travel-link" href="https://play.google.com/store/apps/details?id=cris.org.in.prs.ima" target="_blank" rel="noopener">IRCTC Rail Connect App – Android</a><h3>KSRTC Bus Ticket Booking</h3><a class="travel-link" href="https://onlineksrtcswift.com/" target="_blank" rel="noopener">KSRTC Online Booking</a><a class="travel-link" href="https://play.google.com/store/apps/details?id=com.keralasrtc.app" target="_blank" rel="noopener">Ente KSRTC App – Android</a><h3>Station & Depot Contact Numbers</h3><p class="notice">Select a station or depot below to view its phone number and email.</p></div><style>.travel-links{margin:14px 0}.travel-links h3{font-size:16px;color:#172b4d;margin:18px 0 9px}.travel-link{display:block;margin:8px 0;padding:12px 14px;background:#f7f1e5;border:1px solid #e6dcc8;border-radius:11px;color:#174f8a;font-weight:750;text-decoration:none}.travel-list{list-style:none;padding:0;margin:10px 0}.travel-list li{margin:7px 0}.travel-select{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:#fff;border:1px solid #e5dccb;border-radius:12px;text-align:left;font:inherit;color:#172b4d;cursor:pointer}.travel-no{flex:0 0 30px;height:30px;border-radius:9px;background:#f5eddb;display:grid;place-items:center;font-weight:800;color:#76551b}.travel-name{font-weight:700;font-size:14px;line-height:1.5}.travel-area{display:block;color:#78849a;font-size:11px;font-weight:500}.travel-contact{display:none;margin-top:15px;padding:16px;border:1px solid #e6dcc8;border-radius:14px;background:#fffdf7}.travel-contact.active{display:block}.travel-contact h3{margin:14px 0 8px;color:#172b4d;font-size:17px}.travel-contact p{margin:7px 0;line-height:1.7;font-size:14px;overflow-wrap:anywhere}.travel-contact a{color:#174f8a;text-decoration:none}.back-travel{border:0;border-radius:9px;background:#172b4d;color:#fff;padding:9px 12px;font-weight:700;margin-top:8px}</style><ol class="travel-list">' + travelContacts.map((s,i)=>'<li><button type="button" class="travel-select" data-travel-index="' + i + '"><span class="travel-no">' + (i+1) + '</span><span class="travel-name">' + s.name + '<span class="travel-area">' + s.area + '</span></span></button></li>').join("") + '</ol><section class="travel-contact" id="travelContact"></section>';
+ content.querySelectorAll(".travel-select").forEach(button=>button.addEventListener("click",()=>{
+  const s=travelContacts[Number(button.dataset.travelIndex)];
+  content.querySelector(".travel-list").style.display="none";
+  const panel=document.getElementById("travelContact");
+  const nums=[s.phone].concat(s.extraPhones||[]).map(p=>'<p>Phone: <a href="tel:' + p.replace(/[^+0-9]/g,"") + '">' + p + '</a></p>').join("");
+  const email=s.email?'<p>Email: <a href="mailto:' + s.email + '">' + s.email + '</a></p>':"";
+  panel.innerHTML='<button type="button" class="back-travel" id="backTravelList">← യാത്രാ കോൺടാക്ട് ലിസ്റ്റിലേക്ക്</button><h3>' + s.name + '</h3><p><b>Area:</b> ' + s.area + '</p>' + nums + email + '<p>' + s.note + '</p>';
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("backTravelList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".travel-list").style.display="";document.getElementById("detailTitle").textContent="Travel & Ticket Booking";});
+ }));
+}
+function showHospitalList(){
+ document.querySelector("main").classList.add("hospital-mode");
+ document.getElementById("detailTitle").textContent="Hospitals & Health Centres";
+ const content=document.getElementById("detailContent");
+ content.innerHTML='<p class="notice">Select a hospital name to view its phone number and other available details.</p><style>.hospital-list{list-style:none;padding:0;margin:12px 0}.hospital-list li{margin:7px 0}.hospital-select{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:#fff;border:1px solid #e5dccb;border-radius:12px;text-align:left;font:inherit;color:#172b4d;cursor:pointer}.hospital-select:hover,.hospital-select:focus{border-color:#c9a45c;background:#fffdf7}.hospital-no{flex:0 0 30px;height:30px;border-radius:9px;background:#f5eddb;display:grid;place-items:center;font-weight:800;color:#76551b}.hospital-name{font-weight:700;font-size:14px;line-height:1.5}.hospital-area{display:block;color:#78849a;font-size:11px;font-weight:500}.hospital-contact{display:none;margin-top:15px;padding:16px;border:1px solid #e6dcc8;border-radius:14px;background:#fffdf7}.hospital-contact.active{display:block}.hospital-contact h3{margin:14px 0 8px;color:#172b4d;font-size:17px}.hospital-contact p{margin:7px 0;line-height:1.7;font-size:14px;overflow-wrap:anywhere}.hospital-contact a{color:#174f8a;text-decoration:none}.back-hospital{border:0;border-radius:9px;background:#172b4d;color:#fff;padding:9px 12px;font-weight:700;margin-top:8px}</style><ol class="hospital-list">' + hospitalData.map((s,i)=>'<li><button type="button" class="hospital-select" data-hospital-index="' + i + '"><span class="hospital-no">' + (i+1) + '</span><span class="hospital-name">' + s.name + '<span class="hospital-area">' + s.area + '</span></span></button></li>').join("") + '</ol><section class="hospital-contact" id="hospitalContact"></section>';
+ content.querySelectorAll(".hospital-select").forEach(button=>button.addEventListener("click",()=>{
+  const s=hospitalData[Number(button.dataset.hospitalIndex)];
+  content.querySelector(".hospital-list").style.display="none";
+  const panel=document.getElementById("hospitalContact");
+  const phones=s.phones&&s.phones.length?s.phones.map(p=>'<p>Phone: <a href="tel:' + p.replace(/[^+0-9]/g,"") + '">' + p + '</a></p>').join(""):"<p>Phone: Not available / needs confirmation</p>";
+  const email=s.email?'<p>Email: <a href="mailto:' + s.email + '">' + s.email + '</a></p>':"";
+  panel.innerHTML='<button type="button" class="back-hospital" id="backHospitalList">← ആശുപത്രികളുടെ പട്ടികയിലേക്ക്</button><h3>' + s.name + '</h3><p><b>Type:</b> ' + s.type + '</p><p><b>Address:</b> ' + s.area + '</p>' + phones + email;
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("backHospitalList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".hospital-list").style.display="";document.getElementById("detailTitle").textContent="Hospitals & Health Centres";});
+ }));
+}
+function showOrganizationDirectory(){
+ document.querySelector("main").classList.add("org-mode");
+ document.getElementById("detailTitle").textContent="സംഘടനാ ഓഫീസുകൾ";
+ const content=document.getElementById("detailContent");
+ const sections=[
+  {name:"റിസപ്ഷൻ, പൊതുവായവ",phones:["0494 2400 256"]},
+  {name:"ജനറൽ മാനേജർ",phones:["7736 527 333"]},
+  {name:"ഫാളില, ഫളീല",phones:["7736 576 333"]},
+  {name:"അസ്മി",phones:["9995 874 256","8593 900 256"]},
+  {name:"സുന്നി അഫ്കാർ",phones:["0494 2400 938","8281 170 938"]},
+  {name:"ലീഗൽ സെൽ",phones:["9946 888 444","9562 667 880"]},
+  {name:"SNEC",phones:["7012007272","8590555455"]},
+  {name:"Samastha E Learning",phones:["8590518541"]},
+  {name:"Samastha Book Depot",phones:["9577300700","0495 2300642"]}
+ ];
+ content.innerHTML=`
+ <section class="org-board">
+  <h2>സമസ്ത കേരള ഇസ്‌ലാം മത വിദ്യാഭ്യാസ ബോർഡ്</h2>
+  <p class="org-hours"><strong>ഓഫീസ് സമയം:</strong> രാവിലെ 9 മുതൽ ഉച്ചയ്ക്ക് 1 വരെ, ഉച്ചയ്ക്ക് 2 മുതൽ വൈകിട്ട് 5 വരെ<br><strong>ഞായറാഴ്ച അവധി</strong><br><span>ഓഫീസ് സമയത്ത് മാത്രം വിളിക്കുക</span></p>
+  <ol class="org-list">${sections.map((s,i)=>`<li><div class="org-row"><span class="org-no">${i+1}</span><div class="org-info"><strong>${s.name}</strong><div class="org-phones">${s.phones.map(p=>`<a href="tel:${p.replace(/[^+0-9]/g,"")}">${p}</a>`).join(" <span>·</span> ")}</div></div></div></li>`).join("")}</ol>
+ </section>
+ <style>
+ .org-board{background:#fff;border:1px solid #e6dcc8;border-radius:16px;padding:17px;box-shadow:0 7px 20px #172b4d0b}
+ .org-board h2{margin:0 0 12px;text-align:center;color:#172b4d;font-size:20px;line-height:1.55}
+ .org-hours{margin:0 0 16px;padding:12px;border-radius:12px;background:#fff7e6;text-align:center;line-height:1.8;font-size:13px;color:#604b28}
+ .org-hours span{font-weight:700}
+ .org-list{list-style:none;padding:0;margin:0;counter-reset:org}
+ .org-list li{padding:11px 2px;border-bottom:1px solid #eee7da}
+ .org-list li:last-child{border-bottom:0}
+ .org-row{display:flex;align-items:flex-start;gap:12px}
+ .org-no{flex:0 0 30px;height:30px;border-radius:9px;background:#f5eddb;color:#76551b;display:grid;place-items:center;font-weight:800}
+ .org-info{min-width:0;flex:1}
+ .org-info strong{display:block;color:#172b4d;font-size:15px;margin:2px 0 6px}
+ .org-phones{display:flex;flex-wrap:wrap;gap:5px 9px;font-size:14px;line-height:1.7}
+ .org-phones a{color:#174f8a;text-decoration:none;font-weight:700}
+ .org-phones span{color:#a5a5a5}
+ </style>`;
+}
+function showGovernmentList(){
+ document.querySelector("main").classList.add("gov-mode");
+ document.getElementById("detailTitle").textContent="Government Offices";
+ const content=document.getElementById("detailContent");
+ content.innerHTML='<p class="notice">Select an office name to view its contact number and email address.</p><style>.gov-list{list-style:none;padding:0;margin:12px 0}.gov-list li{margin:7px 0}.gov-select{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:#fff;border:1px solid #e5dccb;border-radius:12px;text-align:left;font:inherit;color:#172b4d;cursor:pointer}.gov-no{flex:0 0 30px;height:30px;border-radius:9px;background:#f5eddb;display:grid;place-items:center;font-weight:800;color:#76551b}.gov-name{font-weight:700;font-size:14px;line-height:1.5}.gov-area{display:block;color:#78849a;font-size:11px;font-weight:500}.gov-contact{display:none;margin-top:15px;padding:16px;border:1px solid #e6dcc8;border-radius:14px;background:#fffdf7}.gov-contact.active{display:block}.gov-contact h3{margin:14px 0 8px;color:#172b4d;font-size:17px}.gov-contact p{margin:7px 0;line-height:1.7;font-size:14px;overflow-wrap:anywhere}.gov-contact a{color:#174f8a;text-decoration:none}.back-gov{border:0;border-radius:9px;background:#172b4d;color:#fff;padding:9px 12px;font-weight:700;margin-top:8px}</style><ol class="gov-list">' + governmentData.map((s,i)=>'<li><button type="button" class="gov-select" data-gov-index="' + i + '"><span class="gov-no">' + (i+1) + '</span><span class="gov-name">' + s.name + '<span class="gov-area">' + s.area + '</span></span></button></li>').join("") + '</ol><section class="gov-contact" id="govContact"></section>';
+ content.querySelectorAll(".gov-select").forEach(button=>button.addEventListener("click",()=>{
+  const s=governmentData[Number(button.dataset.govIndex)];
+  content.querySelector(".gov-list").style.display="none";
+  const panel=document.getElementById("govContact");
+  const phones=s.phones&&s.phones.length?s.phones.map(p=>'<p>Phone: <a href="tel:' + p.replace(/[^+0-9]/g,"") + '">' + p + '</a></p>').join(""):"<p>Phone: Not available / needs confirmation</p>";
+  const email=s.email?'<p>Email: <a href="mailto:' + s.email + '">' + s.email + '</a></p>':"";
+  const website=s.website?'<p>Website: <a href="' + s.website + '" target="_blank" rel="noopener">Official website</a></p>':"";
+  panel.innerHTML='<button type="button" class="back-gov" id="backGovList">← ഓഫീസുകളുടെ പട്ടികയിലേക്ക്</button><h3>' + s.name + '</h3><p><b>Area:</b> ' + s.area + '</p>' + phones + email + website;
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("backGovList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".gov-list").style.display="";document.getElementById("detailTitle").textContent="Government Offices";});
+ }));
+}
+function showSchoolList(){
+ document.querySelector("main").classList.add("school-mode");
+ document.getElementById("detailTitle").textContent="School Directory";
+ const content=document.getElementById("detailContent");
+ content.innerHTML=`
+ <p class="notice">Select a school name to view its contact number and email address.</p>
+ <style>
+ .school-list{list-style:none;padding:0;margin:12px 0}
+ .school-list li{margin:7px 0}
+ .school-select{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:#fff;border:1px solid #e5dccb;border-radius:12px;text-align:left;font:inherit;color:#172b4d;cursor:pointer}
+ .school-select:hover,.school-select:focus{border-color:#c9a45c;background:#fffdf7}
+ .school-list li:first-child .school-select{background:linear-gradient(110deg,#fff4d6,#fffaf0);border:2px solid #c49a42;box-shadow:0 4px 13px #b8862b20}
+ .school-list li:first-child .school-no{background:#c49a42;color:#fff}
+ .school-list li:first-child .school-name{color:#765018}
+ .school-list li:first-child .school-area{color:#98722f}
+ .school-no{flex:0 0 30px;height:30px;border-radius:9px;background:#f5eddb;display:grid;place-items:center;font-weight:800;color:#76551b}
+ .school-name{font-weight:700;font-size:14px;line-height:1.5}
+ .school-area{display:block;color:#78849a;font-size:11px;font-weight:500}
+ .contact-panel{display:none;margin-top:15px;padding:16px;border:1px solid #e6dcc8;border-radius:14px;background:#fffdf7}
+ .contact-panel.active{display:block}
+ .contact-panel h3{margin:0 0 8px;color:#172b4d;font-size:17px}
+ .contact-panel p{margin:7px 0;line-height:1.7;font-size:14px;overflow-wrap:anywhere}
+ .contact-panel a{color:#174f8a;text-decoration:none}
+ .back-list{border:0;border-radius:9px;background:#172b4d;color:#fff;padding:9px 12px;font-weight:700;margin-top:8px}
+ </style>
+ <ol class="school-list">${schoolData.map((s,i)=>`<li><button type="button" class="school-select" data-school-index="${i}"><span class="school-no">${i+1}</span><span class="school-name">${s.name}<span class="school-area">${s.area}</span></span></button></li>`).join("")}</ol>
+ <section class="contact-panel" id="schoolContact"></section>`;
+ content.querySelectorAll(".school-select").forEach(button=>button.addEventListener("click",()=>{
+  const s=schoolData[Number(button.dataset.schoolIndex)];
+  content.querySelector(".school-list").style.display="none";
+  const panel=document.getElementById("schoolContact");
+  const phones=s.phones?.length?s.phones.map(p=>`<p>Phone: <a href="tel:${p.replace(/[^+0-9]/g,"")}">${p}</a></p>`).join(""):"<p>Phone: Not available / needs confirmation</p>";
+  const email=s.email?`<p>Email: <a href="mailto:${s.email}">${s.email}</a></p>`:"<p>Email: Not available / needs confirmation</p>";
+  panel.innerHTML=`<button type="button" class="back-list" id="backSchoolList">← സ്കൂളുകളുടെ പട്ടികയിലേക്ക്</button><h3 style="margin-top:14px">${s.name}</h3><p><b>Area:</b> ${s.area}</p>${phones}${email}`;
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("backSchoolList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".school-list").style.display="";document.getElementById("detailTitle").textContent="School Directory";});
+ }));
+}
+doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<title>പ്രധാന കോൺടാക്ടുകൾ | AUM EDUHUB</title>
+<style>
+:root{--navy:#172b4d;--blue:#244b78;--gold:#c9a45c;--ink:#20304a;--muted:#68778e;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#edf4fb,#faf7ef);font-family:system-ui,"Noto Sans Malayalam",sans-serif;color:var(--ink)}
+.topline{height:7px;background:linear-gradient(90deg,var(--gold),#f7e7bd,var(--gold))}
+header{background:linear-gradient(120deg,#10264a,#244b78);color:white;padding:22px 16px 25px;text-align:center;border-bottom:5px solid var(--gold)}
+header .eyebrow{font-size:12px;letter-spacing:2px;color:#f3d99f;font-weight:800}
+header h1{margin:8px 0 4px;font-size:clamp(24px,5vw,34px);color:#ffe3a1}
+header p{margin:0;font-size:14px;color:#e8edf5}
+main{width:min(920px,100%);margin:auto;padding:18px}
+main.org-mode .intro,main.org-mode .grid,main.org-mode .toolbar>span,main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span,main.hospital-mode .intro,main.hospital-mode .grid,main.hospital-mode .toolbar>span,main.travel-mode .intro,main.travel-mode .grid,main.travel-mode .toolbar>span{display:none}
+main.org-mode .detail,main.school-mode .detail,main.gov-mode .detail,main.hospital-mode .detail,main.travel-mode .detail{margin-top:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.toolbar a{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:10px 15px;border-radius:11px;font-weight:750;font-size:14px}
+.intro{background:#fff;border:1px solid #e7dcc5;border-radius:17px;padding:17px 19px;box-shadow:0 8px 24px #172b4d0b;margin-bottom:18px;line-height:1.8}
+.intro strong{color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{display:flex;text-decoration:none;align-items:center;gap:14px;text-align:left;width:100%;min-height:104px;padding:16px;background:#fff;border:1px solid #e6dcc8;border-radius:17px;box-shadow:0 7px 20px #172b4d0b;color:var(--ink);cursor:pointer;font:inherit;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.icon{flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:#f5eddb;color:var(--navy);display:grid;place-items:center;font-size:25px}
+.card strong{display:block;color:var(--navy);font-size:16px;margin-bottom:3px}
+.card small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+.arrow{margin-left:auto;color:#a17c3e;font-size:22px}
+.detail{display:none;margin-top:17px;background:#fff;border:1px solid #e6dcc8;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #172b4d0b}
+.detail.active{display:block}
+.detail-head{background:#f7f1e5;padding:16px 19px;border-bottom:1px solid #eadfc9;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.detail-head h2{margin:0;color:var(--navy);font-size:19px}
+.detail-head button{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:8px 12px;font-weight:700}
+.detail-body{padding:18px;line-height:1.8}
+.notice{padding:14px;border-radius:12px;background:#f7f9fc;border:1px dashed #c9d3e1;color:#5c6b80;font-size:14px}
+footer{text-align:center;padding:24px 12px 32px;color:#77849a;font-size:12px}
+@media(max-width:560px){main{padding:13px}.grid{grid-template-columns:1fr;gap:10px}.card{min-height:88px}.intro{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+ <div class="eyebrow">AUM EDUHUB · PANAKKODE</div>
+ <h1>പ്രധാന കോൺടാക്ടുകൾ</h1>
+ <p>IMPORTANT CONTACTS</p>
+</header>
+<main>
+ <div class="toolbar"><span style="font-weight:800;color:#172b4d">സേവനങ്ങളും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും</span><a href="index.html">← ഹോം പേജിലേക്ക്</a></div>
+ <section class="intro">നമ്മുടെ പ്രദേശത്തെ പ്രധാന സ്ഥാപനങ്ങളുടെയും സേവനങ്ങളുടെയും <strong>ഫോൺ നമ്പറുകൾ, വിലാസങ്ങൾ, ഔദ്യോഗിക വെബ്സൈറ്റ് / ബുക്കിങ് ലിങ്കുകൾ</strong> എന്നിവ ഇവിടെ വിഭാഗം തിരിച്ച് ലഭ്യമാക്കുന്നതാണ്.</section>
+ <section class="grid" aria-label="കോൺടാക്ട് വിഭാഗങ്ങൾ">
+  <a class="card" href="contacts-org.html"><span class="icon">🏢</span><span><strong>സംഘടനാ ഓഫീസുകൾ</strong><small>സംഘടനാ ഓഫീസുകൾ, മദ്രസാ റേഞ്ച്, മറ്റ് ഓഫീസുകൾ</small></span><span class="arrow">›</span></a>
+  <a class="card" href="contacts-hospitals.html"><span class="icon">🏥</span><span><strong>ആശുപത്രികൾ</strong><small>സമീപത്തുള്ള ആശുപത്രികളും ആരോഗ്യകേന്ദ്രങ്ങളും</small></span><span class="arrow">›</span></a>
+  <a class="card" href="contacts-government.html"><span class="icon">🏛️</span><span><strong>ഗവൺമെന്റ് ഓഫീസുകൾ</strong><small>പഞ്ചായത്ത്, വില്ലേജ്, ഇലക്ട്രിസിറ്റി ഓഫീസ് തുടങ്ങിയവ</small></span><span class="arrow">›</span></a>
+  <a class="card" href="contacts-schools.html"><span class="icon">🎓</span><span><strong>സമീപത്തുള്ള സ്കൂളുകൾ</strong><small>സ്കൂളുകളുടെ പേരും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും</small></span><span class="arrow">›</span></a>
+  <a class="card" href="contacts-travel.html"><span class="icon">🚆</span><span><strong>യാത്രാ സൗകര്യങ്ങൾ</strong><small>റെയിൽവേ, KSRTC ബുക്കിങ്, യാത്രാ വിവരങ്ങൾ</small></span><span class="arrow">›</span></a>
  </section>
  <section class="detail" id="detail" aria-live="polite">
   <div class="detail-head"><h2 id="detailTitle">വിഭാഗം</h2><button type="button" id="closeDetail">← വിഭാഗങ്ങൾ</button></div>
