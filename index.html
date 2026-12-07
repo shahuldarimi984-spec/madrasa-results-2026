@@ -36,6 +36,9 @@ button{font:inherit;cursor:pointer}
 #examLink{left:52.5%;top:39.0%;width:34%;height:9.0%}
 #studentLink{left:13.5%;top:50.0%;width:34%;height:9.0%}
 #teacherLink{left:52.5%;top:50.0%;width:34%;height:9.0%}
+#contactsLink{position:absolute;left:15%;top:59.2%;width:70%;height:4.2%;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #c9a45c;border-radius:13px;background:linear-gradient(110deg,#172b4d,#244b78);color:#ffe3a1;text-decoration:none;font-weight:850;font-size:clamp(11px,2.7vw,16px);letter-spacing:.2px;line-height:1;box-shadow:0 3px 10px #172b4d30}
+#contactsLink span{font-size:1.2em}
+@media(max-width:600px){#contactsLink{top:59.2%;height:4.2%;border-radius:10px}}
 #content{display:none;min-height:100vh}
 .topline{height:7px;background:linear-gradient(90deg,var(--gold),#f4dfaa,var(--gold))}
 .toolbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -102,6 +105,7 @@ button{font:inherit;cursor:pointer}
   <a class="hotspot" id="examLink" href="#exam" aria-label="Exam Result – Half Yearly Exam"></a>
   <a class="hotspot" id="studentLink" href="daily-work.html" aria-label="Daily Work Students"></a>
   <a class="hotspot" id="teacherLink" href="teacher-daily.html" aria-label="Daily Work Teachers"></a>
+  <a id="contactsLink" href="important-contacts.html" aria-label="പ്രധാന കോൺടാക്ടുകൾ"><span>✦</span> പ്രധാന കോൺടാക്ടുകൾ · IMPORTANT CONTACTS <span>›</span></a>
 </div>
 
 <div id="content">
