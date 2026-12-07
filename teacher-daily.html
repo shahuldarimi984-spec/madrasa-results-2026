@@ -65,7 +65,20 @@ async function enterApp(){
  }finally{enteringApp=false}
 }
 $('audience').addEventListener('change',audienceUI);$('classCode').addEventListener('change',()=>{if($('audience').value==='STUDENT')fillStudents()});
-$('loginBtn').addEventListener('click',async()=>{$('loginBtn').disabled=true;say('loginStatus','Signing in...');try{let {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await enterApp();say('loginStatus','')}catch(e){say('loginStatus',e.message||'Sign-in failed')}finally{$('loginBtn').disabled=false}});
+$('loginBtn').addEventListener('click',async()=>{
+ $('loginBtn').disabled=true;
+ say('loginStatus','ഇമെയിലും പാസ്‌വേഡും പരിശോധിക്കുന്നു...');
+ try{
+  const email=$('email').value.trim(),password=$('password').value;
+  if(!email||!password)throw Error('ഇമെയിലും പാസ്‌വേഡും നൽകുക.');
+  const result=await withTeacherTimeout(db.auth.signInWithPassword({email,password}),'Sign-in');
+  if(result.error)throw result.error;
+  await enterApp();
+ }catch(e){
+  const msg=e?.message||'പ്രവേശിക്കാൻ കഴിഞ്ഞില്ല.';
+  say('loginStatus',msg.includes('സമയം കഴിഞ്ഞു')?'സർവർ മറുപടി വൈകുന്നു. ഇന്റർനെറ്റ് പരിശോധിച്ച് പേജ് പുതുക്കി വീണ്ടും ശ്രമിക്കുക.':msg);
+ }finally{$('loginBtn').disabled=false}
+});
 $('sendBtn').addEventListener('click',async()=>{let a=$('audience').value,c=a==='ALL'?null:($('classCode').value||null),k=a==='STUDENT'?($('studentKey').value||null):null,m=$('message').value.trim();if(!m)return say('status','Please enter a message');if(a!=='ALL'&&!c)return say('status','Select Class');if(a==='STUDENT'&&!k)return say('status','Select Student');if(a==='CLASS'&&!classMap.has(c))return say('status','You are not authorized to select this class');if(a==='STUDENT'&&!studentsForClass(c).some(s=>s.student_key===k))return say('status','You are not authorized to select this student');$('sendBtn').disabled=true;say('status','Sending message...');try{let {error}=await db.rpc('daily_work_teacher_send_note',{p_audience_type:a,p_class_code:c,p_student_key:k,p_message:m});if(error)throw error;$('message').value='';say('status','Message sent successfully.',true);await loadNotes()}catch(e){say('status',e.message||'Could not send the message')}finally{$('sendBtn').disabled=false}});
 let sentInboxOpen=false;
 async function loadNotes(){
