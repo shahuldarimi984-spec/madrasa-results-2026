@@ -36,9 +36,16 @@ button{font:inherit;cursor:pointer}
 #examLink{left:52.5%;top:39.0%;width:34%;height:9.0%}
 #studentLink{left:13.5%;top:50.0%;width:34%;height:9.0%}
 #teacherLink{left:52.5%;top:50.0%;width:34%;height:9.0%}
-#contactsLink{position:absolute;left:15%;top:59.2%;width:70%;height:4.2%;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #c9a45c;border-radius:13px;background:linear-gradient(110deg,#172b4d,#244b78);color:#ffe3a1;text-decoration:none;font-weight:850;font-size:clamp(11px,2.7vw,16px);letter-spacing:.2px;line-height:1;box-shadow:0 3px 10px #172b4d30}
-#contactsLink span{font-size:1.2em}
-@media(max-width:600px){#contactsLink{top:59.2%;height:4.2%;border-radius:10px}}
+#contactsLink{position:absolute;left:33%;top:59.2%;width:34%;height:9%;display:flex;align-items:center;justify-content:center;gap:7px;padding:5px 7px;border:2px solid #d4a62e;border-radius:22px;background:linear-gradient(135deg,#fffef1,#fff4cf);color:#102b62;text-decoration:none;font-weight:900;font-size:clamp(10px,2.8vw,17px);line-height:1.2;box-shadow:0 4px 9px #172b4d45;z-index:4;text-align:center}
+#contactsLink .phone{flex:0 0 auto;width:26%;height:75%;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#12a987,#006b61);color:#fff;font-size:clamp(22px,6vw,40px);box-shadow:inset 0 1px 4px #ffffff55}
+#contactsLink .contactWords{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+#contactsLink .contactWords strong{font-size:1em;white-space:nowrap}
+#contactsLink .contactWords small{background:#087d6d;color:#fff;border-radius:20px;padding:3px 8px;font-size:.72em;white-space:nowrap}
+#contactsLink .arrow{color:#bd8b14;font-size:1.5em}
+#bookMask{position:absolute;left:0;top:68.3%;width:100%;height:18%;z-index:2;background:linear-gradient(180deg,#f7fcff 0%,#fffdf5 48%,#e8f5ff 100%)}
+#bookMessage{position:absolute;left:13%;top:70.3%;width:74%;height:12.3%;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;border:3px solid #d5a51f;border-radius:34px 24px 34px 24px;background:linear-gradient(110deg,#fff7cf,#fffef0);box-shadow:0 3px 8px #243b5330;color:#102b62;text-align:center;font-weight:900;font-size:clamp(13px,3.3vw,20px);line-height:1.45}
+#bookMessage .books{font-size:clamp(28px,8vw,54px);flex:0 0 auto}
+@media(max-width:600px){#contactsLink{border-radius:16px}#bookMessage{border-radius:24px;padding:5px 8px;gap:5px}}
 #content{display:none;min-height:100vh}
 .topline{height:7px;background:linear-gradient(90deg,var(--gold),#f4dfaa,var(--gold))}
 .toolbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -105,7 +112,9 @@ button{font:inherit;cursor:pointer}
   <a class="hotspot" id="examLink" href="#exam" aria-label="Exam Result – Half Yearly Exam"></a>
   <a class="hotspot" id="studentLink" href="daily-work.html" aria-label="Daily Work Students"></a>
   <a class="hotspot" id="teacherLink" href="teacher-daily.html" aria-label="Daily Work Teachers"></a>
-  <a id="contactsLink" href="important-contacts.html" aria-label="പ്രധാന കോൺടാക്ടുകൾ"><span>✦</span> പ്രധാന കോൺടാക്ടുകൾ · IMPORTANT CONTACTS <span>›</span></a>
+  <a id="contactsLink" href="important-contacts.html" aria-label="പ്രധാന കോൺടാക്ടുകൾ"><span class="phone">☎</span><span class="contactWords"><strong>പ്രധാന കോൺടാക്ടുകൾ</strong><small>IMPORTANT CONTACTS</small></span><span class="arrow">➜</span></a>
+  <div id="bookMask" aria-hidden="true"></div>
+  <div id="bookMessage"><span class="books">📚</span><span>ദീനീ ബോധവും സദാചാരവുമുള്ള<br>മുറുകെ പിടിക്കുന്ന ഒരു തലമുറയെ<br>അസാസുൽ ഉലൂമിലൂടെ നമുക്ക് വാർത്തെടുക്കാം</span></div>
 </div>
 
 <div id="content">
