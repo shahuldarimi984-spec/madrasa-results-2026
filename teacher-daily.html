@@ -37,6 +37,19 @@
 <section class="panel hidden" id="grandPanel"><h2>🏆 Madrasa Grand Winners</h2><p class="small">The first-place winner(s) from each of the 12 classes will be compared using the same 10-day period and normalized score out of 100. Students sharing first place are all included.</p><label for="grandStart">Select 10-Day Period Start Date</label><input id="grandStart" type="date"><p class="small">Choose the first date of the 10-day period. This date is independent of the class report date above.</p><button class="gold-button" id="grandBtn">Generate Madrasa Grand Winners PDF</button><p id="grandStatus" role="status" aria-live="polite"></p></section>
 </section></main>
 <script>
+(function(){
+ const show=function(message){
+  var el=document.getElementById('loginStatus');
+  if(el){el.textContent=message;el.style.color='#a83232';}
+ };
+ window.addEventListener('error',function(e){show('പേജ് പ്രവർത്തനത്തിൽ പിശക്: '+(e.message||'JavaScript error')+' ('+(e.lineno||'?')+')');});
+ window.addEventListener('unhandledrejection',function(e){show('സെർവർ അഭ്യർത്ഥനയിൽ പിശക്: '+(e.reason&&e.reason.message||String(e.reason||'Unknown error')));});
+ document.addEventListener('DOMContentLoaded',function(){
+  if(!window.supabase||!window.supabase.createClient)show('ലോഗിൻ സേവനം ലോഡ് ആയിട്ടില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.');
+ });
+})();
+</script>
+<script>
 (()=>{'use strict';
 const SUPABASE_URL='https://nryrifmwzzdxwlxwencv.supabase.co';const SUPABASE_KEY='sb_publishable_3yBW4LtifO9DmRN14rm85A_yqV8vm2c';const $=id=>document.getElementById(id);if(!window.supabase?.createClient){$('loginStatus').textContent='Login service load ആയില്ല. പേജ് പുതുക്കി വീണ്ടും ശ്രമിക്കുക.';return;}const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let teacher=null,targets=[],classMap=new Map(),studentMap=new Map(),reportRows=[],reportDates=[],reportStudents=[],classWinners=[];
