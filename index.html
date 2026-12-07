@@ -57,43 +57,14 @@ button{font:inherit;cursor:pointer}
 .action.primary{background:var(--navy);color:#fff;border-color:var(--navy);font-size:17px;padding:13px 24px}
 #resultFrame{display:block;width:100%;height:calc(100vh - 55px);border:0;background:#fff}
 @media(max-width:480px){.wrap{padding:11px}.story,.encourage{font-size:14px}.toolbar strong{font-size:12px}}
-#updateNotice{
-  position:fixed;
-  left:12px;
-  right:12px;
-  bottom:14px;
-  z-index:9999;
-  max-width:560px;
-  margin:0 auto;
-  padding:14px 15px;
-  background:#172b4d;
-  color:#fff;
-  border:1px solid #c9a45c;
-  border-radius:14px;
-  box-shadow:0 8px 28px #0003;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  font:600 14px/1.5 system-ui,"Noto Sans Malayalam",sans-serif;
-}
+#updateNotice{position:fixed;left:12px;right:12px;bottom:14px;z-index:9999;max-width:560px;margin:0 auto;padding:14px 15px;background:#172b4d;color:#fff;border:1px solid #c9a45c;border-radius:14px;box-shadow:0 8px 28px #0003;display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 14px/1.5 system-ui,"Noto Sans Malayalam",sans-serif}
 #updateNotice[hidden]{display:none!important}
-#updateNotice button{
-  border:0;
-  border-radius:9px;
-  padding:10px 16px;
-  background:#ffe3a1;
-  color:#172b4d;
-  font-weight:850;
-}
+#updateNotice button{border:0;border-radius:9px;padding:10px 16px;background:#ffe3a1;color:#172b4d;font-weight:850}
+.sksbv-poster{display:block;width:100%;height:auto;max-width:760px;margin:12px auto 4px;border-radius:12px;border:1px solid #e6d9bd}
 </style>
 </head>
 <body>
-<div id="updateNotice" role="status" aria-live="polite" hidden>
-  <span id="updateText">പുതിയ അപ്ഡേറ്റ് ലഭ്യമാണ്.</span>
-  <button id="updateButton" type="button">UPDATE</button>
-</div>
-
+<div id="updateNotice" role="status" aria-live="polite" hidden><span id="updateText">പുതിയ അപ്ഡേറ്റ് ലഭ്യമാണ്.</span><button id="updateButton" type="button">UPDATE</button></div>
 <div id="home" aria-label="അസാസുൽ ഉലൂം വിദ്യാഭ്യാസ പോർട്ടൽ">
   <img id="poster" src="portal-home.webp" alt="ASASUL ULOOM HIGHER SECONDARY MADRASA PANAKKODE Educational Portal">
   <a class="hotspot" id="aboutLink" href="#about" aria-label="നമ്മുടെ മദ്രസ – മദ്രസയെ പരിചയപ്പെടാം"></a>
@@ -102,233 +73,49 @@ button{font:inherit;cursor:pointer}
   <a class="hotspot" id="teacherLink" href="teacher-daily.html" aria-label="Daily Work Teachers"></a>
   <a class="hotspot" id="contactsLink" href="important-contacts.html" aria-label="പ്രധാന കോൺടാക്ടുകൾ"></a>
 </div>
-
 <div id="content">
   <div class="topline"></div>
-  <div class="toolbar">
-    <strong id="sectionName">ASASUL ULOOM HIGHER SECONDARY MADRASA</strong>
-    <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end">
-      <button type="button" id="goAbout">മദ്രസ പരിചയപ്പെടാം</button>
-      <button type="button" id="homeButton">പോർട്ടലിലേക്ക്</button>
-    </div>
-  </div>
-
+  <div class="toolbar"><strong id="sectionName">ASASUL ULOOM HIGHER SECONDARY MADRASA</strong><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button type="button" id="goAbout">മദ്രസ പരിചയപ്പെടാം</button><button type="button" id="homeButton">പോർട്ടലിലേക്ക്</button></div></div>
   <main class="wrap">
     <section id="aboutSection" hidden>
       <div class="paper">
-        <div class="hero">
-          <h1>ASASUL ULOOM HIGHER SECONDARY MADRASA</h1>
-          <p>PANAKKODE · REGISTER NO: 2692</p>
-        </div>
+        <div class="hero"><h1>ASASUL ULOOM HIGHER SECONDARY MADRASA</h1><p>PANAKKODE · REGISTER NO: 2692</p></div>
         <div class="story">
           <p class="center"><b>P.O. VALIYAPARAMBA · PIN CODE: 673572 · KOZHIKODE DISTRICT, KERALA</b></p>
-          <div class="section">
-            <h3>ഭാരവാഹികൾ</h3>
-            <p><b>PRESIDENT:</b> ABDU HAJI · 98460 28299</p>
-            <p><b>SECRETARY:</b> V.T. AHMAD SHAREEF MASTER · 9447426139</p>
-            <p><b>TREASURER:</b> HUSSAINKUTTY K · +91 80867 57545</p>
-            <p><b>MUDARRIS:</b> CHERIYA MUHAMMAD HAITHAMI · +91 98462 70246</p>
-          </div>
-          <div class="section">
-            <h3>അധ്യാപകരുടെ പേരുകളും ഫോൺ നമ്പറുകളും</h3>
-            <p><b>1. SADR USTHAD:</b> SHAHUL HAMEED DARIMI · 8111838360</p>
-            <p>2. SALEEM USTHAD · 96561 88105</p>
-            <p>3. SHAREEF USTHAD · 97451 35881</p>
-            <p>4. HAMZA USTHAD · 96454 99544</p>
-            <p>5. ANWAR SA'ADI · 90729 77169</p>
-            <p>6. MAJEED USTHAD · 90481 57297</p>
-          </div>
+          <div class="section"><h3>ഭാരവാഹികൾ</h3><p><b>PRESIDENT:</b> ABDU HAJI · 98460 28299</p><p><b>SECRETARY:</b> V.T. AHMAD SHAREEF MASTER · 9447426139</p><p><b>TREASURER:</b> HUSSAINKUTTY K · +91 80867 57545</p><p><b>MUDARRIS:</b> CHERIYA MUHAMMAD HAITHAMI · +91 98462 70246</p></div>
+          <div class="section"><h3>അധ്യാപകരുടെ പേരുകളും ഫോൺ നമ്പറുകളും</h3><p><b>1. SADR USTHAD:</b> SHAHUL HAMEED DARIMI · 8111838360</p><p>2. SALEEM USTHAD · 96561 88105</p><p>3. SHAREEF USTHAD · 97451 35881</p><p>4. HAMZA USTHAD · 96454 99544</p><p>5. ANWAR SA'ADI · 90729 77169</p><p>6. MAJEED USTHAD · 90481 57297</p></div>
         </div>
       </div>
-
       <div class="paper story">
-        <h2 class="page-title">അറിവിന്റെ അറുപത്തിയഞ്ച് വർഷങ്ങൾ</h2>
-        <p class="subtitle">ആത്മീയ മുന്നേറ്റത്തിന്റെ അഭിമാനയാത്ര</p>
+        <h2 class="page-title">അറിവിന്റെ അറുപത്തിയഞ്ച് വർഷങ്ങൾ</h2><p class="subtitle">ആത്മീയ മുന്നേറ്റത്തിന്റെ അഭിമാനയാത്ര</p>
         <p>പാനക്കോടിന്റെ ദീനീ മുന്നേറ്റത്തിൽ നിർണായകമായ പങ്കുവഹിച്ചുകൊണ്ട് ആറര പതിറ്റാണ്ടിന്റെ അഭിമാനകരമായ ചരിത്രം പിന്നിടുകയാണ് നമ്മുടെ പ്രിയപ്പെട്ട അസാസുൽ ഉലൂം ഹയർ സെക്കൻഡറി മദ്രസ. ഏകദേശം 65 വർഷങ്ങൾക്ക് മുമ്പ്, നിസ്വാർത്ഥരും നിഷ്കളങ്കരുമായ നമ്മുടെ നാട്ടിലെ കാരണവന്മാരുടെ ദീർഘവീക്ഷണത്തിലും ആത്മാർത്ഥമായ പരിശ്രമത്തിലുമാണ് ഈ മഹത്തായ സ്ഥാപനം പിറവിയെടുത്തത്. തലമുറകൾക്ക് ദീനീ വിജ്ഞാനത്തിന്റെ വെളിച്ചം പകർന്നുനൽകിയ ഈ സ്ഥാപനം ഇന്ന് നമ്മുടെ നാടിന്റെ അഭിമാനമായി വളർന്നിരിക്കുന്നു.</p>
-
-        <div class="section">
-          <h3>പഠനമികവും നേട്ടങ്ങളും</h3>
-          <p>സമസ്ത കേരള ഇസ്‌ലാം മത വിദ്യാഭ്യാസ ബോർഡിന്റെ കീഴിൽ 2692-ാം നമ്പറായി രജിസ്റ്റർ ചെയ്യപ്പെട്ട നമ്മുടെ മദ്രസ, ഇന്ന് പാനക്കോട് പ്രദേശത്തെ ദീനീ പ്രവർത്തനങ്ങൾക്ക് നേതൃത്വം നൽകുന്ന പ്രധാന കേന്ദ്രങ്ങളിലൊന്നാണ്. ഒന്നാം ക്ലാസ് മുതൽ പ്ലസ് ടു വരെയുള്ള ക്ലാസുകളിലായി ഇരുന്നൂറിലധികം വിദ്യാർത്ഥികൾ ഇവിടെ വിജ്ഞാനം അഭ്യസിക്കുന്നു. താമരശ്ശേരി റേഞ്ചിലെ പതിനേഴ് മദ്രസകൾക്കിടയിൽ പഠനനിലവാരത്തിലും പാഠ്യേതര മികവിലും ശ്രദ്ധേയമായ സ്ഥാനമാണ് നമ്മുടെ മദ്രസയ്ക്കുള്ളത്. പരീക്ഷകളിലും കലാ-സാഹിത്യ മത്സരങ്ങളിലും ഓരോ വർഷവും മികച്ച നേട്ടങ്ങൾ കൈവരിക്കുന്നു. സമസ്ത കേരള ജംഇയ്യത്തുൽ മുഅല്ലിമീൻ സംഘടിപ്പിക്കുന്ന മുസാബഖയിലും റേഞ്ച് തലത്തിൽ ശ്രദ്ധേയമായ സ്ഥാനങ്ങൾ നേടാൻ നമ്മുടെ വിദ്യാർത്ഥികൾക്ക് സാധിച്ചിട്ടുണ്ട്.</p>
-        </div>
-
-        <div class="section">
-          <h3>ഹയർ സെക്കൻഡറിയുടെ തുടക്കം</h3>
-          <p>രക്ഷിതാക്കളുടെയും വിദ്യാർത്ഥികളുടെയും മദ്രസാ കമ്മിറ്റി ഭാരവാഹികളുടെയും ഉസ്താദുമാരുടെയും കൂട്ടായ പരിശ്രമത്തിന്റെ ഫലമായി കഴിഞ്ഞ വർഷം പ്ലസ് വൺ ആരംഭിക്കാനും ഈ വർഷം പ്ലസ് ടു ക്ലാസ് കൂടി തുടങ്ങാനും നമുക്ക് സാധിച്ചു. ഇന്ന് പതിനൊന്നോളം വിദ്യാർത്ഥികൾ പ്ലസ് ടു വിഭാഗത്തിൽ പഠനം തുടരുന്നു. മദ്രസയുടെ വളർച്ചയിലെ ഈ മുന്നേറ്റം നമ്മുടെ കൂട്ടായ പരിശ്രമത്തിന്റെയും പ്രതീക്ഷയുടെയും അടയാളമാണ്.</p>
-        </div>
-
-        <div class="section">
-          <h3>നമ്മുടെ മക്കൾ — നമ്മുടെ സമ്പത്ത്</h3>
-          <p>ഭൗതിക വിദ്യാഭ്യാസത്തോടൊപ്പം ആത്മീയ വിജ്ഞാനവും സദാചാരവും നല്ല സ്വഭാവവും നേടിയെടുക്കുമ്പോഴാണ് ഒരു കുട്ടിയുടെ വ്യക്തിത്വം പൂർണമാകുന്നത്. ഖുർആനിന്റെ വെളിച്ചവും തിരുനബിയുടെ അധ്യാപനങ്ങളും ജീവിതത്തിൽ പകർത്തി, മാതാപിതാക്കളെ ആദരിക്കുകയും സമൂഹത്തിന് നന്മ ചെയ്യുന്നവരായി വളരുകയും ചെയ്യുക എന്നതാണ് നമ്മുടെ സ്വപ്നം. പ്രിയപ്പെട്ട രക്ഷിതാക്കളേ, നമ്മുടെ മക്കൾക്ക് ദീനീ വിദ്യാഭ്യാസം ഉറപ്പാക്കുക. അവരെ മദ്രസയിലേക്ക് അയക്കുകയും പഠനത്തിൽ തുടർച്ച ഉറപ്പുവരുത്തുകയും മദ്രസയുടെ പ്രവർത്തനങ്ങളോട് സഹകരിക്കുകയും ചെയ്യുക. ഇന്നത്തെ നമ്മുടെ പരിശ്രമങ്ങൾ നാളെയുടെ നല്ല തലമുറയെ വാർത്തെടുക്കട്ടെ.</p>
-        </div>
-
-        <div class="section">
-          <h3>കുറച്ച് വാർത്തകൾ</h3>
-          <p>1. ലൈബ്രറി</p>
-          <p>2. SKSBV</p>
-          <p>3. സാഹിത്യ സമാജം</p>
-          <p>4. പഠന - സിയാറത്ത് യാത്രകൾ</p>
-          <p>5. പ്രാക്ടിക്കൽ ക്ലാസ്സുകൾ</p>
-        </div>
-
-        <div class="section">
-          <h3>നന്ദിയും പ്രാർത്ഥനയും</h3>
-          <p>ഈ മഹത്തായ സ്ഥാപനത്തിന്റെ തുടക്കം മുതൽ ഇന്നുവരെ അതിന്റെ വളർച്ചയ്ക്കും നടത്തിപ്പിനുമായി വിവിധ കാലങ്ങളിൽ കമ്മിറ്റി ഭാരവാഹിത്വം വഹിച്ച എല്ലാവരെയും, നിസ്വാർത്ഥമായി പ്രവർത്തിച്ച പ്രവർത്തകരെയും നന്ദിയോടെ സ്മരിക്കുന്നു. അതോടൊപ്പം, മദ്രസയുടെ ആരംഭകാലം മുതൽ ഇന്നുവരെ തലമുറകൾക്ക് ദീനീ വിജ്ഞാനത്തിന്റെ വെളിച്ചം പകർന്നുനൽകി സേവനമനുഷ്ഠിച്ച എല്ലാ ഉസ്താദുമാരെയും പ്രത്യേകം നന്ദിയോടെ ഓർക്കുന്നു. അവരുടെ ആത്മാർത്ഥമായ സേവനവും ത്യാഗവും അധ്വാനവുമാണ് നമ്മുടെ മദ്രസയുടെ വളർച്ചയുടെ അടിത്തറ. പ്രത്യേകിച്ച്, നിലവിൽ ഈ സ്ഥാപനത്തിൽ സേവനമനുഷ്ഠിച്ചുകൊണ്ടിരിക്കുന്ന പ്രിയപ്പെട്ട ഉസ്താദുമാർക്ക് അല്ലാഹു ആരോഗ്യവും ആയുസ്സിൽ ബറകത്തും അറിവിലും അമലിലും വർധനവും നൽകട്ടെ. അവർ പകർന്നുനൽകുന്ന വിജ്ഞാനം വിദ്യാർത്ഥികൾക്കും സമൂഹത്തിനും ഉപകാരപ്രദമാക്കുകയും അവരുടെ സേവനങ്ങളെ അല്ലാഹു സ്വീകരിക്കുകയും ചെയ്യട്ടെ. ഇനിയും കൂടുതൽ കാലം ദീനീ സേവനം നിർവഹിക്കാനുള്ള തൗഫീഖ് നൽകട്ടെ. ജീവിച്ചിരിക്കുന്ന എല്ലാ മുൻകാല കമ്മിറ്റി ഭാരവാഹികൾക്കും പ്രവർത്തകർക്കും ഉസ്താദുമാർക്കും അല്ലാഹു ആരോഗ്യവും ദീർഘായുസ്സും കൂടുതൽ നന്മകൾ ചെയ്യാനുള്ള തൗഫീഖും നൽകട്ടെ. നമ്മെ വിട്ടുപിരിഞ്ഞുപോയ മുൻകാല കമ്മിറ്റി ഭാരവാഹികൾക്കും ഉസ്താദുമാർക്കും പൂർവികർക്കും അല്ലാഹു മഗ്ഫിറത്തും റഹ്മത്തും നൽകി അവരുടെ ഖബറുകൾ വിശാലമാക്കുകയും ദറജകൾ ഉയർത്തുകയും ചെയ്യട്ടെ. ഈ സ്ഥാപനത്തിന്റെ വളർച്ചയ്ക്കായി സഹായിക്കുകയും സഹകരിക്കുകയും ചെയ്ത എല്ലാവർക്കും അല്ലാഹു അർഹമായ പ്രതിഫലം നൽകട്ടെ. നമ്മുടെ മദ്രസയെ അറിവിന്റെയും ആത്മീയതയുടെയും നന്മയുടെയും പ്രകാശകേന്ദ്രമായി നിലനിർത്താൻ അല്ലാഹു തൗഫീഖ് നൽകട്ടെ. ആമീൻ.</p>
-        </div>
+        <div class="section"><h3>പഠനമികവും നേട്ടങ്ങളും</h3><p>സമസ്ത കേരള ഇസ്‌ലാം മത വിദ്യാഭ്യാസ ബോർഡിന്റെ കീഴിൽ 2692-ാം നമ്പറായി രജിസ്റ്റർ ചെയ്യപ്പെട്ട നമ്മുടെ മദ്രസ, ഇന്ന് പാനക്കോട് പ്രദേശത്തെ ദീനീ പ്രവർത്തനങ്ങൾക്ക് നേതൃത്വം നൽകുന്ന പ്രധാന കേന്ദ്രങ്ങളിലൊന്നാണ്. ഒന്നാം ക്ലാസ് മുതൽ പ്ലസ് ടു വരെയുള്ള ക്ലാസുകളിലായി ഇരുന്നൂറിലധികം വിദ്യാർത്ഥികൾ ഇവിടെ വിജ്ഞാനം അഭ്യസിക്കുന്നു. താമരശ്ശേരി റേഞ്ചിലെ പതിനേഴ് മദ്രസകൾക്കിടയിൽ പഠനനിലവാരത്തിലും പാഠ്യേതര മികവിലും ശ്രദ്ധേയമായ സ്ഥാനമാണ് നമ്മുടെ മദ്രസയ്ക്കുള്ളത്. പരീക്ഷകളിലും കലാ-സാഹിത്യ മത്സരങ്ങളിലും ഓരോ വർഷവും മികച്ച നേട്ടങ്ങൾ കൈവരിക്കുന്നു. സമസ്ത കേരള ജംഇയ്യത്തുൽ മുഅല്ലിമീൻ സംഘടിപ്പിക്കുന്ന മുസാബഖയിലും റേഞ്ച് തലത്തിൽ ശ്രദ്ധേയമായ സ്ഥാനങ്ങൾ നേടാൻ നമ്മുടെ വിദ്യാർത്ഥികൾക്ക് സാധിച്ചിട്ടുണ്ട്.</p></div>
+        <div class="section"><h3>ഹയർ സെക്കൻഡറിയുടെ തുടക്കം</h3><p>രക്ഷിതാക്കളുടെയും വിദ്യാർത്ഥികളുടെയും മദ്രസാ കമ്മിറ്റി ഭാരവാഹികളുടെയും ഉസ്താദുമാരുടെയും കൂട്ടായ പരിശ്രമത്തിന്റെ ഫലമായി കഴിഞ്ഞ വർഷം പ്ലസ് വൺ ആരംഭിക്കാനും ഈ വർഷം പ്ലസ് ടു ക്ലാസ് കൂടി തുടങ്ങാനും നമുക്ക് സാധിച്ചു. ഇന്ന് പതിനൊന്നോളം വിദ്യാർത്ഥികൾ പ്ലസ് ടു വിഭാഗത്തിൽ പഠനം തുടരുന്നു. മദ്രസയുടെ വളർച്ചയിലെ ഈ മുന്നേറ്റം നമ്മുടെ കൂട്ടായ പരിശ്രമത്തിന്റെയും പ്രതീക്ഷയുടെയും അടയാളമാണ്.</p></div>
+        <div class="section"><h3>നമ്മുടെ മക്കൾ — നമ്മുടെ സമ്പത്ത്</h3><p>ഭൗതിക വിദ്യാഭ്യാസത്തോടൊപ്പം ആത്മീയ വിജ്ഞാനവും സദാചാരവും നല്ല സ്വഭാവവും നേടിയെടുക്കുമ്പോഴാണ് ഒരു കുട്ടിയുടെ വ്യക്തിത്വം പൂർണമാകുന്നത്. ഖുർആനിന്റെ വെളിച്ചവും തിരുനബിയുടെ അധ്യാപനങ്ങളും ജീവിതത്തിൽ പകർത്തി, മാതാപിതാക്കളെ ആദരിക്കുകയും സമൂഹത്തിന് നന്മ ചെയ്യുന്നവരായി വളരുകയും ചെയ്യുക എന്നതാണ് നമ്മുടെ സ്വപ്നം. പ്രിയപ്പെട്ട രക്ഷിതാക്കളേ, നമ്മുടെ മക്കൾക്ക് ദീനീ വിദ്യാഭ്യാസം ഉറപ്പാക്കുക. അവരെ മദ്രസയിലേക്ക് അയക്കുകയും പഠനത്തിൽ തുടർച്ച ഉറപ്പുവരുത്തുകയും മദ്രസയുടെ പ്രവർത്തനങ്ങളോട് സഹകരിക്കുകയും ചെയ്യുക. ഇന്നത്തെ നമ്മുടെ പരിശ്രമങ്ങൾ നാളെയുടെ നല്ല തലമുറയെ വാർത്തെടുക്കട്ടെ.</p></div>
+        <div class="section"><h3>കുറച്ച് വാർത്തകൾ</h3><p>1. ലൈബ്രറി</p><p>2. SKSBV</p><p>3. സാഹിത്യ സമാജം</p><p>4. പഠന - സിയാറത്ത് യാത്രകൾ</p><p>5. പ്രാക്ടിക്കൽ ക്ലാസ്സുകൾ</p></div>
+        <div class="paper story center" style="margin-top:20px"><h2 class="page-title">സമസ്ത കേരള സുന്നി ബാലവേദി (SKSBV)</h2><p>അസാസുൽ ഉലൂം മദ്രസ പാനക്കോട് — കമ്മിറ്റി 2026–2027</p><img class="sksbv-poster" src="sksbv_committee_final_footer(1).jpg" alt="SKSBV കമ്മിറ്റി 2026–2027 പോസ്റ്റർ"></div>
+        <div class="section"><h3>നന്ദിയും പ്രാർത്ഥനയും</h3><p>ഈ മഹത്തായ സ്ഥാപനത്തിന്റെ തുടക്കം മുതൽ ഇന്നുവരെ അതിന്റെ വളർച്ചയ്ക്കും നടത്തിപ്പിനുമായി വിവിധ കാലങ്ങളിൽ കമ്മിറ്റി ഭാരവാഹിത്വം വഹിച്ച എല്ലാവരെയും, നിസ്വാർത്ഥമായി പ്രവർത്തിച്ച പ്രവർത്തകരെയും നന്ദിയോടെ സ്മരിക്കുന്നു. അതോടൊപ്പം, മദ്രസയുടെ ആരംഭകാലം മുതൽ ഇന്നുവരെ തലമുറകൾക്ക് ദീനീ വിജ്ഞാനത്തിന്റെ വെളിച്ചം പകർന്നുനൽകി സേവനമനുഷ്ഠിച്ച എല്ലാ ഉസ്താദുമാരെയും പ്രത്യേകം നന്ദിയോടെ ഓർക്കുന്നു. അവരുടെ ആത്മാർത്ഥമായ സേവനവും ത്യാഗവും അധ്വാനവുമാണ് നമ്മുടെ മദ്രസയുടെ വളർച്ചയുടെ അടിത്തറ. പ്രത്യേകിച്ച്, നിലവിൽ ഈ സ്ഥാപനത്തിൽ സേവനമനുഷ്ഠിച്ചുകൊണ്ടിരിക്കുന്ന പ്രിയപ്പെട്ട ഉസ്താദുമാർക്ക് അല്ലാഹു ആരോഗ്യവും ആയുസ്സിൽ ബറകത്തും അറിവിലും അമലിലും വർധനവും നൽകട്ടെ. അവർ പകർന്നുനൽകുന്ന വിജ്ഞാനം വിദ്യാർത്ഥികൾക്കും സമൂഹത്തിനും ഉപകാരപ്രദമാക്കുകയും അവരുടെ സേവനങ്ങളെ അല്ലാഹു സ്വീകരിക്കുകയും ചെയ്യട്ടെ. ഇനിയും കൂടുതൽ കാലം ദീനീ സേവനം നിർവഹിക്കാനുള്ള തൗഫീഖ് നൽകട്ടെ. ജീവിച്ചിരിക്കുന്ന എല്ലാ മുൻകാല കമ്മിറ്റി ഭാരവാഹികൾക്കും പ്രവർത്തകർക്കും ഉസ്താദുമാർക്കും അല്ലാഹു ആരോഗ്യവും ദീർഘായുസ്സും കൂടുതൽ നന്മകൾ ചെയ്യാനുള്ള തൗഫീഖും നൽകട്ടെ. നമ്മെ വിട്ടുപിരിഞ്ഞുപോയ മുൻകാല കമ്മിറ്റി ഭാരവാഹികൾക്കും ഉസ്താദുമാർക്കും പൂർവികർക്കും അല്ലാഹു മഗ്ഫിറത്തും റഹ്മത്തും നൽകി അവരുടെ ഖബറുകൾ വിശാലമാക്കുകയും ദറജകൾ ഉയർത്തുകയും ചെയ്യട്ടെ. ഈ സ്ഥാപനത്തിന്റെ വളർച്ചയ്ക്കായി സഹായിക്കുകയും സഹകരിക്കുകയും ചെയ്ത എല്ലാവർക്കും അല്ലാഹു അർഹമായ പ്രതിഫലം നൽകട്ടെ. നമ്മുടെ മദ്രസയെ അറിവിന്റെയും ആത്മീയതയുടെയും നന്മയുടെയും പ്രകാശകേന്ദ്രമായി നിലനിർത്താൻ അല്ലാഹു തൗഫീഖ് നൽകട്ടെ. ആമീൻ.</p></div>
       </div>
-
-      <!-- പുതിയ ഗാലറി ലിങ്ക് -->
-      <div class="paper story center">
-        <h2 class="page-title">മദ്രസയുടെ ചിത്രങ്ങൾ</h2>
-        <p>നമ്മുടെ മദ്രസയിലെ ഓർമ്മകളും പ്രവർത്തനങ്ങളും ചിത്രങ്ങളിലൂടെ കാണാം.</p>
-        <a href="gallery.html" style="display:inline-block;background:#172b4d;color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700">ചിത്രങ്ങൾ കാണാം</a>
-      </div>
+      <div class="paper story center"><h2 class="page-title">മദ്രസയുടെ ചിത്രങ്ങൾ</h2><p>നമ്മുടെ മദ്രസയിലെ ഓർമ്മകളും പ്രവർത്തനങ്ങളും ചിത്രങ്ങളിലൂടെ കാണാം.</p><a href="gallery.html" style="display:inline-block;background:#172b4d;color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700">ചിത്രങ്ങൾ കാണാം</a></div>
     </section>
-
-    <section id="examSection" hidden>
-      <div class="paper encourage">
-        <h2 class="page-title">അർദ്ധവാർഷിക പരീക്ഷാ ഫലം</h2>
-        <p><b>പ്രിയപ്പെട്ട രക്ഷിതാക്കളേ, വിദ്യാർത്ഥികളേ,</b></p>
-        <p>നമ്മുടെ മദ്രസയിലെ അർദ്ധവാർഷിക പരീക്ഷയുടെ ഫലമാണ് ഇനി നിങ്ങൾ കാണാൻ പോകുന്നത്. ഓരോ കുട്ടിയുടെയും പഠനയാത്രയിൽ ഈ ഫലം ഒരു ഇടക്കാല വിലയിരുത്തലാണ്. ചിലർക്ക് പ്രതീക്ഷിച്ചതിലും മികച്ച മാർക്ക് ലഭിച്ചിട്ടുണ്ടാകാം. ചിലർക്ക് കുറവുകൾ ഉണ്ടായിട്ടുണ്ടാകാം. ചില കുട്ടികളുടെ ഹാജറിലും പഠനത്തിലെ തുടർച്ചയിലും കൂടുതൽ ശ്രദ്ധ ആവശ്യമായിരിക്കാം.</p>
-        <p>മാർക്ക് കുറഞ്ഞതിന്റെ പേരിൽ നിരാശരാകേണ്ടതില്ല. എവിടെയാണ് കുറവ് വന്നതെന്ന് തിരിച്ചറിഞ്ഞ് അധ്യാപകരുടെയും രക്ഷിതാക്കളുടെയും സഹായത്തോടെ അത് പരിഹരിക്കാൻ ശ്രമിക്കാം. അടുത്ത പരീക്ഷയ്ക്കായി ഇന്ന് മുതൽ തന്നെ ചെറിയ ചെറിയ ലക്ഷ്യങ്ങൾ നിശ്ചയിച്ച് മുന്നോട്ട് പോകുക.</p>
-        <p>ദീനീ വിദ്യാഭ്യാസത്തിന്റെ ലക്ഷ്യം പരീക്ഷയിൽ നല്ല മാർക്ക് നേടുക എന്നതിൽ മാത്രം ഒതുങ്ങുന്നതല്ല. പഠിക്കുന്ന അറിവ് ജീവിതത്തിൽ പകർത്തുകയും നല്ല സ്വഭാവവും അച്ചടക്കവും വളർത്തുകയും ചെയ്യുക എന്നതാണ് അതിന്റെ യഥാർത്ഥ ലക്ഷ്യം. കുട്ടികളുടെ പഠനത്തിന് രക്ഷിതാക്കൾ ആവശ്യമായ പിന്തുണയും പ്രോത്സാഹനവും നൽകണമെന്ന് അഭ്യർത്ഥിക്കുന്നു.</p>
-        <div class="quote">ഓരോ ദിവസവും പുതിയൊരു അവസരമാണ്.<br>ചെറിയ പരിശ്രമങ്ങൾ വലിയ വിജയങ്ങളിലേക്ക് നയിക്കും.</div>
-        <div class="big-message"><strong>ഇന്നത്തെ മാർക്ക് നിങ്ങളുടെ അവസാന വാക്കല്ല.</strong><br>നാളത്തെ വിജയം നേടാനുള്ള പുതിയൊരു തുടക്കമാണ്.<br>ആത്മവിശ്വാസത്തോടെ മുന്നേറുക…</div>
-        <p class="center" style="color:#9b7738;font-weight:800;font-size:18px">നമുക്ക് ഇനിയും ഒരുപാട് ദൂരം പോകാനുണ്ട്!</p>
-        <p class="center">അല്ലാഹു നമ്മുടെ മക്കൾക്ക് ഉപകാരപ്രദമായ അറിവും അതനുസരിച്ച് ജീവിക്കാനുള്ള തൗഫീഖും നൽകട്ടെ. ആമീൻ.</p>
-        <div class="actions"><button class="action primary" id="showResults" type="button">ഫലം അറിയാൻ</button></div>
-      </div>
-    </section>
-
-    <section id="resultsSection" hidden class="paper">
-      <div class="toolbar">
-        <strong>അർദ്ധവാർഷിക പരീക്ഷാ ഫലം</strong>
-        <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end">
-          <button type="button" id="resultsAbout">മദ്രസ പരിചയപ്പെടാം</button>
-          <button type="button" id="backExam">BACK</button>
-        </div>
-      </div>
-      <iframe id="resultFrame" title="മദ്രസ പരീക്ഷാ ഫലം"></iframe>
-    </section>
+    <section id="examSection" hidden><div class="paper encourage"><h2 class="page-title">അർദ്ധവാർഷിക പരീക്ഷാ ഫലം</h2><p><b>പ്രിയപ്പെട്ട രക്ഷിതാക്കളേ, വിദ്യാർത്ഥികളേ,</b></p><p>നമ്മുടെ മദ്രസയിലെ അർദ്ധവാർഷിക പരീക്ഷയുടെ ഫലമാണ് ഇനി നിങ്ങൾ കാണാൻ പോകുന്നത്. ഓരോ കുട്ടിയുടെയും പഠനയാത്രയിൽ ഈ ഫലം ഒരു ഇടക്കാല വിലയിരുത്തലാണ്. ചിലർക്ക് പ്രതീക്ഷിച്ചതിലും മികച്ച മാർക്ക് ലഭിച്ചിട്ടുണ്ടാകാം. ചിലർക്ക് കുറവുകൾ ഉണ്ടായിട്ടുണ്ടാകാം. ചില കുട്ടികളുടെ ഹാജറിലും പഠനത്തിലെ തുടർച്ചയിലും കൂടുതൽ ശ്രദ്ധ ആവശ്യമായിരിക്കാം.</p><p>മാർക്ക് കുറഞ്ഞതിന്റെ പേരിൽ നിരാശരാകേണ്ടതില്ല. എവിടെയാണ് കുറവ് വന്നതെന്ന് തിരിച്ചറിഞ്ഞ് അധ്യാപകരുടെയും രക്ഷിതാക്കളുടെയും സഹായത്തോടെ അത് പരിഹരിക്കാൻ ശ്രമിക്കാം. അടുത്ത പരീക്ഷയ്ക്കായി ഇന്ന് മുതൽ തന്നെ ചെറിയ ചെറിയ ലക്ഷ്യങ്ങൾ നിശ്ചയിച്ച് മുന്നോട്ട് പോകുക.</p><p>ദീനീ വിദ്യാഭ്യാസത്തിന്റെ ലക്ഷ്യം പരീക്ഷയിൽ നല്ല മാർക്ക് നേടുക എന്നതിൽ മാത്രം ഒതുങ്ങുന്നതല്ല. പഠിക്കുന്ന അറിവ് ജീവിതത്തിൽ പകർത്തുകയും നല്ല സ്വഭാവവും അച്ചടക്കവും വളർത്തുകയും ചെയ്യുക എന്നതാണ് അതിന്റെ യഥാർത്ഥ ലക്ഷ്യം. കുട്ടികളുടെ പഠനത്തിന് രക്ഷിതാക്കൾ ആവശ്യമായ പിന്തുണയും പ്രോത്സാഹനവും നൽകണമെന്ന് അഭ്യർത്ഥിക്കുന്നു.</p><div class="quote">ഓരോ ദിവസവും പുതിയൊരു അവസരമാണ്.<br>ചെറിയ പരിശ്രമങ്ങൾ വലിയ വിജയങ്ങളിലേക്ക് നയിക്കും.</div><div class="big-message"><strong>ഇന്നത്തെ മാർക്ക് നിങ്ങളുടെ അവസാന വാക്കല്ല.</strong><br>നാളത്തെ വിജയം നേടാനുള്ള പുതിയൊരു തുടക്കമാണ്.<br>ആത്മവിശ്വാസത്തോടെ മുന്നേറുക…</div><p class="center" style="color:#9b7738;font-weight:800;font-size:18px">നമുക്ക് ഇനിയും ഒരുപാട് ദൂരം പോകാനുണ്ട്!</p><p class="center">അല്ലാഹു നമ്മുടെ മക്കൾക്ക് ഉപകാരപ്രദമായ അറിവും അതനുസരിച്ച് ജീവിക്കാനുള്ള തൗഫീഖും നൽകട്ടെ. ആമീൻ.</p><div class="actions"><button class="action primary" id="showResults" type="button">ഫലം അറിയാൻ</button></div></div></section>
+    <section id="resultsSection" hidden class="paper"><div class="toolbar"><strong>അർദ്ധവാർഷിക പരീക്ഷാ ഫലം</strong><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button type="button" id="resultsAbout">മദ്രസ പരിചയപ്പെടാം</button><button type="button" id="backExam">BACK</button></div></div><iframe id="resultFrame" title="മദ്രസ പരീക്ഷാ ഫലം"></iframe></section>
   </main>
 </div>
-
 <script>
-const home=document.getElementById('home');
-const content=document.getElementById('content');
-const about=document.getElementById('aboutSection');
-const exam=document.getElementById('examSection');
-const results=document.getElementById('resultsSection');
-const name=document.getElementById('sectionName');
-
-function openSection(which){
-  home.style.display='none'; content.style.display='block';
-  about.hidden=which!=='about'; exam.hidden=which!=='exam'; results.hidden=true;
-  name.textContent=which==='about'?'നമ്മുടെ മദ്രസ':'EXAM RESULT – HALF YEARLY EXAM';
-  window.scrollTo(0,0);
-}
-
-document.getElementById('aboutLink').addEventListener('click',e=>{e.preventDefault();openSection('about')});
-document.getElementById('examLink').addEventListener('click',e=>{e.preventDefault();openSection('exam')});
-
-document.getElementById('homeButton').addEventListener('click',()=>{
-  results.hidden=true;content.style.display='none';home.style.display='block';window.scrollTo(0,0);
-});
-
-function goToAbout(){
-  home.style.display='none';content.style.display='block';
-  about.hidden=false;exam.hidden=true;results.hidden=true;
-  name.textContent='നമ്മുടെ മദ്രസ';
-  window.scrollTo(0,0);
-}
-
-document.getElementById('goAbout').addEventListener('click',goToAbout);
-document.getElementById('resultsAbout').addEventListener('click',goToAbout);
-
-document.getElementById('showResults').addEventListener('click',()=>{
-  exam.hidden=true;results.hidden=false;
-  const frame=document.getElementById('resultFrame');
-  if(!frame.src || !frame.src.endsWith('/results-new-1.html')) frame.src='results-new-1.html';
-  window.scrollTo(0,0);
-});
-
+const home=document.getElementById('home');const content=document.getElementById('content');const about=document.getElementById('aboutSection');const exam=document.getElementById('examSection');const results=document.getElementById('resultsSection');const name=document.getElementById('sectionName');
+function openSection(which){home.style.display='none';content.style.display='block';about.hidden=which!=='about';exam.hidden=which!=='exam';results.hidden=true;name.textContent=which==='about'?'നമ്മുടെ മദ്രസ':'EXAM RESULT – HALF YEARLY EXAM';window.scrollTo(0,0)}
+document.getElementById('aboutLink').addEventListener('click',e=>{e.preventDefault();openSection('about')});document.getElementById('examLink').addEventListener('click',e=>{e.preventDefault();openSection('exam')});
+document.getElementById('homeButton').addEventListener('click',()=>{results.hidden=true;content.style.display='none';home.style.display='block';window.scrollTo(0,0)});
+function goToAbout(){home.style.display='none';content.style.display='block';about.hidden=false;exam.hidden=true;results.hidden=true;name.textContent='നമ്മുടെ മദ്രസ';window.scrollTo(0,0)}
+document.getElementById('goAbout').addEventListener('click',goToAbout);document.getElementById('resultsAbout').addEventListener('click',goToAbout);
+document.getElementById('showResults').addEventListener('click',()=>{exam.hidden=true;results.hidden=false;const frame=document.getElementById('resultFrame');if(!frame.src||!frame.src.endsWith('/results-new-1.html'))frame.src='results-new-1.html';window.scrollTo(0,0)});
 document.getElementById('backExam').addEventListener('click',()=>{results.hidden=true;exam.hidden=false;window.scrollTo(0,0)});
-
-const updateNotice = document.getElementById("updateNotice");
-const updateText = document.getElementById("updateText");
-const updateButton = document.getElementById("updateButton");
-
-let waitingWorker = null;
-let reloadingForUpdate = false;
-
-function showUpdateAvailable(worker) {
-  waitingWorker = worker;
-  updateText.textContent = "AUM EDUHUB-ന് പുതിയ അപ്ഡേറ്റ് ലഭ്യമാണ്.";
-  updateButton.textContent = "UPDATE";
-  updateButton.hidden = false;
-  updateNotice.hidden = false;
-}
-
-if (sessionStorage.getItem("aumEduhubUpdated") === "yes") {
-  sessionStorage.removeItem("aumEduhubUpdated");
-  updateText.textContent = "AUM EDUHUB UPDATED";
-  updateButton.hidden = true;
-  updateNotice.hidden = false;
-
-  window.setTimeout(() => {
-    updateNotice.hidden = true;
-  }, 3500);
-}
-
-updateButton.addEventListener("click", () => {
-  if (!waitingWorker) return;
-
-  updateButton.disabled = true;
-  updateButton.textContent = "UPDATING...";
-
-  sessionStorage.setItem("aumEduhubUpdated", "yes");
-  waitingWorker.postMessage({ type: "SKIP_WAITING" });
-});
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloadingForUpdate) return;
-
-    reloadingForUpdate = true;
-    window.location.reload();
-  });
-
-  window.addEventListener("load", async () => {
-    try {
-      const registration = await navigator.serviceWorker.register(
-        "/madrasa-results-2026/service-worker.js"
-      );
-
-      if (registration.waiting && navigator.serviceWorker.controller) {
-        showUpdateAvailable(registration.waiting);
-      }
-
-      registration.addEventListener("updatefound", () => {
-        const newWorker = registration.installing;
-
-        if (!newWorker) return;
-
-        newWorker.addEventListener("statechange", () => {
-          if (
-            newWorker.state === "installed" &&
-            navigator.serviceWorker.controller
-          ) {
-            showUpdateAvailable(newWorker);
-          }
-        });
-      });
-
-      await registration.update();
-
-    } catch (error) {
-      console.error("Service Worker update check:", error);
-    }
-  });
-}
+const updateNotice=document.getElementById('updateNotice');const updateText=document.getElementById('updateText');const updateButton=document.getElementById('updateButton');let waitingWorker=null;let reloadingForUpdate=false;
+function showUpdateAvailable(worker){waitingWorker=worker;updateText.textContent='AUM EDUHUB-ന് പുതിയ അപ്ഡേറ്റ് ലഭ്യമാണ്.';updateButton.textContent='UPDATE';updateButton.hidden=false;updateNotice.hidden=false}
+if(sessionStorage.getItem('aumEduhubUpdated')==='yes'){sessionStorage.removeItem('aumEduhubUpdated');updateText.textContent='AUM EDUHUB UPDATED';updateButton.hidden=true;updateNotice.hidden=false;window.setTimeout(()=>{updateNotice.hidden=true},3500)}
+updateButton.addEventListener('click',()=>{if(!waitingWorker)return;updateButton.disabled=true;updateButton.textContent='UPDATING...';sessionStorage.setItem('aumEduhubUpdated','yes');waitingWorker.postMessage({type:'SKIP_WAITING'})});
+if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadingForUpdate)return;reloadingForUpdate=true;window.location.reload()});window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('/madrasa-results-2026/service-worker.js');if(registration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable(registration.waiting);registration.addEventListener('updatefound',()=>{const newWorker=registration.installing;if(!newWorker)return;newWorker.addEventListener('statechange',()=>{if(newWorker.state==='installed'&&navigator.serviceWorker.controller)showUpdateAvailable(newWorker)})});await registration.update()}catch(error){console.error('Service Worker update check:',error)}})}
 </script>
 </body>
 </html>
