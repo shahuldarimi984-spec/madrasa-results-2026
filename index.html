@@ -159,6 +159,15 @@ button{font:inherit;cursor:pointer}
 #class8QuranGuide[hidden],#class8QuranGuide .qg-panel[hidden]{display:none!important}
 @media(max-width:420px){#class8QuranGuide .qg-month{font-size:14px;padding:12px 5px}}
 
+
+#class8QuranGuide .qg-ayah-number{font-size:21px;font-weight:900;color:#155b38;margin-bottom:6px}
+#class8QuranGuide .qg-panel[hidden],#class8QuranGuide .qg-months[hidden]{display:none!important}
+#class8QuranGuide .qg-speed{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#class8QuranGuide .qg-speed select{padding:11px;border:1px solid #cbd8ce;border-radius:9px;background:#fff;font:inherit}
+#studySubjectView.qg-focused .subject-view-heading,
+#studySubjectView.qg-focused .subject-grid,
+#studySubjectView.qg-focused #studySubjectNote,
+#studySubjectView.qg-focused #studyLessonResources{display:none!important}
 </style>
 </head>
 <body>
@@ -404,7 +413,7 @@ function qgBuildAyahs(month){
 }
 function openClass8QuranGuide(){
  let old=document.getElementById('class8QuranGuide');if(old)old.remove();
- const root=studyElement('section','');root.id='class8QuranGuide';
+ const root=studyElement('section','');root.id='class8QuranGuide';studySubjectView.classList.add('qg-focused');
  const months=studyElement('div','qg-months');
  const panel=studyElement('div','qg-panel');panel.hidden=true;
  root.append(months,panel);studySubjectNote.after(root);
@@ -422,30 +431,33 @@ function openClass8QuranGuide(){
   const range=studyElement('p','', 'പാരായണം: '+m.start[0]+':'+m.start[1]+' മുതൽ '+m.end[0]+':'+m.end[1]+' വരെ');
   const status=studyElement('div','qg-status','ആദ്യ ആയത്ത് പ്ലേ ചെയ്യാൻ PLAY അമർത്തുക.');
   status.id='qgStatus';
+  const ayahMarker=studyElement('div','qg-ayah-number','ആയത്ത് 1');
+  
   const controls=studyElement('div','qg-controls');
   const play=studyElement('button','','▶ PLAY');play.type='button';
   const prev=studyElement('button','secondary','മുൻ ആയത്ത്');prev.type='button';
   const next=studyElement('button','secondary','അടുത്ത ആയത്ത്');next.type='button';
   const repeatLabel=studyElement('label','','ഓരോ ആയത്തും ആവർത്തിക്കുക: ');
+  const speedWrap=studyElement('label','qg-speed','പാരായണ വേഗം: ');const speed=studyElement('select','');[[1,'സാധാരണ 1.0×'],[1.25,'1.25×'],[1.5,'1.5×'],[1.75,'1.75×'],[2,'2.0×']].forEach(([v,t])=>{const o=document.createElement('option');o.value=String(v);o.textContent=t;speed.append(o)});speed.value='1.25';speed.addEventListener('change',()=>{audio.playbackRate=Number(speed.value)});
   const repeat=studyElement('select','');[1,2,3].forEach(n=>{const o=document.createElement('option');o.value=String(n);o.textContent=n+' പ്രാവശ്യം';repeat.append(o)});
   repeat.value='1';repeat.addEventListener('change',()=>{repeatTarget=Number(repeat.value)});
   const back=studyElement('button','secondary','← മാസങ്ങൾ');back.type='button';
-  controls.append(play,prev,next,repeatLabel,repeat,back);
+  speedWrap.append(speed);controls.append(play,prev,next,repeatLabel,repeat,speedWrap,back);
   const source=studyElement('p','qg-source','ഓഡിയോ: Sheikh Mahmoud Khalil Al-Husary (Mu’allim). EveryAyah.com-ൽ നിന്ന് നേരിട്ട് സ്ട്രീം ചെയ്യുന്നു; ഓഡിയോ ഫയലുകൾ ഇവിടെ പകർത്തിയിട്ടില്ല. ');const sourceLink=document.createElement('a');sourceLink.href='https://everyayah.com/';sourceLink.target='_blank';sourceLink.rel='noopener';sourceLink.textContent='EveryAyah.com';source.append(sourceLink);
-  panel.append(heading,range,status,controls,source);
+  panel.append(heading,range,ayahMarker,status,controls,source);
   function updateStatus(prefix=''){
-   const v=ayahs[index];status.textContent=prefix+'ജുസ്അ് '+m.juz+' · '+(qgSurahNames[v[0]]||('സൂറത്ത് '+v[0]))+' · ആയത്ത് '+v[1]+' ('+(index+1)+' / '+ayahs.length+')';
+   const v=ayahs[index];ayahMarker.textContent='۞ '+v[1]+' ۞';status.textContent=prefix+'ജുസ്അ് '+m.juz+' · '+(qgSurahNames[v[0]]||('സൂറത്ത് '+v[0]))+' ('+(index+1)+' / '+ayahs.length+')';
   }
   function playCurrent(){
    const [surah,ayah]=ayahs[index];const url='https://everyayah.com/data/Husary_Muallim_128kbps/'+String(surah).padStart(3,'0')+String(ayah).padStart(3,'0')+'.mp3';
-   audio.src=url;audio.load();audio.play().then(()=>{playing=true;play.textContent='❚❚ PAUSE';updateStatus('പ്ലേ ചെയ്യുന്നു: ')}).catch(()=>{playing=false;play.textContent='▶ PLAY';updateStatus('ഓഡിയോ ലഭ്യമാകുന്നില്ല: ')});
+   audio.src=url;audio.playbackRate=Number(speed.value);audio.load();audio.play().then(()=>{playing=true;play.textContent='❚❚ PAUSE';updateStatus('പ്ലേ ചെയ്യുന്നു: ')}).catch(()=>{playing=false;play.textContent='▶ PLAY';updateStatus('ഓഡിയോ ലഭ്യമാകുന്നില്ല: ')});
   }
   play.addEventListener('click',()=>{if(playing){audio.pause();playing=false;play.textContent='▶ PLAY';updateStatus('താൽക്കാലികമായി നിർത്തി: ')}else if(audio.src&&audio.currentTime>0){audio.play().then(()=>{playing=true;play.textContent='❚❚ PAUSE'}).catch(()=>updateStatus('ഓഡിയോ പ്ലേ ചെയ്യാനായില്ല: '))}else playCurrent()});
   prev.addEventListener('click',()=>{index=Math.max(0,index-1);repeatDone=0;playCurrent()});
   next.addEventListener('click',()=>{if(index<ayahs.length-1){index++;repeatDone=0;playCurrent()}else{audio.pause();playing=false;play.textContent='▶ PLAY';updateStatus('ഈ ജുസ്അ് പൂർത്തിയായി: ')}});
   audio.onended=()=>{repeatDone++;if(repeatDone<repeatTarget){playCurrent();return}repeatDone=0;if(index<ayahs.length-1){index++;playCurrent()}else{playing=false;play.textContent='▶ PLAY';updateStatus('ഈ ജുസ്അ് പൂർത്തിയായി: ')}};
   audio.onerror=()=>{playing=false;play.textContent='▶ PLAY';updateStatus('ഈ ആയത്തിന്റെ ഓഡിയോ ഇപ്പോൾ ലഭ്യമല്ല: ')};
-  back.addEventListener('click',()=>{audio.pause();playing=false;panel.hidden=true;months.hidden=false});
+  back.addEventListener('click',()=>{audio.pause();playing=false;panel.hidden=true;months.hidden=false;studySubjectView.classList.remove('qg-focused')});
   updateStatus();
  };
 }
