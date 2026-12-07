@@ -42,10 +42,12 @@ button{font:inherit;cursor:pointer}
 #contactsLink .contactWords strong{font-size:1em;white-space:nowrap}
 #contactsLink .contactWords small{background:#087d6d;color:#fff;border-radius:20px;padding:3px 9px;font-size:.72em;white-space:nowrap}
 #contactsLink .arrow{color:#bd8b14;font-size:1.5em}
-#bookMask{position:absolute;left:0;top:67.5%;width:100%;height:20%;z-index:2;background:linear-gradient(180deg,#f7fcff 0%,#fffdf5 48%,#e8f5ff 100%)}
-#bookMessage{position:absolute;left:13%;top:70.2%;width:74%;height:13.2%;z-index:3;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 12px;border:3px solid #d5a51f;border-radius:34px 24px 34px 24px;background:linear-gradient(110deg,#fff7cf,#fffef0);box-shadow:0 3px 8px #243b5330;color:#102b62;text-align:center;font-weight:900;font-size:clamp(13px,3.25vw,20px);line-height:1.38}
-#bookMessage .books{font-size:clamp(30px,8vw,54px);flex:0 0 auto}
-@media(max-width:600px){#contactsLink{border-radius:19px}#bookMessage{border-radius:25px;padding:6px 8px;gap:5px}}
+/* Completely cover the old book/banner artwork baked into portal-home.jpg */
+#bookMask{position:absolute;left:0;top:58.9%;width:100%;height:28.3%;z-index:2;background:linear-gradient(180deg,#f3faff 0%,#fffdf5 52%,#e8f5ff 100%);pointer-events:none}
+#bookMessage{position:absolute;left:8%;top:69.2%;width:84%;height:15.2%;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 10px;border:3px solid #d5a51f;border-radius:30px;background:linear-gradient(110deg,#fff7cf,#fffef0);box-shadow:0 3px 8px #243b5330;color:#102b62;text-align:center;font-weight:900;font-size:clamp(12px,2.55vw,18px);line-height:1.2;overflow:hidden}
+#bookMessage .books{font-size:clamp(25px,6vw,42px);flex:0 0 16%;text-align:center}
+#bookMessage .messageText{display:block;flex:1;min-width:0;white-space:normal;overflow-wrap:normal}
+@media(max-width:600px){#contactsLink{border-radius:19px}#bookMessage{border-radius:24px;padding:5px 7px;gap:4px;font-size:clamp(11px,2.5vw,17px);line-height:1.18}}
 #content{display:none;min-height:100vh}
 .topline{height:7px;background:linear-gradient(90deg,var(--gold),#f4dfaa,var(--gold))}
 .toolbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -114,7 +116,7 @@ button{font:inherit;cursor:pointer}
   <a class="hotspot" id="teacherLink" href="teacher-daily.html" aria-label="Daily Work Teachers"></a>
   <a id="contactsLink" href="important-contacts.html" aria-label="പ്രധാന കോൺടാക്ടുകൾ"><span class="phone">☎</span><span class="contactWords"><strong>പ്രധാന കോൺടാക്ടുകൾ</strong><small>IMPORTANT CONTACTS</small></span><span class="arrow">➜</span></a>
   <div id="bookMask" aria-hidden="true"></div>
-  <div id="bookMessage"><span class="books">📚</span><span>ദീനീ ബോധവും സദാചാരവുമുള്ള<br>മുറുകെ പിടിക്കുന്ന ഒരു തലമുറയെ<br>അസാസുൽ ഉലൂമിലൂടെ നമുക്ക് വാർത്തെടുക്കാം</span></div>
+  <div id="bookMessage"><span class="books" aria-hidden="true">📚</span><span class="messageText">ദീനീ ബോധവും സദാചാരവുമുള്ള<br>മുറുകെ പിടിക്കുന്ന ഒരു തലമുറയെ<br>അസാസുൽ ഉലൂമിലൂടെ നമുക്ക്<br>വാർത്തെടുക്കാം</span></div>
 </div>
 
 <div id="content">
