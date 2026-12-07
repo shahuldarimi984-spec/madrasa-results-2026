@@ -166,6 +166,15 @@ button{font:inherit;cursor:pointer}
 #class8QuranGuide .qg-speed{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #class8QuranGuide .qg-speed select{padding:11px;border:1px solid #cbd8ce;border-radius:9px;background:#fff;font:inherit}
 #studySubjectView.qg-focused .subject-view-heading,
+
+/* Respect hidden state on study guide views; display:grid/flex must not override it */
+#studyGuideSection .subject-grid[hidden],
+#studyGuideSection .subject-view-heading[hidden],
+#studyGuideSection #studySubjectNote[hidden],
+#studyGuideSection #studyLessonResources[hidden],
+#class8QuranGuide .qg-months[hidden],
+#class8QuranGuide .qg-panel[hidden]{display:none!important}
+
 #studySubjectView.qg-focused .subject-grid,
 #studySubjectView.qg-focused #studySubjectNote,
 #studySubjectView.qg-focused #studyLessonResources{display:none!important}
