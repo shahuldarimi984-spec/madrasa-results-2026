@@ -11,6 +11,7 @@ const APP_URL = "/madrasa-results-2026/";
 
 // Install and cache app shell
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL))
