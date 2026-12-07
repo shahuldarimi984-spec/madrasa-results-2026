@@ -47,6 +47,15 @@ button{font:inherit;cursor:pointer}
 #studyGuideSection .class-grid button:focus-visible{outline:3px solid #c9a45c;outline-offset:2px}
 #studyGuideSection .subject-panel{padding:18px;border:1px dashed #c9a45c;border-radius:13px;text-align:center;color:#172b4d;background:#fffaf0;line-height:1.7}
 #studyGuideSection .subject-view{margin-top:18px}
+#studyGuideSection .subject-grid.class-one-layout{grid-auto-flow:column;grid-template-rows:repeat(2,minmax(132px,auto));grid-template-columns:repeat(2,minmax(0,1fr))}
+.study-lesson-resources{display:grid;gap:12px;margin-top:14px}
+.study-resource-card{background:#fff;border:1px solid #dce4ef;border-radius:13px;padding:14px;box-shadow:0 4px 12px #17345f0d}
+.study-resource-card h3{margin:0 0 8px;color:#172b4d;font-size:17px}
+.study-resource-card p{white-space:pre-wrap;line-height:1.6}
+.study-resource-media,.study-resource-image{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#101820}
+.study-resource-audio{width:100%;margin:8px 0}
+.study-resource-link{display:inline-block;padding:11px 15px;background:#17345f;color:#fff;border-radius:9px;text-decoration:none;font-weight:750}
+
 #studyGuideSection .subject-view-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(120deg,#079b70,#087b67);color:#fff}
 #studyGuideSection .subject-view-heading span{display:block;font-size:22px;font-weight:900}
 #studyGuideSection .subject-view-heading small{display:block;font-size:12px;font-weight:750;letter-spacing:1px;opacity:.9}
@@ -344,9 +353,39 @@ const upperSubjects=[{key:'fiqh',ar:'الفقه',en:'Fiqh'},{key:'lisan',ar:'ل�
 const middleSubjects=[{key:'fiqh',ar:'الفقه',en:'Fiqh'},{key:'lisan',ar:'لسان القرآن',en:'Lisan'},{key:'duroos',ar:'دروس الإحسان',en:'Duroos'},{key:'thareekh',ar:'التاريخ',en:'Thareekh'}];
 const classOneSubjects=[{key:'tafheem1',ar:'تفهيم التلاوة (١)',en:'തഫ്ഹീമുത്തിലാവ – ഒന്നാം ഭാഗം'},{key:'tafheem2',ar:'تفهيم التلاوة (٢)',en:'തഫ്ഹീമുത്തിലാവ – രണ്ടാം ഭാഗം'},{key:'diniyyat',ar:'الدينيّات والأخلاق',en:'ദീനിയാത്തും അഖ്‌ലാഖും'},{key:'duroos-arabimalayalam',ar:'دروس عربي مليالم',en:'ദുറൂസ് അറബി മലയാളം'}];
 const classThreeFourSubjects=[...middleSubjects,{key:'tadrib-tilawa',ar:'تدريب التلاوة',en:'തരീബുത്തിലാവ'},{key:'aqeedah',ar:'العقيدة',en:'അഖീദ'}];
-const middleSeniorSubjects=[...middleSubjects,quranSubject,hifzSubject];
-const juniorSeniorSubjects=[...middleSeniorSubjects,{key:'tajweed',ar:'التجويد',en:'Tajweed'}];
-function setStudySubjects(cls){const subjects=cls==='STD 1'?classOneSubjects:cls==='STD 2'?[quranSubject,hifzSubject,{key:'fiqh',ar:'الفقه',en:'Fiqh'},{key:'lisan',ar:'لسان القرآن',en:'Lisan'},{key:'aqeedah',ar:'العقيدة',en:'Al-Aqeedah'},{key:'duroos',ar:'دروس الإحسان',en:'Duroos'}]:['STD 3','STD 4'].includes(cls)?[quranSubject,hifzSubject,...classThreeFourSubjects]:['STD 5','STD 6'].includes(cls)?[quranSubject,hifzSubject,...juniorSeniorSubjects]:['STD 7','STD 8'].includes(cls)?[quranSubject,hifzSubject,...middleSubjects]:cls==='STD 9'?middleSubjects:upperSubjects;const grid=document.querySelector('#studySubjectView .subject-grid');grid.innerHTML=subjects.map(s=>'<button type="button" class="subject-card '+s.key+'" data-subject="'+s.en+'"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">'+s.ar+'</strong><b>'+s.en+'</b></button>').join('');grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{studySubjectNote.textContent=btn.dataset.subject+' — പഠനക്കുറിപ്പുകൾ ഉടൻ ചേർക്കുന്നതാണ്.';}));}
+
+const juniorSeniorSubjects=[...middleSubjects,{key:'tajweed',ar:'التجويد',en:'Tajweed'}];
+function studyClassCode(cls){if(cls==='PLUS ONE')return '+1';if(cls==='PLUS TWO')return '+2';return String(cls).replace('STD ','')}
+function setStudySubjects(cls){
+ const subjects=cls==='STD 1'?classOneSubjects:cls==='STD 2'?[quranSubject,hifzSubject,{key:'fiqh',ar:'الفقه',en:'Fiqh'},{key:'lisan',ar:'لسان القرآن',en:'Lisan'},{key:'aqeedah',ar:'العقيدة',en:'Al-Aqeedah'},{key:'duroos',ar:'دروس الإحسان',en:'Duroos'}]:['STD 3','STD 4'].includes(cls)?[quranSubject,hifzSubject,...classThreeFourSubjects]:['STD 5','STD 6'].includes(cls)?[quranSubject,hifzSubject,...juniorSeniorSubjects]:['STD 7','STD 8'].includes(cls)?[quranSubject,hifzSubject,...middleSubjects]:cls==='STD 9'?middleSubjects:upperSubjects;
+ const grid=document.querySelector('#studySubjectView .subject-grid');
+ grid.classList.toggle('class-one-layout',cls==='STD 1');
+ grid.innerHTML=subjects.map(s=>'<button type="button" class="subject-card '+s.key+'" data-subject="'+s.key+'"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">'+s.ar+'</strong><b>'+s.en+'</b></button>').join('');
+ grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>loadStudyGuideLessons(cls,btn.dataset.subject,btn.querySelector('b')?.textContent||btn.dataset.subject)));
+}
+function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+async function loadStudyGuideLessons(cls,key,label){
+ studySubjectNote.textContent=label+' · പഠനസാമഗ്രികൾ ലോഡ് ചെയ്യുന്നു...';
+ const grid=document.querySelector('#studySubjectView .subject-grid');
+ let old=document.getElementById('studyLessonResources');if(old)old.remove();
+ const box=studyElement('div','study-lesson-resources');box.id='studyLessonResources';studySubjectNote.after(box);
+ try{
+  const {data,error}=await window.supabase.createClient('https://nryrifmwzzdxwlxwencv.supabase.co','sb_publishable_3yBW4LtifO9DmRN14rm85A_yqV8vm2c').from('study_guide_lessons').select('id,title,description,media_type,storage_path,created_at').eq('class_code',studyClassCode(cls)).eq('subject_key',key).eq('is_published',true).order('created_at',{ascending:false});
+  if(error)throw error;
+  if(!data?.length){box.append(studyElement('div','subject-panel','ഈ വിഷയത്തിൽ പഠനസാമഗ്രികൾ ഉടൻ ചേർക്കുന്നതാണ്.'));studySubjectNote.textContent=label;return}
+  data.forEach(item=>{
+   const card=studyElement('article','study-resource-card');card.append(studyElement('h3','',item.title));
+   if(item.description)card.append(studyElement('p','',item.description));
+   const url='https://nryrifmwzzdxwlxwencv.supabase.co/storage/v1/object/public/study-guide-media/'+item.storage_path.split('/').map(encodeURIComponent).join('/');
+   if(item.media_type==='video'){const v=studyElement('video','study-resource-media');v.controls=true;v.preload='metadata';v.src=url;card.append(v)}
+   else if(item.media_type==='audio'){const a=studyElement('audio','study-resource-audio');a.controls=true;a.preload='metadata';a.src=url;card.append(a)}
+   else if(item.media_type==='image'){const im=studyElement('img','study-resource-image');im.src=url;im.alt=item.title;im.loading='lazy';card.append(im)}
+   else{const a=studyElement('a','study-resource-link','📄 PDF തുറക്കുക');a.href=url;a.target='_blank';a.rel='noopener';card.append(a)}
+   box.append(card);
+  });
+  studySubjectNote.textContent=label+' · '+data.length+' പഠനസാമഗ്രികൾ';
+ }catch(e){box.append(studyElement('div','subject-panel','പഠനസാമഗ്രികൾ ഇപ്പോൾ ലഭ്യമല്ല.'));studySubjectNote.textContent=label}
+}
 if(studyClassGrid){studyClassGrid.addEventListener('click',e=>{const b=e.target.closest('button[data-class]');if(!b)return;const cls=b.dataset.class;studyClassGrid.hidden=true;studySubjectPanel.hidden=true;studySubjectView.hidden=false;studySelectedClass.textContent=cls;setStudySubjects(cls);studySubjectNote.textContent='ഒരു വിഷയം തിരഞ്ഞെടുക്കുക';});}
 document.getElementById('studyBackClasses').addEventListener('click',()=>{studySubjectView.hidden=true;studyClassGrid.hidden=false;studySubjectPanel.hidden=false;studySubjectPanel.textContent='SELECT A CLASS TO CONTINUE';});
 
