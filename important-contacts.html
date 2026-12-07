@@ -128,7 +128,7 @@ function showSchoolList(){
   const panel=document.getElementById("schoolContact");
   const phones=s.phones?.length?s.phones.map(p=>`<p>Phone: <a href="tel:${p.replace(/[^+0-9]/g,"")}">${p}</a></p>`).join(""):"<p>Phone: Not available / needs confirmation</p>";
   const email=s.email?`<p>Email: <a href="mailto:${s.email}">${s.email}</a></p>`:"<p>Email: Not available / needs confirmation</p>";
-  panel.innerHTML=`<h3>${s.name}</h3><p><b>Area:</b> ${s.area}</p>${phones}${email}<button type="button" class="back-list" id="backSchoolList">Back to school list</button>`;
+  panel.innerHTML=`<button type="button" class="back-list" id="backSchoolList">← സ്കൂളുകളുടെ പട്ടികയിലേക്ക്</button><h3 style="margin-top:14px">${s.name}</h3><p><b>Area:</b> ${s.area}</p>${phones}${email}`;
   panel.classList.add("active");
   panel.scrollIntoView({behavior:"smooth",block:"nearest"});
   document.getElementById("backSchoolList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".school-list").style.display="";document.getElementById("detailTitle").textContent="School Directory";});
