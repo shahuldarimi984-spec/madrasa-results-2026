@@ -15,8 +15,8 @@ header .eyebrow{font-size:12px;letter-spacing:2px;color:#f3d99f;font-weight:800}
 header h1{margin:8px 0 4px;font-size:clamp(24px,5vw,34px);color:#ffe3a1}
 header p{margin:0;font-size:14px;color:#e8edf5}
 main{width:min(920px,100%);margin:auto;padding:18px}
-main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span,main.hospital-mode .intro,main.hospital-mode .grid,main.hospital-mode .toolbar>span{display:none}
-main.school-mode .detail,main.gov-mode .detail,main.hospital-mode .detail{margin-top:0}
+main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span,main.hospital-mode .intro,main.hospital-mode .grid,main.hospital-mode .toolbar>span,main.travel-mode .intro,main.travel-mode .grid,main.travel-mode .toolbar>span{display:none}
+main.school-mode .detail,main.gov-mode .detail,main.hospital-mode .detail,main.travel-mode .detail{margin-top:0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
 .toolbar a{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:10px 15px;border-radius:11px;font-weight:750;font-size:14px}
 .intro{background:#fff;border:1px solid #e7dcc5;border-radius:17px;padding:17px 19px;box-shadow:0 8px 24px #172b4d0b;margin-bottom:18px;line-height:1.8}
@@ -68,7 +68,7 @@ const info={
  hospital:["Hospitals & Health Centres","Select a hospital or health centre to view its contact details."],
  gov:["Government Offices","Select an office to view its contact details."],
  schools:["സമീപത്തുള്ള സ്കൂളുകൾ","സമീപ പ്രദേശങ്ങളിലെ സ്കൂളുകളുടെ പേരുകൾ, വിലാസങ്ങൾ, ഓഫീസ് ഫോൺ നമ്പറുകൾ എന്നിവ സ്ഥിരീകരിച്ച ശേഷം ഇവിടെ ചേർക്കും."],
- travel:["യാത്രാ സൗകര്യങ്ങൾ","റെയിൽവേ ടിക്കറ്റ് ബുക്കിങ്, KSRTC ഓൺലൈൻ ബുക്കിങ്, ഔദ്യോഗിക യാത്രാ വിവരങ്ങൾ എന്നിവയുടെ പരിശോധിച്ച ലിങ്കുകൾ ഇവിടെ ചേർക്കും."]
+ travel:["Travel & Ticket Booking","Book train and KSRTC bus tickets online, and find nearby station and depot contact numbers."]
 };
 const detail=document.getElementById("detail");
 const schoolData = [
@@ -134,6 +134,32 @@ const hospitalData = [
 {name:"Prasanthi Clinic",type:"Medical Clinic",area:"SH29, Thamarassery",phones:["99959 31754"]},
 {name:"Holy Cross Hospital",type:"Private Hospital",area:"Punnakkadu, Kodenchery Road",phones:["0495 2236226"]}
 ];
+const travelContacts = [
+{name:"Thamarassery KSRTC Depot",area:"Thamarassery",phone:"9188933811",email:"tsy@kerala.gov.in",note:"Official 24-hour depot enquiry"},
+{name:"Kozhikode KSRTC Depot",area:"Kozhikode",phone:"9188933809",email:"kkd@kerala.gov.in",note:"Official 24-hour depot enquiry"},
+{name:"Thiruvambady KSRTC Depot",area:"Thiruvambady",phone:"9188933812",email:"tdy@kerala.gov.in",note:"Official 24-hour depot enquiry"},
+{name:"Kozhikode Railway Station – Station Manager",area:"Kozhikode",phone:"0495 2304820",note:"Station Manager contact; for train enquiry use 139"},
+{name:"Kozhikode Railway Enquiry",area:"Kozhikode",phone:"139",note:"All-India railway enquiry helpline"},
+{name:"Kozhikode Railway Information Centre",area:"Kozhikode",phone:"0495 2701234",note:"Published railway information number"},
+{name:"KSRTC Online Reservation Helpdesk",area:"Kerala Statewide",phone:"0471 2463799",extraPhones:["9447071021","18005994011"],email:"rsnksrtc@kerala.gov.in",note:"24-hour e-ticket enquiry / reservation help"}
+];
+function showTravelDirectory(){
+ document.querySelector("main").classList.add("travel-mode");
+ document.getElementById("detailTitle").textContent="Travel & Ticket Booking";
+ const content=document.getElementById("detailContent");
+ content.innerHTML='<div class="notice">Thamarassery has no railway station of its own. The nearest major station for this area is Kozhikode; please check train availability before travelling.</div><div class="travel-links"><h3>Train Ticket Booking</h3><a class="travel-link" href="https://www.irctc.co.in/nget" target="_blank" rel="noopener">IRCTC Website – Book Train Tickets</a><a class="travel-link" href="https://play.google.com/store/apps/details?id=org.cris.aikyam" target="_blank" rel="noopener">RailOne App – Android</a><a class="travel-link" href="https://play.google.com/store/apps/details?id=cris.org.in.prs.ima" target="_blank" rel="noopener">IRCTC Rail Connect App – Android</a><h3>KSRTC Bus Ticket Booking</h3><a class="travel-link" href="https://onlineksrtcswift.com/" target="_blank" rel="noopener">KSRTC Online Booking</a><a class="travel-link" href="https://play.google.com/store/apps/details?id=com.keralasrtc.app" target="_blank" rel="noopener">Ente KSRTC App – Android</a><h3>Station & Depot Contact Numbers</h3><p class="notice">Select a station or depot below to view its phone number and email.</p></div><style>.travel-links{margin:14px 0}.travel-links h3{font-size:16px;color:#172b4d;margin:18px 0 9px}.travel-link{display:block;margin:8px 0;padding:12px 14px;background:#f7f1e5;border:1px solid #e6dcc8;border-radius:11px;color:#174f8a;font-weight:750;text-decoration:none}.travel-list{list-style:none;padding:0;margin:10px 0}.travel-list li{margin:7px 0}.travel-select{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:#fff;border:1px solid #e5dccb;border-radius:12px;text-align:left;font:inherit;color:#172b4d;cursor:pointer}.travel-no{flex:0 0 30px;height:30px;border-radius:9px;background:#f5eddb;display:grid;place-items:center;font-weight:800;color:#76551b}.travel-name{font-weight:700;font-size:14px;line-height:1.5}.travel-area{display:block;color:#78849a;font-size:11px;font-weight:500}.travel-contact{display:none;margin-top:15px;padding:16px;border:1px solid #e6dcc8;border-radius:14px;background:#fffdf7}.travel-contact.active{display:block}.travel-contact h3{margin:14px 0 8px;color:#172b4d;font-size:17px}.travel-contact p{margin:7px 0;line-height:1.7;font-size:14px;overflow-wrap:anywhere}.travel-contact a{color:#174f8a;text-decoration:none}.back-travel{border:0;border-radius:9px;background:#172b4d;color:#fff;padding:9px 12px;font-weight:700;margin-top:8px}</style><ol class="travel-list">' + travelContacts.map((s,i)=>'<li><button type="button" class="travel-select" data-travel-index="' + i + '"><span class="travel-no">' + (i+1) + '</span><span class="travel-name">' + s.name + '<span class="travel-area">' + s.area + '</span></span></button></li>').join("") + '</ol><section class="travel-contact" id="travelContact"></section>';
+ content.querySelectorAll(".travel-select").forEach(button=>button.addEventListener("click",()=>{
+  const s=travelContacts[Number(button.dataset.travelIndex)];
+  content.querySelector(".travel-list").style.display="none";
+  const panel=document.getElementById("travelContact");
+  const nums=[s.phone].concat(s.extraPhones||[]).map(p=>'<p>Phone: <a href="tel:' + p.replace(/[^+0-9]/g,"") + '">' + p + '</a></p>').join("");
+  const email=s.email?'<p>Email: <a href="mailto:' + s.email + '">' + s.email + '</a></p>':"";
+  panel.innerHTML='<button type="button" class="back-travel" id="backTravelList">← യാത്രാ കോൺടാക്ട് ലിസ്റ്റിലേക്ക്</button><h3>' + s.name + '</h3><p><b>Area:</b> ' + s.area + '</p>' + nums + email + '<p>' + s.note + '</p>';
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("backTravelList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".travel-list").style.display="";document.getElementById("detailTitle").textContent="Travel & Ticket Booking";});
+ }));
+}
 function showHospitalList(){
  document.querySelector("main").classList.add("hospital-mode");
  document.getElementById("detailTitle").textContent="Hospitals & Health Centres";
@@ -214,11 +240,12 @@ document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=
  if(btn.dataset.id==="schools"){showSchoolList();}
  else if(btn.dataset.id==="gov"){showGovernmentList();}
  else if(btn.dataset.id==="hospital"){showHospitalList();}
+ else if(btn.dataset.id==="travel"){showTravelDirectory();}
  else {content.innerHTML='<div class="notice" id="detailNotice"></div>';document.getElementById("detailNotice").textContent=item[1];}
  detail.classList.add("active");
  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }));
-document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("school-mode","gov-mode","hospital-mode");});
+document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("school-mode","gov-mode","hospital-mode","travel-mode");});
 </script>
 </body>
 </html>
