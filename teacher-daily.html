@@ -47,8 +47,23 @@ function audienceUI(){let a=$('audience').value;$('classWrap').classList.toggle(
 function fillStudents(){let c=$('classCode').value,l=studentsForClass(c);setOptions($('studentKey'),l,c?(l.length?'Select Student':'No Active Students'):'Select Class First',x=>x.student_name,x=>x.student_key);$('studentKey').disabled=!c||!l.length}
 async function loadProfile(){let {data:{user},error}=await db.auth.getUser();if(error||!user)throw Error('Please sign in again');let {data,error:e}=await db.rpc('daily_work_teacher_get_profile');if(e)throw e;let p=Array.isArray(data)?data[0]:data;if(!p)throw Error('This account does not have active teacher access');if(!['HEAD_TEACHER','CLASS_TEACHER'].includes(p.role))throw Error('Invalid teacher role');teacher=p;$('teacherName').textContent=p.display_name||'Teacher';$('teacherRole').textContent=p.role==='HEAD_TEACHER'?'Head Teacher':'Class Teacher';$('teacherScope').textContent=p.role==='HEAD_TEACHER'?'Message access for all classes':'Message access for your assigned classes';$('audience').querySelector('option[value="ALL"]').disabled=p.role!=='HEAD_TEACHER';if(p.role==='CLASS_TEACHER')$('audience').value='CLASS';$('grandPanel').classList.toggle('hidden',p.role!=='HEAD_TEACHER')}
 async function loadTargets(){let {data,error}=await db.rpc('daily_work_teacher_get_targets');if(error)throw error;targets=data||[];classMap.clear();studentMap.clear();targets.forEach(t=>{classMap.set(t.class_code,t.class_name);if(t.student_key)studentMap.set(t.student_key,t.student_name)});let c=classesForTeacher();setOptions($('classCode'),c,'Select Class',classLabel,x=>x.class_code);if(!c.length)throw Error('No classes are assigned to this teacher account')}
+let enteringApp=false;
+function withTeacherTimeout(promise,label){
+ return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' സമയം കഴിഞ്ഞു. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.')),15000))]);
+}
 async function enterApp(){
-  if (window.AUMPush) window.AUMPush.addButton({db,actorType:'teacher',container:$('app')});await loadProfile();await loadTargets();setupReportClasses();setupStudyAdmin();$('loginPanel').classList.add('hidden');$('app').classList.remove('hidden');audienceUI();await Promise.all([loadNotes(),loadParentComments()])}
+ if(enteringApp)return;enteringApp=true;
+ try{
+  say('loginStatus','അധ്യാപക അക്കൗണ്ട് പരിശോധിക്കുന്നു...');
+  await withTeacherTimeout(loadProfile(),'Teacher profile');
+  say('loginStatus','ക്ലാസ് വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
+  await withTeacherTimeout(loadTargets(),'Class details');
+  setupReportClasses();setupStudyAdmin();audienceUI();
+  $('loginPanel').classList.add('hidden');$('app').classList.remove('hidden');say('loginStatus','');
+  if(window.AUMPush)window.AUMPush.addButton({db,actorType:'teacher',container:$('app')});
+  Promise.allSettled([loadNotes(),loadParentComments()]);
+ }finally{enteringApp=false}
+}
 $('audience').addEventListener('change',audienceUI);$('classCode').addEventListener('change',()=>{if($('audience').value==='STUDENT')fillStudents()});
 $('loginBtn').addEventListener('click',async()=>{$('loginBtn').disabled=true;say('loginStatus','Signing in...');try{let {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await enterApp();say('loginStatus','')}catch(e){say('loginStatus',e.message||'Sign-in failed')}finally{$('loginBtn').disabled=false}});
 $('sendBtn').addEventListener('click',async()=>{let a=$('audience').value,c=a==='ALL'?null:($('classCode').value||null),k=a==='STUDENT'?($('studentKey').value||null):null,m=$('message').value.trim();if(!m)return say('status','Please enter a message');if(a!=='ALL'&&!c)return say('status','Select Class');if(a==='STUDENT'&&!k)return say('status','Select Student');if(a==='CLASS'&&!classMap.has(c))return say('status','You are not authorized to select this class');if(a==='STUDENT'&&!studentsForClass(c).some(s=>s.student_key===k))return say('status','You are not authorized to select this student');$('sendBtn').disabled=true;say('status','Sending message...');try{let {error}=await db.rpc('daily_work_teacher_send_note',{p_audience_type:a,p_class_code:c,p_student_key:k,p_message:m});if(error)throw error;$('message').value='';say('status','Message sent successfully.',true);await loadNotes()}catch(e){say('status',e.message||'Could not send the message')}finally{$('sendBtn').disabled=false}});
