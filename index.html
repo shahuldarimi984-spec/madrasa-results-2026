@@ -29,16 +29,17 @@ button{font:inherit;cursor:pointer}
 @media(max-width:600px){#home{width:100%;height:auto;min-height:0;overflow:visible}#poster{width:100%;height:auto;object-fit:contain}}
 .hotspot{position:absolute;display:block;border-radius:18px;outline:0;line-height:normal}
 .hotspot:focus-visible{outline:4px solid #ffbf36;outline-offset:3px;background:#ffffff20}
-.portal-grid{position:absolute;left:7.5%;top:36.5%;width:85%;height:35%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:9px;z-index:4;line-height:1.15}
-.portal-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:5px 7px;border:2px solid #e8ca83;border-radius:13px;background:linear-gradient(145deg,#173653f5,#0e2442f5);color:#fff;text-decoration:none;box-shadow:0 3px 10px #07182b55;font-weight:850;letter-spacing:.2px;font-size:clamp(10px,2.4vw,17px);line-height:1.2}
-.portal-tile:nth-child(2),.portal-tile:nth-child(5){background:linear-gradient(145deg,#8a6428f5,#533b19f5)}
-.portal-tile small{font-size:clamp(9px,1.9vw,12px);font-weight:700;color:#ffe7b1;line-height:1.25}
+.portal-grid{position:absolute;left:7.5%;top:36.5%;width:85%;height:31%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;z-index:4;line-height:1.15}
+.portal-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:4px 6px;border:2px solid #e8ca83;border-radius:12px;background:linear-gradient(145deg,#173653,#0e2442);color:#fff;text-decoration:none;box-shadow:0 3px 10px #07182b55;font-weight:850;letter-spacing:.2px;font-size:clamp(10px,2.2vw,15px);line-height:1.2}
+.portal-tile:nth-child(2),.portal-tile:nth-child(5){background:linear-gradient(145deg,#8a6428,#533b19)}
+.portal-tile small{display:block;font-size:clamp(9px,1.8vw,11px);font-weight:700;color:#ffe7b1;line-height:1.25}
+.portal-tagline{position:absolute;left:19%;top:72.3%;width:72%;min-height:8%;display:flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:14px;background:#fff8df;color:#172b4d;text-align:center;font-weight:850;font-size:clamp(12px,2.15vw,16px);line-height:1.45;z-index:3;box-shadow:0 1px 5px #9b773844}
 .portal-tile:focus-visible{outline:4px solid #ffbf36;outline-offset:3px}
 #studyGuideSection .class-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
 #studyGuideSection .class-grid button{border:1px solid #d6b76f;border-radius:12px;background:#172b4d;color:white;padding:14px 5px;font-weight:850;font-size:15px}
 #studyGuideSection .class-grid button:focus-visible{outline:3px solid #c9a45c;outline-offset:2px}
 #studyGuideSection .subject-panel{padding:18px;border:1px dashed #c9a45c;border-radius:13px;text-align:center;color:#172b4d;background:#fffaf0;line-height:1.7}
-@media(max-width:480px){.portal-grid{left:6%;width:88%;top:36%;height:36%;gap:6px}.portal-tile{border-radius:9px;padding:3px 4px;font-size:10px}.portal-tile small{font-size:9px}#studyGuideSection .class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.portal-grid{left:6%;width:88%;top:36%;height:32%;gap:6px}.portal-tile{border-radius:9px;padding:3px 4px;font-size:10px}.portal-tile small{font-size:9px}.portal-tagline{left:19%;top:72.3%;width:72%;min-height:8%;padding:5px 7px;font-size:clamp(11px,2.4vw,14px)}#studyGuideSection .class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #content{display:none;min-height:100vh}
 .topline{height:7px;background:linear-gradient(90deg,var(--gold),#f4dfaa,var(--gold))}
 .toolbar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -106,13 +107,14 @@ button{font:inherit;cursor:pointer}
 <div id="updateNotice" role="status" aria-live="polite" hidden><span id="updateText">പുതിയ അപ്ഡേറ്റ് ലഭ്യമാണ്.</span><button id="updateButton" type="button">UPDATE</button></div>
 <div id="home" aria-label="അസാസുൽ ഉലൂം വിദ്യാഭ്യാസ പോർട്ടൽ">
   <img id="poster" src="portal-home.webp" alt="ASASUL ULOOM HIGHER SECONDARY MADRASA PANAKKODE Educational Portal">
+  <div class="portal-tagline">ദീനി ബോധവും സദാചാരവും മുറുകെപ്പിടിക്കുന്ന ഒരു തലമുറയെ അസാസുൽ ഉലൂമിലൂടെ നമുക്ക് വാർത്തെടുക്കാം</div>
   <nav class="portal-grid" aria-label="Educational portal menu">
-    <a class="portal-tile" id="aboutLink" href="#about">OUR PANAKKODE</a>
-    <a class="portal-tile" id="examLink" href="#exam">EXAM RESULT<small>അർദ്ധ വാർഷിക പരീക്ഷ</small></a>
-    <a class="portal-tile" id="studentLink" href="daily-work.html">DAILY WORK STUDENTS</a>
-    <a class="portal-tile" id="teacherLink" href="teacher-daily.html">DAILY WORK TEACHERS<small>അദ്ധ്യാപകരുടെ ദൈനംദിന പ്രവർത്തനങ്ങൾ</small></a>
-    <a class="portal-tile" id="studyGuideLink" href="#study-guide">MADRASA STUDY GUIDE</a>
-    <a class="portal-tile" id="contactsLink" href="important-contacts.html">IMPORTANT CONTACTS<small>കോൺടാക്റ്റുകൾ</small></a>
+    <a class="portal-tile" id="aboutLink" href="#about">OUR PANAKKODE<small>നമ്മുടെ പനക്കോട്</small></a>
+    <a class="portal-tile" id="examLink" href="#exam">EXAM RESULT<small>അർദ്ധവാർഷിക പരീക്ഷ</small></a>
+    <a class="portal-tile" id="studentLink" href="daily-work.html">DAILY WORK STUDENTS<small>വിദ്യാർത്ഥികളുടെ ദൈനംദിന പ്രവർത്തനങ്ങൾ</small></a>
+    <a class="portal-tile" id="teacherLink" href="teacher-daily.html">DAILY WORK TEACHERS<small>അധ്യാപകരുടെ ദൈനംദിന പ്രവർത്തനങ്ങൾ</small></a>
+    <a class="portal-tile" id="studyGuideLink" href="#study-guide">MADRASA STUDY GUIDE<small>മദ്രസ പഠനസഹായി</small></a>
+    <a class="portal-tile" id="contactsLink" href="important-contacts.html">IMPORTANT CONTACTS<small>പ്രധാനപ്പെട്ട കോൺടാക്ടുകൾ</small></a>
   </nav>
 </div>
 <div id="content">
