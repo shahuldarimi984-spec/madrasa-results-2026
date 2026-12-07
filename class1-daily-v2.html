@@ -156,6 +156,7 @@ footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}
 </main>
 <footer>അസാസുൽ ഉലൂം മദ്രസ · പനക്കോട്</footer>
 
+<script src="push-client.js"></script>
 <script>
 (() => {
 "use strict";
@@ -291,6 +292,7 @@ function parseDobToISO(value) {
   return `${match[3]}-${match[2]}-${match[1]}`;
 }
 function showDashboard() {
+  if (window.AUMPush) window.AUMPush.addButton({db,actorType:'parent',getParentToken:()=>session?.token,container:$("dashboard")});
   $("loginPanel").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
   $("welcome").textContent = `സ്വാഗതം, ${session.student_name}`;
