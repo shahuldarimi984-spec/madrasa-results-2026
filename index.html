@@ -161,6 +161,14 @@ button{font:inherit;cursor:pointer}
 @media(max-width:420px){#class8QuranGuide .qg-month{font-size:14px;padding:12px 5px}}
 
 
+#class8QuranGuide .qg-start-box{margin:14px 0;padding:13px;border:1px solid #dce8dc;border-radius:12px;background:#f7fbf7;text-align:left}
+#class8QuranGuide .qg-start-box strong{display:block;color:#175b38;line-height:1.5}
+#class8QuranGuide .qg-start-box p{margin:5px 0 10px;color:#65738a;font-size:13px;line-height:1.5}
+#class8QuranGuide .qg-start-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#class8QuranGuide .qg-start-select,#class8QuranGuide .qg-start-number{min-width:0;max-width:100%;padding:10px;border:1px solid #cbd8ce;border-radius:9px;background:#fff;font:inherit}
+#class8QuranGuide .qg-start-number{width:115px}
+#class8QuranGuide .qg-start-row button{border:0;border-radius:9px;padding:10px 12px;background:#17643b;color:#fff;font-weight:800}
+#class8QuranGuide .qg-start-row [hidden]{display:none!important}
 #class8QuranGuide .qg-ayah-text{margin:14px 0;padding:22px 14px;border:1px solid #d9e8dc;border-radius:14px;background:#fbfdf9;color:#172b4d;text-align:center;direction:rtl;font-family:"Noto Naskh Arabic","Amiri",serif;font-size:clamp(25px,6vw,36px);font-weight:600;line-height:2.15;white-space:normal;word-break:normal}
 #class8QuranGuide .qg-ayah-text:empty:before{content:"الآية تظهر هنا";color:#8a9b8e;font-size:20px}
 #class8QuranGuide .qg-ayah-number{font-size:21px;font-weight:900;color:#155b38;margin-bottom:6px}
@@ -444,6 +452,17 @@ function openClass8QuranGuide(){
   const range=studyElement('p','', 'പാരായണം: '+m.start[0]+':'+m.start[1]+' മുതൽ '+m.end[0]+':'+m.end[1]+' വരെ');
   const status=studyElement('div','qg-status','ആദ്യ ആയത്ത് പ്ലേ ചെയ്യാൻ PLAY അമർത്തുക.');
   status.id='qgStatus';
+  const startBox=studyElement('div','qg-start-box');
+  const startTitle=studyElement('strong','','ആവശ്യമെങ്കിൽ പാരായണം തുടങ്ങേണ്ട സ്ഥലം തിരഞ്ഞെടുക്കാം');
+  const startHint=studyElement('p','','ഒന്നും തിരഞ്ഞെടുക്കാത്താൽ ഈ മാസത്തെ ആദ്യ ആയത്ത് മുതൽ തുടങ്ങും.');
+  const startRow=studyElement('div','qg-start-row');
+  const surahSelect=studyElement('select','qg-start-select');surahSelect.setAttribute('aria-label','സൂറത്ത് തിരഞ്ഞെടുക്കുക');
+  const firstOption=document.createElement('option');firstOption.value='';firstOption.textContent='മാസത്തിന്റെ തുടക്കം മുതൽ';surahSelect.append(firstOption);
+  const fullMonthAyahs=qgBuildAyahs(m);const surahOptions=[...new Set(fullMonthAyahs.map(v=>v[0]))];
+  surahOptions.forEach(s=>{const o=document.createElement('option');o.value=String(s);o.textContent='സൂറത്ത് '+s+' · '+(qgSurahNames[s]||'');surahSelect.append(o)});
+  const startAyah=studyElement('input','qg-start-number');startAyah.type='number';startAyah.min='1';startAyah.step='1';startAyah.inputMode='numeric';startAyah.placeholder='ആയത്ത് നമ്പർ';startAyah.setAttribute('aria-label','ആരംഭിക്കേണ്ട ആയത്ത് നമ്പർ');startAyah.hidden=true;
+  const applyStart=studyElement('button','secondary','ഇവിടെ നിന്ന് തുടങ്ങുക');applyStart.type='button';
+  startRow.append(surahSelect,startAyah,applyStart);startBox.append(startTitle,startHint,startRow);
   const ayahMarker=studyElement('div','qg-ayah-number','ആയത്ത് 1');
   const ayahText=studyElement('div','qg-ayah-text','');ayahText.lang='ar';ayahText.dir='rtl';ayahText.setAttribute('aria-live','polite');
   
@@ -458,7 +477,22 @@ function openClass8QuranGuide(){
   const back=studyElement('button','secondary','← മാസങ്ങൾ');back.type='button';
   speedWrap.append(speed);controls.append(play,prev,next,repeatLabel,repeat,speedWrap,back);
   const source=studyElement('p','qg-source','ഓഡിയോ: Sheikh Mahmoud Khalil Al-Husary (Murattal). EveryAyah.com-ൽ നിന്ന് നേരിട്ട് സ്ട്രീം ചെയ്യുന്നു; ഓഡിയോ ഫയലുകൾ ഇവിടെ പകർത്തിയിട്ടില്ല. ');const sourceLink=document.createElement('a');sourceLink.href='https://everyayah.com/';sourceLink.target='_blank';sourceLink.rel='noopener';sourceLink.textContent='EveryAyah.com';source.append(sourceLink);
-  panel.append(heading,range,ayahMarker,ayahText,status,controls,source);
+  panel.append(heading,range,startBox,ayahMarker,ayahText,status,controls,source);
+  surahSelect.addEventListener('change',()=>{
+   if(!surahSelect.value){startAyah.hidden=true;startAyah.value='';return}
+   const s=Number(surahSelect.value);const available=fullMonthAyahs.filter(v=>v[0]===s);
+   startAyah.min=String(available[0][1]);startAyah.max=String(available[available.length-1][1]);startAyah.value=String(available[0][1]);startAyah.hidden=false;
+  });
+  applyStart.addEventListener('click',()=>{
+   const selectedSurah=Number(surahSelect.value);
+   if(!selectedSurah){ayahs=fullMonthAyahs.slice();index=0;repeatDone=0;audio.pause();playing=false;play.textContent='▶ PLAY';updateStatus('മാസത്തിന്റെ തുടക്കം മുതൽ: ');return}
+   const requested=Number(startAyah.value);const available=fullMonthAyahs.filter(v=>v[0]===selectedSurah);
+   if(!Number.isInteger(requested)||!available.some(v=>v[1]===requested)){
+    status.textContent='ഈ മാസത്തിൽ ആ സൂറത്തിനുള്ള പരിധിക്കുള്ളിലെ ആയത്ത് നമ്പർ നൽകുക ('+available[0][1]+'–'+available[available.length-1][1]+').';return;
+   }
+   const startIndex=fullMonthAyahs.findIndex(v=>v[0]===selectedSurah&&v[1]===requested);
+   ayahs=fullMonthAyahs.slice(startIndex);index=0;repeatDone=0;audio.pause();playing=false;play.textContent='▶ PLAY';updateStatus('തിരഞ്ഞെടുത്ത സ്ഥാനത്ത് നിന്ന്: ');
+  });
   let ayahTextRequest=0;const ayahTextCache=new Map();
   async function updateStatus(prefix=''){
    const v=ayahs[index];const request=++ayahTextRequest;
