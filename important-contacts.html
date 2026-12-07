@@ -15,8 +15,8 @@ header .eyebrow{font-size:12px;letter-spacing:2px;color:#f3d99f;font-weight:800}
 header h1{margin:8px 0 4px;font-size:clamp(24px,5vw,34px);color:#ffe3a1}
 header p{margin:0;font-size:14px;color:#e8edf5}
 main{width:min(920px,100%);margin:auto;padding:18px}
-main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span{display:none}
-main.school-mode .detail,main.gov-mode .detail{margin-top:0}
+main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span,main.hospital-mode .intro,main.hospital-mode .grid,main.hospital-mode .toolbar>span{display:none}
+main.school-mode .detail,main.gov-mode .detail,main.hospital-mode .detail{margin-top:0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
 .toolbar a{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:10px 15px;border-radius:11px;font-weight:750;font-size:14px}
 .intro{background:#fff;border:1px solid #e7dcc5;border-radius:17px;padding:17px 19px;box-shadow:0 8px 24px #172b4d0b;margin-bottom:18px;line-height:1.8}
@@ -65,7 +65,7 @@ footer{text-align:center;padding:24px 12px 32px;color:#77849a;font-size:12px}
 <script>
 const info={
  org:["സംഘടനാ ഓഫീസുകൾ","ഈ വിഭാഗത്തിൽ സംഘടനയുടെ പ്രധാന ഓഫീസുകൾ, താമരശ്ശേരി മദ്രസാ റേഞ്ച് ഓഫീസ്, മറ്റ് ബന്ധപ്പെട്ട ഓഫീസുകൾ എന്നിവയുടെ പേരുകൾ, വിലാസങ്ങൾ, ഭാരവാഹികളുടെ വിവരങ്ങൾ, സ്ഥിരീകരിച്ച ഫോൺ നമ്പറുകൾ എന്നിവ ചേർക്കും."],
- hospital:["ആശുപത്രികൾ","പാനക്കോട് പരിസരത്തുള്ള ആശുപത്രികൾ, പ്രാഥമികാരോഗ്യ കേന്ദ്രങ്ങൾ, അവയുടെ ഫോൺ നമ്പറുകൾ, വിലാസങ്ങൾ എന്നിവ സ്ഥിരീകരിച്ച ശേഷം ഇവിടെ ചേർക്കും."],
+ hospital:["Hospitals & Health Centres","Select a hospital or health centre to view its contact details."],
  gov:["Government Offices","Select an office to view its contact details."],
  schools:["സമീപത്തുള്ള സ്കൂളുകൾ","സമീപ പ്രദേശങ്ങളിലെ സ്കൂളുകളുടെ പേരുകൾ, വിലാസങ്ങൾ, ഓഫീസ് ഫോൺ നമ്പറുകൾ എന്നിവ സ്ഥിരീകരിച്ച ശേഷം ഇവിടെ ചേർക്കും."],
  travel:["യാത്രാ സൗകര്യങ്ങൾ","റെയിൽവേ ടിക്കറ്റ് ബുക്കിങ്, KSRTC ഓൺലൈൻ ബുക്കിങ്, ഔദ്യോഗിക യാത്രാ വിവരങ്ങൾ എന്നിവയുടെ പരിശോധിച്ച ലിങ്കുകൾ ഇവിടെ ചേർക്കും."]
@@ -120,6 +120,37 @@ const governmentData = [
 {name:"Ayurveda Dispensary",area:"Narangad, Thamarassery",phones:["8089266744"]},
 {name:"Koduvally Block Panchayat Office",area:"Koduvally Block",phones:["8281040624"],email:"bdokdykkd@gmail.com"}
 ];
+const hospitalData = [
+{name:"Taluk Hospital, Thamarassery",type:"Government Taluk Hospital",area:"Near Civil Station, Thamarassery",phones:["0495 2222098"]},
+{name:"Community Health Centre, Koduvally",type:"Government Community Health Centre",area:"Koduvally",phones:["0495 2214590"],email:"chckoduvally@gmail.com"},
+{name:"Primary Health Centre, Kattippara",type:"Government PHC / Family Health Centre",area:"Madarimukku-Kattippara Road, Kedavur",phones:["0496 2270335"],email:"phckattippara@gmail.com"},
+{name:"Community Health Centre / Dispensary, Parappanpoyil",type:"Government Health Centre",area:"Parappanpoyil",phones:["9447385349"]},
+{name:"Family Health Centre, Kizhakkoth",type:"Government Family Health Centre",area:"Elettil",phones:["0495 2201200"],email:"phckizhakkoth@gmail.com"},
+{name:"Mother Mary Hospital",type:"Private Hospital",area:"Kovilakam Road, Thamarassery",phones:["0495 2222492"]},
+{name:"Chavara Hospital",type:"Private Hospital",area:"Thamarassery-Koyilandy Road, Thamarassery",phones:["0495 2223060"]},
+{name:"Valley View Hospital",type:"Private Hospital",area:"Thamarassery",phones:["99462 18372"]},
+{name:"Saparya Ayurveda Hospital",type:"Ayurveda Hospital",area:"Citadel, Vezhuppur Road, Thamarassery",phones:["79026 69955"]},
+{name:"Abest Healthcare Clinic",type:"Private Medical Clinic",area:"Vezhupur Road, behind Old Bus Stand, Thamarassery",phones:["94971 63761"]},
+{name:"Prasanthi Clinic",type:"Medical Clinic",area:"SH29, Thamarassery",phones:["99959 31754"]},
+{name:"Holy Cross Hospital",type:"Private Hospital",area:"Punnakkadu, Kodenchery Road",phones:["0495 2236226"]}
+];
+function showHospitalList(){
+ document.querySelector("main").classList.add("hospital-mode");
+ document.getElementById("detailTitle").textContent="Hospitals & Health Centres";
+ const content=document.getElementById("detailContent");
+ content.innerHTML='<p class="notice">Select a hospital name to view its phone number and other available details.</p><style>.hospital-list{list-style:none;padding:0;margin:12px 0}.hospital-list li{margin:7px 0}.hospital-select{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;background:#fff;border:1px solid #e5dccb;border-radius:12px;text-align:left;font:inherit;color:#172b4d;cursor:pointer}.hospital-select:hover,.hospital-select:focus{border-color:#c9a45c;background:#fffdf7}.hospital-no{flex:0 0 30px;height:30px;border-radius:9px;background:#f5eddb;display:grid;place-items:center;font-weight:800;color:#76551b}.hospital-name{font-weight:700;font-size:14px;line-height:1.5}.hospital-area{display:block;color:#78849a;font-size:11px;font-weight:500}.hospital-contact{display:none;margin-top:15px;padding:16px;border:1px solid #e6dcc8;border-radius:14px;background:#fffdf7}.hospital-contact.active{display:block}.hospital-contact h3{margin:14px 0 8px;color:#172b4d;font-size:17px}.hospital-contact p{margin:7px 0;line-height:1.7;font-size:14px;overflow-wrap:anywhere}.hospital-contact a{color:#174f8a;text-decoration:none}.back-hospital{border:0;border-radius:9px;background:#172b4d;color:#fff;padding:9px 12px;font-weight:700;margin-top:8px}</style><ol class="hospital-list">' + hospitalData.map((s,i)=>'<li><button type="button" class="hospital-select" data-hospital-index="' + i + '"><span class="hospital-no">' + (i+1) + '</span><span class="hospital-name">' + s.name + '<span class="hospital-area">' + s.area + '</span></span></button></li>').join("") + '</ol><section class="hospital-contact" id="hospitalContact"></section>';
+ content.querySelectorAll(".hospital-select").forEach(button=>button.addEventListener("click",()=>{
+  const s=hospitalData[Number(button.dataset.hospitalIndex)];
+  content.querySelector(".hospital-list").style.display="none";
+  const panel=document.getElementById("hospitalContact");
+  const phones=s.phones&&s.phones.length?s.phones.map(p=>'<p>Phone: <a href="tel:' + p.replace(/[^+0-9]/g,"") + '">' + p + '</a></p>').join(""):"<p>Phone: Not available / needs confirmation</p>";
+  const email=s.email?'<p>Email: <a href="mailto:' + s.email + '">' + s.email + '</a></p>':"";
+  panel.innerHTML='<button type="button" class="back-hospital" id="backHospitalList">← ആശുപത്രികളുടെ പട്ടികയിലേക്ക്</button><h3>' + s.name + '</h3><p><b>Type:</b> ' + s.type + '</p><p><b>Address:</b> ' + s.area + '</p>' + phones + email;
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("backHospitalList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".hospital-list").style.display="";document.getElementById("detailTitle").textContent="Hospitals & Health Centres";});
+ }));
+}
 function showGovernmentList(){
  document.querySelector("main").classList.add("gov-mode");
  document.getElementById("detailTitle").textContent="Government Offices";
@@ -182,11 +213,12 @@ document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=
  const content=document.getElementById("detailContent");
  if(btn.dataset.id==="schools"){showSchoolList();}
  else if(btn.dataset.id==="gov"){showGovernmentList();}
+ else if(btn.dataset.id==="hospital"){showHospitalList();}
  else {content.innerHTML='<div class="notice" id="detailNotice"></div>';document.getElementById("detailNotice").textContent=item[1];}
  detail.classList.add("active");
  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }));
-document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("school-mode","gov-mode");});
+document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("school-mode","gov-mode","hospital-mode");});
 </script>
 </body>
 </html>
