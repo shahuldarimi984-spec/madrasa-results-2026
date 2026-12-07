@@ -149,7 +149,8 @@ self.addEventListener("fetch", (event) => {
           const headers = new Headers(response.headers);
           headers.delete("content-length");
           headers.delete("content-encoding");
-          headers.delete("etag");\n          return new Response(injected, { status: response.status, statusText: response.statusText, headers });
+          headers.delete("etag");
+          return new Response(injected, { status: response.status, statusText: response.statusText, headers });
         }
         return response;
       })
