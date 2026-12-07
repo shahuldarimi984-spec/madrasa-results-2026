@@ -1,4 +1,4 @@
-const CACHE_NAME = "asasul-portal-password-v7";
+const CACHE_NAME = "asasul-portal-password-v8";
 
 const APP_SHELL = [
   "/madrasa-results-2026/",
