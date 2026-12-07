@@ -61,6 +61,7 @@ footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}@media(m
   <p id="parentCommentStatus" class="status" role="status"></p>
  </div>
 </section></main><footer>അസാസുൽ ഉലൂം മദ്രസ · ക്ലാസ് 2</footer>
+<script src="push-client.js"></script>
 <script>
 (()=>{'use strict';
 const URL='https://nryrifmwzzdxwlxwencv.supabase.co',KEY='sb_publishable_3yBW4LtifO9DmRN14rm85A_yqV8vm2c',CLASS_CODE='2';
@@ -84,6 +85,7 @@ $('login').onclick=async()=>{if(!student)return;const dob=dobToISO($('dob').valu
  await openDashboard(r.student_name||student.student_name);
  }catch(e){msg('loginStatus','പ്രവേശിക്കാൻ കഴിഞ്ഞില്ല: '+(e.message||'ദയവായി വീണ്ടും ശ്രമിക്കുക.'));}finally{b.disabled=false;}};
 async function openDashboard(name){
+ if (window.AUMPush) window.AUMPush.addButton({db,actorType:'parent',getParentToken:()=>token,container:$('dashboard')});
  $('welcome').textContent='സ്വാഗതം, '+name;$('window').textContent='റിപ്പോർട്ട് ദിവസം: '+reportDay()+' · ഇന്ത്യൻ സമയം രാവിലെ 5 മുതൽ അടുത്ത ദിവസം രാവിലെ 5 വരെ';
  $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');
  $('questions').textContent='ചോദ്യങ്ങൾ ലഭ്യമാക്കുന്നു...';$('notes').textContent='നിർദ്ദേശങ്ങൾ പരിശോധിക്കുന്നു...';
