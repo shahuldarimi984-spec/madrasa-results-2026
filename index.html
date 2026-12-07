@@ -140,6 +140,39 @@ button{font:inherit;cursor:pointer}
   <div class="topline"></div>
   <div class="toolbar"><strong id="sectionName">ASASUL ULOOM HIGHER SECONDARY MADRASA</strong><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button type="button" id="goAbout">മദ്രസ പരിചയപ്പെടാം</button><button type="button" id="homeButton">പോർട്ടലിലേക്ക്</button></div></div>
   <main class="wrap">
+    <section id="studyGuideSection" hidden>
+      <div class="paper">
+        <div class="hero"><h1>MADRASA STUDY GUIDE</h1><p>SELECT YOUR CLASS</p></div>
+        <div class="story">
+          <div class="class-grid" id="studyClassGrid">
+            <button type="button" data-class="STD 1">STD 1</button>
+            <button type="button" data-class="STD 2">STD 2</button>
+            <button type="button" data-class="STD 3">STD 3</button>
+            <button type="button" data-class="STD 4">STD 4</button>
+            <button type="button" data-class="STD 5">STD 5</button>
+            <button type="button" data-class="STD 6">STD 6</button>
+            <button type="button" data-class="STD 7">STD 7</button>
+            <button type="button" data-class="STD 8">STD 8</button>
+            <button type="button" data-class="STD 9">STD 9</button>
+            <button type="button" data-class="STD 10">STD 10</button>
+            <button type="button" data-class="PLUS ONE">PLUS ONE</button>
+            <button type="button" data-class="PLUS TWO">PLUS TWO</button>
+          </div>
+          <div class="subject-panel" id="studySubjectPanel" aria-live="polite">SELECT A CLASS TO CONTINUE</div>
+          <div class="subject-view" id="studySubjectView" hidden>
+            <div class="subject-view-heading"><div><span id="studySelectedClass">PLUS TWO</span><small>SELECT SUBJECT</small></div><button type="button" id="studyBackClasses">← CLASSES</button></div>
+            <div class="subject-grid">
+              <button type="button" class="subject-card fiqh" data-subject="Fiqh"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">الفقه</strong><b>Fiqh</b></button>
+              <button type="button" class="subject-card lisan" data-subject="Lisan"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">لسان القرآن</strong><b>Lisan</b></button>
+              <button type="button" class="subject-card thafseer" data-subject="Thafseer"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">التفسير</strong><b>Thafseer</b></button>
+              <button type="button" class="subject-card duroos" data-subject="Duroos"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">دروس الإحسان</strong><b>Duroos</b></button>
+            </div>
+            <p class="subject-note" id="studySubjectNote" aria-live="polite">ഒരു വിഷയം തിരഞ്ഞെടുക്കുക</p>
+          </div>
+          <div class="actions"><button class="action" id="studyHomeButton" type="button">HOME</button></div>
+        </div>
+      </div>
+    </section>
     <section id="aboutSection" hidden>
       <div class="paper">
         <div class="story mahall-story">
@@ -281,39 +314,7 @@ button{font:inherit;cursor:pointer}
 </details>
 <div class="paper story center"><h2 class="page-title">മദ്രസയുടെ ചിത്രങ്ങൾ</h2><p>നമ്മുടെ മദ്രസയിലെ ഓർമ്മകളും പ്രവർത്തനങ്ങളും ചിത്രങ്ങളിലൂടെ കാണാം.</p><a href="gallery.html" style="display:inline-block;background:#172b4d;color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700">ചിത്രങ്ങൾ കാണാം</a></div>
     </section>
-    <section id="studyGuideSection" hidden>
-      <div class="paper">
-        <div class="hero"><h1>MADRASA STUDY GUIDE</h1><p>SELECT YOUR CLASS</p></div>
-        <div class="story">
-          <div class="class-grid" id="studyClassGrid">
-            <button type="button" data-class="STD 1">STD 1</button>
-            <button type="button" data-class="STD 2">STD 2</button>
-            <button type="button" data-class="STD 3">STD 3</button>
-            <button type="button" data-class="STD 4">STD 4</button>
-            <button type="button" data-class="STD 5">STD 5</button>
-            <button type="button" data-class="STD 6">STD 6</button>
-            <button type="button" data-class="STD 7">STD 7</button>
-            <button type="button" data-class="STD 8">STD 8</button>
-            <button type="button" data-class="STD 9">STD 9</button>
-            <button type="button" data-class="STD 10">STD 10</button>
-            <button type="button" data-class="PLUS ONE">PLUS ONE</button>
-            <button type="button" data-class="PLUS TWO">PLUS TWO</button>
-          </div>
-          <div class="subject-panel" id="studySubjectPanel" aria-live="polite">SELECT A CLASS TO CONTINUE</div>
-          <div class="subject-view" id="studySubjectView" hidden>
-            <div class="subject-view-heading"><div><span id="studySelectedClass">PLUS TWO</span><small>SELECT SUBJECT</small></div><button type="button" id="studyBackClasses">← CLASSES</button></div>
-            <div class="subject-grid">
-              <button type="button" class="subject-card fiqh" data-subject="Fiqh"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">الفقه</strong><b>Fiqh</b></button>
-              <button type="button" class="subject-card lisan" data-subject="Lisan"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">لسان القرآن</strong><b>Lisan</b></button>
-              <button type="button" class="subject-card thafseer" data-subject="Thafseer"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">التفسير</strong><b>Thafseer</b></button>
-              <button type="button" class="subject-card duroos" data-subject="Duroos"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">دروس الإحسان</strong><b>Duroos</b></button>
-            </div>
-            <p class="subject-note" id="studySubjectNote" aria-live="polite">ഒരു വിഷയം തിരഞ്ഞെടുക്കുക</p>
-          </div>
-          <div class="actions"><button class="action" id="studyHomeButton" type="button">HOME</button></div>
-        </div>
-      </div>
-    </section>
+
     <section id="examSection" hidden><div class="paper encourage"><h2 class="page-title">അർദ്ധവാർഷിക പരീക്ഷാ ഫലം</h2><p><b>പ്രിയപ്പെട്ട രക്ഷിതാക്കളേ, വിദ്യാർത്ഥികളേ,</b></p><p>നമ്മുടെ മദ്രസയിലെ അർദ്ധവാർഷിക പരീക്ഷയുടെ ഫലമാണ് ഇനി നിങ്ങൾ കാണാൻ പോകുന്നത്. ഓരോ കുട്ടിയുടെയും പഠനയാത്രയിൽ ഈ ഫലം ഒരു ഇടക്കാല വിലയിരുത്തലാണ്. ചിലർക്ക് പ്രതീക്ഷിച്ചതിലും മികച്ച മാർക്ക് ലഭിച്ചിട്ടുണ്ടാകാം. ചിലർക്ക് കുറവുകൾ ഉണ്ടായിട്ടുണ്ടാകാം. ചില കുട്ടികളുടെ ഹാജറിലും പഠനത്തിലെ തുടർച്ചയിലും കൂടുതൽ ശ്രദ്ധ ആവശ്യമായിരിക്കാം.</p><p>മാർക്ക് കുറഞ്ഞതിന്റെ പേരിൽ നിരാശരാകേണ്ടതില്ല. എവിടെയാണ് കുറവ് വന്നതെന്ന് തിരിച്ചറിഞ്ഞ് അധ്യാപകരുടെയും രക്ഷിതാക്കളുടെയും സഹായത്തോടെ അത് പരിഹരിക്കാൻ ശ്രമിക്കാം. അടുത്ത പരീക്ഷയ്ക്കായി ഇന്ന് മുതൽ തന്നെ ചെറിയ ചെറിയ ലക്ഷ്യങ്ങൾ നിശ്ചയിച്ച് മുന്നോട്ട് പോകുക.</p><p>ദീനീ വിദ്യാഭ്യാസത്തിന്റെ ലക്ഷ്യം പരീക്ഷയിൽ നല്ല മാർക്ക് നേടുക എന്നതിൽ മാത്രം ഒതുങ്ങുന്നതല്ല. പഠിക്കുന്ന അറിവ് ജീവിതത്തിൽ പകർത്തുകയും നല്ല സ്വഭാവവും അച്ചടക്കവും വളർത്തുകയും ചെയ്യുക എന്നതാണ് അതിന്റെ യഥാർത്ഥ ലക്ഷ്യം. കുട്ടികളുടെ പഠനത്തിന് രക്ഷിതാക്കൾ ആവശ്യമായ പിന്തുണയും പ്രോത്സാഹനവും നൽകണമെന്ന് അഭ്യർത്ഥിക്കുന്നു.</p><div class="quote">ഓരോ ദിവസവും പുതിയൊരു അവസരമാണ്.<br>ചെറിയ പരിശ്രമങ്ങൾ വലിയ വിജയങ്ങളിലേക്ക് നയിക്കും.</div><div class="big-message"><strong>ഇന്നത്തെ മാർക്ക് നിങ്ങളുടെ അവസാന വാക്കല്ല.</strong><br>നാളത്തെ വിജയം നേടാനുള്ള പുതിയൊരു തുടക്കമാണ്.<br>ആത്മവിശ്വാസത്തോടെ മുന്നേറുക…</div><p class="center" style="color:#9b7738;font-weight:800;font-size:18px">നമുക്ക് ഇനിയും ഒരുപാട് ദൂരം പോകാനുണ്ട്!</p><p class="center">അല്ലാഹു നമ്മുടെ മക്കൾക്ക് ഉപകാരപ്രദമായ അറിവും അതനുസരിച്ച് ജീവിക്കാനുള്ള തൗഫീഖും നൽകട്ടെ. ആമീൻ.</p><div class="actions"><button class="action primary" id="showResults" type="button">ഫലം അറിയാൻ</button></div></div></section>
     <section id="resultsSection" hidden class="paper"><div class="toolbar"><strong>അർദ്ധവാർഷിക പരീക്ഷാ ഫലം</strong><div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end"><button type="button" id="resultsAbout">മദ്രസ പരിചയപ്പെടാം</button><button type="button" id="backExam">BACK</button></div></div><iframe id="resultFrame" title="മദ്രസ പരീക്ഷാ ഫലം"></iframe></section>
   </main>
@@ -322,7 +323,7 @@ button{font:inherit;cursor:pointer}
 const home=document.getElementById('home');const content=document.getElementById('content');const about=document.getElementById('aboutSection');const exam=document.getElementById('examSection');const studyGuide=document.getElementById('studyGuideSection');const results=document.getElementById('resultsSection');const name=document.getElementById('sectionName');
 function openSection(which){home.style.display='none';content.style.display='block';if(about){about.hidden=which!=='about';about.style.display=which==='about'?'block':'none'}if(exam){exam.hidden=which!=='exam';exam.style.display=which==='exam'?'block':'none'}if(studyGuide){studyGuide.hidden=which!=='study-guide';studyGuide.style.display=which==='study-guide'?'block':'none'}if(results){results.hidden=true;results.style.display='none'}if(name)name.textContent=which==='about'?'OUR PANAKKODE':which==='study-guide'?'MADRASA STUDY GUIDE':'EXAM RESULT – HALF YEARLY EXAM';window.scrollTo(0,0)}
 document.getElementById('aboutLink').addEventListener('click',e=>{e.preventDefault();openSection('about')});
-document.getElementById('studyGuideLink').addEventListener('click',e=>{e.preventDefault();openSection('study-guide');studyClassGrid.hidden=false;studySubjectPanel.hidden=false;studySubjectView.hidden=true;studySubjectPanel.textContent='SELECT A CLASS TO CONTINUE';});
+document.getElementById('studyGuideLink').addEventListener('click',e=>{e.preventDefault();home.style.display='none';content.style.display='block';about.hidden=true;about.style.display='none';exam.hidden=true;exam.style.display='none';results.hidden=true;results.style.display='none';studyGuide.hidden=false;studyGuide.style.display='block';name.textContent='MADRASA STUDY GUIDE';studyClassGrid.hidden=false;studyClassGrid.style.display='grid';studySubjectPanel.hidden=true;studySubjectView.hidden=true;window.scrollTo(0,0);});
 document.getElementById('examLink').addEventListener('click',e=>{e.preventDefault();window.location.href='results-new-1.html'});
 const studyClassGrid=document.getElementById('studyClassGrid');const studySubjectView=document.getElementById('studySubjectView');const studySubjectPanel=document.getElementById('studySubjectPanel');const studySelectedClass=document.getElementById('studySelectedClass');const studySubjectNote=document.getElementById('studySubjectNote');
 if(studyClassGrid){studyClassGrid.addEventListener('click',e=>{const b=e.target.closest('button[data-class]');if(!b)return;const cls=b.dataset.class;studyClassGrid.hidden=true;studySubjectPanel.hidden=true;studySubjectView.hidden=false;studySelectedClass.textContent=cls;studySubjectNote.textContent='ഒരു വിഷയം തിരഞ്ഞെടുക്കുക';});}
