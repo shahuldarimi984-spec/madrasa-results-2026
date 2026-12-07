@@ -396,7 +396,7 @@ const class8QuranMonths=[
  {name:'റജബ്',en:'Rajab',juz:20,start:[27,56],end:[29,45]}
 ];
 const qgSurahCounts=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69];
-const qgSurahNames={9:'At-Tawbah',11:'Hud',12:'Yusuf',14:'Ibrahim',15:'Al-Hijr',16:'An-Nahl',17:'Al-Isra',18:'Al-Kahf',20:'Ta-Ha',21:'Al-Anbiya',22:'Al-Hajj',23:'Al-Mu’minun',25:'Al-Furqan',27:'An-Naml',29:'Al-Ankabut'};
+const qgSurahNames={9:'At-Tawbah',10:'Yunus',11:'Hud',12:'Yusuf',13:'Ar-Ra’d',14:'Ibrahim',15:'Al-Hijr',16:'An-Nahl',17:'Al-Isra',18:'Al-Kahf',19:'Maryam',20:'Ta-Ha',21:'Al-Anbiya',22:'Al-Hajj',23:'Al-Mu’minun',24:'An-Nur',25:'Al-Furqan',26:'Ash-Shu’ara',27:'An-Naml',28:'Al-Qasas',29:'Al-Ankabut'};
 function qgBuildAyahs(month){
  const list=[];let [s,a]=month.start;const [es,ea]=month.end;
  while(s<es||(s===es&&a<=ea)){list.push([s,a]);a++;if(a>qgSurahCounts[s-1]){s++;a=1}}
@@ -431,7 +431,7 @@ function openClass8QuranGuide(){
   repeat.value='1';repeat.addEventListener('change',()=>{repeatTarget=Number(repeat.value)});
   const back=studyElement('button','secondary','← മാസങ്ങൾ');back.type='button';
   controls.append(play,prev,next,repeatLabel,repeat,back);
-  const source=studyElement('p','qg-source','ഓഡിയോ: Sheikh Mahmoud Khalil Al-Husary (Mu’allim), EveryAyah.com-ൽ നിന്ന് നേരിട്ട് സ്ട്രീം ചെയ്യുന്നു. ഓഡിയോ ഫയലുകൾ ഈ വെബ്സൈറ്റിൽ പകർത്തിയിട്ടില്ല. <a href="https://everyayah.com/" target="_blank" rel="noopener">EveryAyah.com</a>');
+  const source=studyElement('p','qg-source','ഓഡിയോ: Sheikh Mahmoud Khalil Al-Husary (Mu’allim). EveryAyah.com-ൽ നിന്ന് നേരിട്ട് സ്ട്രീം ചെയ്യുന്നു; ഓഡിയോ ഫയലുകൾ ഇവിടെ പകർത്തിയിട്ടില്ല. ');const sourceLink=document.createElement('a');sourceLink.href='https://everyayah.com/';sourceLink.target='_blank';sourceLink.rel='noopener';sourceLink.textContent='EveryAyah.com';source.append(sourceLink);
   panel.append(heading,range,status,controls,source);
   function updateStatus(prefix=''){
    const v=ayahs[index];status.textContent=prefix+'ജുസ്അ് '+m.juz+' · '+(qgSurahNames[v[0]]||('സൂറത്ത് '+v[0]))+' · ആയത്ത് '+v[1]+' ('+(index+1)+' / '+ayahs.length+')';
