@@ -428,7 +428,7 @@ function setStudySubjects(cls){
  const grid=document.querySelector('#studySubjectView .subject-grid');
  grid.classList.toggle('class-one-layout',cls==='STD 1');
  grid.innerHTML=subjects.map(s=>'<button type="button" class="subject-card '+s.key+'" data-subject="'+s.key+'"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">'+s.ar+'</strong><b>'+s.en+'</b></button>').join('');
- grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(cls==='STD 7'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class7HifzMonths)}else if(cls==='STD 8'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class8HifzMonths)}else if(['STD 2','STD 3','STD 4','STD 5','STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 2'?class2QuranMonths:cls==='STD 3'?class3QuranMonths:cls==='STD 4'?class4QuranMonths:cls==='STD 5'?class5QuranMonths:cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
+ grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(cls==='STD 6'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class6HifzMonths)}else if(cls==='STD 7'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class7HifzMonths)}else if(cls==='STD 8'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class8HifzMonths)}else if(['STD 2','STD 3','STD 4','STD 5','STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 2'?class2QuranMonths:cls==='STD 3'?class3QuranMonths:cls==='STD 4'?class4QuranMonths:cls==='STD 5'?class5QuranMonths:cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
 }
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
 
@@ -755,6 +755,18 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
   updateStatus();
  };
 }
+const class6HifzMonths=[
+ {name:'ശവ്വാൽ',en:'Shawwal',portion:'കഴിഞ്ഞ വർഷത്തെ മനപ്പാഠ ഭാഗങ്ങളുടെ ആവർത്തനം (സൂറത്തു യാസീൻ)'},
+ {name:'ദുൽഖഅ്ദ്',en:"Dhul Qa'dah",portion:'സൂറത്തുൽ ഫജ്ർ · 1–16 ആയത്തുകൾ'},
+ {name:'ദുൽഹിജ്ജ',en:'Dhul Hijjah',portion:'സൂറത്തുൽ ഫജ്ർ · 16-ാം ആയത്ത് മുതൽ അവസാനം വരെ'},
+ {name:'മുഹർറം',en:'Muharram',portion:'സൂറത്തുൽ ബലദ്'},
+ {name:'സഫർ',en:'Safar',portion:'സൂറത്തുൽ മുൽക് · 1–6 ആയത്തുകൾ'},
+ {name:'റബീഉൽ അവ്വൽ',en:"Rabi al-Awwal",portion:'സൂറത്തുൽ മുൽക് · 6–11 ആയത്തുകൾ'},
+ {name:'റബീഉൽ ആഖിർ',en:"Rabi al-Akhir",portion:'സൂറത്തുൽ മുൽക് · 11–16 ആയത്തുകൾ'},
+ {name:'ജുമാദൽ ഊല',en:"Jumada al-Ula",portion:'സൂറത്തുൽ മുൽക് · 16–21 ആയത്തുകൾ'},
+ {name:'ജുമാദൽ ആഖിർ',en:"Jumada al-Akhirah",portion:'സൂറത്തുൽ മുൽക് · 21–26 ആയത്തുകൾ'},
+ {name:'റജബ്',en:'Rajab',portion:'സൂറത്തുൽ മുൽക് · 26-ാം ആയത്ത് മുതൽ അവസാനം വരെ'}
+];
 const class7HifzMonths=[
  {name:'ശവ്വാൽ',en:'Shawwal',portion:'സൂറത്തുൽ വാഖിഅ · 1–8 ആയത്തുകൾ'},
  {name:'ദുൽഖഅ്ദ',en:"Dhul Qa'dah",portion:'സൂറത്തുൽ വാഖിഅ · 8–19 ആയത്തുകൾ'},
