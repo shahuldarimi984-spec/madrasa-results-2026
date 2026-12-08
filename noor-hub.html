@@ -14,7 +14,7 @@ main{width:min(760px,100%);margin:0 auto;padding:16px}
 .panel{background:#fff;border:1px solid #dce6d9;border-radius:17px;padding:17px;margin:0 0 15px;box-shadow:0 5px 18px #163b2910}
 h2{font-size:20px;color:var(--green);margin:0 0 6px}.hint{font-size:13px;color:#63756a;line-height:1.7;margin:0 0 14px}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.menu button{min-height:92px;border:1px solid #d7c18c;border-radius:14px;background:linear-gradient(145deg,#fffdf5,#f4f7ed);color:var(--green);font:800 16px/1.4 inherit;display:flex;align-items:center;gap:11px;text-align:left;padding:13px}
+.menu button{min-height:92px;border:1px solid #d7c18c;border-radius:14px;background:linear-gradient(145deg,#fffdf5,#f4f7ed);color:var(--green);font-family:inherit;font-size:16px;font-weight:800;line-height:1.4;display:flex;align-items:center;gap:11px;text-align:left;padding:13px}
 .menu .ico{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#e7f0e6;font-size:24px}
 .menu small{display:block;font-size:11px;font-weight:600;color:#65776a;margin-top:3px}
 button,select,input{font:inherit}button{cursor:pointer}
@@ -116,6 +116,6 @@ function renderPage(){
 document.getElementById('prevPage').addEventListener('click',()=>{if(pageNo>0){pageNo--;renderPage()}});
 document.getElementById('nextPage').addEventListener('click',()=>{if((pageNo+1)*PAGE_SIZE<currentAyahs.length){pageNo++;renderPage()}});
 document.getElementById('backSurahs').addEventListener('click',()=>show('quranPanel'));
-let audio=new Audio();function playAyah(a){audio.pause();audio.src=a.audio;audio.play().catch(()=>alert('ഓഡിയോ ഇപ്പോൾ പ്ലേ ചെയ്യാനായില്ല.'))}
+let audio=new Audio();function playAyah(a){audio.pause();audio.src='https://everyayah.com/data/Alafasy_128kbps/'+String(a.surah.number).padStart(3,'0')+String(a.numberInSurah).padStart(3,'0')+'.mp3';audio.play().catch(()=>alert('ഓഡിയോ ഇപ്പോൾ പ്ലേ ചെയ്യാനായില്ല.'))}
 </script>
 </body></html>
