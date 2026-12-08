@@ -175,14 +175,19 @@ document.getElementById('audioPlay').addEventListener('click',()=>{if(audioPlayi
 document.getElementById('audioPause').addEventListener('click',()=>{audio.pause();audioPlaying=false});
 audio.addEventListener('ended',async()=>{audioIndex++;if(audioIndex<pageAyahs.length){playPageAudio()}else{audioPlaying=false;document.getElementById('readerStatus').textContent='ഈ പേജിലെ പാരായണം പൂർത്തിയായി.';if(autoScrollOn&&currentPage<604){await loadMushafPage(currentPage+1);playPageAudio()}}});
 let autoPageChanging=false;
+function updatePageControls(){
+ document.getElementById('nextPage').classList.toggle('hidden',autoScrollOn);
+}
 function stopAutoScroll(){
  autoScrollOn=false;autoPageChanging=false;
  if(scrollTimer){clearInterval(scrollTimer);scrollTimer=null}
  document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: OFF';
+ updatePageControls();
 }
 document.getElementById('autoScroll').addEventListener('click',()=>{
  if(autoScrollOn){stopAutoScroll();return}
  autoScrollOn=true;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: ON';
+ updatePageControls();
  if(scrollTimer)clearInterval(scrollTimer);
  scrollTimer=setInterval(async()=>{
   if(document.getElementById('readerPanel').classList.contains('hidden')){stopAutoScroll();return}
