@@ -428,7 +428,7 @@ function setStudySubjects(cls){
  const grid=document.querySelector('#studySubjectView .subject-grid');
  grid.classList.toggle('class-one-layout',cls==='STD 1');
  grid.innerHTML=subjects.map(s=>'<button type="button" class="subject-card '+s.key+'" data-subject="'+s.key+'"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">'+s.ar+'</strong><b>'+s.en+'</b></button>').join('');
- grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(cls==='STD 8'&&btn.dataset.subject==='hifz'){openClass8HifzGuide(cls)}else if(['STD 2','STD 3','STD 4','STD 5','STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 2'?class2QuranMonths:cls==='STD 3'?class3QuranMonths:cls==='STD 4'?class4QuranMonths:cls==='STD 5'?class5QuranMonths:cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
+ grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(cls==='STD 7'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class7HifzMonths)}else if(cls==='STD 8'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class8HifzMonths)}else if(['STD 2','STD 3','STD 4','STD 5','STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 2'?class2QuranMonths:cls==='STD 3'?class3QuranMonths:cls==='STD 4'?class4QuranMonths:cls==='STD 5'?class5QuranMonths:cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
 }
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
 
@@ -755,6 +755,18 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
   updateStatus();
  };
 }
+const class7HifzMonths=[
+ {name:'ശവ്വാൽ',en:'Shawwal',portion:'സൂറത്തുൽ വാഖിഅ · 1–8 ആയത്തുകൾ'},
+ {name:'ദുൽഖഅ്ദ',en:"Dhul Qa'dah",portion:'സൂറത്തുൽ വാഖിഅ · 8–19 ആയത്തുകൾ'},
+ {name:'ദുൽഹിജ്ജ',en:'Dhul Hijjah',portion:'സൂറത്തുൽ വാഖിഅ · 19–23 ആയത്തുകൾ'},
+ {name:'മുഹർറം',en:'Muharram',portion:'സൂറത്തുൽ വാഖിഅ · 23–37 ആയത്തുകൾ'},
+ {name:'സഫർ',en:'Safar',portion:'സൂറത്തുൽ വാഖിഅ · 37–47 ആയത്തുകൾ'},
+ {name:'റബീഉൽ അവ്വൽ',en:"Rabi al-Awwal",portion:'സൂറത്തുൽ വാഖിഅ · 47–57 ആയത്തുകൾ'},
+ {name:'റബീഉൽ ആഖിർ',en:"Rabi al-Akhir",portion:'സൂറത്തുൽ വാഖിഅ · 57–65 ആയത്തുകൾ'},
+ {name:'ജുമാദൽ ഊല',en:"Jumada al-Ula",portion:'സൂറത്തുൽ വാഖിഅ · 65–75 ആയത്തുകൾ'},
+ {name:'ജുമാദൽ ആഖിർ',en:"Jumada al-Akhirah",portion:'സൂറത്തുൽ വാഖിഅ · 75–85 ആയത്തുകൾ'},
+ {name:'റജബ്',en:'Rajab',portion:'സൂറത്തുൽ വാഖിഅ · 85 മുതൽ അവസാനം വരെ'}
+];
 const class8HifzMonths=[
  {name:'ശവ്വാൽ',en:'Shawwal',portion:'സൂറത്തുൽ അഅ്‌ലാ',start:87,end:87},
  {name:'ദുൽഖഅ്ദ',en:"Dhul Qa'dah",portion:'സൂറത്തുൽ ഗാശിയ',start:88,end:88},
@@ -767,7 +779,7 @@ const class8HifzMonths=[
  {name:'ജുമാദൽ ആഖിർ',en:"Jumada al-Akhirah",portion:'സൂറത്തുൽ ഹുമസ മുതൽ സൂറത്തുൽ കാഫിറൂൻ വരെ',start:104,end:109},
  {name:'റജബ്',en:'Rajab',portion:'സൂറത്തുന്നസ്ർ മുതൽ സൂറത്തുന്നാസ് വരെ',start:110,end:114}
 ];
-function openClass8HifzGuide(classLabel='STD 8'){
+function openClassHifzGuide(classLabel='STD 8',hifzMonths=class8HifzMonths){
  const root=studyElement('section','');root.id='class8QuranGuide';
  const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.type='button';
  exit.addEventListener('click',()=>{root.remove();document.querySelector('#studySubjectView .subject-grid').hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
@@ -776,7 +788,7 @@ function openClass8HifzGuide(classLabel='STD 8'){
  const months=studyElement('div','qg-months');
  const panel=studyElement('div','qg-panel');panel.hidden=true;
  root.append(exit,heading,intro,months,panel);studySubjectNote.after(root);
- class8HifzMonths.forEach(m=>{
+ hifzMonths.forEach(m=>{
   const b=studyElement('button','qg-month');b.type='button';
   b.append(studyElement('span','',m.name),studyElement('small','',m.en));
   b.addEventListener('click',async()=>{
@@ -786,7 +798,7 @@ function openClass8HifzGuide(classLabel='STD 8'){
    const loading=studyElement('div','qg-status','പഠന വീഡിയോകൾ പരിശോധിക്കുന്നു…');panel.append(loading);
    const back=studyElement('button','secondary','← മാസങ്ങൾ');back.type='button';back.addEventListener('click',()=>{panel.hidden=true;months.hidden=false});
    try{
-    const {data,error}=await window.supabase.createClient('https://nryrifmwzzdxwlxwencv.supabase.co','sb_publishable_3yBW4LtifO9DmRN14rm85A_yqV8vm2c').from('study_guide_lessons').select('id,title,description,media_type,storage_path,created_at').eq('class_code','8').eq('subject_key','hifz').eq('is_published',true).order('created_at',{ascending:false});
+    const {data,error}=await window.supabase.createClient('https://nryrifmwzzdxwlxwencv.supabase.co','sb_publishable_3yBW4LtifO9DmRN14rm85A_yqV8vm2c').from('study_guide_lessons').select('id,title,description,media_type,storage_path,created_at').eq('class_code',studyClassCode(classLabel)).eq('subject_key','hifz').eq('is_published',true).order('created_at',{ascending:false});
     if(error)throw error;
     loading.remove();
     if(!data?.length)panel.append(studyElement('p','qg-status','ഈ ഹിഫ്‌ള് ഭാഗത്തിനുള്ള പഠന വീഡിയോ ഇതുവരെ ചേർത്തിട്ടില്ല.'));
