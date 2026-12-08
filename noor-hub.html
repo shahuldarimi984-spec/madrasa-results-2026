@@ -126,7 +126,7 @@ document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click
  }[key];
  document.getElementById('otherTitle').textContent=data[0];document.getElementById('otherHint').textContent=data[1];document.getElementById('otherContent').textContent=data[2];show('otherPanel');
 }));
-let surahs=[],currentPage=1,pageAyahs=[],audioIndex=0,audioPlaying=false,autoScrollOn=false,scrollTimer=null;
+let surahs=[],currentPage=1,pageAyahs=[],audioIndex=0,audioPlaying=false,autoScrollOn=false,scrollTimer=null,autoAudioMode=false,pageAudioStarted=false,pageAudioFinished=false,pageScrollFinished=false;
 let audio=new Audio();
 async function loadSurahs(){
  const box=document.getElementById('surahList');if(surahs.length){renderSurahs();return}
@@ -148,7 +148,7 @@ async function openSurah(s){
  catch(e){document.getElementById('readerStatus').textContent='മുസ്ഹഫ് പേജ് ഇപ്പോൾ ലഭ്യമല്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.'}
 }
 async function loadMushafPage(n){
- const page=Math.max(1,Math.min(604,Number(n)||1));currentPage=page;stopAudio();
+ const page=Math.max(1,Math.min(604,Number(n)||1));currentPage=page;stopAudio();pageAudioStarted=false;pageAudioFinished=false;pageScrollFinished=false;
  document.getElementById('pageJump').value=page;document.getElementById('pageLabel').textContent='പേജ് '+page+' / 604';
  document.getElementById('readerStatus').textContent='പേജ് ലോഡ് ചെയ്യുന്നു…';
  const img=document.getElementById('mushafImage');img.src='https://api.islamic.app/v1/mushaf/page/'+page+'.svg?font=uthmani&theme=light&width=900';
@@ -166,6 +166,7 @@ function stopAudio(){audio.pause();audioPlaying=false;document.getElementById('a
 async function playPageAudio(){
  if(!pageAyahs.length){document.getElementById('readerStatus').textContent='ഓഡിയോയ്ക്കുള്ള ആയത്തുകൾ ലഭ്യമല്ല.';return}
  if(audioIndex>=pageAyahs.length)audioIndex=0;
+ pageAudioStarted=true;autoAudioMode=true;
  const a=pageAyahs[audioIndex];const surahNo=a.surah.number;const ayahNo=a.numberInSurah;
  audio.src='https://everyayah.com/data/Alafasy_128kbps/'+String(surahNo).padStart(3,'0')+String(ayahNo).padStart(3,'0')+'.mp3';
  try{await audio.play();audioPlaying=true;document.getElementById('audioPlay').textContent='▶ വീണ്ടും കേൾക്കുക';document.getElementById('readerStatus').textContent='ഓഡിയോ: '+a.surah.name+' · ആയത്ത് '+ayahNo}
@@ -173,7 +174,20 @@ async function playPageAudio(){
 }
 document.getElementById('audioPlay').addEventListener('click',()=>{if(audioPlaying)return;playPageAudio()});
 document.getElementById('audioPause').addEventListener('click',()=>{audio.pause();audioPlaying=false});
-audio.addEventListener('ended',async()=>{audioIndex++;if(audioIndex<pageAyahs.length){playPageAudio()}else{audioPlaying=false;document.getElementById('readerStatus').textContent='ഈ പേജിലെ പാരായണം പൂർത്തിയായി.';if(autoScrollOn&&currentPage<604){await loadMushafPage(currentPage+1);playPageAudio()}}});
+async function advanceAutoPage(){
+ if(autoPageChanging||!autoScrollOn||currentPage>=604)return;
+ autoPageChanging=true;
+ await loadMushafPage(currentPage+1);
+ if(autoAudioMode)playPageAudio();
+ autoPageChanging=false;
+}
+audio.addEventListener('ended',()=>{
+ audioIndex++;
+ if(audioIndex<pageAyahs.length){playPageAudio();return}
+ audioPlaying=false;pageAudioFinished=true;
+ document.getElementById('readerStatus').textContent='ഈ പേജിലെ പാരായണം പൂർത്തിയായി.';
+ if(autoScrollOn&&pageScrollFinished)advanceAutoPage();
+});
 let autoPageChanging=false;
 function updatePageControls(){
  document.getElementById('nextPage').classList.toggle('hidden',autoScrollOn);
@@ -189,17 +203,18 @@ document.getElementById('autoScroll').addEventListener('click',()=>{
  autoScrollOn=true;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: ON';
  updatePageControls();
  if(scrollTimer)clearInterval(scrollTimer);
- scrollTimer=setInterval(async()=>{
+ scrollTimer=setInterval(()=>{
   if(document.getElementById('readerPanel').classList.contains('hidden')){stopAutoScroll();return}
   const page=document.querySelector('.mushaf-frame');
   if(!page)return;
   const pageBottom=page.getBoundingClientRect().bottom;
-  if(pageBottom<=window.innerHeight+12){
-   if(autoPageChanging)return;
-   if(currentPage>=604){stopAutoScroll();document.getElementById('readerStatus').textContent='അവസാന പേജിലെത്തി.';return}
-   autoPageChanging=true;
-   await loadMushafPage(currentPage+1);
-   autoPageChanging=false;
+  // Move the complete Mushaf page upward and out of view before changing pages.
+  if(pageBottom<=0){
+   pageScrollFinished=true;
+   if(!pageAudioStarted||pageAudioFinished){
+    if(currentPage>=604){stopAutoScroll();document.getElementById('readerStatus').textContent='അവസാന പേജിലെത്തി.';return}
+    advanceAutoPage();
+   }
    return;
   }
   window.scrollBy({top:1,behavior:'auto'});
