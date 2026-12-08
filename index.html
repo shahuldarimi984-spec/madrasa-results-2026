@@ -608,9 +608,9 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
     const {data:profile,error:pe}=await db.rpc('daily_work_teacher_get_profile');if(pe)throw pe;
     const p=Array.isArray(profile)?profile[0]:profile;if(!p||!['HEAD_TEACHER','CLASS_TEACHER'].includes(p.role))throw Error('അംഗീകൃത അധ്യാപക അക്കൗണ്ട് അല്ല');
     const {data:list,error:le}=await db.rpc('daily_work_teacher_get_targets');if(le)throw le;
-    targets=(list||[]).filter(x=>['STD 2','STD 3','STD 4'].includes(String(x.class_code).toUpperCase()));
+    targets=(list||[]).filter(x=>['2','3','4'].includes(String(x.class_code)));
     if(!targets.length)throw Error('ഈ അധ്യാപക അക്കൗണ്ടിന് STD 2–4 ക്ലാസ് അനുമതിയില്ല');
-    [...new Set(targets.map(x=>x.class_code))].forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=code;cls.append(o)});
+    [...new Set(targets.map(x=>x.class_code))].forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent='STD '+code;cls.append(o)});
     cls.addEventListener('change',fillStudents);student.addEventListener('change',()=>{clearLocal();loadSaved()});
     fillStudents();authBox.hidden=true;examBox.hidden=false;authStatus.textContent='ലോഗിൻ വിജയിച്ചു. '+(p.display_name||'അധ്യാപകൻ');
    }catch(e){authStatus.textContent=e.message||'ലോഗിൻ പരാജയപ്പെട്ടു'}
