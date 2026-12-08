@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b30">
+<title>AUM NOOR HUB | PANAKKODE</title>
+<style>
+:root{--green:#123b30;--green2:#1d644d;--gold:#d5b56f;--paper:#fffdf6;--ink:#20352c}
+*{box-sizing:border-box}body{margin:0;background:#f3f6ef;color:var(--ink);font-family:system-ui,"Noto Sans Malayalam",sans-serif}
+header{background:linear-gradient(135deg,#0b2c25,#1c6049);color:#fff;text-align:center;padding:20px 14px 18px;border-bottom:4px solid var(--gold)}
+header img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 7px}header h1{font-size:23px;margin:0;color:#ffe7ad;letter-spacing:1px}header p{margin:5px 0 0;font-size:13px;color:#e5f1e8}
+main{width:min(760px,100%);margin:0 auto;padding:16px}
+.panel{background:#fff;border:1px solid #dce6d9;border-radius:17px;padding:17px;margin:0 0 15px;box-shadow:0 5px 18px #163b2910}
+h2{font-size:20px;color:var(--green);margin:0 0 6px}.hint{font-size:13px;color:#63756a;line-height:1.7;margin:0 0 14px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.menu button{min-height:92px;border:1px solid #d7c18c;border-radius:14px;background:linear-gradient(145deg,#fffdf5,#f4f7ed);color:var(--green);font:800 16px/1.4 inherit;display:flex;align-items:center;gap:11px;text-align:left;padding:13px}
+.menu .ico{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#e7f0e6;font-size:24px}
+.menu small{display:block;font-size:11px;font-weight:600;color:#65776a;margin-top:3px}
+button,select,input{font:inherit}button{cursor:pointer}
+.back{border:1px solid #c6d9c9;background:#edf5ed;color:#20563e;border-radius:10px;padding:9px 13px;font-weight:800;margin-bottom:12px}
+.hidden{display:none!important}
+.selectrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-radius:10px;background:#fff;color:#20352c}
+.action{border:0;border-radius:10px;background:#176044;color:white;padding:11px 15px;font-weight:800}
+.surah-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.surah{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #e1e8dc;border-radius:10px;background:#fbfdf8;padding:10px;color:#234536}
+.surah b{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#e8f1e6;font-size:12px}
+.surah span{font-size:13px;font-weight:750}.surah small{display:block;color:#78867b;font-weight:500;font-size:10px}
+#readerHead{text-align:center;border-bottom:1px solid #e7e4d7;padding-bottom:12px;margin-bottom:12px}
+#readerHead h2{font-family:serif;font-size:26px}
+.ayah{padding:14px 4px;border-bottom:1px solid #edf0e8;display:flex;gap:10px;align-items:flex-start}
+.ayah:last-child{border-bottom:0}
+.ayahnum{flex:0 0 28px;height:28px;border-radius:50%;background:#e8f1e6;color:#22543d;display:grid;place-items:center;font-size:11px}
+.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:27px;line-height:2.05;text-align:right;direction:rtl;flex:1;color:#172f25}
+.ayah button{border:1px solid #d6e4d5;background:#f4f8f1;color:#20563e;border-radius:8px;padding:6px 8px;font-size:12px;white-space:nowrap}
+.paging{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
+.paging button{border:0;border-radius:9px;background:#176044;color:white;padding:10px 13px;font-weight:800}
+.paging button:disabled{opacity:.35}
+#pageLabel{font-size:12px;color:#617267;font-weight:700}
+.placeholder{background:#f8faf5;border:1px dashed #c9d8c8;border-radius:12px;padding:18px;line-height:1.8;color:#52675a}
+@media(max-width:440px){main{padding:11px}.menu{gap:8px}.menu button{min-height:82px;padding:10px 8px;gap:7px;font-size:14px}.menu .ico{width:35px;height:35px;flex-basis:35px;font-size:21px}.surah-list{grid-template-columns:1fr}.arabic{font-size:25px}}
+</style>
+</head>
+<body>
+<header><img src="aum-noor-hub.svg" alt="AUM NOOR HUB"><h1>AUM NOOR HUB</h1><p>ഖുർആൻ · മജ്ലിസുന്നൂർ · ഹദ്ദാദ് · മൗലിദ് · ദിക്റ് · ദുആ</p></header>
+<main>
+<section id="homePanel" class="panel">
+<h2>ആത്മീയ പഠന-പാരായണ വിഭാഗങ്ങൾ</h2><p class="hint">ആവശ്യമായ വിഭാഗം തിരഞ്ഞെടുക്കുക.</p>
+<div class="menu">
+<button data-section="quran"><span class="ico">📖</span><span>ഖുർആൻ<small>114 സൂറത്തുകൾ · നോക്കി ഓതാം</small></span></button>
+<button data-section="majlis"><span class="ico">🌙</span><span>മജ്ലിസുന്നൂർ<small>മജ്ലിസ് പാരായണം</small></span></button>
+<button data-section="haddad"><span class="ico">🕯️</span><span>ഹദ്ദാദ്<small>റാതീബ് പാരായണം</small></span></button>
+<button data-section="mawlid"><span class="ico">🌹</span><span>മൗലിദുകൾ<small>മൗലിദ് പാരായണങ്ങൾ</small></span></button>
+<button data-section="adhkar"><span class="ico">📿</span><span>ദിക്റുകൾ<small>ദൈനംദിന ദിക്റുകൾ</small></span></button>
+<button data-section="dua"><span class="ico">🤲</span><span>ദുആകൾ<small>പ്രധാനപ്പെട്ട പ്രാർത്ഥനകൾ</small></span></button>
+</div>
+</section>
+<section id="quranPanel" class="panel hidden">
+<button class="back" data-home>← പ്രധാന ലിസ്റ്റ്</button><h2>📖 അൽ-ഖുർആൻ</h2><p class="hint">സൂറത്ത് തിരഞ്ഞെടുക്കുക. ഓരോ പേജിലും ആയത്തുകൾ വായിക്കാം; ഓഡിയോ കേൾക്കാനും കഴിയും.</p>
+<div class="selectrow"><input id="surahSearch" placeholder="സൂറത്ത് തിരയുക..." aria-label="സൂറത്ത് തിരയുക"></div>
+<div id="surahList" class="surah-list">സൂറത്തുകളുടെ പട്ടിക ലോഡ് ചെയ്യുന്നു…</div>
+</section>
+<section id="readerPanel" class="panel hidden">
+<button class="back" id="backSurahs">← സൂറത്തുകളുടെ പട്ടിക</button>
+<div id="readerHead"><h2 id="surahTitle">سورة</h2><div id="surahInfo" class="hint"></div></div>
+<div id="ayahList">ആയത്തുകൾ ലോഡ് ചെയ്യുന്നു…</div>
+<div class="paging"><button id="prevPage">← മുൻ പേജ്</button><span id="pageLabel"></span><button id="nextPage">അടുത്ത പേജ് →</button></div>
+</section>
+<section id="otherPanel" class="panel hidden">
+<button class="back" data-home>← പ്രധാന ലിസ്റ്റ്</button><h2 id="otherTitle"></h2><p class="hint" id="otherHint"></p>
+<div class="placeholder" id="otherContent"></div>
+</section>
+</main>
+<script>
+const panels=['homePanel','quranPanel','readerPanel','otherPanel'].map(id=>document.getElementById(id));
+function show(id){panels.forEach(p=>p.classList.toggle('hidden',p.id!==id));window.scrollTo(0,0)}
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>show('homePanel')));
+document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>{
+ const key=b.dataset.section;
+ if(key==='quran'){show('quranPanel');loadSurahs();return}
+ const data={
+  majlis:['മജ്ലിസുന്നൂർ','മജ്ലിസുന്നൂർ പാരായണ വിഭാഗം','മജ്ലിസുന്നൂറിന്റെ അംഗീകരിച്ച അറബി പാഠവും പാരായണക്രമവും ചേർക്കാനുള്ള ഭാഗമാണിത്. ശരിയായ പതിപ്പ് ലഭിച്ചാൽ ഇവിടെ പേജ് തിരിച്ച് വായിക്കാനും ഓഡിയോ ചേർക്കാനും ക്രമീകരിക്കാം.'],
+  haddad:['ഹദ്ദാദ്','ഹദ്ദാദ് റാതീബ്','ഹദ്ദാദ് റാതീബിന്റെ അംഗീകരിച്ച പാഠവും പാരായണക്രമവും ചേർക്കാനുള്ള ഭാഗമാണിത്. ശരിയായ പതിപ്പ് ലഭിച്ചാൽ ഇവിടെ പേജ് തിരിച്ച് വായിക്കാനും ഓഡിയോ ചേർക്കാനും ക്രമീകരിക്കാം.'],
+  mawlid:['മൗലിദുകൾ','പ്രധാനപ്പെട്ട മൗലിദ് പാരായണങ്ങൾ','ഓരോ മൗലിദിന്റെയും പേര്, അംഗീകരിച്ച അറബി പാഠം, പാരായണക്രമം എന്നിവ ഇവിടെ പ്രത്യേകം ചേർക്കാം.'],
+  adhkar:['ദിക്റുകൾ','ദൈനംദിന ദിക്റുകളും സ്വലാത്തുകളും','രാവിലെയും വൈകുന്നേരവും ചൊല്ലുന്ന ദിക്റുകൾ, സ്വലാത്തുകൾ, മറ്റു പതിവ് ഔറാദുകൾ എന്നിവയുടെ ശരിയായ പാഠം ഇവിടെ ചേർക്കാം.'],
+  dua:['ദുആകൾ','പ്രധാനപ്പെട്ട ദുആകൾ','ദൈനംദിന ജീവിതത്തിൽ ആവശ്യമായ ദുആകൾ അറബി പാഠം, അർത്ഥം, ഓഡിയോ എന്നിവയോടെ ഇവിടെ ക്രമീകരിക്കാം.']
+ }[key];
+ document.getElementById('otherTitle').textContent=data[0];document.getElementById('otherHint').textContent=data[1];document.getElementById('otherContent').textContent=data[2];show('otherPanel');
+}));
+let surahs=[],currentAyahs=[],pageNo=0;const PAGE_SIZE=10;
+async function loadSurahs(){
+ const box=document.getElementById('surahList');if(surahs.length){renderSurahs();return}
+ box.textContent='സൂറത്തുകളുടെ പട്ടിക ലോഡ് ചെയ്യുന്നു…';
+ try{const r=await fetch('https://api.alquran.cloud/v1/surah');if(!r.ok)throw Error('network');const j=await r.json();if(j.code!==200)throw Error('api');surahs=j.data;renderSurahs()}
+ catch(e){box.textContent='സൂറത്തുകളുടെ പട്ടിക ലഭ്യമാക്കാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.'}
+}
+function renderSurahs(){
+ const q=document.getElementById('surahSearch').value.trim().toLowerCase();const box=document.getElementById('surahList');box.replaceChildren();
+ surahs.filter(s=>String(s.number).includes(q)||s.name.toLowerCase().includes(q)||s.englishName.toLowerCase().includes(q)||s.englishNameTranslation.toLowerCase().includes(q)).forEach(s=>{
+  const b=document.createElement('button');b.className='surah';const n=document.createElement('b');n.textContent=s.number;const t=document.createElement('span');t.textContent=s.name+' ';const sm=document.createElement('small');sm.textContent=s.englishName+' · '+s.numberOfAyahs+' ആയത്തുകൾ';t.append(sm);b.append(n,t);b.addEventListener('click',()=>openSurah(s));box.append(b)
+ });
+ if(!box.children.length)box.textContent='സൂറത്ത് കണ്ടെത്താനായില്ല.';
+}
+document.getElementById('surahSearch').addEventListener('input',renderSurahs);
+async function openSurah(s){
+ show('readerPanel');document.getElementById('surahTitle').textContent=s.name;document.getElementById('surahInfo').textContent=s.englishName+' · '+s.numberOfAyahs+' ആയത്തുകൾ';document.getElementById('ayahList').textContent='ആയത്തുകൾ ലോഡ് ചെയ്യുന്നു…';
+ try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+s.number+'/quran-uthmani');if(!r.ok)throw Error('network');const j=await r.json();if(j.code!==200)throw Error('api');currentAyahs=j.data.ayahs;pageNo=0;renderPage()}
+ catch(e){document.getElementById('ayahList').textContent='ഈ സൂറത്തിലെ ആയത്തുകൾ ഇപ്പോൾ ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക.'}
+}
+function renderPage(){
+ const box=document.getElementById('ayahList');box.replaceChildren();const from=pageNo*PAGE_SIZE;const chunk=currentAyahs.slice(from,from+PAGE_SIZE);
+ chunk.forEach(a=>{const row=document.createElement('div');row.className='ayah';const num=document.createElement('span');num.className='ayahnum';num.textContent=a.numberInSurah;const txt=document.createElement('div');txt.className='arabic';txt.textContent=a.text;const play=document.createElement('button');play.textContent='▶ കേൾക്കുക';play.addEventListener('click',()=>playAyah(a));row.append(num,txt,play);box.append(row)});
+ const total=Math.ceil(currentAyahs.length/PAGE_SIZE);document.getElementById('pageLabel').textContent='പേജ് '+(pageNo+1)+' / '+total;document.getElementById('prevPage').disabled=pageNo===0;document.getElementById('nextPage').disabled=pageNo>=total-1;window.scrollTo(0,0)
+}
+document.getElementById('prevPage').addEventListener('click',()=>{if(pageNo>0){pageNo--;renderPage()}});
+document.getElementById('nextPage').addEventListener('click',()=>{if((pageNo+1)*PAGE_SIZE<currentAyahs.length){pageNo++;renderPage()}});
+document.getElementById('backSurahs').addEventListener('click',()=>show('quranPanel'));
+let audio=new Audio();function playAyah(a){audio.pause();audio.src=a.audio;audio.play().catch(()=>alert('ഓഡിയോ ഇപ്പോൾ പ്ലേ ചെയ്യാനായില്ല.'))}
+</script>
+</body></html>
