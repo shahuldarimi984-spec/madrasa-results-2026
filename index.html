@@ -580,7 +580,7 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
   b.append(name,small);b.addEventListener('click',()=>showMonth(m));months.append(b);monthButtons.push(b);
  });
  const showMonth=m=>{
-  audio.pause();playing=false;ayahs=qgBuildAyahs(m);index=0;repeatDone=0;
+  audio.pause();playing=false;if(recorder&&recorder.state!=='inactive')recorder.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());ayahs=qgBuildAyahs(m);index=0;repeatDone=0;
   panel.replaceChildren();panel.hidden=false;months.hidden=true;
   const heading=studyElement('h3','',classLabel+' · '+m.name+(m.juz?' · ജുസ്അ് '+m.juz:' · ഖുർആൻ ഭാഗം'));
   const range=studyElement('p','', 'പാരായണം: '+m.start[0]+':'+m.start[1]+' മുതൽ '+m.end[0]+':'+m.end[1]+' വരെ');
@@ -657,7 +657,7 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
   next.addEventListener('click',()=>{if(index<ayahs.length-1){index++;repeatDone=0;playCurrent()}else{audio.pause();playing=false;play.textContent='▶ PLAY';updateStatus('ഈ ജുസ്അ് പൂർത്തിയായി: ')}});
   audio.onended=()=>{repeatDone++;if(repeatDone<repeatTarget){playCurrent();return}repeatDone=0;if(index<ayahs.length-1){index++;playCurrent()}else{playing=false;play.textContent='▶ PLAY';updateStatus('ഈ ജുസ്അ് പൂർത്തിയായി: ')}};
   audio.onerror=()=>{playing=false;play.textContent='▶ PLAY';updateStatus('ഈ ആയത്തിന്റെ ഓഡിയോ ഇപ്പോൾ ലഭ്യമല്ല: ')};
-  back.addEventListener('click',()=>{audio.pause();playing=false;panel.hidden=true;months.hidden=false;});
+  back.addEventListener('click',()=>{audio.pause();playing=false;if(recorder&&recorder.state!=='inactive')recorder.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());panel.hidden=true;months.hidden=false;});
   updateStatus();
  };
 }
