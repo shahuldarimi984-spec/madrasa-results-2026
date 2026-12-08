@@ -146,6 +146,12 @@ button{font:inherit;cursor:pointer}
 #class8QuranGuide .qg-exit{border:1px solid #b9d2c1;border-radius:9px;background:#edf4ef;color:#17643b;padding:9px 13px;font-weight:800;margin-bottom:12px}
 /* Class 8 Quran monthly Mu'allim guide */
 #class8QuranGuide{margin-top:16px}
+#class8QuranGuide .qg-recorder{margin-top:16px;padding:14px;border:1px solid #d6e3d8;border-radius:12px;background:#f8fbf8}
+#class8QuranGuide .qg-recorder h4{margin:0 0 8px;color:#17643b}
+#class8QuranGuide .qg-recorder-note{font-size:13px;line-height:1.7;color:#455b4c}
+#class8QuranGuide .qg-consent{display:flex;gap:9px;align-items:flex-start;line-height:1.6;font-size:13px;margin:12px 0}
+#class8QuranGuide .qg-consent input{margin-top:4px}
+#class8QuranGuide .qg-recorder audio{display:block;width:100%;margin-top:10px}
 #class8QuranGuide .qg-entry{border:0;border-radius:10px;padding:13px 18px;background:#17643b;color:#fff;font-weight:850}
 #class8QuranGuide .qg-entry.secondary{background:#edf4ef;color:#17643b;border:1px solid #b9d2c1}
 #class8QuranGuide .qg-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -498,7 +504,7 @@ function qgBuildAyahs(month){
 function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
  let old=document.getElementById('class8QuranGuide');if(old)old.remove();
  const root=studyElement('section','');root.id='class8QuranGuide';
- const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.type='button';exit.addEventListener('click',()=>{const audioEl=root.querySelector('audio');if(audioEl)audioEl.pause();root.remove();document.querySelector('#studySubjectView .subject-grid').hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
+ const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.type='button';exit.addEventListener('click',()=>{const audioEl=root.querySelector('audio');if(audioEl)audioEl.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());if(recordingUrl)URL.revokeObjectURL(recordingUrl);root.remove();document.querySelector('#studySubjectView .subject-grid').hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
  const pilotClass=['STD 2','STD 3','STD 4'].includes(String(classLabel).toUpperCase());
  const home=studyElement('div','qg-panel');home.hidden=!pilotClass;
  const homeTitle=studyElement('h3','','AI ഉസ്താദ് · '+classLabel);
@@ -511,14 +517,58 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
  const panel=studyElement('div','qg-panel');panel.hidden=true;
  root.append(exit,home,months,panel);studySubjectNote.after(root);
  const audio=new Audio();audio.preload='none';let ayahs=[],index=0,repeatTarget=1,repeatDone=0,playing=false;
+ let recorder=null,micStream=null,recordingParts=[],recordingUrl=null;
+ function addLocalRecorder(parent,examTitle){
+  const box=studyElement('section','qg-recorder');
+  const h=studyElement('h4','',examTitle+' · മൈക്രോഫോൺ റെക്കോർഡിങ്');
+  const privacy=studyElement('p','qg-recorder-note','സ്വകാര്യത: ഈ റെക്കോർഡിങ് ഈ സ്ക്രീനിൽ മാത്രം താൽക്കാലികമായി സൂക്ഷിക്കും. സെർവറിലേക്കോ Supabase-ലേക്കോ അപ്‌ലോഡ് ചെയ്യില്ല; പരീക്ഷ പൂർത്തിയാക്കിയ ശേഷം ഇല്ലാതാക്കുക. പേജ് അടച്ചാൽ റെക്കോർഡിങ് നിലനിൽക്കില്ല.');
+  const consentLabel=studyElement('label','qg-consent');
+  const consent=document.createElement('input');consent.type='checkbox';
+  consentLabel.append(consent,document.createTextNode(' രക്ഷിതാവിന്റെ അനുമതിയും അധ്യാപകന്റെ അനുമതിയും ലഭിച്ചതായി സ്ഥിരീകരിക്കുന്നു.'));
+  const controls=studyElement('div','qg-controls');
+  const start=studyElement('button','','● റെക്കോർഡ് തുടങ്ങുക');start.type='button';
+  const stop=studyElement('button','secondary','■ നിർത്തുക');stop.type='button';stop.disabled=true;
+  const remove=studyElement('button','secondary','റെക്കോർഡിങ് ഇല്ലാതാക്കുക');remove.type='button';remove.disabled=true;
+  const status=studyElement('div','qg-status','റെക്കോർഡിങ് തുടങ്ങുന്നതിന് അനുമതി സ്ഥിരീകരിക്കുക.');
+  const player=document.createElement('audio');player.controls=true;player.hidden=true;player.preload='none';
+  controls.append(start,stop,remove);box.append(h,privacy,consentLabel,controls,status,player);parent.append(box);
+  start.addEventListener('click',async()=>{
+   if(!consent.checked){status.textContent='ആദ്യം രക്ഷിതാവിന്റെയും അധ്യാപകന്റെയും അനുമതി സ്ഥിരീകരിക്കുക.';return}
+   if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){status.textContent='ഈ ബ്രൗസറിൽ സുരക്ഷിതമായ ഓഡിയോ റെക്കോർഡിങ് പിന്തുണ ലഭ്യമല്ല.';return}
+   try{
+    micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recordingParts=[];
+    const mime=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
+    recorder=new MediaRecorder(micStream,mime?{mimeType:mime}:undefined);
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size)recordingParts.push(e.data)};
+    recorder.onstop=()=>{
+     micStream?.getTracks().forEach(t=>t.stop());micStream=null;
+     if(recordingParts.length){
+      const blob=new Blob(recordingParts,{type:recorder.mimeType||'audio/webm'});
+      if(recordingUrl)URL.revokeObjectURL(recordingUrl);
+      recordingUrl=URL.createObjectURL(blob);player.src=recordingUrl;player.hidden=false;remove.disabled=false;
+      status.textContent='റെക്കോർഡിങ് പൂർത്തിയായി. ഇത് ഈ ഉപകരണത്തിലെ താൽക്കാലിക പ്രിവ്യൂ മാത്രമാണ്; ഓഡിയോ എവിടെയും അയച്ചിട്ടില്ല.';
+     }else status.textContent='ഓഡിയോ ലഭിച്ചില്ല. വീണ്ടും ശ്രമിക്കാം.';
+     start.disabled=false;stop.disabled=true;
+    };
+    recorder.start();start.disabled=true;stop.disabled=false;status.textContent='റെക്കോർഡിങ് നടക്കുന്നു… പൂർത്തിയായാൽ നിർത്തുക അമർത്തുക.';
+   }catch(err){micStream?.getTracks().forEach(t=>t.stop());micStream=null;status.textContent='മൈക്രോഫോൺ അനുമതി ലഭിച്ചില്ല. ബ്രൗസർ അനുമതി പരിശോധിക്കുക.'}
+  });
+  stop.addEventListener('click',()=>{if(recorder&&recorder.state!=='inactive')recorder.stop()});
+  remove.addEventListener('click',()=>{
+   player.pause();player.removeAttribute('src');player.load();player.hidden=true;
+   if(recordingUrl)URL.revokeObjectURL(recordingUrl);recordingUrl=null;recordingParts=[];
+   remove.disabled=true;status.textContent='താൽക്കാലിക റെക്കോർഡിങ് ഇല്ലാതാക്കി.';
+  });
+ }
  const monthButtons=[];
  const showHifzHome=()=>{
   audio.pause();panel.replaceChildren();panel.hidden=false;home.hidden=true;months.hidden=true;
   const h=studyElement('h3','','ഹിഫ്‌ള് പരീക്ഷ · '+classLabel);
   const p=studyElement('p','','വിദ്യാർത്ഥി പഠിച്ച മനഃപാഠ ഭാഗം അധ്യാപകൻ നിശ്ചയിച്ച പരിധിയിൽ പരിശോധിക്കുന്നതിനുള്ള പ്രത്യേക വിഭാഗമാണിത്.');
-  const notice=studyElement('div','qg-status','അടുത്ത ഘട്ടത്തിൽ മൈക്രോഫോൺ റെക്കോർഡിങ്, പാരായണ വിലയിരുത്തൽ, അധ്യാപക പരിശോധന, മാർക്ക് രേഖപ്പെടുത്തൽ എന്നിവ ബന്ധിപ്പിക്കും. ഈ പതിപ്പിൽ റെക്കോർഡിങ്ങോ AI മാർക്കിങ്ങോ പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല.');
-  const back=studyElement('button','secondary','← പരീക്ഷാ വിഭാഗങ്ങൾ');back.type='button';back.addEventListener('click',()=>{panel.hidden=true;home.hidden=false});
-  panel.append(h,p,notice,back);
+  const notice=studyElement('div','qg-status','ഈ ഘട്ടത്തിൽ റെക്കോർഡിങ് പ്രിവ്യൂ മാത്രം ലഭ്യമാണ്. AI വിലയിരുത്തലോ മാർക്ക് രേഖപ്പെടുത്തലോ ഇതിൽ ഇല്ല.');
+  const back=studyElement('button','secondary','← പരീക്ഷാ വിഭാഗങ്ങൾ');back.type='button';back.addEventListener('click',()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();panel.hidden=true;home.hidden=false});
+  panel.append(h,p,notice);addLocalRecorder(panel,'ഹിഫ്‌ള് പരീക്ഷ');panel.append(back);
  };
  if(pilotClass){
   tilawahEntry.addEventListener('click',()=>{home.hidden=true;months.hidden=false;});
@@ -562,6 +612,7 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
   speedWrap.append(speed);controls.append(play,prev,next,repeatLabel,repeat,speedWrap,back);
   const source=studyElement('p','qg-source','ഓഡിയോ: Sheikh Mahmoud Khalil Al-Husary (Murattal). EveryAyah.com-ൽ നിന്ന് നേരിട്ട് സ്ട്രീം ചെയ്യുന്നു; ഓഡിയോ ഫയലുകൾ ഇവിടെ പകർത്തിയിട്ടില്ല. ');const sourceLink=document.createElement('a');sourceLink.href='https://everyayah.com/';sourceLink.target='_blank';sourceLink.rel='noopener';sourceLink.textContent='EveryAyah.com';source.append(sourceLink);
   panel.append(heading,range,startBox,ayahMarker,ayahText,status,controls,source);
+  if(pilotClass)addLocalRecorder(panel,'ഓത്ത് പരീക്ഷ');
   surahSelect.addEventListener('change',()=>{
    if(!surahSelect.value){startAyah.hidden=true;startAyah.value='';return}
    const s=Number(surahSelect.value);const available=fullMonthAyahs.filter(v=>v[0]===s);
