@@ -72,6 +72,11 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
 .aum-brandbar img{display:block;width:42px;height:42px;object-fit:contain;flex:0 0 42px}
 .aum-brandbar .aum-brandname{font:900 17px/1.15 system-ui,Arial,sans-serif;letter-spacing:.7px;color:#fff}
 .aum-brandbar .aum-place{margin-top:3px;font:750 10px/1.2 system-ui,Arial,sans-serif;letter-spacing:2px;color:#f0d58c}
+
+/* Smooth Mushaf page-turn transition */
+#mushafImage.page-enter{animation:mushafPageEnter .62s cubic-bezier(.22,.75,.25,1) both;transform-origin:top center}
+@keyframes mushafPageEnter{0%{opacity:.45;transform:translateY(34vh) scale(.985);clip-path:inset(0 0 72% 0)}65%{opacity:1;clip-path:inset(0 0 12% 0)}100%{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){#mushafImage.page-enter{animation:none}}
 </style>
 </head>
 <body>
@@ -156,7 +161,7 @@ async function loadMushafPage(n){
  const page=Math.max(1,Math.min(604,Number(n)||1));currentPage=page;stopAudio();pageAudioStarted=false;pageAudioFinished=false;pageScrollFinished=false;
  document.getElementById('pageJump').value=page;document.getElementById('pageLabel').textContent='പേജ് '+page+' / 604';
  document.getElementById('readerStatus').textContent='പേജ് ലോഡ് ചെയ്യുന്നു…';
- const img=document.getElementById('mushafImage');img.src='https://api.islamic.app/v1/mushaf/page/'+page+'.svg?font=uthmani&theme=light&width=900';
+ const img=document.getElementById('mushafImage');img.classList.remove('page-enter');img.onload=()=>{img.classList.remove('page-enter');void img.offsetWidth;img.classList.add('page-enter')};img.src='https://api.islamic.app/v1/mushaf/page/'+page+'.svg?font=uthmani&theme=light&width=900';
  try{const r=await fetch('https://api.alquran.cloud/v1/page/'+page+'/quran-uthmani');if(!r.ok)throw Error('network');const j=await r.json();if(j.code!==200)throw Error('api');pageAyahs=j.data.ayahs;audioIndex=0;const first=pageAyahs[0]?.surah?.name||'ഖുർആൻ';document.getElementById('surahTitle').textContent=first;document.getElementById('readerStatus').textContent=pageAyahs.length+' ആയത്തുകൾ · ഓഡിയോ കേൾക്കാം';}
  catch(e){pageAyahs=[];document.getElementById('readerStatus').textContent='ഓഡിയോ വിവരങ്ങൾ ലഭ്യമല്ല. മുസ്ഹഫ് പേജ് തുറന്നുതന്നെ ഉണ്ടായിരിക്കും.'}
  document.getElementById('prevPage').disabled=page===1;document.getElementById('nextPage').disabled=page===604;
