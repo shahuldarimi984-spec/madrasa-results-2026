@@ -46,6 +46,28 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
 @media(max-width:560px){.mushaf-layout{grid-template-columns:minmax(0,1fr) 104px;gap:7px}.mushaf-side button{font-size:11px;padding:9px 5px}.mushaf-frame{padding:3px}#mushafImage{min-height:250px}}
 .placeholder{background:#f8faf5;border:1px dashed #c9d8c8;border-radius:12px;padding:18px;line-height:1.8;color:#52675a}
 @media(max-width:440px){main{padding:11px}.menu{gap:8px}.menu button{min-height:82px;padding:10px 8px;gap:7px;font-size:14px}.menu .ico{width:35px;height:35px;flex-basis:35px;font-size:21px}.surah-list{grid-template-columns:1fr}.arabic{font-size:25px}}
+
+/* Mobile Mushaf: full-width page with compact controls */
+.mushaf-layout{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.mushaf-side{position:static;order:-1;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.mushaf-side label{display:flex;align-items:center;gap:5px;font-size:11px}
+.mushaf-side label input{width:64px;min-width:64px;margin:0;padding:8px}
+.mushaf-side button{font-size:12px;padding:8px 10px;white-space:nowrap}
+#readerStatus{width:100%;text-align:center;font-size:11px}
+.mushaf-frame{width:100%;padding:5px;background:#fffdf4;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
+#mushafImage{width:100%;height:auto;min-height:0;max-width:none;object-fit:contain;touch-action:pan-x pan-y pinch-zoom}
+@media(max-width:560px){
+ #readerPanel{padding:12px 0}
+ #readerPanel>.back,#readerPanel>#readerHead,#readerPanel>.paging{margin-left:12px;margin-right:12px}
+ #readerHead h2{font-size:22px}
+ .mushaf-frame{width:100vw;margin-left:calc(50% - 50vw);border-left:0;border-right:0;border-radius:0;padding:3px}
+ #mushafImage{width:100%;min-height:0}
+ .mushaf-side{padding:0 8px;gap:5px}
+ .mushaf-side button{font-size:11px;padding:8px 7px}
+ .paging{gap:5px}
+ .paging button{font-size:11px;padding:9px 7px}
+}
+
 </style>
 </head>
 <body>
