@@ -146,6 +146,8 @@ button{font:inherit;cursor:pointer}
 #class8QuranGuide .qg-exit{border:1px solid #b9d2c1;border-radius:9px;background:#edf4ef;color:#17643b;padding:9px 13px;font-weight:800;margin-bottom:12px}
 /* Class 8 Quran monthly Mu'allim guide */
 #class8QuranGuide{margin-top:16px}
+#class8QuranGuide .qg-entry{border:0;border-radius:10px;padding:13px 18px;background:#17643b;color:#fff;font-weight:850}
+#class8QuranGuide .qg-entry.secondary{background:#edf4ef;color:#17643b;border:1px solid #b9d2c1}
 #class8QuranGuide .qg-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #class8QuranGuide .qg-month{border:1px solid #d6b76f;border-radius:13px;background:#f2fbf4;color:#175b38;padding:15px 8px;font-weight:850;line-height:1.5}
 #class8QuranGuide .qg-month small{display:block;color:#65738a;font-weight:750}
@@ -497,11 +499,31 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
  let old=document.getElementById('class8QuranGuide');if(old)old.remove();
  const root=studyElement('section','');root.id='class8QuranGuide';
  const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.type='button';exit.addEventListener('click',()=>{const audioEl=root.querySelector('audio');if(audioEl)audioEl.pause();root.remove();document.querySelector('#studySubjectView .subject-grid').hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
- const months=studyElement('div','qg-months');
+ const pilotClass=['STD 2','STD 3','STD 4'].includes(String(classLabel).toUpperCase());
+ const home=studyElement('div','qg-panel');home.hidden=!pilotClass;
+ const homeTitle=studyElement('h3','','AI ഉസ്താദ് · '+classLabel);
+ const homeIntro=studyElement('p','','ഖുർആൻ പരീക്ഷയ്ക്കുള്ള വിഭാഗം തിരഞ്ഞെടുക്കുക. ഓത്ത്, ഹിഫ്‌ള് എന്നിവ പ്രത്യേകം കൈകാര്യം ചെയ്യുന്നു.');
+ const tilawahEntry=studyElement('button','qg-entry','ഓത്ത് പരീക്ഷ');tilawahEntry.type='button';
+ const hifzEntry=studyElement('button','qg-entry secondary','ഹിഫ്‌ള് പരീക്ഷ');hifzEntry.type='button';
+ const homeActions=studyElement('div','qg-controls');homeActions.append(tilawahEntry,hifzEntry);
+ home.append(homeTitle,homeIntro,homeActions);
+ const months=studyElement('div','qg-months');months.hidden=pilotClass;
  const panel=studyElement('div','qg-panel');panel.hidden=true;
- root.append(exit,months,panel);studySubjectNote.after(root);
+ root.append(exit,home,months,panel);studySubjectNote.after(root);
  const audio=new Audio();audio.preload='none';let ayahs=[],index=0,repeatTarget=1,repeatDone=0,playing=false;
  const monthButtons=[];
+ const showHifzHome=()=>{
+  audio.pause();panel.replaceChildren();panel.hidden=false;home.hidden=true;months.hidden=true;
+  const h=studyElement('h3','','ഹിഫ്‌ള് പരീക്ഷ · '+classLabel);
+  const p=studyElement('p','','വിദ്യാർത്ഥി പഠിച്ച മനഃപാഠ ഭാഗം അധ്യാപകൻ നിശ്ചയിച്ച പരിധിയിൽ പരിശോധിക്കുന്നതിനുള്ള പ്രത്യേക വിഭാഗമാണിത്.');
+  const notice=studyElement('div','qg-status','അടുത്ത ഘട്ടത്തിൽ മൈക്രോഫോൺ റെക്കോർഡിങ്, പാരായണ വിലയിരുത്തൽ, അധ്യാപക പരിശോധന, മാർക്ക് രേഖപ്പെടുത്തൽ എന്നിവ ബന്ധിപ്പിക്കും. ഈ പതിപ്പിൽ റെക്കോർഡിങ്ങോ AI മാർക്കിങ്ങോ പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല.');
+  const back=studyElement('button','secondary','← പരീക്ഷാ വിഭാഗങ്ങൾ');back.type='button';back.addEventListener('click',()=>{panel.hidden=true;home.hidden=false});
+  panel.append(h,p,notice,back);
+ };
+ if(pilotClass){
+  tilawahEntry.addEventListener('click',()=>{home.hidden=true;months.hidden=false;});
+  hifzEntry.addEventListener('click',showHifzHome);
+ }
  monthData.forEach((m,i)=>{
   const b=studyElement('button','qg-month');b.type='button';
   const name=studyElement('span','',m.name);const small=studyElement('small','',m.en+(m.juz?' · Juz '+m.juz:' · ഖുർആൻ ഭാഗം'));
