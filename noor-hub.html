@@ -126,7 +126,8 @@ function show(id){panels.forEach(p=>p.classList.toggle('hidden',p.id!==id));wind
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>show('homePanel')));
 document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>{
  const key=b.dataset.section;
- if(key==='quran'){show('quranPanel');loadSurahs();return}\n if(key==='majlis'){location.href='majlisunnoor.html';return}
+ if(key==='quran'){show('quranPanel');loadSurahs();return}
+ if(key==='majlis'){location.href='majlisunnoor.html';return}
  const data={
   majlis:['മജ്ലിസുന്നൂർ','മജ്ലിസുന്നൂർ പാരായണ വിഭാഗം','മജ്ലിസുന്നൂറിന്റെ അംഗീകരിച്ച അറബി പാഠവും പാരായണക്രമവും ചേർക്കാനുള്ള ഭാഗമാണിത്. ശരിയായ പതിപ്പ് ലഭിച്ചാൽ ഇവിടെ പേജ് തിരിച്ച് വായിക്കാനും ഓഡിയോ ചേർക്കാനും ക്രമീകരിക്കാം.'],
   haddad:['ഹദ്ദാദ്','ഹദ്ദാദ് റാതീബ്','ഹദ്ദാദ് റാതീബിന്റെ അംഗീകരിച്ച പാഠവും പാരായണക്രമവും ചേർക്കാനുള്ള ഭാഗമാണിത്. ശരിയായ പതിപ്പ് ലഭിച്ചാൽ ഇവിടെ പേജ് തിരിച്ച് വായിക്കാനും ഓഡിയോ ചേർക്കാനും ക്രമീകരിക്കാം.'],
