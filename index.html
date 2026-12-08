@@ -408,7 +408,7 @@ function setStudySubjects(cls){
  const grid=document.querySelector('#studySubjectView .subject-grid');
  grid.classList.toggle('class-one-layout',cls==='STD 1');
  grid.innerHTML=subjects.map(s=>'<button type="button" class="subject-card '+s.key+'" data-subject="'+s.key+'"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">'+s.ar+'</strong><b>'+s.en+'</b></button>').join('');
- grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(['STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
+ grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(['STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
 }
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
 
@@ -423,6 +423,18 @@ const class8QuranMonths=[
  {name:'ജമാദുൽ അവ്വൽ',en:"Jumada al-Awwal",juz:18,start:[23,1],end:[25,20]},
  {name:'ജമാദുൽ ആഖിർ',en:"Jumada al-Akhir",juz:19,start:[25,21],end:[27,55]},
  {name:'റജബ്',en:'Rajab',juz:20,start:[27,56],end:[29,45]}
+];
+const class6QuranMonths=[
+ {name:'ശവ്വാൽ',en:'Shawwal',start:[1,1],end:[2,77]},
+ {name:'ദുൽഖഅദ്',en:"Dhul Qa'dah",start:[2,77],end:[2,216]},
+ {name:'ദുൽഹിജ്ജ',en:'Dhul Hijjah',start:[2,216],end:[2,286]},
+ {name:'മുഹറം',en:'Muharram',start:[3,1],end:[3,181]},
+ {name:'സഫർ',en:'Safar',start:[3,181],end:[4,75]},
+ {name:'റബീഉൽ അവ്വൽ',en:"Rabi al-Awwal",start:[4,75],end:[4,176]},
+ {name:'റബീഉൽ ആഖിർ',en:"Rabi al-Akhir",start:[5,1],end:[5,120]},
+ {name:'ജമാദുൽ ഊലാ',en:"Jumada al-Ula",start:[6,1],end:[6,95]},
+ {name:'ജമാദുൽ ആഖിറ',en:"Jumada al-Akhirah",start:[6,95],end:[7,58]},
+ {name:'റജബ്',en:'Rajab',start:[7,58],end:[7,206]}
 ];
 const class7QuranMonths=class8QuranMonths.map((m,i)=>({name:m.name,en:m.en,juz:21+i,start:[29,46],end:[33,30]}));
 class7QuranMonths.forEach((m,i)=>{m.start=[[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]][i];m.end=[[33,30],[36,27],[39,31],[41,46],[45,37],[51,30],[57,29],[66,12],[77,50],[114,6]][i]});
@@ -444,13 +456,13 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
  const monthButtons=[];
  monthData.forEach((m,i)=>{
   const b=studyElement('button','qg-month');b.type='button';
-  const name=studyElement('span','',m.name);const small=studyElement('small','',m.en+' · Juz '+m.juz);
+  const name=studyElement('span','',m.name);const small=studyElement('small','',m.en+(m.juz?' · Juz '+m.juz:' · ഖുർആൻ ഭാഗം'));
   b.append(name,small);b.addEventListener('click',()=>showMonth(m));months.append(b);monthButtons.push(b);
  });
  const showMonth=m=>{
   audio.pause();playing=false;ayahs=qgBuildAyahs(m);index=0;repeatDone=0;
   panel.replaceChildren();panel.hidden=false;months.hidden=true;
-  const heading=studyElement('h3','',classLabel+' · '+m.name+' · ജുസ്അ് '+m.juz);
+  const heading=studyElement('h3','',classLabel+' · '+m.name+(m.juz?' · ജുസ്അ് '+m.juz:' · ഖുർആൻ ഭാഗം'));
   const range=studyElement('p','', 'പാരായണം: '+m.start[0]+':'+m.start[1]+' മുതൽ '+m.end[0]+':'+m.end[1]+' വരെ');
   const status=studyElement('div','qg-status','ആദ്യ ആയത്ത് പ്ലേ ചെയ്യാൻ PLAY അമർത്തുക.');
   status.id='qgStatus';
@@ -498,7 +510,7 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
   let ayahTextRequest=0;const ayahTextCache=new Map();
   async function updateStatus(prefix=''){
    const v=ayahs[index];const request=++ayahTextRequest;
-   ayahMarker.textContent='۞ '+v[1]+' ۞';status.textContent=prefix+'ജുസ്അ് '+m.juz+' · '+(qgSurahNames[v[0]]||('സൂറത്ത് '+v[0]))+' ('+(index+1)+' / '+ayahs.length+')';
+   ayahMarker.textContent='۞ '+v[1]+' ۞';status.textContent=prefix+(m.juz?'ജുസ്അ് '+m.juz+' · ':'')+(qgSurahNames[v[0]]||('സൂറത്ത് '+v[0]))+' ('+(index+1)+' / '+ayahs.length+')';
    ayahText.textContent='ആയത്തിന്റെ അറബി എഴുത്ത് ലഭ്യമാക്കുന്നു…';
    const key=v[0]+':'+v[1];
    try{
