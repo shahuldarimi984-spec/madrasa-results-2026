@@ -203,10 +203,17 @@ button{font:inherit;cursor:pointer}
 #studySubjectView.qg-focused .subject-grid,
 #studySubjectView.qg-focused #studySubjectNote,
 #studySubjectView.qg-focused #studyLessonResources{display:none!important}
+
+/* Persistent bottom-right back navigation */
+#portalBackButton{position:fixed;right:16px;bottom:18px;z-index:10020;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:112px;min-height:46px;padding:11px 17px;border:1px solid #f0d58c;border-radius:999px;background:linear-gradient(135deg,#173b59,#102747);color:#fff;font:850 14px/1.2 system-ui,"Noto Sans Malayalam",sans-serif;box-shadow:0 5px 18px #07182b55;cursor:pointer;touch-action:manipulation}
+#portalBackButton:focus-visible{outline:3px solid #ffbf36;outline-offset:3px}
+#portalBackButton[hidden]{display:none!important}
+@media(max-width:480px){#portalBackButton{right:12px;bottom:14px;min-width:104px;min-height:44px;padding:10px 14px;font-size:13px}}
 </style>
 </head>
 <body>
 <div id="updateNotice" role="status" aria-live="polite" hidden><span id="updateText">പുതിയ അപ്ഡേറ്റ് ലഭ്യമാണ്.</span><button id="updateButton" type="button">UPDATE</button></div>
+<button id="portalBackButton" type="button" aria-label="മുൻ പേജിലേക്ക് തിരികെ പോകുക" hidden>← തിരികെ</button>
 <div id="home" aria-label="അസാസുൽ ഉലൂം വിദ്യാഭ്യാസ പോർട്ടൽ">
   <img id="poster" src="portal-home.webp" alt="ASASUL ULOOM HIGHER SECONDARY MADRASA PANAKKODE Educational Portal">
   <nav class="portal-grid" aria-label="Educational portal menu">
@@ -1012,6 +1019,42 @@ if(sessionStorage.getItem('aumEduhubUpdated')==='yes'){sessionStorage.removeItem
 updateButton.addEventListener('click',()=>{if(!waitingWorker)return;updateButton.disabled=true;updateButton.textContent='UPDATING...';sessionStorage.setItem('aumEduhubUpdated','yes');waitingWorker.postMessage({type:'SKIP_WAITING'})});
 document.querySelectorAll('.mahall-more').forEach(details=>{const summary=details.querySelector(':scope > summary');if(!summary)return;const updateLabel=()=>{summary.textContent=details.open?'ചുരുക്കി കാണിക്കുക':'കൂടുതൽ കാണുക'};updateLabel();details.addEventListener('toggle',updateLabel)});
 if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloadingForUpdate)return;reloadingForUpdate=true;window.location.reload()});window.addEventListener('load',async()=>{try{const registration=await navigator.serviceWorker.register('/madrasa-results-2026/service-worker.js');if(registration.waiting&&navigator.serviceWorker.controller)showUpdateAvailable(registration.waiting);registration.addEventListener('updatefound',()=>{const newWorker=registration.installing;if(!newWorker)return;newWorker.addEventListener('statechange',()=>{if(newWorker.state==='installed'&&navigator.serviceWorker.controller)showUpdateAvailable(newWorker)})});await registration.update()}catch(error){console.error('Service Worker update check:',error)}})}
+// One persistent back button for portal sections and all Study Guide levels.
+(function(){
+ const back=document.getElementById('portalBackButton');
+ const homePage=document.getElementById('home');
+ const contentPage=document.getElementById('content');
+ const aboutPage=document.getElementById('aboutSection');
+ const examPage=document.getElementById('examSection');
+ const guidePage=document.getElementById('studyGuideSection');
+ const resultsPage=document.getElementById('resultsSection');
+ function visible(el){return !!el&&!el.hidden&&getComputedStyle(el).display!=='none'}
+ function refresh(){back.hidden=!(homePage&&getComputedStyle(homePage).display==='none'&&contentPage&&getComputedStyle(contentPage).display!=='none');}
+ function goBack(){
+  if(visible(resultsPage)){const b=document.getElementById('backExam');if(b){b.click();return}}
+  if(visible(guidePage)){
+   const qg=document.getElementById('class8QuranGuide');
+   if(qg){
+    const panel=qg.querySelector('.qg-panel');
+    if(panel&&!panel.hidden){const monthBack=[...qg.querySelectorAll('.qg-controls button')].find(b=>b.textContent.includes('മാസങ്ങൾ'));if(monthBack){monthBack.click();return}}
+    const exit=qg.querySelector('.qg-exit');if(exit){exit.click();return}
+   }
+   const resourceExit=document.getElementById('studySubjectExit');
+   if(resourceExit&&resourceExit.isConnected){resourceExit.click();return}
+   const subjectView=document.getElementById('studySubjectView');
+   if(subjectView&&visible(subjectView)){const b=document.getElementById('studyBackClasses');if(b){b.click();return}}
+   const classGrid=document.getElementById('studyClassGrid');
+   if(classGrid&&visible(classGrid)){const b=document.getElementById('homeButton');if(b){b.click();return}}
+  }
+  const portal=document.getElementById('homeButton');if(portal){portal.click();return}
+ }
+ back.addEventListener('click',goBack);
+ const observer=new MutationObserver(refresh);
+ [homePage,contentPage,aboutPage,examPage,guidePage,resultsPage].filter(Boolean).forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['style','hidden','class']}));
+ if(contentPage)observer.observe(contentPage,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','style']});
+ refresh();
+})();
+
 </script>
 </body>
 </html>
