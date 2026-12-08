@@ -533,7 +533,7 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
  let old=document.getElementById('class8QuranGuide');if(old)old.remove();
  const root=studyElement('section','');root.id='class8QuranGuide';
  const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.type='button';exit.addEventListener('click',()=>{const audioEl=root.querySelector('audio');if(audioEl)audioEl.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());if(recordingUrl)URL.revokeObjectURL(recordingUrl);examCleanups.splice(0).forEach(fn=>{try{fn()}catch(e){}});root.remove();document.querySelector('#studySubjectView .subject-grid').hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
- const pilotClass=['STD 2','STD 3','STD 4'].includes(String(classLabel).toUpperCase());
+ const pilotClass=false; // AI Quran exam is disabled until a reliable no-cost 10-mark assessment is available.
  const home=studyElement('div','qg-panel');home.hidden=!pilotClass;
  const homeTitle=studyElement('h3','','AI ഉസ്താദ് · '+classLabel);
  const homeIntro=studyElement('p','','ഖുർആൻ പരീക്ഷയ്ക്കുള്ള വിഭാഗം തിരഞ്ഞെടുക്കുക. ഓത്ത്, ഹിഫ്‌ള് എന്നിവ പ്രത്യേകം കൈകാര്യം ചെയ്യുന്നു.');
