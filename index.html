@@ -844,10 +844,30 @@ function openClassHifzGuide(classLabel='STD 8',hifzMonths=class8HifzMonths){
  const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.type='button';
  const heading=studyElement('h3','',''+classLabel+' · ഹിഫ്‌ളുൽ ഖുർആൻ');
  const intro=studyElement('p','','ഓരോ മാസത്തെയും മനപ്പാഠ ഭാഗം തിരഞ്ഞെടുക്കുക. പാരായണം കേൾക്കുമ്പോൾ ആയത്ത് സ്ക്രീനിൽ കാണാം. ആവർത്തനവും വേഗവും ക്രമീകരിക്കാം.');
+ const resourceBox=studyElement('section','study-lesson-resources');
+ const resourceHeading=studyElement('h3','','അധ്യാപകർ ചേർത്ത പഠന വീഡിയോകളും മറ്റു സാമഗ്രികളും');
+ resourceBox.append(resourceHeading,studyElement('p','','ഈ ക്ലാസ്സിലെ പ്രസിദ്ധീകരിച്ച ഹിഫ്‌ള് പഠനസാമഗ്രികൾ ഇവിടെ കാണാം.'));
  const months=studyElement('div','qg-months');
  const panel=studyElement('div','qg-panel');panel.hidden=true;
- root.append(exit,heading,intro,months,panel);studySubjectNote.after(root);
+ root.append(exit,heading,intro,resourceBox,months,panel);studySubjectNote.after(root);
  const r=(s,a,e,ea)=>({start:[s,a],end:[e,ea]});
+ (async()=>{
+  try{
+   const {data,error}=await window.supabase.createClient('https://nryrifmwzzdxwlxwencv.supabase.co','sb_publishable_3yBW4LtifO9DmRN14rm85A_yqV8vm2c').from('study_guide_lessons').select('id,title,description,media_type,storage_path,created_at').eq('class_code',studyClassCode(classLabel)).eq('subject_key','hifz').eq('is_published',true).order('created_at',{ascending:false});
+   if(error)throw error;
+   if(!data?.length){resourceBox.append(studyElement('p','qg-status','ഇപ്പോൾ പ്രസിദ്ധീകരിച്ച വീഡിയോകളോ മറ്റു ഫയലുകളോ ഇല്ല. അധ്യാപകർ ചേർക്കുമ്പോൾ ഇവിടെ സ്വയം പ്രത്യക്ഷപ്പെടും.'));return}
+   data.forEach(item=>{
+    const card=studyElement('article','study-resource-card');card.append(studyElement('h4','',item.title));
+    if(item.description)card.append(studyElement('p','',item.description));
+    const url='https://nryrifmwzzdxwlxwencv.supabase.co/storage/v1/object/public/study-guide-media/'+item.storage_path.split('/').map(encodeURIComponent).join('/');
+    if(item.media_type==='video'){const v=studyElement('video','study-resource-media');v.controls=true;v.preload='metadata';v.playsInline=true;v.src=url;card.append(v)}
+    else if(item.media_type==='audio'){const a=studyElement('audio','study-resource-audio');a.controls=true;a.preload='metadata';a.src=url;card.append(a)}
+    else if(item.media_type==='image'){const im=studyElement('img','study-resource-image');im.src=url;im.alt=item.title;im.loading='lazy';card.append(im)}
+    else{const a=studyElement('a','study-resource-link','📄 PDF തുറക്കുക');a.href=url;a.target='_blank';a.rel='noopener';card.append(a)}
+    resourceBox.append(card);
+   });
+  }catch(err){resourceBox.append(studyElement('p','qg-status','പഠനസാമഗ്രികൾ ലോഡ് ചെയ്യാനായില്ല: '+(err?.message||String(err))))}
+ })();
  const rangesByClass={
   'STD 2':[
    [r(1,1,1,7)],[r(112,1,112,4)],[r(113,1,113,5)],[r(114,1,114,6)],[r(105,1,105,5)],[r(106,1,106,4)],[r(107,1,107,7)],[r(108,1,109,6)],[r(110,1,110,3)],[r(111,1,111,5)]
