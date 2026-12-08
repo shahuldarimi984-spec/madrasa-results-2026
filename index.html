@@ -222,6 +222,18 @@ button{font:inherit;cursor:pointer}
 .aum-brandbar .aum-brandname{font:900 17px/1.15 system-ui,Arial,sans-serif;letter-spacing:.7px;color:#fff}
 .aum-brandbar .aum-place{margin-top:3px;font:750 10px/1.2 system-ui,Arial,sans-serif;letter-spacing:2px;color:#f0d58c}
 @media(max-width:480px){.aum-brandbar{padding:7px 11px;gap:9px}.aum-brandbar img{width:36px;height:36px;flex-basis:36px}.aum-brandbar .aum-brandname{font-size:15px}.aum-brandbar .aum-place{font-size:9px}}
+
+/* AUM NOOR HUB: horizontal title with its emblem on the right */
+.portal-grid .noor-hub-tile{grid-column:1/-1;justify-self:center;width:54%;min-width:205px;max-width:300px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;padding:7px 11px;text-align:left}
+.portal-grid .noor-hub-tile .tile-label{flex:1;min-width:0;text-align:left;font-size:clamp(12px,2.6vw,16px);line-height:1.2}
+.portal-grid .noor-hub-tile .tile-label small{font-size:clamp(8px,1.65vw,10px);line-height:1.25;margin-top:4px;white-space:normal}
+.portal-grid .noor-hub-tile .tile-logo{width:48px;height:48px;flex:0 0 48px;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+@media(max-width:480px){
+.portal-grid .noor-hub-tile{width:60%;min-width:0;max-width:none;gap:7px;padding:5px 8px}
+.portal-grid .noor-hub-tile .tile-label{font-size:clamp(11px,3vw,14px)}
+.portal-grid .noor-hub-tile .tile-label small{font-size:clamp(7px,1.9vw,9px)}
+.portal-grid .noor-hub-tile .tile-logo{width:43px;height:43px;flex-basis:43px}
+}
 </style>
 </head>
 <body>
@@ -238,7 +250,7 @@ button{font:inherit;cursor:pointer}
     <a class="portal-tile" id="teacherLink" href="teacher-daily.html"><span class="tile-icon" aria-hidden="true">👩‍🏫</span><span class="tile-label">DAILY WORK TEACHERS<small>അധ്യാപകരുടെ ദൈനംദിന പ്രവർത്തനങ്ങൾ</small></span></a>
     <a class="portal-tile" id="studyGuideLink" href="#study-guide"><span class="tile-icon" aria-hidden="true">📚</span><span class="tile-label">MADRASA STUDY GUIDE<small>മദ്രസ പഠനസഹായി</small></span></a>
     <a class="portal-tile" id="contactsLink" href="important-contacts.html"><span class="tile-icon" aria-hidden="true">☎️</span><span class="tile-label">IMPORTANT CONTACTS<small>പ്രധാനപ്പെട്ട കോൺടാക്ടുകൾ</small></span></a>
-    <a class="portal-tile" id="noorHubLink" href="#noor-hub"><img class="tile-logo" src="aum-noor-hub.svg" alt=""><span class="tile-label">AUM NOOR HUB<small>ഖുർആൻ · മൗലിദ് · ദിക്റ് · ദുആ</small></span></a>
+    <a class="portal-tile noor-hub-tile" id="noorHubLink" href="#noor-hub"><span class="tile-label">AUM NOOR HUB<small>ഖുർആൻ · മൗലിദ് · ദിക്റ് · ദുആ</small></span><img class="tile-logo" src="aum-noor-hub.svg" alt="AUM NOOR HUB emblem"></a>
   </nav>
 </div>
 <div id="content">
