@@ -29,15 +29,21 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
 .surah span{font-size:13px;font-weight:750}.surah small{display:block;color:#78867b;font-weight:500;font-size:10px}
 #readerHead{text-align:center;border-bottom:1px solid #e7e4d7;padding-bottom:12px;margin-bottom:12px}
 #readerHead h2{font-family:serif;font-size:26px}
-.ayah{padding:14px 4px;border-bottom:1px solid #edf0e8;display:flex;gap:10px;align-items:flex-start}
-.ayah:last-child{border-bottom:0}
-.ayahnum{flex:0 0 28px;height:28px;border-radius:50%;background:#e8f1e6;color:#22543d;display:grid;place-items:center;font-size:11px}
-.arabic{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:27px;line-height:2.05;text-align:right;direction:rtl;flex:1;color:#172f25}
-.ayah button{border:1px solid #d6e4d5;background:#f4f8f1;color:#20563e;border-radius:8px;padding:6px 8px;font-size:12px;white-space:nowrap}
-.paging{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}
-.paging button{border:0;border-radius:9px;background:#176044;color:white;padding:10px 13px;font-weight:800}
-.paging button:disabled{opacity:.35}
-#pageLabel{font-size:12px;color:#617267;font-weight:700}
+.mushaf-layout{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:start}
+.mushaf-frame{background:#fffdf4;border:1px solid #cbb77e;border-radius:8px;padding:7px;box-shadow:0 5px 18px #5d4b261c}
+#mushafImage{display:block;width:100%;height:auto;min-height:360px;object-fit:contain;background:#fffdf4}
+.mushaf-side{position:sticky;top:10px;display:grid;gap:9px}
+.mushaf-side button,.paging button{border:1px solid #c9d9c9;border-radius:9px;background:#edf5ed;color:#20563e;padding:10px 9px;font-weight:800}
+.mushaf-side button.primary,.paging button.primary{border:0;background:#176044;color:#fff}
+.mushaf-side button:disabled,.paging button:disabled{opacity:.4}
+.mushaf-side label{font-size:12px;color:#63756a;font-weight:700}
+.mushaf-side input{width:100%;margin-top:5px}
+.paging{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+#pageLabel{font-size:12px;color:#617267;font-weight:800;text-align:center}
+#readerHead{text-align:center;border-bottom:1px solid #e7e4d7;padding-bottom:10px;margin-bottom:12px}
+#readerHead h2{font-family:serif;font-size:24px}
+#readerStatus{font-size:12px;color:#63756a;line-height:1.6}
+@media(max-width:560px){.mushaf-layout{grid-template-columns:minmax(0,1fr) 104px;gap:7px}.mushaf-side button{font-size:11px;padding:9px 5px}.mushaf-frame{padding:3px}#mushafImage{min-height:250px}}
 .placeholder{background:#f8faf5;border:1px dashed #c9d8c8;border-radius:12px;padding:18px;line-height:1.8;color:#52675a}
 @media(max-width:440px){main{padding:11px}.menu{gap:8px}.menu button{min-height:82px;padding:10px 8px;gap:7px;font-size:14px}.menu .ico{width:35px;height:35px;flex-basis:35px;font-size:21px}.surah-list{grid-template-columns:1fr}.arabic{font-size:25px}}
 </style>
@@ -63,9 +69,19 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
 </section>
 <section id="readerPanel" class="panel hidden">
 <button class="back" id="backSurahs">← സൂറത്തുകളുടെ പട്ടിക</button>
-<div id="readerHead"><h2 id="surahTitle">سورة</h2><div id="surahInfo" class="hint"></div></div>
-<div id="ayahList">ആയത്തുകൾ ലോഡ് ചെയ്യുന്നു…</div>
-<div class="paging"><button id="prevPage">← മുൻ പേജ്</button><span id="pageLabel"></span><button id="nextPage">അടുത്ത പേജ് →</button></div>
+<div id="readerHead"><h2 id="surahTitle">القرآن الكريم</h2><div id="surahInfo" class="hint">മദീന മുസ്ഹഫ് · 604 പേജുകൾ</div></div>
+<div class="mushaf-layout">
+ <div class="mushaf-frame"><img id="mushafImage" alt="വിശുദ്ധ ഖുർആനിന്റെ മുസ്ഹഫ് പേജ്" src="https://api.islamic.app/v1/mushaf/page/1.svg?font=uthmani&theme=light&width=900"></div>
+ <aside class="mushaf-side">
+  <label>മുസ്ഹഫ് പേജ്<input id="pageJump" type="number" min="1" max="604" value="1"></label>
+  <button class="primary" id="goPage">പേജ് തുറക്കുക</button>
+  <button id="audioPlay">▶ പാരായണം കേൾക്കുക</button>
+  <button id="audioPause">Ⅱ നിർത്തുക</button>
+  <button id="autoScroll">↕ ഓട്ടോ സ്ക്രോൾ: OFF</button>
+  <div id="readerStatus">സൂറത്ത് തിരഞ്ഞെടുക്കുക; മുസ്ഹഫ് പേജ് തുറക്കും.</div>
+ </aside>
+</div>
+<div class="paging"><button id="prevPage">← മുൻ പേജ്</button><span id="pageLabel">പേജ് 1 / 604</span><button class="primary" id="nextPage">അടുത്ത പേജ് →</button></div>
 </section>
 <section id="otherPanel" class="panel hidden">
 <button class="back" data-home>← പ്രധാന ലിസ്റ്റ്</button><h2 id="otherTitle"></h2><p class="hint" id="otherHint"></p>
@@ -88,7 +104,8 @@ document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click
  }[key];
  document.getElementById('otherTitle').textContent=data[0];document.getElementById('otherHint').textContent=data[1];document.getElementById('otherContent').textContent=data[2];show('otherPanel');
 }));
-let surahs=[],currentAyahs=[],pageNo=0;const PAGE_SIZE=10;
+let surahs=[],currentPage=1,pageAyahs=[],audioIndex=0,audioPlaying=false,autoScrollOn=false,scrollTimer=null;
+let audio=new Audio();
 async function loadSurahs(){
  const box=document.getElementById('surahList');if(surahs.length){renderSurahs();return}
  box.textContent='സൂറത്തുകളുടെ പട്ടിക ലോഡ് ചെയ്യുന്നു…';
@@ -104,18 +121,42 @@ function renderSurahs(){
 }
 document.getElementById('surahSearch').addEventListener('input',renderSurahs);
 async function openSurah(s){
- show('readerPanel');document.getElementById('surahTitle').textContent=s.name;document.getElementById('surahInfo').textContent=s.englishName+' · '+s.numberOfAyahs+' ആയത്തുകൾ';document.getElementById('ayahList').textContent='ആയത്തുകൾ ലോഡ് ചെയ്യുന്നു…';
- try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+s.number+'/quran-uthmani');if(!r.ok)throw Error('network');const j=await r.json();if(j.code!==200)throw Error('api');currentAyahs=j.data.ayahs;pageNo=0;renderPage()}
- catch(e){document.getElementById('ayahList').textContent='ഈ സൂറത്തിലെ ആയത്തുകൾ ഇപ്പോൾ ലഭ്യമല്ല. വീണ്ടും ശ്രമിക്കുക.'}
+ stopAudio();show('readerPanel');document.getElementById('surahTitle').textContent=s.name;document.getElementById('surahInfo').textContent=s.englishName+' · '+s.numberOfAyahs+' ആയത്തുകൾ';document.getElementById('readerStatus').textContent='സൂറത്തിന്റെ മുസ്ഹഫ് പേജ് കണ്ടെത്തുന്നു…';
+ try{const r=await fetch('https://api.alquran.cloud/v1/surah/'+s.number+'/quran-uthmani');if(!r.ok)throw Error('network');const j=await r.json();if(j.code!==200)throw Error('api');const first=j.data.ayahs[0];await loadMushafPage(first.page)}
+ catch(e){document.getElementById('readerStatus').textContent='മുസ്ഹഫ് പേജ് ഇപ്പോൾ ലഭ്യമല്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.'}
 }
-function renderPage(){
- const box=document.getElementById('ayahList');box.replaceChildren();const from=pageNo*PAGE_SIZE;const chunk=currentAyahs.slice(from,from+PAGE_SIZE);
- chunk.forEach(a=>{const row=document.createElement('div');row.className='ayah';const num=document.createElement('span');num.className='ayahnum';num.textContent=a.numberInSurah;const txt=document.createElement('div');txt.className='arabic';txt.textContent=a.text;const play=document.createElement('button');play.textContent='▶ കേൾക്കുക';play.addEventListener('click',()=>playAyah(a));row.append(num,txt,play);box.append(row)});
- const total=Math.ceil(currentAyahs.length/PAGE_SIZE);document.getElementById('pageLabel').textContent='പേജ് '+(pageNo+1)+' / '+total;document.getElementById('prevPage').disabled=pageNo===0;document.getElementById('nextPage').disabled=pageNo>=total-1;window.scrollTo(0,0)
+async function loadMushafPage(n){
+ const page=Math.max(1,Math.min(604,Number(n)||1));currentPage=page;stopAudio();
+ document.getElementById('pageJump').value=page;document.getElementById('pageLabel').textContent='പേജ് '+page+' / 604';
+ document.getElementById('readerStatus').textContent='പേജ് ലോഡ് ചെയ്യുന്നു…';
+ const img=document.getElementById('mushafImage');img.src='https://api.islamic.app/v1/mushaf/page/'+page+'.svg?font=uthmani&theme=light&width=900';
+ try{const r=await fetch('https://api.alquran.cloud/v1/page/'+page+'/quran-uthmani');if(!r.ok)throw Error('network');const j=await r.json();if(j.code!==200)throw Error('api');pageAyahs=j.data.ayahs;audioIndex=0;const first=pageAyahs[0]?.surah?.name||'ഖുർആൻ';document.getElementById('surahTitle').textContent=first;document.getElementById('readerStatus').textContent=pageAyahs.length+' ആയത്തുകൾ · ഓഡിയോ കേൾക്കാം';}
+ catch(e){pageAyahs=[];document.getElementById('readerStatus').textContent='ഓഡിയോ വിവരങ്ങൾ ലഭ്യമല്ല. മുസ്ഹഫ് പേജ് തുറന്നുതന്നെ ഉണ്ടായിരിക്കും.'}
+ document.getElementById('prevPage').disabled=page===1;document.getElementById('nextPage').disabled=page===604;
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-document.getElementById('prevPage').addEventListener('click',()=>{if(pageNo>0){pageNo--;renderPage()}});
-document.getElementById('nextPage').addEventListener('click',()=>{if((pageNo+1)*PAGE_SIZE<currentAyahs.length){pageNo++;renderPage()}});
-document.getElementById('backSurahs').addEventListener('click',()=>show('quranPanel'));
-let audio=new Audio();function playAyah(a){audio.pause();audio.src='https://everyayah.com/data/Alafasy_128kbps/'+String(a.surah.number).padStart(3,'0')+String(a.numberInSurah).padStart(3,'0')+'.mp3';audio.play().catch(()=>alert('ഓഡിയോ ഇപ്പോൾ പ്ലേ ചെയ്യാനായില്ല.'))}
+document.getElementById('prevPage').addEventListener('click',()=>loadMushafPage(currentPage-1));
+document.getElementById('nextPage').addEventListener('click',()=>loadMushafPage(currentPage+1));
+document.getElementById('goPage').addEventListener('click',()=>loadMushafPage(document.getElementById('pageJump').value));
+document.getElementById('pageJump').addEventListener('keydown',e=>{if(e.key==='Enter')loadMushafPage(e.target.value)});
+document.getElementById('backSurahs').addEventListener('click',()=>{stopAudio();show('quranPanel')});
+function stopAudio(){audio.pause();audioPlaying=false;document.getElementById('audioPlay').textContent='▶ പാരായണം കേൾക്കുക'}
+async function playPageAudio(){
+ if(!pageAyahs.length){document.getElementById('readerStatus').textContent='ഓഡിയോയ്ക്കുള്ള ആയത്തുകൾ ലഭ്യമല്ല.';return}
+ if(audioIndex>=pageAyahs.length)audioIndex=0;
+ const a=pageAyahs[audioIndex];const surahNo=a.surah.number;const ayahNo=a.numberInSurah;
+ audio.src='https://everyayah.com/data/Alafasy_128kbps/'+String(surahNo).padStart(3,'0')+String(ayahNo).padStart(3,'0')+'.mp3';
+ try{await audio.play();audioPlaying=true;document.getElementById('audioPlay').textContent='▶ വീണ്ടും കേൾക്കുക';document.getElementById('readerStatus').textContent='ഓഡിയോ: '+a.surah.name+' · ആയത്ത് '+ayahNo}
+ catch(e){document.getElementById('readerStatus').textContent='ഓഡിയോ ഇപ്പോൾ ലഭ്യമല്ല.'}
+}
+document.getElementById('audioPlay').addEventListener('click',()=>{if(audioPlaying)return;playPageAudio()});
+document.getElementById('audioPause').addEventListener('click',()=>{audio.pause();audioPlaying=false});
+audio.addEventListener('ended',async()=>{audioIndex++;if(audioIndex<pageAyahs.length){playPageAudio()}else{audioPlaying=false;document.getElementById('readerStatus').textContent='ഈ പേജിലെ പാരായണം പൂർത്തിയായി.';if(autoScrollOn&&currentPage<604){await loadMushafPage(currentPage+1);playPageAudio()}}});
+document.getElementById('autoScroll').addEventListener('click',()=>{
+ autoScrollOn=!autoScrollOn;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: '+(autoScrollOn?'ON':'OFF');
+ if(scrollTimer){clearInterval(scrollTimer);scrollTimer=null}
+ if(autoScrollOn){scrollTimer=setInterval(()=>{if(!document.getElementById('readerPanel').classList.contains('hidden'))window.scrollBy({top:1,behavior:'auto'});else{clearInterval(scrollTimer);scrollTimer=null;autoScrollOn=false}},55)}
+});
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{stopAudio();show('homePanel')}));
 </script>
 </body></html>
