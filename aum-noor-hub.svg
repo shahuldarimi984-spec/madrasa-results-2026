@@ -2,11 +2,11 @@
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7df9a"/><stop offset="1" stop-color="#b98224"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#124c3c"/><stop offset="1" stop-color="#062b25"/></linearGradient></defs>
 <path d="M80 5 139 43v69l-59 42-59-42V43Z" fill="url(#p)" stroke="url(#g)" stroke-width="5"/>
 <path d="M80 17 128 48v59l-48 34-48-34V48Z" fill="none" stroke="#e9c56e" stroke-width="1.5"/>
-<path d="M53 74V57l7-9 7 9v17m26 0V57l7-9 7 9v17" fill="#e7c46b"/>
-<path d="M64 78a16 16 0 0 1 32 0v9H64Z" fill="#e7c46b"/>
-<path d="M77 61a13 13 0 1 0 18 14 14 14 0 0 1-18-14Z" fill="#f5d98a"/>
+<path d="M56 72V59l5-7 5 7v13m28 0V59l5-7 5 7v13" fill="#e7c46b"/>
+<path d="M66 77a14 14 0 0 1 28 0v8H66Z" fill="#e7c46b"/>
+<path d="M78 62a11 11 0 1 0 16 12 12 12 0 0 1-16-12Z" fill="#f5d98a"/>
 <path d="M80 55a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="#f5d98a"/>
-<text x="80" y="101" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="19" font-weight="bold">AUM</text>
-<text x="80" y="119" text-anchor="middle" fill="#f4d47e" font-family="Georgia,serif" font-size="13" font-weight="bold">NOOR HUB</text>
+<text x="80" y="101" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="16" font-weight="bold" letter-spacing=".4">AUM</text>
+<text x="80" y="119" text-anchor="middle" fill="#f4d47e" font-family="Georgia,serif" font-size="10.5" font-weight="bold" letter-spacing=".35">NOOR HUB</text>
 <path d="M47 130q16-10 33 0 17-10 33 0l-33 12Z" fill="#fff3d5" stroke="#d6ae57" stroke-width="2"/>
 </svg>
