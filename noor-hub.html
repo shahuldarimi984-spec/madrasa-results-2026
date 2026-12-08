@@ -174,10 +174,31 @@ async function playPageAudio(){
 document.getElementById('audioPlay').addEventListener('click',()=>{if(audioPlaying)return;playPageAudio()});
 document.getElementById('audioPause').addEventListener('click',()=>{audio.pause();audioPlaying=false});
 audio.addEventListener('ended',async()=>{audioIndex++;if(audioIndex<pageAyahs.length){playPageAudio()}else{audioPlaying=false;document.getElementById('readerStatus').textContent='ഈ പേജിലെ പാരായണം പൂർത്തിയായി.';if(autoScrollOn&&currentPage<604){await loadMushafPage(currentPage+1);playPageAudio()}}});
-document.getElementById('autoScroll').addEventListener('click',()=>{
- autoScrollOn=!autoScrollOn;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: '+(autoScrollOn?'ON':'OFF');
+let autoPageChanging=false;
+function stopAutoScroll(){
+ autoScrollOn=false;autoPageChanging=false;
  if(scrollTimer){clearInterval(scrollTimer);scrollTimer=null}
- if(autoScrollOn){scrollTimer=setInterval(()=>{if(!document.getElementById('readerPanel').classList.contains('hidden'))window.scrollBy({top:1,behavior:'auto'});else{clearInterval(scrollTimer);scrollTimer=null;autoScrollOn=false}},55)}
+ document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: OFF';
+}
+document.getElementById('autoScroll').addEventListener('click',()=>{
+ if(autoScrollOn){stopAutoScroll();return}
+ autoScrollOn=true;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: ON';
+ if(scrollTimer)clearInterval(scrollTimer);
+ scrollTimer=setInterval(async()=>{
+  if(document.getElementById('readerPanel').classList.contains('hidden')){stopAutoScroll();return}
+  const page=document.querySelector('.mushaf-frame');
+  if(!page)return;
+  const pageBottom=page.getBoundingClientRect().bottom;
+  if(pageBottom<=window.innerHeight+12){
+   if(autoPageChanging)return;
+   if(currentPage>=604){stopAutoScroll();document.getElementById('readerStatus').textContent='അവസാന പേജിലെത്തി.';return}
+   autoPageChanging=true;
+   await loadMushafPage(currentPage+1);
+   autoPageChanging=false;
+   return;
+  }
+  window.scrollBy({top:1,behavior:'auto'});
+ },45);
 });
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{stopAudio();show('homePanel')}));
 </script>
