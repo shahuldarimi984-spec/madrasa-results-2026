@@ -38,7 +38,7 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
 .mushaf-side button:disabled,.paging button:disabled{opacity:.4}
 .mushaf-side label{font-size:12px;color:#63756a;font-weight:700}
 .mushaf-side input{width:100%;margin-top:5px}
-.paging{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.paging{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.paging button.self-next{flex:1 1 100%;border:0;background:#8a5a16;color:#fff;padding:11px 12px}
 #pageLabel{font-size:12px;color:#617267;font-weight:800;text-align:center}
 #readerHead{text-align:center;border-bottom:1px solid #e7e4d7;padding-bottom:10px;margin-bottom:12px}
 #readerHead h2{font-family:serif;font-size:24px}
@@ -108,7 +108,7 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
   <div id="readerStatus">സൂറത്ത് തിരഞ്ഞെടുക്കുക; മുസ്ഹഫ് പേജ് തുറക്കും.</div>
  </aside>
 </div>
-<div class="paging"><button id="prevPage">← മുൻ പേജ്</button><span id="pageLabel">പേജ് 1 / 604</span><button class="primary" id="nextPage">അടുത്ത പേജ് →</button></div>
+<div class="paging"><button id="prevPage">← മുൻ പേജ്</button><span id="pageLabel">പേജ് 1 / 604</span><button class="primary" id="nextPage">അടുത്ത പേജ് →</button><button class="self-next" id="selfNextPage">✓ ഓതിക്കഴിഞ്ഞു · അടുത്ത പേജ്</button></div>
 </section>
 <section id="otherPanel" class="panel hidden">
 <button class="back" data-home>← പ്രധാന ലിസ്റ്റ്</button><h2 id="otherTitle"></h2><p class="hint" id="otherHint"></p>
@@ -164,6 +164,7 @@ async function loadMushafPage(n){
 }
 document.getElementById('prevPage').addEventListener('click',()=>loadMushafPage(currentPage-1));
 document.getElementById('nextPage').addEventListener('click',()=>loadMushafPage(currentPage+1));
+document.getElementById('selfNextPage').addEventListener('click',()=>{if(currentPage>=604)return;autoAudioMode=false;stopAudio();if(autoScrollOn)advanceAutoPage();else loadMushafPage(currentPage+1)});
 document.getElementById('goPage').addEventListener('click',()=>loadMushafPage(document.getElementById('pageJump').value));
 document.getElementById('pageJump').addEventListener('keydown',e=>{if(e.key==='Enter')loadMushafPage(e.target.value)});
 document.getElementById('backSurahs').addEventListener('click',()=>{stopAudio();show('quranPanel')});
@@ -195,7 +196,8 @@ audio.addEventListener('ended',()=>{
 });
 let autoPageChanging=false;
 function updatePageControls(){
- document.getElementById('nextPage').classList.toggle('hidden',autoScrollOn);
+ document.getElementById('nextPage').classList.remove('hidden');
+ document.getElementById('selfNextPage').disabled=currentPage>=604;
 }
 function stopAutoScroll(){
  autoScrollOn=false;autoPageChanging=false;
