@@ -511,7 +511,7 @@ function qgBuildAyahs(month){
 function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
  let old=document.getElementById('class8QuranGuide');if(old)old.remove();
  const root=studyElement('section','');root.id='class8QuranGuide';
- const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.type='button';exit.addEventListener('click',()=>{const audioEl=root.querySelector('audio');if(audioEl)audioEl.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());if(recordingUrl)URL.revokeObjectURL(recordingUrl);root.remove();document.querySelector('#studySubjectView .subject-grid').hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
+ const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.type='button';exit.addEventListener('click',()=>{const audioEl=root.querySelector('audio');if(audioEl)audioEl.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());if(recordingUrl)URL.revokeObjectURL(recordingUrl);examCleanups.splice(0).forEach(fn=>{try{fn()}catch(e){}});root.remove();document.querySelector('#studySubjectView .subject-grid').hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
  const pilotClass=['STD 2','STD 3','STD 4'].includes(String(classLabel).toUpperCase());
  const home=studyElement('div','qg-panel');home.hidden=!pilotClass;
  const homeTitle=studyElement('h3','','AI ഉസ്താദ് · '+classLabel);
@@ -523,7 +523,7 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
  const months=studyElement('div','qg-months');months.hidden=pilotClass;
  const panel=studyElement('div','qg-panel');panel.hidden=true;
  root.append(exit,home,months,panel);studySubjectNote.after(root);
- const audio=new Audio();audio.preload='none';let ayahs=[],index=0,repeatTarget=1,repeatDone=0,playing=false;
+ const audio=new Audio();audio.preload='none';let ayahs=[],index=0,repeatTarget=1,repeatDone=0,playing=false;const examCleanups=[];
  let recorder=null,micStream=null,recordingParts=[],recordingUrl=null;
  async function addTeacherAssessment(parent,examType,examTitle,portionDefault=''){
   const box=studyElement('section','qg-recorder');
@@ -568,6 +568,7 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
   let targets=[],teacherUser=null,stream=null,mr=null,chunks=[],blob=null,localUrl=null;
   function stopMic(){if(mr&&mr.state!=='inactive')mr.stop();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
   function clearLocal(){if(localUrl)URL.revokeObjectURL(localUrl);localUrl=null;blob=null;chunks=[];player.pause();player.removeAttribute('src');player.load();player.hidden=true;rubric.hidden=true;save.disabled=true}
+  examCleanups.push(()=>{stopMic();clearLocal();db.auth.signOut()});
   function updateTotal(){total.textContent='മൊത്തം: '+(Number(taj.value)+Number(mak.value)+Number(flu.value))+' / 9'}
   [taj,mak,flu].forEach(x=>x.addEventListener('change',updateTotal));
   async function loadClassReport(){
@@ -655,7 +656,7 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
   const h=studyElement('h3','','ഹിഫ്‌ള് പരീക്ഷ · '+classLabel);
   const p=studyElement('p','','വിദ്യാർത്ഥി പഠിച്ച മനഃപാഠ ഭാഗം അധ്യാപകൻ നിശ്ചയിച്ച പരിധിയിൽ പരിശോധിക്കുന്നതിനുള്ള പ്രത്യേക വിഭാഗമാണിത്.');
   const notice=studyElement('div','qg-status','അധ്യാപകൻ ലോഗിൻ ചെയ്ത് വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുത്ത് റെക്കോർഡിങ് കേട്ട് മാർക്ക് നൽകും. AI സ്വയം മാർക്ക് നൽകുന്ന സൗകര്യം ഇതിൽ ഉൾപ്പെട്ടിട്ടില്ല.');
-  const back=studyElement('button','secondary','← പരീക്ഷാ വിഭാഗങ്ങൾ');back.type='button';back.addEventListener('click',()=>{panel.hidden=true;home.hidden=false});
+  const back=studyElement('button','secondary','← പരീക്ഷാ വിഭാഗങ്ങൾ');back.type='button';back.addEventListener('click',()=>{examCleanups.splice(0).forEach(fn=>{try{fn()}catch(e){}});panel.hidden=true;home.hidden=false});
   panel.append(h,p,notice);addTeacherAssessment(panel,'HIFZ','ഹിഫ്‌ള് പരീക്ഷ');panel.append(back);
  };
  if(pilotClass){
@@ -668,7 +669,7 @@ function openClass8QuranGuide(classLabel='STD 8',monthData=class8QuranMonths){
   b.append(name,small);b.addEventListener('click',()=>showMonth(m));months.append(b);monthButtons.push(b);
  });
  const showMonth=m=>{
-  audio.pause();playing=false;if(recorder&&recorder.state!=='inactive')recorder.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());ayahs=qgBuildAyahs(m);index=0;repeatDone=0;
+  audio.pause();playing=false;if(recorder&&recorder.state!=='inactive')recorder.stop();if(micStream)micStream.getTracks().forEach(t=>t.stop());examCleanups.splice(0).forEach(fn=>{try{fn()}catch(e){}});ayahs=qgBuildAyahs(m);index=0;repeatDone=0;
   panel.replaceChildren();panel.hidden=false;months.hidden=true;
   const heading=studyElement('h3','',classLabel+' · '+m.name+(m.juz?' · ജുസ്അ് '+m.juz:' · ഖുർആൻ ഭാഗം'));
   const range=studyElement('p','', 'പാരായണം: '+m.start[0]+':'+m.start[1]+' മുതൽ '+m.end[0]+':'+m.end[1]+' വരെ');
