@@ -29,17 +29,17 @@ button{font:inherit;cursor:pointer}
 @media(max-width:600px){#home{width:100%;height:auto;min-height:0;overflow:visible}#poster{width:100%;height:auto;object-fit:contain}}
 .hotspot{position:absolute;display:block;border-radius:18px;outline:0;line-height:normal}
 .hotspot:focus-visible{outline:4px solid #ffbf36;outline-offset:3px;background:#ffffff20}
-.portal-grid{position:absolute;left:7%;top:36%;width:86%;height:35%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:7px;z-index:4;line-height:1.12}
+.portal-grid{position:absolute;left:7%;top:36%;width:86%;height:35%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:5px;z-index:4;line-height:1.08}
 .portal-tile{gap:2px;padding:3px 5px;font-size:clamp(10px,2.15vw,14px);border-radius:11px}
 .portal-tile .tile-icon{width:22px;height:22px;font-size:14px}
 .portal-tile .tile-label small{margin-top:2px;font-size:clamp(8px,1.55vw,9px)}
 .portal-tile:nth-child(7){background:linear-gradient(145deg,#123f32 0%,#092b24 60%,#061d19 100%)}
-.portal-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:4px 6px;border:2px solid #f0d58c;border-radius:12px;background:linear-gradient(145deg,#123958 0%,#09233d 58%,#06182c 100%);color:#fff;text-decoration:none;box-shadow:0 4px 13px #07182b80,inset 0 1px 0 #ffffff24;font-weight:900;letter-spacing:.25px;font-size:clamp(11px,2.35vw,15px);line-height:1.22;text-shadow:0 1px 2px #0009}
-.portal-tile .tile-logo{width:29px;height:29px;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px #0005)}
+.portal-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:4px 6px;border:2px solid #f0d58c;border-radius:12px;background:linear-gradient(145deg,#123958 0%,#09233d 58%,#06182c 100%);color:#fff;text-decoration:none;box-shadow:0 4px 13px #07182b80,inset 0 1px 0 #ffffff24;font-weight:900;letter-spacing:.25px;font-size:clamp(10px,2.1vw,13px);line-height:1.16;text-shadow:0 1px 2px #0009}
+.portal-tile .tile-logo{width:21px;height:21px;object-fit:contain;display:block;filter:drop-shadow(0 1px 2px #0005)}
 .portal-tile:nth-child(7){background:linear-gradient(145deg,#123f32 0%,#092b24 60%,#061d19 100%)}
-.portal-tile .tile-icon{display:grid;place-items:center;width:25px;height:25px;margin-bottom:1px;border-radius:50%;background:#fff0c7;color:#173653;font-size:16px;line-height:1;text-shadow:none;box-shadow:0 1px 5px #0003}
+.portal-tile .tile-icon{display:grid;place-items:center;width:21px;height:21px;margin-bottom:1px;border-radius:50%;background:#fff0c7;color:#173653;font-size:14px;line-height:1;text-shadow:none;box-shadow:0 1px 5px #0003}
 .portal-tile .tile-label{display:block;font-size:inherit;line-height:1.18}
-.portal-tile .tile-label small{display:block;margin-top:3px;font-size:clamp(8px,1.7vw,10px);line-height:1.15;font-weight:800}
+.portal-tile .tile-label small{display:block;margin-top:2px;font-size:clamp(7px,1.55vw,9px);line-height:1.12;font-weight:800}
 @media(max-width:480px){.portal-tile{gap:2px;padding:2px 3px}.portal-tile .tile-icon{width:22px;height:22px;font-size:14px}.portal-tile .tile-logo{width:24px;height:24px}.portal-tile .tile-label small{font-size:clamp(8px,1.9vw,10px)}}
 .portal-tile:nth-child(2),.portal-tile:nth-child(3),.portal-tile:nth-child(6){background:linear-gradient(145deg,#806027 0%,#583d16 58%,#33230d 100%);border-color:#f5d98d;box-shadow:0 4px 13px #38240880,inset 0 1px 0 #ffffff26}
 .portal-tile small{color:#fff0c7;font-size:clamp(9px,1.9vw,11px);font-weight:850;letter-spacing:0;text-shadow:0 1px 2px #000b}
@@ -224,16 +224,10 @@ button{font:inherit;cursor:pointer}
 @media(max-width:480px){.aum-brandbar{padding:7px 11px;gap:9px}.aum-brandbar img{width:36px;height:36px;flex-basis:36px}.aum-brandbar .aum-brandname{font-size:15px}.aum-brandbar .aum-place{font-size:9px}}
 
 /* AUM NOOR HUB: horizontal title with its emblem on the right */
-.portal-grid .noor-hub-tile{grid-column:1/-1;justify-self:center;width:78%;min-width:230px;max-width:390px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:9px;padding:7px 11px;text-align:left}
-.portal-grid .noor-hub-tile .tile-label{flex:1;min-width:0;text-align:left;font-size:clamp(12px,2.6vw,16px);line-height:1.2}
-.portal-grid .noor-hub-tile .tile-label small{font-size:clamp(8px,1.65vw,10px);line-height:1.25;margin-top:4px;white-space:normal}
-.portal-grid .noor-hub-tile .tile-logo{width:48px;height:48px;flex:0 0 48px;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
-@media(max-width:480px){
-.portal-grid .noor-hub-tile{width:84%;min-width:0;max-width:none;gap:7px;padding:5px 10px}
-.portal-grid .noor-hub-tile .tile-label{font-size:clamp(11px,3vw,14px)}
-.portal-grid .noor-hub-tile .tile-label small{font-size:clamp(7px,1.9vw,9px)}
-.portal-grid .noor-hub-tile .tile-logo{width:43px;height:43px;flex-basis:43px}
-}
+.portal-grid .noor-hub-tile{grid-column:auto;justify-self:stretch;width:auto;min-width:0;max-width:none;flex-direction:column;text-align:center;gap:2px;padding:3px 4px}
+.portal-grid .noor-hub-tile .tile-label{flex:0 1 auto;min-width:0;text-align:center;font-size:inherit;line-height:1.18}
+.portal-grid .noor-hub-tile .tile-label small{font-size:clamp(8px,1.7vw,10px);line-height:1.15;margin-top:3px}
+.portal-grid .noor-hub-tile .tile-logo{width:22px;height:22px;flex:0 0 22px;object-fit:contain}
 </style>
 </head>
 <body>
