@@ -408,7 +408,7 @@ function setStudySubjects(cls){
  const grid=document.querySelector('#studySubjectView .subject-grid');
  grid.classList.toggle('class-one-layout',cls==='STD 1');
  grid.innerHTML=subjects.map(s=>'<button type="button" class="subject-card '+s.key+'" data-subject="'+s.key+'"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">'+s.ar+'</strong><b>'+s.en+'</b></button>').join('');
- grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(['STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
+ grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(['STD 5','STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 5'?class5QuranMonths:cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
 }
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
 
@@ -423,6 +423,18 @@ const class8QuranMonths=[
  {name:'ജമാദുൽ അവ്വൽ',en:"Jumada al-Awwal",juz:18,start:[23,1],end:[25,20]},
  {name:'ജമാദുൽ ആഖിർ',en:"Jumada al-Akhir",juz:19,start:[25,21],end:[27,55]},
  {name:'റജബ്',en:'Rajab',juz:20,start:[27,56],end:[29,45]}
+];
+const class5QuranMonths=[
+ {name:'ശവ്വാൽ',en:'Shawwal',start:[8,1],end:[8,75]},
+ {name:'ദുൽഖഅദ്',en:"Dhul Qa'dah",start:[9,1],end:[9,129]},
+ {name:'ദുൽഹിജ്ജ',en:'Dhul Hijjah',start:[10,1],end:[11,138]},
+ {name:'മുഹറം',en:'Muharram',start:[11,138],end:[12,111]},
+ {name:'സഫർ',en:'Safar',start:[13,1],end:[15,99]},
+ {name:'റബീഉൽ അവ്വൽ',en:"Rabi al-Awwal",start:[16,1],end:[16,128]},
+ {name:'റബീഉൽ ആഖിർ',en:"Rabi al-Akhir",start:[17,1],end:[18,110]},
+ {name:'ജമാദുൽ ഊലാ',en:"Jumada al-Ula",start:[19,1],end:[20,135]},
+ {name:'ജമാദുൽ ആഖിറ',en:"Jumada al-Akhirah",start:[21,1],end:[22,78]},
+ {name:'റജബ്',en:'Rajab',start:[23,1],end:[24,64]}
 ];
 const class6QuranMonths=[
  {name:'ശവ്വാൽ',en:'Shawwal',start:[1,1],end:[2,77]},
