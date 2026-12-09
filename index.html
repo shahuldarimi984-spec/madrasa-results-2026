@@ -251,6 +251,24 @@ button{font:inherit;cursor:pointer}
 
 /* The full poster image already includes the footer mosque and madrasa identity; remove duplicate HTML overlays. */
 #home .home-slogan-cover,#home .home-footer-center{display:none!important}
+
+/* The poster artwork already contains its own brand header and eight button designs.
+   Keep the functional navigation hotspots, but show the artwork only once. */
+.aum-brandbar{display:none!important}
+#home .portal-grid .portal-tile{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:transparent!important;
+  text-shadow:none!important;
+  border-radius:0!important;
+}
+#home .portal-grid .portal-tile .tile-icon,
+#home .portal-grid .portal-tile .tile-label,
+#home .portal-grid .portal-tile .tile-logo{visibility:hidden!important}
+@media(max-width:480px){
+  #home .portal-grid{left:6%;width:88%;top:35.5%;height:35%;gap:5px}
+}
 </style>
 </head>
 <body>
