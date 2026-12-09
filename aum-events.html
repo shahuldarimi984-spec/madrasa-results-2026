@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<title>AUM EVENTS | AUM NOOR HUB</title>
+<style>
+:root{--navy:#172b4d;--gold:#c9a45c;--ink:#20304a;--muted:#65738a;--green:#17634b}
+*{box-sizing:border-box}body{margin:0;background:#f7f4eb;color:var(--ink);font-family:system-ui,"Noto Sans Malayalam",sans-serif}
+.brand{background:linear-gradient(130deg,#10264a,#244b78);color:#fff;text-align:center;padding:17px 12px;border-bottom:4px solid var(--gold)}
+.brand strong{display:block;color:#ffe3a1;font-size:21px;letter-spacing:.8px}.brand small{display:block;margin-top:4px;color:#f4e8ca}
+main{width:min(720px,100%);margin:auto;padding:14px}
+.card{background:#fff;border:1px solid #e5dcc8;border-radius:16px;padding:16px;margin-bottom:13px;box-shadow:0 5px 18px #1d355710}
+h2{margin:0 0 8px;color:var(--navy);font-size:20px}.hint{margin:0 0 13px;color:var(--muted);font-size:13px;line-height:1.7}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--navy);color:#fff;font-weight:800}
+.btn.light{background:#edf3f8;color:var(--navy);border:1px solid #cbd7e5}
+.btn.gold{background:#805c20;color:#fff}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
+label{display:block;font-size:13px;font-weight:800;color:#41516a;margin:0 0 5px}
+input,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px;background:#fff;color:var(--ink);margin-bottom:12px}
+textarea{min-height:76px;resize:vertical}
+.event{border:1px solid #e2e8df;border-radius:12px;padding:13px;margin:9px 0;background:#fbfdf9}
+.event-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.event h3{margin:0;color:#174c3b;font-size:17px}.date{font-weight:850;color:#805c20;font-size:13px;white-space:nowrap}
+.note{margin:7px 0 0;color:#586a5e;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.empty{padding:18px;text-align:center;border:1px dashed #cbd7cb;border-radius:12px;color:#68786d;background:#fafcf8;line-height:1.7}
+.tabs{display:flex;gap:8px;margin:0 0 12px}.tabs button{flex:1}
+.tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.status{padding:10px 12px;border-radius:10px;background:#f2f6f0;color:#3d5d48;font-size:12px;line-height:1.6;margin-top:10px}
+.back{display:inline-block;margin:0 0 12px;color:var(--navy);text-decoration:none;font-weight:800}
+@media(max-width:420px){main{padding:10px}.card{padding:13px}.event-top{display:block}.date{display:block;margin-top:5px}}
+</style>
+</head>
+<body>
+<header class="brand"><strong>AUM EVENTS</strong><small>AUM NOOR HUB · PANAKKODE</small></header>
+<main>
+<a class="back" href="index.html">← ഹോം പേജിലേക്ക്</a>
+<section class="card">
+<h2>പരിപാടികൾ</h2>
+<p class="hint">പുതിയ പരിപാടികൾ ചേർക്കാം. വരാനിരിക്കുന്നവ തീയതി ക്രമത്തിൽ കാണും. കഴിഞ്ഞ പരിപാടികൾ സ്വയം മുൻപരിപാടികളുടെ പട്ടികയിലേക്ക് മാറും.</p>
+<div class="row">
+<button class="btn" id="addToggle" type="button">＋ പുതിയ പരിപാടി ചേർക്കുക</button>
+<button class="btn light" id="notifyPermission" type="button">🔔 അറിയിപ്പ് അനുവദിക്കുക</button>
+</div>
+<div class="status" id="notifyStatus" role="status">പരിപാടി ദിവസത്തെ അറിയിപ്പ് ലഭിക്കാൻ ഈ ബ്രൗസറിൽ Notification അനുവദിക്കുക. അറിയിപ്പ് ലഭിക്കാൻ പേജ് തുറന്നിരിക്കണം.</div>
+</section>
+<section class="card" id="formCard" hidden>
+<h2>പുതിയ പരിപാടി</h2>
+<form id="eventForm">
+<label for="eventTitle">പരിപാടിയുടെ പേര് *</label>
+<input id="eventTitle" maxlength="100" required placeholder="ഉദാ: വിവാഹം / യോഗം / യാത്ര">
+<div class="row">
+<div><label for="eventDate">തീയതി *</label><input id="eventDate" type="date" required></div>
+<div><label for="eventTime">സമയം (ഓപ്ഷണൽ)</label><input id="eventTime" type="time" value="09:00"></div>
+</div>
+<label for="eventNote">കുറിപ്പ് (ഓപ്ഷണൽ)</label>
+<textarea id="eventNote" maxlength="500" placeholder="സ്ഥലം, ബന്ധപ്പെടേണ്ട വിവരം തുടങ്ങിയവ"></textarea>
+<div class="row"><button class="btn" type="submit">സേവ് ചെയ്യുക</button><button class="btn light" id="cancelAdd" type="button">റദ്ദാക്കുക</button></div>
+</form>
+</section>
+<section class="card">
+<div class="tabs">
+<button class="btn active" id="upcomingTab" type="button">വരാനിരിക്കുന്നത്</button>
+<button class="btn light" id="pastTab" type="button">മുൻപരിപാടികൾ</button>
+</div>
+<div id="eventList" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const STORE='aum_events_v1', NOTIFIED='aum_events_notified_v1';
+const $=id=>document.getElementById(id);
+let events=readEvents(),view='upcoming';
+function readEvents(){try{const v=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function save(){localStorage.setItem(STORE,JSON.stringify(events))}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function prettyDate(s){if(!s)return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ml-IN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})}
+function render(){
+ const now=today(),list=$('eventList');
+ const rows=events.filter(e=>view==='upcoming'?e.date>=now:e.date<now).sort((a,b)=>view==='upcoming'?(a.date+' '+(a.time||'23:59')).localeCompare(b.date+' '+(b.time||'23:59')):(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||'')));
+ list.replaceChildren();
+ if(!rows.length){const p=document.createElement('div');p.className='empty';p.textContent=view==='upcoming'?'ഇപ്പോൾ വരാനിരിക്കുന്ന പരിപാടികളൊന്നുമില്ല. “പുതിയ പരിപാടി ചേർക്കുക” അമർത്തി ചേർക്കാം.':'കഴിഞ്ഞുപോയ പരിപാടികൾ ഇപ്പോൾ ഇല്ല.';list.append(p);return}
+ rows.forEach(e=>{
+  const card=document.createElement('article');card.className='event';
+  const top=document.createElement('div');top.className='event-top';
+  const h=document.createElement('h3');h.textContent=e.title;
+  const dt=document.createElement('span');dt.className='date';dt.textContent=prettyDate(e.date)+(e.time?' · '+e.time:'');
+  top.append(h,dt);card.append(top);
+  if(e.note){const n=document.createElement('p');n.className='note';n.textContent=e.note;card.append(n)}
+  list.append(card);
+ });
+}
+function switchView(v){view=v;$('upcomingTab').className='btn'+(v==='upcoming'?' active':' light');$('pastTab').className='btn'+(v==='past'?' active':' light');render()}
+$('upcomingTab').addEventListener('click',()=>switchView('upcoming'));
+$('pastTab').addEventListener('click',()=>switchView('past'));
+$('addToggle').addEventListener('click',()=>{$('formCard').hidden=!$('formCard').hidden;if(!$('formCard').hidden){$('eventDate').min=today();$('eventTitle').focus()}});
+$('cancelAdd').addEventListener('click',()=>{$('formCard').hidden=true;$('eventForm').reset()});
+$('eventForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const title=$('eventTitle').value.trim(),date=$('eventDate').value;
+ if(!title||!date)return;
+ events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date,time:$('eventTime').value||'09:00',note:$('eventNote').value.trim()});
+ save();$('eventForm').reset();$('eventTime').value='09:00';$('formCard').hidden=true;switchView('upcoming');
+});
+function notificationStatus(){
+ if(!('Notification'in window)){$('notifyStatus').textContent='ഈ ബ്രൗസറിൽ അറിയിപ്പ് സൗകര്യം ലഭ്യമല്ല.';return}
+ const p=Notification.permission;
+ $('notifyStatus').textContent=p==='granted'?'അറിയിപ്പുകൾ അനുവദിച്ചിട്ടുണ്ട്. പരിപാടി തീയതിയും സമയവും എത്തുമ്പോൾ ഈ പേജ് തുറന്നിരിക്കുകയാണെങ്കിൽ അറിയിപ്പ് ലഭിക്കും.':p==='denied'?'അറിയിപ്പ് ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു. ബ്രൗസർ സൈറ്റിന്റെ Settings-ൽ Notifications അനുവദിക്കണം.':'അറിയിപ്പ് ലഭിക്കാൻ “അറിയിപ്പ് അനുവദിക്കുക” അമർത്തുക. സമയത്ത് അറിയിപ്പ് ലഭിക്കാൻ പേജ് തുറന്നിരിക്കണം.';
+}
+$('notifyPermission').addEventListener('click',async()=>{
+ if(!('Notification'in window)){notificationStatus();return}
+ try{await Notification.requestPermission();notificationStatus();checkDue()}catch(e){$('notifyStatus').textContent='അറിയിപ്പ് അനുമതി ഇപ്പോൾ ലഭ്യമാക്കാനായില്ല.'}
+});
+function checkDue(){
+ if(!('Notification'in window)||Notification.permission!=='granted')return;
+ const now=new Date(),date=today(),time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ let sent=[];try{sent=JSON.parse(localStorage.getItem(NOTIFIED)||'[]')}catch(e){}
+ events.filter(e=>e.date===date&&(e.time||'09:00')<=time&&!sent.includes(e.id)).forEach(e=>{
+  try{new Notification('AUM EVENTS – ഇന്നത്തെ പരിപാടി',{body:e.title+' · '+prettyDate(e.date),icon:'aum-noor-hub.svg'});sent.push(e.id)}catch(err){}
+ });
+ localStorage.setItem(NOTIFIED,JSON.stringify(sent));
+}
+notificationStatus();render();checkDue();setInterval(checkDue,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDue()});
+</script>
+</body>
+</html>
