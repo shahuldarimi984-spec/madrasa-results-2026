@@ -120,7 +120,7 @@ $('notifyPermission').addEventListener('click',async()=>{
 });
 function checkDue(){
  const now=new Date();
- const due=events.filter(e=>eventDateTime(e)<=now);
+ const due=events.filter(e=>{const t=eventDateTime(e);return t<=now&&now-t<60000});
  const newlyDue=due.filter(e=>!shownDue.includes(e.id));
  if(newlyDue.length){shownDue.push(...newlyDue.map(e=>e.id));$('notifyStatus').textContent='ഇപ്പോൾ സമയമായ പരിപാടി: '+newlyDue.map(e=>e.title).join(', ');$('notifyStatus').style.background='#fff1f0';$('notifyStatus').style.color='#b42318'}
  if(!('Notification'in window)||Notification.permission!=='granted')return;
