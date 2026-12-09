@@ -271,13 +271,18 @@ button{font:inherit;cursor:pointer}
 }
 
 /* J.I. English School section */
-.ji-school-section{margin-top:24px;padding-top:6px;border-top:1px solid #e6d9bd}
-.ji-school-section .ji-school-content{padding:0 clamp(14px,3vw,24px);line-height:1.95}
-.ji-school-section .ji-school-photo{margin:16px auto 20px;max-width:680px;text-align:center}
-.ji-school-section .ji-school-photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:13px;border:1px solid #e6d9bd}
-.ji-school-contacts{margin:20px 0 4px;padding:16px;border-radius:14px;background:#f8f1e2;border:1px solid #ead9b6;line-height:1.9}
-.ji-school-contacts h4{margin:0 0 10px;color:#172b4d;text-align:center;font-size:17px}
-.ji-school-contacts>div{padding:7px 0;border-bottom:1px solid #eadfc9}
+.ji-school-section{margin-top:24px;padding-top:6px;border-top:1px solid #e6d9bd;background:transparent}
+.ji-school-section .ji-school-content{padding:0 clamp(14px,3vw,24px);line-height:1.95;background:transparent}
+.ji-school-section .ji-school-photo{margin:12px auto 18px;max-width:680px;text-align:center}
+.ji-school-section .ji-school-photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:10px;border:1px solid #e6d9bd}
+.ji-school-more{margin:8px 0 16px}
+.ji-school-more>summary{display:block;width:max-content;margin:6px 0 12px auto;padding:3px 2px;background:transparent;color:#315b78;font-size:13px;font-weight:750;cursor:pointer;list-style:none}
+.ji-school-more>summary::-webkit-details-marker{display:none}
+.ji-school-more>summary::after{content:" ↓";font-size:11px}
+.ji-school-more[open]>summary::after{content:" ↑"}
+.ji-school-contacts{margin:18px 0 4px;padding:10px 0;background:transparent;border:0;line-height:1.9}
+.ji-school-contacts h4{display:block;margin:0 0 10px;color:var(--navy);font-size:16px;font-weight:800}
+.ji-school-contacts>div{padding:7px 0;border-bottom:1px solid #e8e8e8}
 .ji-school-contacts>div:last-child{border-bottom:0}
 .ji-school-contacts a{display:block;color:#173b59;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 </style>
@@ -475,21 +480,27 @@ button{font:inherit;cursor:pointer}
 <div class="section ji-school-section">
   <h3 class="madrasa-staff-title">J.I. English School</h3>
   <div class="ji-school-content">
-    <p>പനക്കോട് 1965 മുതൽ പ്രവർത്തിച്ചുവരുന്ന സമസ്ത കേരള ഇസ്‌ലാമിയ വിദ്യാഭ്യാസ ബോർഡിന്റെ കീഴിൽ രജിസ്റ്റർ ചെയ്ത അസാസുൽ ഉലൂം മദ്രസയുടെ മാനേജ്‌മെന്റിന്റെ ദീർഘവീക്ഷണത്തിന്റെ അടിസ്ഥാനത്തിലാണ് 2010-ൽ <strong>J.I. English School</strong> രൂപംകൊണ്ടത്.</p>
-    <p>തുടക്കത്തിൽ ഇരുപത് വിദ്യാർത്ഥികൾക്ക് പ്രവേശനം നൽകിക്കൊണ്ട് LKG ക്ലാസോടെയാണ് വിദ്യാലയത്തിന്റെ പ്രവർത്തനം ആരംഭിച്ചത്. തൊട്ടടുത്ത വർഷം UKG ക്ലാസും ആരംഭിച്ചു. KG പഠനം പൂർത്തിയാക്കിയ വിദ്യാർത്ഥികൾക്ക് തുടർപഠനത്തിനുള്ള അവസരം ഇതേ സ്ഥാപനത്തിൽത്തന്നെ ലഭ്യമാക്കണമെന്ന ആവശ്യവും അഭ്യർത്ഥനയും പരിഗണിച്ച്, കമ്മിറ്റി മാനേജ്‌മെന്റിന്റെ നിരന്തരമായ പരിശ്രമഫലമായി സ്കൂളിൽ LP ക്ലാസുകൾ കൂടി ആരംഭിച്ചു. ഇതിനായി ഇംഗ്ലീഷ്, IT, അറബി, ഹിന്ദി തുടങ്ങിയ വിഷയങ്ങൾ പഠിപ്പിക്കാൻ യോഗ്യതയും പരിചയവുമുള്ള അധ്യാപകരെ നിയമിച്ചു. ഇന്ന് LKG, UKG ക്ലാസുകൾക്കു പുറമെ ഒന്ന് മുതൽ നാല് വരെയുള്ള ക്ലാസുകളും ഇവിടെ ഭംഗിയായി പ്രവർത്തിച്ചുവരുന്നു.</p>
     <figure class="ji-school-photo"><img src="ji-school-building.jpg" alt="J.I. English School കെട്ടിടം" loading="lazy"></figure>
-    <p>പഠനപ്രവർത്തനങ്ങൾക്കൊപ്പം പാഠ്യേതര പ്രവർത്തനങ്ങൾക്കും J.I. English School പ്രത്യേക പ്രാധാന്യം നൽകിവരുന്നു. വിദ്യാർത്ഥികളുടെ സർഗാത്മക കഴിവുകളും കലാ-കായിക അഭിരുചികളും പരിപോഷിപ്പിക്കുന്നതിനായി ശാസ്ത്രപ്രദർശനം, പഠനയാത്രകൾ, ഫുഡ് ഫെസ്റ്റ്, ആർട്സ് ഫെസ്റ്റ്, സ്പോർട്സ്, ആനുവൽ സെലിബ്രേഷൻ, കളർ ഫെസ്റ്റ് തുടങ്ങി വൈവിധ്യമാർന്ന പരിപാടികൾ സ്കൂളിൽ സംഘടിപ്പിച്ചുവരുന്നു. ഇത്തരം പ്രവർത്തനങ്ങളിലൂടെ വിദ്യാർത്ഥികളുടെ കഴിവുകൾ വികസിപ്പിക്കാനും വിവിധ മേഖലകളിൽ അനുഭവസമ്പത്ത് നേടാനും അവസരം ഒരുക്കുന്നു.</p>
-<p>വിദ്യാർത്ഥികൾക്ക് മികച്ച പഠനാന്തരീക്ഷവും ആധുനിക പഠനസൗകര്യങ്ങളും ഒരുക്കുന്നതിലും സ്കൂൾ പ്രത്യേക ശ്രദ്ധ പുലർത്തുന്നു. കമ്പ്യൂട്ടർ ലാബ്, ലൈബ്രറി, റീഡിംഗ് റൂം തുടങ്ങിയ സൗകര്യങ്ങൾ സ്കൂളിൽ സജ്ജീകരിച്ചിട്ടുണ്ട്. ആധുനിക സൗകര്യങ്ങളോടുകൂടിയ സ്മാർട്ട് ക്ലാസ് മുറികളാണ് ഇവിടെയുള്ളത്. കുട്ടികളുടെ പ്രായത്തിനും പഠനാവശ്യങ്ങൾക്കും അനുയോജ്യമായ രീതിയിലാണ് LKG, UKG ക്ലാസ് മുറികൾ ഒരുക്കിയിരിക്കുന്നത്. അവർക്കിണങ്ങുന്ന ഫർണിച്ചറുകളും ആകർഷകമായ ചുമർചിത്രങ്ങളും ക്ലാസ് മുറികൾക്ക് മനോഹരവും പഠനസൗഹൃദവുമായ അന്തരീക്ഷം നൽകുന്നു.</p>
-<p>വിദ്യാർത്ഥികളുടെ കഴിവുകൾ കണ്ടെത്തി പ്രോത്സാഹിപ്പിക്കുന്നതിന്റെ ഭാഗമായി എല്ലാ വർഷവും ടാലന്റ് എക്സാം സംഘടിപ്പിച്ചുവരുന്നു. കഴിഞ്ഞ വർഷം നടന്ന ടാലന്റ് പരീക്ഷയിൽ 34 വിദ്യാർത്ഥികൾ വിജയികളായി.</p>
-    <p>നിലവിൽ LKG മുതൽ നാലാം ക്ലാസ് വരെയുള്ള ക്ലാസുകളിലായി 94 വിദ്യാർത്ഥികൾ ഇവിടെ പഠിച്ചുവരുന്നു. എട്ട് അധ്യാപകരും ഒരു ഹെൽപ്പറും ഉൾപ്പെടുന്നതാണ് സ്കൂളിലെ ജീവനക്കാരുടെ സംഘം.</p>
-    <p>സ്കൂളിന്റെ തുടർച്ചയായ പുരോഗതി മാത്രം ലക്ഷ്യമാക്കി പ്രവർത്തിക്കുന്ന പ്രഗത്ഭരും കഴിവുറ്റവരുമായ മാനേജ്‌മെന്റിന്റെ നേതൃത്വവും സ്ഥാപനത്തിന്റെ വളർച്ചയ്ക്ക് വലിയ മുതൽക്കൂട്ടാണ്.</p>
-    <div class="ji-school-contacts">
-      <h4>പ്രധാന ഭാരവാഹികൾ · ബന്ധപ്പെടാം</h4>
-      <div><strong>ചെയർമാൻ:</strong> KP മുഹമ്മദ്‌ <a href="tel:+919072000170">+91 90720 00170</a></div>
-      <div><strong>കൺവീനർ:</strong> KT അബ്ദുൽ ബഷീർ <a href="tel:+919961300767">+91 99613 00767</a></div>
-      <div><strong>മാനേജർ:</strong> അഹ്മദ് സലീം TV <a href="tel:+971528486608">+971 52 848 6608</a></div>
-      <div><strong>പ്രിൻസിപ്പാൾ:</strong> അബ്ദുൽ ഖാദർ TD <a href="tel:+919496029780">+91 94960 29780</a></div>
-    </div>
+    <p>പനക്കോട് 1965 മുതൽ പ്രവർത്തിച്ചുവരുന്ന സമസ്ത കേരള ഇസ്‌ലാമിയ വിദ്യാഭ്യാസ ബോർഡിന്റെ കീഴിൽ രജിസ്റ്റർ ചെയ്ത അസാസുൽ ഉലൂം മദ്രസയുടെ മാനേജ്‌മെന്റിന്റെ ദീർഘവീക്ഷണത്തിന്റെ അടിസ്ഥാനത്തിലാണ് 2010-ൽ <strong>J.I. English School</strong> രൂപംകൊണ്ടത്.</p>
+    <p>തുടക്കത്തിൽ ഇരുപത് വിദ്യാർത്ഥികൾക്ക് പ്രവേശനം നൽകിക്കൊണ്ട് LKG ക്ലാസോടെയാണ് വിദ്യാലയത്തിന്റെ പ്രവർത്തനം ആരംഭിച്ചത്. തൊട്ടടുത്ത വർഷം UKG ക്ലാസും ആരംഭിച്ചു.</p>
+    <details class="ji-school-more">
+      <summary>See more</summary>
+      <p>KG പഠനം പൂർത്തിയാക്കിയ വിദ്യാർത്ഥികൾക്ക് തുടർപഠനത്തിനുള്ള അവസരം ഇതേ സ്ഥാപനത്തിൽത്തന്നെ ലഭ്യമാക്കണമെന്ന ആവശ്യവും അഭ്യർത്ഥനയും പരിഗണിച്ച്, കമ്മിറ്റി മാനേജ്‌മെന്റിന്റെ നിരന്തരമായ പരിശ്രമഫലമായി സ്കൂളിൽ LP ക്ലാസുകൾ കൂടി ആരംഭിച്ചു. ഇതിനായി ഇംഗ്ലീഷ്, IT, അറബി, ഹിന്ദി തുടങ്ങിയ വിഷയങ്ങൾ പഠിപ്പിക്കാൻ യോഗ്യതയും പരിചയവുമുള്ള അധ്യാപകരെ നിയമിച്ചു. ഇന്ന് LKG, UKG ക്ലാസുകൾക്കു പുറമെ ഒന്ന് മുതൽ നാല് വരെയുള്ള ക്ലാസുകളും ഇവിടെ ഭംഗിയായി പ്രവർത്തിച്ചുവരുന്നു.</p>
+      <p>പഠനപ്രവർത്തനങ്ങൾക്കൊപ്പം പാഠ്യേതര പ്രവർത്തനങ്ങൾക്കും J.I. English School പ്രത്യേക പ്രാധാന്യം നൽകിവരുന്നു. വിദ്യാർത്ഥികളുടെ സർഗാത്മക കഴിവുകളും കലാ-കായിക അഭിരുചികളും പരിപോഷിപ്പിക്കുന്നതിനായി ശാസ്ത്രപ്രദർശനം, പഠനയാത്രകൾ, ഫുഡ് ഫെസ്റ്റ്, ആർട്സ് ഫെസ്റ്റ്, സ്പോർട്സ്, ആനുവൽ സെലിബ്രേഷൻ, കളർ ഫെസ്റ്റ് തുടങ്ങി വൈവിധ്യമാർന്ന പരിപാടികൾ സ്കൂളിൽ സംഘടിപ്പിച്ചുവരുന്നു. ഇത്തരം പ്രവർത്തനങ്ങളിലൂടെ വിദ്യാർത്ഥികളുടെ കഴിവുകൾ വികസിപ്പിക്കാനും വിവിധ മേഖലകളിൽ അനുഭവസമ്പത്ത് നേടാനും അവസരം ഒരുക്കുന്നു.</p>
+      <figure class="ji-school-photo"><img src="ji-school-reopening.jpg" alt="J.I. English School റീഓപ്പണിംഗ് ചടങ്ങ്" loading="lazy"></figure>
+      <p>വിദ്യാർത്ഥികൾക്ക് മികച്ച പഠനാന്തരീക്ഷവും ആധുനിക പഠനസൗകര്യങ്ങളും ഒരുക്കുന്നതിലും സ്കൂൾ പ്രത്യേക ശ്രദ്ധ പുലർത്തുന്നു. കമ്പ്യൂട്ടർ ലാബ്, ലൈബ്രറി, റീഡിംഗ് റൂം തുടങ്ങിയ സൗകര്യങ്ങൾ സ്കൂളിൽ സജ്ജീകരിച്ചിട്ടുണ്ട്. ആധുനിക സൗകര്യങ്ങളോടുകൂടിയ സ്മാർട്ട് ക്ലാസ് മുറികളാണ് ഇവിടെയുള്ളത്. കുട്ടികളുടെ പ്രായത്തിനും പഠനാവശ്യങ്ങൾക്കും അനുയോജ്യമായ രീതിയിലാണ് LKG, UKG ക്ലാസ് മുറികൾ ഒരുക്കിയിരിക്കുന്നത്. അവർക്കിണങ്ങുന്ന ഫർണിച്ചറുകളും ആകർഷകമായ ചുമർചിത്രങ്ങളും ക്ലാസ് മുറികൾക്ക് മനോഹരവും പഠനസൗഹൃദവുമായ അന്തരീക്ഷം നൽകുന്നു.</p>
+      <figure class="ji-school-photo"><img src="ji-school-students.jpg" alt="J.I. English School വിദ്യാർത്ഥികൾ" loading="lazy"></figure>
+      <p>വിദ്യാർത്ഥികളുടെ കഴിവുകൾ കണ്ടെത്തി പ്രോത്സാഹിപ്പിക്കുന്നതിന്റെ ഭാഗമായി എല്ലാ വർഷവും ടാലന്റ് എക്സാം സംഘടിപ്പിച്ചുവരുന്നു. കഴിഞ്ഞ വർഷം നടന്ന ടാലന്റ് പരീക്ഷയിൽ 34 വിദ്യാർത്ഥികൾ വിജയികളായി.</p>
+      <p>നിലവിൽ LKG മുതൽ നാലാം ക്ലാസ് വരെയുള്ള ക്ലാസുകളിലായി 94 വിദ്യാർത്ഥികൾ ഇവിടെ പഠിച്ചുവരുന്നു. എട്ട് അധ്യാപകരും ഒരു ഹെൽപ്പറും ഉൾപ്പെടുന്നതാണ് സ്കൂളിലെ ജീവനക്കാരുടെ സംഘം.</p>
+      <p>സ്കൂളിന്റെ തുടർച്ചയായ പുരോഗതി മാത്രം ലക്ഷ്യമാക്കി പ്രവർത്തിക്കുന്ന പ്രഗത്ഭരും കഴിവുറ്റവരുമായ മാനേജ്‌മെന്റിന്റെ നേതൃത്വവും സ്ഥാപനത്തിന്റെ വളർച്ചയ്ക്ക് വലിയ മുതൽക്കൂട്ടാണ്.</p>
+    </details>
+  </div>
+  <div class="ji-school-contacts">
+    <h4>ഭാരവാഹികൾ</h4>
+    <div><strong>ചെയർമാൻ:</strong> KP മുഹമ്മദ്‌ <a href="tel:+919072000170">+91 90720 00170</a></div>
+    <div><strong>കൺവീനർ:</strong> KT അബ്ദുൽ ബഷീർ <a href="tel:+919961300767">+91 99613 00767</a></div>
+    <div><strong>മാനേജർ:</strong> അഹ്മദ് സലീം TV <a href="tel:+971528486608">+971 52 848 6608</a></div>
+    <div><strong>പ്രിൻസിപ്പാൾ:</strong> അബ്ദുൽ ഖാദർ TD <a href="tel:+919496029780">+91 94960 29780</a></div>
   </div>
 </div>
 
