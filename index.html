@@ -107,15 +107,22 @@ button{font:inherit;cursor:pointer}
 #aboutSection .section h3.madrasa-staff-title{display:block!important;background:var(--navy)!important;background-color:var(--navy)!important;color:#fff!important;padding:10px 16px!important;border:0!important;border-radius:10px!important;box-shadow:none!important;font-size:18px;font-weight:850;margin:18px 0 12px;letter-spacing:.3px;text-align:center}
 .mahall-title{display:block;background:var(--navy);color:#fff;padding:12px 16px;border-radius:12px;margin:0 0 18px}
 
-/* JIWC description: use the exact typography inherited by the surrounding mahall story text. */
-.mahall-story .jiwc-section > p:not(.center),
-.mahall-story .jiwc-section .jiwc-more p{
-  font-family:inherit!important;
-  font-size:inherit!important;
-  font-weight:inherit!important;
-  line-height:inherit!important;
-  letter-spacing:inherit!important;
-  font-style:inherit!important;
+/* JIWC description: match the surrounding story text in size, spacing and margins. */
+.jiwc-section > p:not(.center),
+.jiwc-section .jiwc-more p{
+  display:block;
+  padding-left:clamp(17px,4vw,34px);
+  padding-right:clamp(17px,4vw,34px);
+  font-family:inherit;
+  font-size:15px;
+  line-height:1.95;
+  font-weight:400;
+  letter-spacing:normal;
+  font-style:normal;
+}
+@media(max-width:480px){
+  .jiwc-section > p:not(.center),
+  .jiwc-section .jiwc-more p{font-size:14px}
 }
 
 .mahall-story .mahall-subhead{display:block;background:transparent;color:#198754;padding:0;border-radius:0;font-size:17px;font-weight:850;margin:0 0 8px}
