@@ -31,11 +31,11 @@ textarea{min-height:76px;resize:vertical}
 .status{padding:10px 12px;border-radius:10px;background:#f2f6f0;color:#3d5d48;font-size:12px;line-height:1.6;margin-top:10px}
 .back{display:inline-block;margin:0 0 12px;color:var(--navy);text-decoration:none;font-weight:800}
 .event-list{border-top:1px solid #dce3e8}
-.event-row{display:grid;grid-template-columns:30px minmax(0,1.5fr) minmax(105px,1fr) 62px minmax(90px,1fr);gap:7px;align-items:center;padding:11px 5px;border-bottom:1px solid #e5eaf0;font-size:13px}
+.event-row{display:grid;grid-template-columns:30px minmax(0,1.5fr) minmax(105px,1fr) 62px minmax(90px,1fr) 52px;gap:7px;align-items:center;padding:11px 5px;border-bottom:1px solid #e5eaf0;font-size:13px}
 .event-row .num{font-weight:800;color:#738096}.event-row .name{font-weight:850;color:#174c3b;overflow-wrap:anywhere}.event-row .day{color:#805c20;font-weight:750}.event-row .clock{color:#315b91;font-weight:850}.event-row .place{color:#596579;overflow-wrap:anywhere}
 .event-row.conflict,.event-row.conflict .num,.event-row.conflict .name,.event-row.conflict .day,.event-row.conflict .clock,.event-row.conflict .place{color:#c62828!important;background:#fff1f0}
-.list-actions{display:flex;justify-content:flex-end;margin-top:12px}
-@media(max-width:520px){.event-row{grid-template-columns:22px minmax(0,1fr) auto;gap:5px;padding:10px 2px}.event-row .day{grid-column:2}.event-row .clock{grid-column:3;grid-row:2}.event-row .place{grid-column:2/4}.event-row .num{grid-row:1/4}}
+.list-actions{display:flex;justify-content:flex-end;margin-top:12px}.edit-btn{border:1px solid #cbd7e5;background:#edf3f8;color:#172b4d;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;white-space:nowrap}.event-row .edit-cell{display:flex;justify-content:flex-end}
+@media(max-width:520px){.event-row{grid-template-columns:22px minmax(0,1fr) auto;gap:5px;padding:10px 2px}.event-row .edit-cell{grid-column:2/4;justify-content:flex-start}.event-row .day{grid-column:2}.event-row .clock{grid-column:3;grid-row:2}.event-row .place{grid-column:2/4}.event-row .num{grid-row:1/4}}
 
 @media(max-width:420px){main{padding:10px}.card{padding:13px}.event-top{display:block}.date{display:block;margin-top:5px}}
 </style>
@@ -54,7 +54,7 @@ textarea{min-height:76px;resize:vertical}
 <div class="status" id="notifyStatus" role="status">പരിപാടി ദിവസത്തെ അറിയിപ്പ് ലഭിക്കാൻ ഈ ബ്രൗസറിൽ Notification അനുവദിക്കുക. അറിയിപ്പ് ലഭിക്കാൻ പേജ് തുറന്നിരിക്കണം.</div>
 </section>
 <section class="card" id="formCard" hidden>
-<h2>പുതിയ പരിപാടി</h2>
+<h2 id="formHeading">പുതിയ പരിപാടി</h2>
 <form id="eventForm">
 <label for="eventTitle">പരിപാടിയുടെ പേര് *</label>
 <input id="eventTitle" maxlength="100" required placeholder="ഉദാ: വിവാഹം / യോഗം / യാത്ര">
@@ -77,7 +77,7 @@ textarea{min-height:76px;resize:vertical}
 <script>
 const STORE='aum_events_v1', NOTIFIED='aum_events_notified_v1';
 const $=id=>document.getElementById(id);
-let events=readEvents(),view='upcoming';
+let events=readEvents(),view='upcoming',editingId=null;
 function readEvents(){try{const v=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
 function save(){localStorage.setItem(STORE,JSON.stringify(events))}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -92,22 +92,39 @@ function render(){
  if(!rows.length){const p=document.createElement('div');p.className='empty';p.textContent=view==='upcoming'?'ഇപ്പോൾ വരാനിരിക്കുന്ന പരിപാടികളൊന്നുമില്ല. “പരിപാടി ചേർക്കുക” അമർത്തി ചേർക്കാം.':'കഴിഞ്ഞുപോയ പരിപാടികൾ ഇപ്പോൾ ഇല്ല.';list.append(p);return}
  rows.forEach((e,i)=>{
   const row=document.createElement('div');row.className='event-row'+(counts[e.date+' '+(e.time||'09:00')]>1?' conflict':'');
-  const fields=[['num',String(i+1)+'.'],['name',e.title],['day',prettyDate(e.date)],['clock',e.time||'09:00'],['place',e.place||e.note||'—']];
+  const fields=[['num',String(i+1)+'.'],['name',e.title],['day',prettyDate(e.date)],['clock',e.time||'09:00'],['place',e.place||'—']];
   fields.forEach(([cls,value])=>{const span=document.createElement('span');span.className=cls;span.textContent=value;row.append(span)});
+  const actions=document.createElement('span');actions.className='edit-cell';
+  const edit=document.createElement('button');edit.type='button';edit.className='edit-btn';edit.textContent='എഡിറ്റ്';
+  edit.addEventListener('click',()=>startEdit(e.id));actions.append(edit);row.append(actions);
   list.append(row);
  });
  $('pastTab').textContent=view==='upcoming'?'മുൻപരിപാടികൾ കാണുക':'വരാനിരിക്കുന്നവ കാണുക';
 }
 function switchView(v){view=v;render()}
 $('pastTab').addEventListener('click',()=>switchView(view==='upcoming'?'past':'upcoming'));
-$('addToggle').addEventListener('click',()=>{$('formCard').hidden=!$('formCard').hidden;if(!$('formCard').hidden){$('eventDate').min=today();$('eventTitle').focus()}});
-$('cancelAdd').addEventListener('click',()=>{$('formCard').hidden=true;$('eventForm').reset()});
+function clearEditor(){editingId=null;$('eventForm').reset();$('eventTime').value='09:00';$('formHeading').textContent='പുതിയ പരിപാടി';$('eventForm').querySelector('button[type="submit"]').textContent='സേവ് ചെയ്യുക';$('eventDate').removeAttribute('min')}
+function startEdit(id){
+ const e=events.find(x=>x.id===id);if(!e)return;
+ editingId=id;$('formHeading').textContent='പരിപാടി തിരുത്തുക';
+ $('eventTitle').value=e.title||'';$('eventDate').value=e.date||'';$('eventTime').value=e.time||'09:00';
+ $('eventPlace').value=e.place||'';$('eventNote').value=e.note||'';
+ $('eventForm').querySelector('button[type="submit"]').textContent='മാറ്റങ്ങൾ സേവ് ചെയ്യുക';
+ $('eventDate').removeAttribute('min');$('formCard').hidden=false;$('formCard').scrollIntoView({behavior:'smooth',block:'start'});$('eventTitle').focus();
+}
+$('addToggle').addEventListener('click',()=>{
+ if(!$('formCard').hidden){$('formCard').hidden=true;clearEditor();return}
+ clearEditor();$('formCard').hidden=false;$('eventDate').min=today();$('eventTitle').focus();
+});
+$('cancelAdd').addEventListener('click',()=>{$('formCard').hidden=true;clearEditor()});
 $('eventForm').addEventListener('submit',e=>{
  e.preventDefault();
  const title=$('eventTitle').value.trim(),date=$('eventDate').value;
  if(!title||!date)return;
- events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date,time:$('eventTime').value||'09:00',place:$('eventPlace').value.trim(),note:$('eventNote').value.trim()});
- save();$('eventForm').reset();$('eventTime').value='09:00';$('formCard').hidden=true;switchView('upcoming');
+ const data={title,date,time:$('eventTime').value||'09:00',place:$('eventPlace').value.trim(),note:$('eventNote').value.trim()};
+ if(editingId){const index=events.findIndex(x=>x.id===editingId);if(index!==-1)events[index]={...events[index],...data}}
+ else events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),...data});
+ save();$('formCard').hidden=true;clearEditor();switchView('upcoming');
 });
 function notificationStatus(){
  if(!('Notification'in window)){$('notifyStatus').textContent='ഈ ബ്രൗസറിൽ അറിയിപ്പ് സൗകര്യം ലഭ്യമല്ല.';return}
