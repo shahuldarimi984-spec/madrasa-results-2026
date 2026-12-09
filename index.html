@@ -248,6 +248,9 @@ button{font:inherit;cursor:pointer}
 .home-slogan-cover{position:absolute;z-index:5;left:0;top:84.5%;width:100%;height:10.5%;background:#172b4d;pointer-events:none}
 .home-footer-center{position:absolute;z-index:6;left:0;bottom:0;width:100%;height:10.5%;display:flex;align-items:center;justify-content:center;padding:0 8px;background:#172b4d;color:#fff;font-size:clamp(10px,2.3vw,16px);font-weight:800;text-align:center;line-height:1.2}
 @media(max-width:480px){#home .portal-grid{left:9%;width:82%;top:35.5%;height:35%;gap:5px}#home .portal-grid .portal-tile{padding:2px 2px}.home-slogan-cover{top:84.5%;height:10.5%}.home-footer-center{height:10.5%}}
+
+/* The full poster image already includes the footer mosque and madrasa identity; remove duplicate HTML overlays. */
+#home .home-slogan-cover,#home .home-footer-center{display:none!important}
 </style>
 </head>
 <body>
