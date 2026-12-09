@@ -30,6 +30,13 @@ textarea{min-height:76px;resize:vertical}
 .tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
 .status{padding:10px 12px;border-radius:10px;background:#f2f6f0;color:#3d5d48;font-size:12px;line-height:1.6;margin-top:10px}
 .back{display:inline-block;margin:0 0 12px;color:var(--navy);text-decoration:none;font-weight:800}
+.event-list{border-top:1px solid #dce3e8}
+.event-row{display:grid;grid-template-columns:30px minmax(0,1.5fr) minmax(105px,1fr) 62px minmax(90px,1fr);gap:7px;align-items:center;padding:11px 5px;border-bottom:1px solid #e5eaf0;font-size:13px}
+.event-row .num{font-weight:800;color:#738096}.event-row .name{font-weight:850;color:#174c3b;overflow-wrap:anywhere}.event-row .day{color:#805c20;font-weight:750}.event-row .clock{color:#315b91;font-weight:850}.event-row .place{color:#596579;overflow-wrap:anywhere}
+.event-row.conflict,.event-row.conflict .num,.event-row.conflict .name,.event-row.conflict .day,.event-row.conflict .clock,.event-row.conflict .place{color:#c62828!important;background:#fff1f0}
+.list-actions{display:flex;justify-content:flex-end;margin-top:12px}
+@media(max-width:520px){.event-row{grid-template-columns:22px minmax(0,1fr) auto;gap:5px;padding:10px 2px}.event-row .day{grid-column:2}.event-row .clock{grid-column:3;grid-row:2}.event-row .place{grid-column:2/4}.event-row .num{grid-row:1/4}}
+
 @media(max-width:420px){main{padding:10px}.card{padding:13px}.event-top{display:block}.date{display:block;margin-top:5px}}
 </style>
 </head>
@@ -41,7 +48,7 @@ textarea{min-height:76px;resize:vertical}
 <h2>പരിപാടികൾ</h2>
 <p class="hint">പുതിയ പരിപാടികൾ ചേർക്കാം. വരാനിരിക്കുന്നവ തീയതി ക്രമത്തിൽ കാണും. കഴിഞ്ഞ പരിപാടികൾ സ്വയം മുൻപരിപാടികളുടെ പട്ടികയിലേക്ക് മാറും.</p>
 <div class="row">
-<button class="btn" id="addToggle" type="button">＋ പുതിയ പരിപാടി ചേർക്കുക</button>
+<button class="btn" id="addToggle" type="button">＋ പരിപാടി ചേർക്കുക</button>
 <button class="btn light" id="notifyPermission" type="button">🔔 അറിയിപ്പ് അനുവദിക്കുക</button>
 </div>
 <div class="status" id="notifyStatus" role="status">പരിപാടി ദിവസത്തെ അറിയിപ്പ് ലഭിക്കാൻ ഈ ബ്രൗസറിൽ Notification അനുവദിക്കുക. അറിയിപ്പ് ലഭിക്കാൻ പേജ് തുറന്നിരിക്കണം.</div>
@@ -55,17 +62,16 @@ textarea{min-height:76px;resize:vertical}
 <div><label for="eventDate">തീയതി *</label><input id="eventDate" type="date" required></div>
 <div><label for="eventTime">സമയം (ഓപ്ഷണൽ)</label><input id="eventTime" type="time" value="09:00"></div>
 </div>
+<label for="eventPlace">സ്ഥലം</label>
+<input id="eventPlace" maxlength="120" placeholder="പരിപാടി നടക്കുന്ന സ്ഥലം">
 <label for="eventNote">കുറിപ്പ് (ഓപ്ഷണൽ)</label>
-<textarea id="eventNote" maxlength="500" placeholder="സ്ഥലം, ബന്ധപ്പെടേണ്ട വിവരം തുടങ്ങിയവ"></textarea>
+<textarea id="eventNote" maxlength="500" placeholder="മറ്റ് വിവരങ്ങൾ"></textarea>
 <div class="row"><button class="btn" type="submit">സേവ് ചെയ്യുക</button><button class="btn light" id="cancelAdd" type="button">റദ്ദാക്കുക</button></div>
 </form>
 </section>
 <section class="card">
-<div class="tabs">
-<button class="btn active" id="upcomingTab" type="button">വരാനിരിക്കുന്നത്</button>
-<button class="btn light" id="pastTab" type="button">മുൻപരിപാടികൾ</button>
-</div>
-<div id="eventList" aria-live="polite"></div>
+<div id="eventList" class="event-list" aria-live="polite"></div>
+<div class="list-actions"><button class="btn light" id="pastTab" type="button">മുൻപരിപാടികൾ കാണുക</button></div>
 </section>
 </main>
 <script>
@@ -76,31 +82,31 @@ function readEvents(){try{const v=JSON.parse(localStorage.getItem(STORE)||'[]');
 function save(){localStorage.setItem(STORE,JSON.stringify(events))}
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function prettyDate(s){if(!s)return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ml-IN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})}
+function eventDateTime(e){return new Date((e.date||'')+'T'+(e.time||'09:00')+':00')}
 function render(){
- const now=today(),list=$('eventList');
- const rows=events.filter(e=>view==='upcoming'?e.date>=now:e.date<now).sort((a,b)=>view==='upcoming'?(a.date+' '+(a.time||'23:59')).localeCompare(b.date+' '+(b.time||'23:59')):(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||'')));
+ const now=new Date(),list=$('eventList');
+ const rows=events.filter(e=>view==='upcoming'?eventDateTime(e)>=now:eventDateTime(e)<now)
+ .sort((a,b)=>view==='upcoming'?eventDateTime(a)-eventDateTime(b):eventDateTime(b)-eventDateTime(a));
+ const counts={};events.forEach(e=>{const k=e.date+' '+(e.time||'09:00');counts[k]=(counts[k]||0)+1});
  list.replaceChildren();
- if(!rows.length){const p=document.createElement('div');p.className='empty';p.textContent=view==='upcoming'?'ഇപ്പോൾ വരാനിരിക്കുന്ന പരിപാടികളൊന്നുമില്ല. “പുതിയ പരിപാടി ചേർക്കുക” അമർത്തി ചേർക്കാം.':'കഴിഞ്ഞുപോയ പരിപാടികൾ ഇപ്പോൾ ഇല്ല.';list.append(p);return}
- rows.forEach(e=>{
-  const card=document.createElement('article');card.className='event';
-  const top=document.createElement('div');top.className='event-top';
-  const h=document.createElement('h3');h.textContent=e.title;
-  const dt=document.createElement('span');dt.className='date';dt.textContent=prettyDate(e.date)+(e.time?' · '+e.time:'');
-  top.append(h,dt);card.append(top);
-  if(e.note){const n=document.createElement('p');n.className='note';n.textContent=e.note;card.append(n)}
-  list.append(card);
+ if(!rows.length){const p=document.createElement('div');p.className='empty';p.textContent=view==='upcoming'?'ഇപ്പോൾ വരാനിരിക്കുന്ന പരിപാടികളൊന്നുമില്ല. “പരിപാടി ചേർക്കുക” അമർത്തി ചേർക്കാം.':'കഴിഞ്ഞുപോയ പരിപാടികൾ ഇപ്പോൾ ഇല്ല.';list.append(p);return}
+ rows.forEach((e,i)=>{
+  const row=document.createElement('div');row.className='event-row'+(counts[e.date+' '+(e.time||'09:00')]>1?' conflict':'');
+  const fields=[['num',String(i+1)+'.'],['name',e.title],['day',prettyDate(e.date)],['clock',e.time||'09:00'],['place',e.place||e.note||'—']];
+  fields.forEach(([cls,value])=>{const span=document.createElement('span');span.className=cls;span.textContent=value;row.append(span)});
+  list.append(row);
  });
+ $('pastTab').textContent=view==='upcoming'?'മുൻപരിപാടികൾ കാണുക':'വരാനിരിക്കുന്നവ കാണുക';
 }
-function switchView(v){view=v;$('upcomingTab').className='btn'+(v==='upcoming'?' active':' light');$('pastTab').className='btn'+(v==='past'?' active':' light');render()}
-$('upcomingTab').addEventListener('click',()=>switchView('upcoming'));
-$('pastTab').addEventListener('click',()=>switchView('past'));
+function switchView(v){view=v;render()}
+$('pastTab').addEventListener('click',()=>switchView(view==='upcoming'?'past':'upcoming'));
 $('addToggle').addEventListener('click',()=>{$('formCard').hidden=!$('formCard').hidden;if(!$('formCard').hidden){$('eventDate').min=today();$('eventTitle').focus()}});
 $('cancelAdd').addEventListener('click',()=>{$('formCard').hidden=true;$('eventForm').reset()});
 $('eventForm').addEventListener('submit',e=>{
  e.preventDefault();
  const title=$('eventTitle').value.trim(),date=$('eventDate').value;
  if(!title||!date)return;
- events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date,time:$('eventTime').value||'09:00',note:$('eventNote').value.trim()});
+ events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),title,date,time:$('eventTime').value||'09:00',place:$('eventPlace').value.trim(),note:$('eventNote').value.trim()});
  save();$('eventForm').reset();$('eventTime').value='09:00';$('formCard').hidden=true;switchView('upcoming');
 });
 function notificationStatus(){
@@ -113,15 +119,18 @@ $('notifyPermission').addEventListener('click',async()=>{
  try{await Notification.requestPermission();notificationStatus();checkDue()}catch(e){$('notifyStatus').textContent='അറിയിപ്പ് അനുമതി ഇപ്പോൾ ലഭ്യമാക്കാനായില്ല.'}
 });
 function checkDue(){
+ const now=new Date();
+ const due=events.filter(e=>eventDateTime(e)<=now);
+ const newlyDue=due.filter(e=>!shownDue.includes(e.id));
+ if(newlyDue.length){shownDue.push(...newlyDue.map(e=>e.id));$('notifyStatus').textContent='ഇപ്പോൾ സമയമായ പരിപാടി: '+newlyDue.map(e=>e.title).join(', ');$('notifyStatus').style.background='#fff1f0';$('notifyStatus').style.color='#b42318'}
  if(!('Notification'in window)||Notification.permission!=='granted')return;
- const now=new Date(),date=today(),time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
  let sent=[];try{sent=JSON.parse(localStorage.getItem(NOTIFIED)||'[]')}catch(e){}
- events.filter(e=>e.date===date&&(e.time||'09:00')<=time&&!sent.includes(e.id)).forEach(e=>{
+ due.filter(e=>!sent.includes(e.id)).forEach(e=>{
   try{new Notification('AUM EVENTS – ഇന്നത്തെ പരിപാടി',{body:e.title+' · '+prettyDate(e.date),icon:'aum-noor-hub.svg'});sent.push(e.id)}catch(err){}
  });
  localStorage.setItem(NOTIFIED,JSON.stringify(sent));
 }
-notificationStatus();render();checkDue();setInterval(checkDue,30000);
+let shownDue=[];notificationStatus();render();checkDue();setInterval(()=>{render();checkDue()},10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDue()});
 </script>
 </body>
