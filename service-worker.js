@@ -11,7 +11,7 @@ const APP_URL = "/madrasa-results-2026/";
 
 // Install and cache app shell
 self.addEventListener("install", (event) => {
-  // Keep the new worker waiting until the user taps UPDATE.
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL))
