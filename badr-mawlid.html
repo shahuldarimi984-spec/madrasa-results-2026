@@ -13,8 +13,9 @@ h1{font-size:21px;color:#ffe7ad;margin:0}
 header p{margin:4px 0 0;font-size:12px}
 main{max-width:900px;margin:auto;padding:12px}
 .back{border:1px solid #c6d9c9;background:#edf5ed;color:#20563e;border-radius:10px;padding:10px 14px;font-weight:800;margin-bottom:10px}
-.viewer{background:white;border:1px solid #dce6d9;border-radius:12px;overflow:hidden;min-height:75vh}
-iframe{display:block;width:100%;height:82vh;border:0;background:#fff}
+#pages{background:#fff;border:1px solid #dce6d9;border-radius:12px;overflow:hidden;padding:7px}
+.page{display:block;width:100%;height:auto;margin:0 auto 8px;background:#fff;box-shadow:0 1px 5px #00000018}
+#status{text-align:center;padding:24px 12px;color:#63756a;font-size:14px}
 .note{text-align:center;font-size:12px;color:#63756a;padding:10px}
 footer{text-align:center;padding:16px;color:#45634f;font-size:12px;font-weight:800;letter-spacing:1px}
 </style>
@@ -23,11 +24,47 @@ footer{text-align:center;padding:16px;color:#45634f;font-size:12px;font-weight:8
 <header><h1>ബദ്ർ മൗലിദ്</h1><p>AUM NOOR HUB</p></header>
 <main>
 <button class="back" onclick="location.href='mawlid-list.html'">← മൗലിദുകളുടെ പട്ടികയിലേക്ക്</button>
-<section class="viewer">
-<iframe src="badr-mawlid.pdf#toolbar=0&navpanes=0" title="ബദ്ർ മൗലിദ് 16 പേജുകൾ" loading="lazy"></iframe>
+<section id="pages" aria-label="ബദ്ർ മൗലിദ് 16 പേജുകൾ">
+<div id="status">ബദ്ർ മൗലിദ് പേജുകൾ തയ്യാറാക്കുന്നു…</div>
 </section>
-<p class="note">പേജുകൾ കാണാൻ മുകളിലേക്കും താഴേക്കും സ്ക്രോൾ ചെയ്യുക.</p>
+<p class="note">എല്ലാ പേജുകളും ഒന്നിന് താഴെ ഒന്നായി കാണാം. താഴേക്ക് സ്ക്രോൾ ചെയ്യുക.</p>
 </main>
 <footer>AUM NOOR HUB</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(async function(){
+ const status=document.getElementById('status');
+ const holder=document.getElementById('pages');
+ try{
+  if(!window.pdfjsLib) throw new Error('PDF viewer library unavailable');
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await pdfjsLib.getDocument({url:'badr-mawlid.pdf'}).promise;
+  status.remove();
+  for(let n=1;n<=pdf.numPages;n++){
+   const page=await pdf.getPage(n);
+   const base=page.getViewport({scale:1});
+   const width=Math.min(holder.clientWidth-14,1100);
+   const scale=width/base.width;
+   const viewport=page.getViewport({scale});
+   const canvas=document.createElement('canvas');
+   canvas.className='page';
+   canvas.setAttribute('aria-label','ബദ്ർ മൗലിദ് പേജ് '+n);
+   const ratio=Math.min(window.devicePixelRatio||1,1.5);
+   canvas.width=Math.floor(viewport.width*ratio);
+   canvas.height=Math.floor(viewport.height*ratio);
+   canvas.style.width=viewport.width+'px';
+   canvas.style.maxWidth='100%';
+   canvas.style.height='auto';
+   const context=canvas.getContext('2d');
+   context.setTransform(ratio,0,0,ratio,0,0);
+   holder.appendChild(canvas);
+   await page.render({canvasContext:context,viewport}).promise;
+  }
+ }catch(error){
+  status.textContent='പേജുകൾ ഇപ്പോൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും തുറക്കുക.';
+  console.error(error);
+ }
+})();
+</script>
 </body>
 </html>
