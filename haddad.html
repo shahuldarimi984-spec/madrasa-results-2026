@@ -18,6 +18,10 @@ main{width:min(760px,100%);margin:0 auto;padding:10px}
 .pages{display:flex;flex-direction:column;gap:10px}
 .pages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 9px #1b39231a}
 footer{text-align:center;padding:16px 8px;color:#fff;background:#172b4d;font:800 12px system-ui,Arial;letter-spacing:1.5px;margin-top:14px}
+
+/* Hide reading header after the reader starts scrolling */
+header,.brand,.top{transition:transform .22s ease}
+body.reading header,body.reading .brand,body.reading .top{transform:translateY(-110%);pointer-events:none}
 </style>
 </head>
 <body>
@@ -39,4 +43,7 @@ footer{text-align:center;padding:16px 8px;color:#fff;background:#172b4d;font:800
 <img src="haddad-page-13.jpg" alt="ഹദ്ദാദ് റാതീബ് പേജ് 13" loading="lazy">
 </div></main>
 <footer>AUM EDU HUB · PANAKKODE</footer>
+<script>
+(()=>{const update=()=>document.body.classList.toggle('reading',window.scrollY>40);window.addEventListener('scroll',update,{passive:true});update();})();
+</script>
 </body></html>
