@@ -20,6 +20,10 @@ main{width:min(900px,100%);margin:0 auto;padding:8px 12px 24px}
 .pages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 8px #163b2912}
 footer{text-align:center;padding:16px 8px;color:#fff;background:#172b4d;font:800 12px system-ui,Arial;letter-spacing:1.5px;margin-top:14px}
 @media(max-width:560px){main{padding:4px 8px 18px}.pages{gap:7px}.pages img{box-shadow:none}}
+
+/* Hide reading header after the reader starts scrolling */
+header,.brand,.top{transition:transform .22s ease}
+body.reading header,body.reading .brand,body.reading .top{transform:translateY(-110%);pointer-events:none}
 </style>
 </head>
 <body>
@@ -46,5 +50,8 @@ footer{text-align:center;padding:16px 8px;color:#fff;background:#172b4d;font:800
 </div>
 </main>
 <footer>AUM NOOR HUB</footer>
+<script>
+(()=>{const update=()=>document.body.classList.toggle('reading',window.scrollY>40);window.addEventListener('scroll',update,{passive:true});update();})();
+</script>
 </body>
 </html>
