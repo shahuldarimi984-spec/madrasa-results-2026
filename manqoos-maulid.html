@@ -8,6 +8,10 @@ nav{max-width:850px;margin:auto;padding:10px 12px;display:flex;justify-content:s
 button{border:1px solid #c6d9c9;background:#edf5ed;color:#20563e;border-radius:10px;padding:9px 12px;font:700 13px inherit;cursor:pointer}
 main{max-width:850px;margin:auto;padding:0 10px 14px}.page{margin:0 auto 9px;background:#fff;line-height:0;box-shadow:0 2px 8px #00000012}.page img{display:block;width:100%;height:auto}
 footer{text-align:center;background:#172b4d;color:white;padding:16px;font:900 14px Arial,sans-serif;letter-spacing:1.4px;border-top:2px solid #c9a45c}
+
+/* Hide reading header after the reader starts scrolling */
+header,.brand,.top{transition:transform .22s ease}
+body.reading header,body.reading .brand,body.reading .top{transform:translateY(-110%);pointer-events:none}
 </style></head><body>
 <header><h1>മൻഖൂസ് മൗലിദ്</h1><p>AUM NOOR HUB · PANAKKODE</p></header>
 <nav><button onclick="location.href='mawlid-list.html'">← മൗലിദുകളുടെ പട്ടിക</button><button onclick="location.href='noor-hub.html'">പ്രധാന ലിസ്റ്റ്</button></nav>
@@ -17,4 +21,7 @@ footer{text-align:center;background:#172b4d;color:white;padding:16px;font:900 14
 const pages=Array.from({length:13},(_,i)=>'manqoos-maulid-page-'+String(i+1).padStart(2,'0')+'.jpg');
 const box=document.getElementById('pages');
 pages.forEach((src,i)=>{const section=document.createElement('section');section.className='page';const img=document.createElement('img');img.src=src;img.alt='മൻഖൂസ് മൗലിദ് പേജ് '+(i+1);img.loading=i<2?'eager':'lazy';section.append(img);box.append(section)});
-</script></body></html>
+</script><script>
+(()=>{const update=()=>document.body.classList.toggle('reading',window.scrollY>40);window.addEventListener('scroll',update,{passive:true});update();})();
+</script>
+</body></html>
