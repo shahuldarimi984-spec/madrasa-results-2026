@@ -34,7 +34,7 @@ textarea{min-height:76px;resize:vertical}
 .event-row{display:grid;grid-template-columns:30px minmax(0,1.5fr) minmax(105px,1fr) 62px minmax(90px,1fr) 52px;gap:7px;align-items:center;padding:11px 5px;border-bottom:1px solid #e5eaf0;font-size:13px}
 .event-row .num{font-weight:800;color:#738096}.event-row .name{font-weight:850;color:#174c3b;overflow-wrap:anywhere}.event-row .day{color:#805c20;font-weight:750}.event-row .clock{color:#315b91;font-weight:850}.event-row .place{color:#596579;overflow-wrap:anywhere}.event-row .edit-cell{display:flex;justify-content:center;align-items:flex-start}.edit-btn{border:0;background:transparent;color:#315b91;padding:2px 0;font-size:11px;font-weight:850;text-decoration:underline;white-space:nowrap}
 .event-row.conflict,.event-row.conflict .num,.event-row.conflict .name,.event-row.conflict .day,.event-row.conflict .clock,.event-row.conflict .place{color:#c62828!important;background:#fff1f0}
-.list-actions{display:flex;justify-content:flex-end;margin-top:12px}.edit-btn{border:1px solid #cbd7e5;background:#edf3f8;color:#172b4d;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;white-space:nowrap}.event-row .edit-cell{display:flex;justify-content:flex-end}
+.list-actions{display:flex;justify-content:flex-end;margin-top:12px}.edit-btn{border:1px solid #cbd7e5;background:#edf3f8;color:#172b4d;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;white-space:nowrap}.event-row .edit-cell{display:flex;justify-content:flex-end} .delete-btn{border:1px solid #f0caca;background:#fff1f0;color:#b42318;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;white-space:nowrap}
 @media(max-width:520px){.event-row{grid-template-columns:22px minmax(0,1fr) auto;gap:5px;padding:10px 2px}.event-row .edit-cell{grid-column:3;grid-row:2;justify-content:flex-start;align-items:flex-start}.event-row .day{grid-column:2}.event-row .clock{grid-column:3;grid-row:2}.event-row .place{grid-column:2/4}.event-row .num{grid-row:1/4}}
 
 @media(max-width:420px){main{padding:10px}.card{padding:13px}.event-top{display:block}.date{display:block;margin-top:5px}}
@@ -98,11 +98,23 @@ function render(){
   const timeCell=document.createElement('span');timeCell.className='edit-cell';
   const timeBox=document.createElement('span');timeBox.className='clock';timeBox.textContent=e.time||'09:00';
   const edit=document.createElement('button');edit.type='button';edit.className='edit-btn';edit.textContent='Edit';
-  edit.addEventListener('click',()=>startEdit(e.id));timeCell.style.flexDirection='column';timeCell.append(timeBox,edit);row.append(timeCell);
+  edit.addEventListener('click',()=>startEdit(e.id));
+  const del=document.createElement('button');del.type='button';del.className='delete-btn';del.textContent='Delete';
+  del.addEventListener('click',()=>deleteEvent(e.id));
+  timeCell.style.flexDirection='column';timeCell.append(timeBox,edit,del);row.append(timeCell);
   const place=document.createElement('span');place.className='place';place.textContent=e.place||'—';row.append(place);
   list.append(row);
  });
  $('pastTab').textContent=view==='upcoming'?'മുൻപരിപാടികൾ കാണുക':'വരാനിരിക്കുന്നവ കാണുക';
+}
+function deleteEvent(id){
+ const event=events.find(x=>x.id===id);if(!event)return;
+ if(!confirm('“'+(event.title||'ഈ പരിപാടി')+'” ഡിലീറ്റ് ചെയ്യണോ? ഈ നടപടി തിരിച്ചെടുക്കാൻ കഴിയില്ല.'))return;
+ events=events.filter(x=>x.id!==id);
+ save();
+ try{const sent=JSON.parse(localStorage.getItem(NOTIFIED)||'[]');localStorage.setItem(NOTIFIED,JSON.stringify(sent.filter(x=>x!==id)))}catch(e){}
+ if(editingId===id){$('formCard').hidden=true;clearEditor()}
+ render();
 }
 function switchView(v){view=v;render()}
 $('pastTab').addEventListener('click',()=>switchView(view==='upcoming'?'past':'upcoming'));
