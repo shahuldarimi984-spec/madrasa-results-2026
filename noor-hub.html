@@ -166,22 +166,22 @@ function renderAdhkar(){
  document.getElementById('otherHint').textContent='സമയത്തിനും സന്ദർഭത്തിനും അനുയോജ്യമായ ദിക്റ് തിരഞ്ഞെടുക്കുക.';
  const box=document.getElementById('otherContent');
  box.className='';
- box.replaceChildren();
- const list=document.createElement('div');list.className='adhkar-list';list.id='adhkarList';
- box.append(list);
  function showOptions(){
-  list.replaceChildren();
+  box.replaceChildren();
+  const list=document.createElement('div');list.className='adhkar-list';list.id='adhkarList';
   adhkarOptions.forEach((name,i)=>{
-   const b=document.createElement('button');b.className='adhkar-item';
+   const b=document.createElement('button');b.className='adhkar-item';b.type='button';
    const n=document.createElement('b');n.textContent=i+1;
    const t=document.createElement('span');t.textContent=name;
    b.append(n,t);
    b.addEventListener('click',()=>showRecord(i));
    list.append(b);
   });
+  box.append(list);
+  window.scrollTo({top:0,behavior:'smooth'});
  }
  function showRecord(i){
-  list.replaceChildren();
+  box.replaceChildren();
   const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
   const h=document.createElement('h2');h.textContent=(i+1)+'. '+adhkarOptions[i];detail.append(h);
   const p=document.createElement('div');p.className='adhkar-arabic';p.textContent=adhkarTexts[i]||'ഈ വിഭാഗത്തിനുള്ള അറബി പാഠം ചിത്രങ്ങളിൽനിന്ന് കൃത്യമായി പകർത്തി ചേർക്കാനുള്ളതാണ്.';detail.append(p);
