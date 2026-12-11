@@ -16,10 +16,13 @@ nav{display:flex;justify-content:center;gap:8px;margin-top:8px}
 nav a{color:#fff;text-decoration:none;background:#1d644d;border:1px solid #c9a45c;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700}
 main{width:min(900px,100%);margin:0 auto;padding:8px 12px 24px}
 .intro{text-align:center;padding:8px 6px 12px;color:#355744;font-size:13px;line-height:1.6}
-.pages{display:flex;flex-direction:column;gap:9px}
-.pages img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 2px 8px #163b2912}
+.pages{display:flex;flex-direction:column;gap:12px}
+.page{background:#fff;box-shadow:0 2px 8px #163b2912}
+.page-number{height:54px;display:flex;align-items:center;justify-content:center;color:#123b30;font:800 24px system-ui,Arial;border-bottom:1px solid #e8eee8}
+.page img{display:block;width:100%;height:auto;background:#fff}
+.page-brand{text-align:center;padding:17px 8px;color:#123b30;background:#fff;font:900 19px system-ui,Arial;letter-spacing:1px;border-top:1px solid #e8eee8}
 footer{text-align:center;padding:16px 8px;color:#fff;background:#172b4d;font:800 12px system-ui,Arial;letter-spacing:1.5px;margin-top:14px}
-@media(max-width:560px){main{padding:4px 8px 18px}.pages{gap:7px}.pages img{box-shadow:none}}
+@media(max-width:560px){main{padding:4px 8px 18px}.pages{gap:9px}.page{box-shadow:none}.page-number{height:46px;font-size:22px}.page-brand{padding:14px 8px;font-size:17px}}
 header{transition:transform .22s ease}
 body.reading header{transform:translateY(-110%);pointer-events:none}
 </style>
@@ -29,17 +32,17 @@ body.reading header{transform:translateY(-110%);pointer-events:none}
 <main>
 <div class="intro">രിഫാഈ മൗലിദ്<br>തുടർച്ചയായി താഴേക്ക് സ്ക്രോൾ ചെയ്ത് പാരായണം ചെയ്യാം</div>
 <div class="pages" aria-label="രിഫാഈ മൗലിദിന്റെ പേജുകൾ">
-<img src="rifai-mawlid-page-01.png" alt="രിഫാഈ മൗലിദ് പേജ് 1" loading="eager" decoding="async">
-<img src="rifai-mawlid-page-02.png" alt="രിഫാഈ മൗലിദ് പേജ് 2" loading="lazy" decoding="async">
-<img src="rifai-mawlid-page-03.png" alt="രിഫാഈ മൗലിദ് പേജ് 3" loading="lazy" decoding="async">
-<img src="rifai-mawlid-page-04.png" alt="രിഫാഈ മൗലിദ് പേജ് 4" loading="lazy" decoding="async">
-<img src="rifai-mawlid-page-05.png" alt="രിഫാഈ മൗലിദ് പേജ് 5" loading="lazy" decoding="async">
-<img src="rifai-mawlid-page-06.png" alt="രിഫാഈ മൗലിദ് പേജ് 6" loading="lazy" decoding="async">
-<img src="rifai-mawlid-page-07.png" alt="രിഫാഈ മൗലിദ് പേജ് 7" loading="lazy" decoding="async">
-<img src="rifai-mawlid-page-08.png" alt="രിഫാഈ മൗലിദ് പേജ് 8" loading="lazy" decoding="async">
-<img src="rifai-mawlid-page-09.png" alt="രിഫാഈ മൗലിദ് പേജ് 9" loading="lazy" decoding="async">
-<img src="rifai-mawlid-page-10.png" alt="രിഫാഈ മൗലിദ് പേജ് 10" loading="lazy" decoding="async">
-<img src="rifai-mawlid-page-11.png" alt="രിഫാഈ മൗലിദ് പേജ് 11" loading="lazy" decoding="async">
+<section class="page"><div class="page-number">1</div><img src="rifai-mawlid-page-01.png" alt="രിഫാഈ മൗലിദ് പേജ് 1" loading="eager" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">2</div><img src="rifai-mawlid-page-02.png" alt="രിഫാഈ മൗലിദ് പേജ് 2" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">3</div><img src="rifai-mawlid-page-03.png" alt="രിഫാഈ മൗലിദ് പേജ് 3" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">4</div><img src="rifai-mawlid-page-04.png" alt="രിഫാഈ മൗലിദ് പേജ് 4" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">5</div><img src="rifai-mawlid-page-05.png" alt="രിഫാഈ മൗലിദ് പേജ് 5" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">6</div><img src="rifai-mawlid-page-06.png" alt="രിഫാഈ മൗലിദ് പേജ് 6" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">7</div><img src="rifai-mawlid-page-07.png" alt="രിഫാഈ മൗലിദ് പേജ് 7" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">8</div><img src="rifai-mawlid-page-08.png" alt="രിഫാഈ മൗലിദ് പേജ് 8" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">9</div><img src="rifai-mawlid-page-09.png" alt="രിഫാഈ മൗലിദ് പേജ് 9" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">10</div><img src="rifai-mawlid-page-10.png" alt="രിഫാഈ മൗലിദ് പേജ് 10" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
+<section class="page"><div class="page-number">11</div><img src="rifai-mawlid-page-11.png" alt="രിഫാഈ മൗലിദ് പേജ് 11" loading="lazy" decoding="async"><div class="page-brand">AUM NOOR HUB</div></section>
 </div>
 </main>
 <footer>AUM NOOR HUB</footer>
