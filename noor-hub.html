@@ -168,9 +168,25 @@ function renderAdhkar(){
  document.getElementById('otherHint').textContent='സമയത്തിനും സന്ദർഭത്തിനും അനുയോജ്യമായ ദിക്റ് തിരഞ്ഞെടുക്കുക.';
  const box=document.getElementById('otherContent');
  box.className='';
+ function showPrayer(){
+  box.replaceChildren();
+  const view=document.createElement('div');view.className='adhkar-detail prayer-reader';
+  const heading=document.createElement('h2');heading.textContent='നിസ്കാരം';view.append(heading);
+  const frame=document.createElement('iframe');frame.src='niskaaram.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH';
+  frame.title='നിസ്കാരത്തിന്റെ എട്ട് പേജുകൾ';frame.loading='lazy';
+  frame.style.cssText='display:block;width:100%;height:82vh;min-height:600px;border:0;background:#fff;';
+  view.append(frame);
+  const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← ദിക്റുകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക';back.addEventListener('click',showOptions);view.append(back);
+  box.append(view);window.scrollTo({top:0,behavior:'smooth'});
+ }
  function showOptions(){
   box.replaceChildren();
   const list=document.createElement('div');list.className='adhkar-list';list.id='adhkarList';
+  const prayer=document.createElement('button');prayer.className='adhkar-item';prayer.type='button';
+  const pn=document.createElement('b');pn.textContent='✦';
+  const pt=document.createElement('span');pt.textContent='നിസ്കാരം';
+  prayer.append(pn,pt);prayer.addEventListener('click',showPrayer);
+  list.append(prayer);
   adhkarOptions.forEach((name,i)=>{
    const b=document.createElement('button');b.className='adhkar-item';b.type='button';
    const n=document.createElement('b');n.textContent=i+1;
