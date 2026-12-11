@@ -171,13 +171,34 @@ function renderAdhkar(){
  function showPrayer(){
   box.replaceChildren();
   const view=document.createElement('div');view.className='adhkar-detail prayer-reader';
-  const heading=document.createElement('h2');heading.textContent='നിസ്കാരം';view.append(heading);
-  const frame=document.createElement('iframe');frame.src='niskaaram.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH';
-  frame.title='നിസ്കാരത്തിന്റെ എട്ട് പേജുകൾ';frame.loading='lazy';
-  frame.style.cssText='display:block;width:100%;height:82vh;min-height:600px;border:0;background:#fff;';
-  view.append(frame);
-  const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← ദിക്റുകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക';back.addEventListener('click',showOptions);view.append(back);
-  box.append(view);window.scrollTo({top:0,behavior:'smooth'});
+  const heading=document.createElement('h2');heading.textContent='نِسْكَارَام്';view.append(heading);
+  const status=document.createElement('p');status.textContent='നിസ്കാരത്തിന്റെ പേജുകൾ തുറക്കുന്നു…';status.style.cssText='text-align:center;color:#63756a;padding:14px';view.append(status);
+  const pages=document.createElement('div');pages.style.cssText='display:grid;gap:12px';
+  view.append(pages);
+  const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← ദിക്റുകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക';back.addEventListener('click',showOptions);
+  view.append(back);box.append(view);window.scrollTo({top:0,behavior:'smooth'});
+  function renderPdf(){
+   if(!window.pdfjsLib){status.textContent='പേജ് കാണിക്കാൻ ആവശ്യമായ സംവിധാനം ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';return;}
+   window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   window.pdfjsLib.getDocument('niskaaram.pdf').promise.then(async pdf=>{
+    status.remove();
+    for(let n=1;n<=pdf.numPages;n++){
+     const page=await pdf.getPage(n);
+     const base=page.getViewport({scale:1});
+     const scale=Math.min((box.clientWidth-34)/base.width,2);
+     const viewport=page.getViewport({scale:Math.max(scale,1)});
+     const canvas=document.createElement('canvas');
+     canvas.style.cssText='display:block;width:100%;height:auto;background:#fff;border:1px solid #e4dfcf;border-radius:6px';
+     canvas.width=Math.floor(viewport.width*1.5);canvas.height=Math.floor(viewport.height*1.5);
+     pages.append(canvas);
+     await page.render({canvasContext:canvas.getContext('2d'),viewport:page.getViewport({scale:viewport.scale*1.5})}).promise;
+    }
+   }).catch(err=>{status.textContent='നിസ്കാരത്തിന്റെ പേജുകൾ ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.';});
+  }
+  if(window.pdfjsLib){renderPdf();}
+  else{
+   const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';script.onload=renderPdf;script.onerror=()=>{status.textContent='പേജ് കാണിക്കുന്ന സംവിധാനം ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.';};document.head.append(script);
+  }
  }
  function showOptions(){
   box.replaceChildren();
