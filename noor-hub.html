@@ -163,9 +163,33 @@ const adhkarTexts = {
 function renderAdhkar(){
  document.getElementById('otherTitle').textContent='📿 ദൈനംദിന ദിക്റുകൾ';
  document.getElementById('otherHint').textContent='സമയത്തിനും സന്ദർഭത്തിനും അനുയോജ്യമായ ദിക്റ് തിരഞ്ഞെടുക്കുക.';
- const box=document.getElementById('otherContent');box.className='';box.innerHTML='<div class="adhkar-list" id="adhkarList"></div><div id="adhkarDetail" class="adhkar-detail hidden" aria-live="polite"></div>';
- const list=document.getElementById('adhkarList');
- adhkarOptions.forEach((name,i)=>{const b=document.createElement('button');b.className='adhkar-item';const n=document.createElement('b');n.textContent=i+1;const t=document.createElement('span');t.textContent=name;b.append(n,t);b.addEventListener('click',()=>{const detail=document.getElementById('adhkarDetail');detail.classList.remove('hidden');detail.replaceChildren();const h=document.createElement('h2');h.textContent=name;detail.append(h);const p=document.createElement('div');p.className='adhkar-arabic';p.textContent=adhkarTexts[i]||'ഈ വിഭാഗത്തിനുള്ള അറബി പാഠം ചിത്രങ്ങളിൽനിന്ന് കൃത്യമായി പകർത്തി ചേർക്കാനുള്ളതാണ്.';detail.append(p);detail.scrollIntoView({behavior:'smooth',block:'start'});});list.append(b)});
+ const box=document.getElementById('otherContent');
+ box.className='';
+ box.replaceChildren();
+ const list=document.createElement('div');list.className='adhkar-list';list.id='adhkarList';
+ box.append(list);
+ function showOptions(){
+  list.replaceChildren();
+  adhkarOptions.forEach((name,i)=>{
+   const b=document.createElement('button');b.className='adhkar-item';
+   const n=document.createElement('b');n.textContent=i+1;
+   const t=document.createElement('span');t.textContent=name;
+   b.append(n,t);
+   b.addEventListener('click',()=>showRecord(i));
+   list.append(b);
+  });
+ }
+ function showRecord(i){
+  list.replaceChildren();
+  const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
+  const h=document.createElement('h2');h.textContent=(i+1)+'. '+adhkarOptions[i];detail.append(h);
+  const p=document.createElement('div');p.className='adhkar-arabic';p.textContent=adhkarTexts[i]||'ഈ വിഭാഗത്തിനുള്ള അറബി പാഠം ചിത്രങ്ങളിൽനിന്ന് കൃത്യമായി പകർത്തി ചേർക്കാനുള്ളതാണ്.';detail.append(p);
+  const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← ദിക്റുകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക';
+  back.addEventListener('click',showOptions);detail.append(back);
+  box.append(detail);
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ showOptions();
  show('otherPanel');
 }
 document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>{
