@@ -54,6 +54,9 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
 .mushaf-side label input{width:64px;min-width:64px;margin:0;padding:8px}
 .mushaf-side button{font-size:12px;padding:8px 10px;white-space:nowrap}
 #readerStatus{width:100%;text-align:center;font-size:11px}
+.scroll-speed-control{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.scroll-speed-control strong{color:#176044;min-width:12px}
+.scroll-speed-control input{width:105px;min-width:90px;padding:0;accent-color:#176044}
 .mushaf-frame{width:100%;padding:5px;background:#fffdf4;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
 #mushafImage{width:100%;height:auto;min-height:0;max-width:none;object-fit:contain;touch-action:pan-x pan-y pinch-zoom}
 @media(max-width:560px){
@@ -117,6 +120,9 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
   <button id="audioPlay">▶ പാരായണം കേൾക്കുക</button>
   <button id="audioPause">Ⅱ നിർത്തുക</button>
   <button id="autoScroll">↕ ഓട്ടോ സ്ക്രോൾ: OFF</button>
+  <label class="scroll-speed-control">സ്ക്രോൾ വേഗം: <strong id="scrollSpeedValue">2</strong>
+   <input id="scrollSpeed" type="range" min="1" max="8" step="1" value="2" aria-label="ഓട്ടോ സ്ക്രോൾ വേഗം">
+  </label>
   <div id="readerStatus">സൂറത്ത് തിരഞ്ഞെടുക്കുക; മുസ്ഹഫ് പേജ് തുറക്കും.</div>
  </aside>
 </div>
@@ -243,6 +249,13 @@ document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click
  const item=data[key];document.getElementById('otherTitle').textContent=item[0];document.getElementById('otherHint').textContent=item[1];document.getElementById('otherContent').textContent=item[2];show('otherPanel');
 }));
 let surahs=[],currentPage=1,pageAyahs=[],audioIndex=0,audioPlaying=false,autoScrollOn=false,scrollTimer=null,autoAudioMode=false,pageAudioStarted=false,pageAudioFinished=false,pageScrollFinished=false;
+let autoScrollSpeed=2;
+const scrollSpeedInput=document.getElementById('scrollSpeed');
+const scrollSpeedValue=document.getElementById('scrollSpeedValue');
+scrollSpeedInput.addEventListener('input',()=>{
+ autoScrollSpeed=Number(scrollSpeedInput.value)||2;
+ scrollSpeedValue.textContent=String(autoScrollSpeed);
+});
 let audio=new Audio();
 async function loadSurahs(){
  const box=document.getElementById('surahList');if(surahs.length){renderSurahs();return}
@@ -323,10 +336,11 @@ document.getElementById('autoScroll').addEventListener('click',()=>{
  if(scrollTimer)clearInterval(scrollTimer);
  scrollTimer=setInterval(()=>{
   if(document.getElementById('readerPanel').classList.contains('hidden')){stopAutoScroll();return}
+  if(autoPageChanging)return;
   const page=document.querySelector('.mushaf-frame');
   if(!page)return;
   const pageBottom=page.getBoundingClientRect().bottom;
-  // Move the complete Mushaf page upward and out of view before changing pages.
+  // ഓരോ പേജും പൂർണ്ണമായി മുകളിലേക്ക് നീങ്ങിയശേഷം അടുത്ത പേജ് സ്വയം തുറക്കുക.
   if(pageBottom<=0){
    pageScrollFinished=true;
    if(!pageAudioStarted||pageAudioFinished){
@@ -335,8 +349,8 @@ document.getElementById('autoScroll').addEventListener('click',()=>{
    }
    return;
   }
-  window.scrollBy({top:1,behavior:'auto'});
- },45);
+  window.scrollBy({top:autoScrollSpeed,behavior:'auto'});
+ },30);
 });
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{stopAudio();show('homePanel')}));
 </script>
