@@ -121,7 +121,7 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
   <button id="audioPause">Ⅱ നിർത്തുക</button>
   <button id="autoScroll">↕ ഓട്ടോ സ്ക്രോൾ: OFF</button>
   <label class="scroll-speed-control">സ്ക്രോൾ വേഗം: <strong id="scrollSpeedValue">2</strong>
-   <input id="scrollSpeed" type="range" min="1" max="8" step="1" value="2" aria-label="ഓട്ടോ സ്ക്രോൾ വേഗം">
+   <input id="scrollSpeed" type="range" min="0.5" max="8" step="0.5" value="1.5" aria-label="ഓട്ടോ സ്ക്രോൾ വേഗം">
   </label>
   <div id="readerStatus">സൂറത്ത് തിരഞ്ഞെടുക്കുക; മുസ്ഹഫ് പേജ് തുറക്കും.</div>
  </aside>
@@ -249,12 +249,12 @@ document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click
  const item=data[key];document.getElementById('otherTitle').textContent=item[0];document.getElementById('otherHint').textContent=item[1];document.getElementById('otherContent').textContent=item[2];show('otherPanel');
 }));
 let surahs=[],currentPage=1,pageAyahs=[],audioIndex=0,audioPlaying=false,autoScrollOn=false,scrollTimer=null,autoAudioMode=false,pageAudioStarted=false,pageAudioFinished=false,pageScrollFinished=false;
-let autoScrollSpeed=2;
+let autoScrollSpeed=1.5;
 const scrollSpeedInput=document.getElementById('scrollSpeed');
 const scrollSpeedValue=document.getElementById('scrollSpeedValue');
 scrollSpeedInput.addEventListener('input',()=>{
  autoScrollSpeed=Number(scrollSpeedInput.value)||2;
- scrollSpeedValue.textContent=String(autoScrollSpeed);
+ scrollSpeedValue.textContent=autoScrollSpeed.toFixed(1).replace(/\\.0$/,'');
 });
 let audio=new Audio();
 async function loadSurahs(){
@@ -326,6 +326,7 @@ function updatePageControls(){
 function stopAutoScroll(){
  autoScrollOn=false;autoPageChanging=false;
  if(scrollTimer){clearInterval(scrollTimer);scrollTimer=null}
+ document.body.style.paddingBottom='';
  document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: OFF';
  updatePageControls();
 }
@@ -333,14 +334,18 @@ document.getElementById('autoScroll').addEventListener('click',()=>{
  if(autoScrollOn){stopAutoScroll();return}
  autoScrollOn=true;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: ON';
  updatePageControls();
+ // പേജ് പൂർണ്ണമായി മുകളിലേക്ക് സ്ക്രോൾ ചെയ്യാൻ ഡോക്യുമെന്റിന് ആവശ്യമായ താഴത്തെ സ്ഥലം നൽകുക.
+ const frame=document.querySelector('.mushaf-frame');
+ document.body.style.paddingBottom=(Math.ceil(frame?.getBoundingClientRect().height||window.innerHeight)+window.innerHeight)+'px';
  if(scrollTimer)clearInterval(scrollTimer);
  scrollTimer=setInterval(()=>{
   if(document.getElementById('readerPanel').classList.contains('hidden')){stopAutoScroll();return}
   if(autoPageChanging)return;
   const page=document.querySelector('.mushaf-frame');
   if(!page)return;
-  const pageBottom=page.getBoundingClientRect().bottom;
-  // ഓരോ പേജും പൂർണ്ണമായി മുകളിലേക്ക് നീങ്ങിയശേഷം അടുത്ത പേജ് സ്വയം തുറക്കുക.
+  const pageRect=page.getBoundingClientRect();
+  const pageBottom=pageRect.bottom;
+  // പേജിന്റെ മുഴുവൻ ഭാഗവും സ്ക്രീനിന് മുകളിലെത്തിയാൽ അടുത്ത പേജ് ലോഡ് ചെയ്യുക.
   if(pageBottom<=0){
    pageScrollFinished=true;
    if(!pageAudioStarted||pageAudioFinished){
@@ -349,7 +354,7 @@ document.getElementById('autoScroll').addEventListener('click',()=>{
    }
    return;
   }
-  window.scrollBy({top:autoScrollSpeed,behavior:'auto'});
+  window.scrollBy({top:autoScrollSpeed*1.5,behavior:'auto'});
  },30);
 });
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{stopAudio();show('homePanel')}));
