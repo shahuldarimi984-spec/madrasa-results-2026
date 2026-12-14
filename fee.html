@@ -83,10 +83,10 @@ button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 14px
   <label for="financePeriod">മാസം തിരഞ്ഞെടുക്കുക</label><select id="financePeriod"></select>
   <div class="summary" id="financeSummary"></div>
   <div class="period-card" id="settlementSummary"></div>
-  <h3>മറ്റ് വരവ് / ചെലവ് ചേർക്കുക</h3>
+  <h3>മറ്റു വരവുകൾ / ചെലവ് ചേർക്കുക</h3>
   <div class="grid">
-   <div><label for="entryType">ഇനം</label><select id="entryType"><option value="INCOME">മറ്റ് വരവ്</option><option value="EXPENSE">ചെലവ്</option></select></div>
-   <div><label for="entryCategory">വിഭാഗം</label><select id="entryCategory"><option>മറ്റ് വരവ്</option><option>അധ്യാപകരുടെ ശമ്പളം</option><option>സ്റ്റേഷനറി സാധനങ്ങൾ</option><option>പഠനോപകരണങ്ങൾ</option><option>വൈദ്യുതി / വെള്ളം</option><option>അറ്റകുറ്റപ്പണി</option><option>മറ്റ് ചെലവ്</option></select></div>
+   <div><label for="entryType">ഇനം</label><select id="entryType"><option value="INCOME">മറ്റു വരവുകൾ</option><option value="EXPENSE">ചെലവ്</option></select></div>
+   <div><label for="entryCategory">വിഭാഗം</label><select id="entryCategory"><option>മറ്റു വരവുകൾ</option><option>അധ്യാപകരുടെ ശമ്പളം</option><option>സ്റ്റേഷനറി സാധനങ്ങൾ</option><option>പഠനോപകരണങ്ങൾ</option><option>വൈദ്യുതി / വെള്ളം</option><option>അറ്റകുറ്റപ്പണി</option><option>മറ്റു ചെലവുകൾ</option></select></div>
   </div>
   <label for="entryDescription">വിശദീകരണം</label><input id="entryDescription" maxlength="250" placeholder="ഉദാ: അധ്യാപകരുടെ ഈ മാസത്തെ ശമ്പളം">
   <div class="grid"><div><label for="entryAmount">തുക (₹)</label><input id="entryAmount" type="number" min="1" step="1"></div><div><label for="entryDate">തീയതി</label><input id="entryDate" type="date"></div></div>
@@ -199,13 +199,13 @@ async function loadFinance(){
 function renderFinance(){
  const p=(financeModel?.periods||[]).find(x=>x.id===$('financePeriod').value);if(!p){$('financeSummary').innerHTML='';$('entryList').innerHTML='';$('settlementSummary').textContent='മാസക്കണക്ക് ലഭ്യമല്ല';return}
  const fee=Number(p.fee_income||0),other=Number(p.other_income||0),expense=Number(p.expense_total||0),income=fee+other,handed=Number(p.handover_amount||0),net=income-expense-handed;
- $('financeSummary').innerHTML=[['വരിസംഖ്യ വരവ്',money(fee)],['മറ്റ് വരവ്',money(other)],['ആകെ വരവ്',money(income)],['ആകെ ചെലവ്',money(expense)],['കമ്മിറ്റിക്ക് കൈമാറിയത്',money(handed)]].map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');
+ $('financeSummary').innerHTML=[['വരിസംഖ്യ വരവ്',money(fee)],['മറ്റു വരവുകൾ',money(other)],['ആകെ വരവ്',money(income)],['ആകെ ചെലവ്',money(expense)],['കമ്മിറ്റിക്ക് കൈമാറിയത്',money(handed)]].map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');
  $('settlementSummary').innerHTML='<h3>മാസാവസാന ബാക്കി</h3><p>ആകെ വരവ്: <b>'+money(income)+'</b> − ആകെ ചെലവ്: <b>'+money(expense)+'</b> − കമ്മിറ്റിക്ക് കൈമാറിയത്: <b>'+money(handed)+'</b></p><p style="font-size:19px"><b>'+(net>=0?'കമ്മിറ്റിക്ക് കൈമാറാനുള്ള ബാക്കി':'കമ്മിറ്റിയിൽ നിന്ന് മദ്രസയ്ക്ക് ലഭിക്കാനുള്ള ബാക്കി')+': '+money(Math.abs(net))+'</b></p><p class="muted">'+(p.status==='OPEN'?'മാസം തുറന്നിരിക്കുന്നു. വരവ്–ചെലവ് രേഖപ്പെടുത്താം.':'ഈ മാസത്തെ കണക്ക് ക്ലോസ് ചെയ്തതാണ്; പഴയ രേഖകൾ മാറ്റാനാവില്ല.')+'</p>';
  $('entryList').innerHTML=(p.entries||[]).length?(p.entries||[]).map(e=>'<div class="period-card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(e.category)+' · '+(e.entry_type==='INCOME'?'വരവ്':'ചെലവ്')+'</b><b class="'+(e.entry_type==='INCOME'?'paid':'balance')+'">'+money(e.amount)+'</b></div><div>'+esc(e.description)+'</div><small class="muted">'+esc(e.entry_date)+'</small></div>').join(''):'<p class="muted">ഈ മാസത്തിൽ മറ്റ് വരവോ ചെലവോ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>';
  const open=p.status==='OPEN';$('entryType').disabled=!open;$('entryCategory').disabled=!open;$('entryDescription').disabled=!open;$('entryAmount').disabled=!open;$('entryDate').disabled=!open;$('addEntryBtn').disabled=!open;
 }
 $('financePeriod').onchange=renderFinance;
-$('entryType').onchange=()=>{if($('entryType').value==='INCOME')$('entryCategory').value='മറ്റ് വരവ്';else $('entryCategory').value='അധ്യാപകരുടെ ശമ്പളം'};
+$('entryType').onchange=()=>{if($('entryType').value==='INCOME')$('entryCategory').value='മറ്റു വരവുകൾ';else $('entryCategory').value='അധ്യാപകരുടെ ശമ്പളം'};
 $('addEntryBtn').onclick=async()=>{
  const periodId=$('financePeriod').value,amount=Number($('entryAmount').value),description=$('entryDescription').value.trim();
  if(!periodId)return msg('entryStatus','മാസം തിരഞ്ഞെടുക്കുക');
