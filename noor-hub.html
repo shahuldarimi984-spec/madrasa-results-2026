@@ -237,6 +237,11 @@ function renderAdhkar(){
   const pt=document.createElement('span');pt.textContent='നിസ്കാരം';
   prayer.append(pn,pt);prayer.addEventListener('click',showPrayer);
   list.append(prayer);
+  const afterPrayer=document.createElement('button');afterPrayer.className='adhkar-item';afterPrayer.type='button';
+  const apn=document.createElement('b');apn.textContent='✦';
+  const apt=document.createElement('span');apt.textContent='നിസ്കാരത്തിന് ശേഷമുള്ള ദിക്റുകൾ';
+  afterPrayer.append(apn,apt);afterPrayer.addEventListener('click',showAfterPrayerDhikr);
+  list.append(afterPrayer);
   adhkarOptions.forEach((name,i)=>{
    const b=document.createElement('button');b.className='adhkar-item';b.type='button';
    const n=document.createElement('b');n.textContent=i+1;
@@ -247,6 +252,15 @@ function renderAdhkar(){
   });
   box.append(list);
   window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function showAfterPrayerDhikr(){
+  box.replaceChildren();
+  const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
+  const h=document.createElement('h2');h.textContent='നിസ്കാരത്തിന് ശേഷമുള്ള ദിക്റുകൾ';detail.append(h);
+  const note=document.createElement('p');note.textContent='ഈ വിഭാഗത്തിലേക്കുള്ള ദിക്റുകൾ ചേർക്കാനായി കാത്തിരിക്കുന്നു.';note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';detail.append(note);
+  const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← ദിക്റുകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക';
+  back.addEventListener('click',showOptions);detail.append(back);
+  box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
  }
  function showRecord(i){
   box.replaceChildren();
