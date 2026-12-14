@@ -48,12 +48,14 @@ button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 14px
  </div>
  <div class="panel no-print">
   <h2>ക്ലാസ് ഫീസ് പട്ടിക</h2>
-  <label for="classSelect">ക്ലാസ് തിരഞ്ഞെടുക്കുക</label><select id="classSelect"></select>
+  <label for="classSelect">ക്ലാസ് തിരഞ്ഞെടുക്കുക</label><select id="classSelect"><option value="">ആദ്യം ക്ലാസ് തിരഞ്ഞെടുക്കുക</option></select>
+  <div id="classFeeDetails" class="hidden">
   <div id="classSummary" class="summary"></div>
   <div class="list-tools"><input id="studentSearch" type="search" placeholder="വിദ്യാർത്ഥിയുടെ പേര് തിരയുക..."><select id="studentFilter"><option value="ALL">എല്ലാ കുട്ടികളും</option><option value="DUE">ബാക്കി ഉള്ളവർ മാത്രം</option><option value="PART">ഭാഗികമായി അടച്ചവർ</option><option value="NONE">ഒന്നും അടയ്ക്കാത്തവർ</option><option value="FULL">പൂർണ്ണമായി അടച്ചവർ</option></select></div>
   <div class="muted" id="listCount"></div>
   <div class="table-wrap"><table class="fee-table"><thead><tr><th>വിദ്യാർത്ഥിയുടെ പേര്</th><th>അടയ്ക്കേണ്ട തുക</th><th>ഗഡുക്കൾ</th><th>ആകെ അടച്ചത്</th><th>ബാക്കി</th></tr></thead><tbody id="studentRows"></tbody></table></div>
-  <p class="muted">എല്ലാ കുട്ടികളുടെയും വിവരങ്ങൾ ഒരേ പട്ടികയിൽ കാണാം. പേര് അമർത്തിയാൽ ആ കുട്ടിയെ ഫീസ് സ്വീകരിക്കാനായി തിരഞ്ഞെടുക്കാം.</p>
+  <p class="muted">തിരഞ്ഞെടുത്ത ക്ലാസിലെ കുട്ടികളുടെ വിവരങ്ങൾ മാത്രം കാണാം. പേര് അമർത്തിയാൽ ആ കുട്ടിയെ ഫീസ് സ്വീകരിക്കാനായി തിരഞ്ഞെടുക്കാം.</p>
+  </div>
  </div>
  <div class="panel no-print" id="paymentPanel">
   <h2>ഫീസ് സ്വീകരിക്കുക</h2>
@@ -122,12 +124,12 @@ async function loadTeacher(){
  const {data:d,error:de}=await db.rpc('fee_get_dashboard');if(de)throw de;model=d;
  $('modePanel').classList.add('hidden');$('teacherApp').classList.remove('hidden');$('teacherTitle').textContent=teacher.display_name||'അധ്യാപകൻ';$('teacherRole').textContent=teacher.role==='HEAD_TEACHER'?'പ്രധാന അധ്യാപകൻ':'ക്ലാസ് അധ്യാപകൻ';
  $('closePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('feeEditPanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('financePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');
- const classes=model.classes||[];$('classSelect').innerHTML=classes.map(c=>'<option value="'+esc(c.class_code)+'">'+esc(c.class_name||c.class_code)+'</option>').join('');
+ const classes=model.classes||[];$('classSelect').innerHTML='<option value="">ആദ്യം ക്ലാസ് തിരഞ്ഞെടുക്കുക</option>'+classes.map(c=>'<option value="'+esc(c.class_code)+'">'+esc(c.class_name||c.class_code)+'</option>').join('');
  renderClass();renderPeriods();if(teacher.role==='HEAD_TEACHER')await loadFinance();
 }
 function currentClass(){return (model?.classes||[]).find(c=>c.class_code===$('classSelect').value)}
 function renderClass(){
- const c=currentClass();if(!c)return;
+ const c=currentClass();$('classFeeDetails').classList.toggle('hidden',!c);if(!c){$('classSummary').innerHTML='';$('studentRows').innerHTML='';$('listCount').textContent='';$('studentSearch').value='';$('studentFilter').value='ALL';$('paymentPanel').classList.add('hidden');$('feeEditPanel').classList.add('hidden');return;}$('paymentPanel').classList.remove('hidden');
  const students=c.students||[];let total=students.length,paid=0,partial=0,none=0,received=0,balance=0;
  students.forEach(s=>{let b=Math.max(0,Number(s.annual_fee)-Number(s.paid_total));received+=Number(s.paid_total);balance+=b;if(Number(s.paid_total)>=Number(s.annual_fee))paid++;else if(Number(s.paid_total)>0)partial++;else none++});
  $('classSummary').innerHTML=[['ആകെ കുട്ടികൾ',total],['പൂർണ്ണമായി അടച്ചവർ',paid],['ഭാഗികമായി അടച്ചവർ',partial],['ഒന്നും അടയ്ക്കാത്തവർ',none],['ആകെ ലഭിച്ചത്',money(received)],['ആകെ ബാലൻസ്',money(balance)]].map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');
@@ -161,7 +163,7 @@ function paymentHistory(s){
  const ps=s.payments||[];if(!ps.length)return '<p class="muted">ഇതുവരെ പണം ലഭിച്ചിട്ടില്ല.</p>';
  return '<table><thead><tr><th>ഗഡു</th><th>തുക</th><th>തീയതി / സമയം</th><th>റസിപ്റ്റ്</th></tr></thead><tbody>'+ps.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+money(p.effective_amount??p.amount)+'</td><td>'+dateFmt(p.paid_at)+'</td><td><button class="secondary receipt-btn" data-id="'+p.id+'">'+esc(p.receipt_no)+'</button>'+(teacher.role==='HEAD_TEACHER'&&p.period_status==='OPEN'?' <button class="gold adjust-btn" data-id="'+p.id+'">തിരുത്തൽ</button>':'')+'</td></tr>').join('')+'</tbody></table>';
 }
-$('classSelect').onchange=()=>{selected=null;$('selectedStudent').textContent='പട്ടികയിൽ നിന്ന് കുട്ടിയെ തിരഞ്ഞെടുക്കുക.';renderClass()};
+$('classSelect').onchange=()=>{selected=null;$('selectedStudent').textContent='പട്ടികയിൽ നിന്ന് കുട്ടിയെ തിരഞ്ഞെടുക്കുക.';$('payAmount').value='';msg('payStatus','');renderClass()};
 $('studentSearch').oninput=renderStudentRows;$('studentFilter').onchange=renderStudentRows;
 $('payBtn').onclick=async()=>{if(!selected)return msg('payStatus','ആദ്യം കുട്ടിയെ തിരഞ്ഞെടുക്കുക');const amount=Number($('payAmount').value);if(!Number.isInteger(amount)||amount<=0)return msg('payStatus','ശരിയായ തുക നൽകുക');try{$('payBtn').disabled=true;const {data,error}=await db.rpc('fee_record_payment',{p_student_key:selected.student_key,p_amount:amount});if(error)throw error;const {data:d,error:de}=await db.rpc('fee_get_dashboard');if(de)throw de;model=d;renderClass();renderPeriods();const c=currentClass();const s=c.students.find(x=>x.student_key===selected.student_key);const p=s.payments.find(x=>x.receipt_no===data.receipt_no);msg('payStatus','പേയ്‌മെന്റ് രേഖപ്പെടുത്തി. റസിപ്റ്റ്: '+data.receipt_no,true);$('payAmount').value='';if(p)printReceipt(s,p);selected=s;$('selectedStudent').textContent=s.student_name+' · ബാക്കി '+money(Math.max(0,s.annual_fee-s.paid_total));}catch(e){msg('payStatus',e.message||'പേയ്‌മെന്റ് രേഖപ്പെടുത്താനായില്ല')}finally{$('payBtn').disabled=false}};
 $('saveFeeBtn').onclick=async()=>{if(!selected)return;try{$('saveFeeBtn').disabled=true;const {error}=await db.rpc('fee_set_student_amount',{p_student_key:selected.student_key,p_amount:Number($('annualFee').value),p_reason:$('feeReason').value.trim()});if(error)throw error;const {data,error:e}=await db.rpc('fee_get_dashboard');if(e)throw e;model=data;renderClass();renderPeriods();msg('feeEditStatus','വാർഷിക ഫീസ് തുക പുതുക്കി.',true)}catch(e){msg('feeEditStatus',e.message||'തുക മാറ്റാനായില്ല')}finally{$('saveFeeBtn').disabled=false}};
