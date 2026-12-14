@@ -359,6 +359,7 @@ function stopAutoScroll(){
   document.getElementById('prevPage').disabled=currentPage===1;document.getElementById('nextPage').disabled=currentPage===604;
  }
  document.body.classList.remove('continuous-reading');
+ document.querySelector('#readerPanel .paging').style.display='';
  document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: OFF';
  updatePageControls();
 }
@@ -366,6 +367,8 @@ document.getElementById('autoScroll').addEventListener('click',async()=>{
  if(autoScrollOn){stopAutoScroll();return}
  autoScrollOn=true;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: ON';
  document.body.classList.add('continuous-reading');updatePageControls();
+ // ഓട്ടോ മോഡിൽ മാനുവൽ പേജ് മാറ്റാനുള്ള എല്ലാ ബട്ടണുകളും മറയ്ക്കുക.
+ document.querySelector('#readerPanel .paging').style.display='none';
  const frame=document.querySelector('.mushaf-frame');
  const original=document.getElementById('mushafImage');
  continuousPages=document.createElement('div');continuousPages.id='continuousMushafPages';
