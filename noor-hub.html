@@ -76,15 +76,18 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
 .aum-brandbar .aum-brandname{font:900 17px/1.15 system-ui,Arial,sans-serif;letter-spacing:.7px;color:#fff}
 .aum-brandbar .aum-place{margin-top:3px;font:750 10px/1.2 system-ui,Arial,sans-serif;letter-spacing:2px;color:#f0d58c}
 
-/* Floating vertical auto-scroll control stays reachable during long reading */
-#autoScrollDock{display:none;position:fixed;right:2px;top:50%;transform:translateY(-50%);z-index:9999;align-items:center;gap:8px;flex-direction:column;width:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;pointer-events:none}
-#autoScrollDock.visible{display:flex}
-#autoScrollFloat{pointer-events:auto;box-sizing:border-box;width:17px;min-width:17px;height:52px;min-height:52px;writing-mode:vertical-rl;text-orientation:mixed;overflow:hidden;border:0;border-radius:0;background:transparent;color:#176044;padding:2px 0;font:900 10px/1 system-ui,"Noto Sans Malayalam",sans-serif;box-shadow:none;outline:none}
-#autoScrollFloat.is-on{background:transparent;color:#a33b22}
-#autoSpeedDock{pointer-events:auto;box-sizing:border-box;height:112px;width:14px;min-width:14px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;accent-color:#176044;writing-mode:vertical-lr;direction:rtl;touch-action:pan-y}
-#autoSpeedValue{font:800 9px/1 system-ui,sans-serif;color:#176044;background:transparent}
-#autoSpeedLabel{display:none}
-@media(max-width:560px){#autoScrollDock{right:1px;gap:6px}#autoScrollFloat{width:15px;min-width:15px;height:46px;min-height:46px;font-size:9px}#autoSpeedDock{height:96px;width:12px;min-width:12px}}
+/* Minimal floating controls: only vertical ON/OFF text and a slim speed line */
+#autoScrollDock{display:none!important;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:9999;align-items:center;gap:5px;flex-direction:column;width:24px;min-width:24px;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;pointer-events:none}
+#autoScrollDock.visible{display:flex!important}
+#autoScrollFloat{display:block!important;pointer-events:auto;appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box;width:20px;min-width:20px;height:48px;min-height:48px;margin:0!important;padding:0!important;writing-mode:vertical-rl;text-orientation:mixed;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important;color:#176044;font:900 9px/1 system-ui,"Noto Sans Malayalam",sans-serif;box-shadow:none!important;outline:0!important}
+#autoScrollFloat.is-on{background:transparent!important;color:#a33b22}
+#autoSpeedDock{display:block!important;pointer-events:auto;appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box;height:92px;width:10px;min-width:10px;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;accent-color:#176044;writing-mode:vertical-lr;direction:rtl;touch-action:pan-y}
+#autoSpeedDock::-webkit-slider-runnable-track{width:2px;border:0;border-radius:2px;background:#c9c9c9}
+#autoSpeedDock::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border:0;border-radius:50%;background:#176044;box-shadow:none}
+#autoSpeedDock::-moz-range-track{width:2px;border:0;border-radius:2px;background:#c9c9c9}
+#autoSpeedDock::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#176044}
+#autoSpeedValue,#autoSpeedLabel{display:none!important}
+@media(max-width:560px){#autoScrollDock{right:0;gap:4px;width:21px;min-width:21px}#autoScrollFloat{width:18px;min-width:18px;height:44px;min-height:44px;font-size:8px}#autoSpeedDock{height:82px;width:8px;min-width:8px}}
 /* Continuous Mushaf reading: remove all inter-page gaps and navigation clutter */
 #continuousMushafPages{font-size:0;line-height:0}
 #continuousMushafPages img{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
