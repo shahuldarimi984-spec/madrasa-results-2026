@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ml">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17345f"><title>വരിസംഖ്യ സംവിധാനം | AUM EDU HUB</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#17345f;--gold:#c9a45c;--ink:#20304a;--muted:#68778d;--line:#dce4ef;--green:#16794b;--red:#b42332}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#edf3fb,#fff9ee);font-family:system-ui,"Noto Sans Malayalam",Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#142b50,#285789);color:#fff;text-align:center;padding:20px 12px;border-bottom:5px solid var(--gold)}
+header h1{font-size:clamp(20px,5vw,27px);margin:0;color:#ffe7b3}header p{margin:6px 0 0}
+main{max-width:1100px;margin:18px auto;padding:0 12px 35px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;margin:0 0 14px;box-shadow:0 7px 22px #18365a0c}
+h2{font-size:19px;color:var(--navy);margin:0 0 12px}h3{font-size:16px;color:var(--navy);margin:8px 0}
+label{display:block;font-weight:750;margin:10px 0 5px}input,select{width:100%;padding:11px;border:1px solid #cbd6e5;border-radius:9px;font:inherit;min-height:44px}
+button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 14px;cursor:pointer;background:var(--navy);color:white}button:disabled{opacity:.5}
+.secondary{background:#eaf0f8;color:var(--navy)}.gold{background:#946515}.danger{background:#a83232}.green{background:#16794b}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.status{min-height:22px;margin:8px 0;font-size:14px;font-weight:700}.bad{color:var(--red)}.good{color:var(--green)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{flex:1;min-width:140px}
+.table-wrap{overflow-x:auto}.fee-table{border-collapse:collapse;width:100%;min-width:690px;font-size:13px}.fee-table th,.fee-table td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.fee-table th{background:#edf3fb;color:var(--navy)}.fee-table th:first-child,.fee-table td:first-child{text-align:left}.fee-table td:last-child{font-weight:850}.balance{color:var(--red);font-weight:850}.paid{color:var(--green);font-weight:850}.student-row{cursor:pointer}.student-row:hover{background:#f7faff}.payment-detail{background:#f7f9fc;padding:10px;border-radius:9px;margin:6px 0 12px}.payment-detail table{width:100%;border-collapse:collapse;font-size:12px}.payment-detail td,.payment-detail th{padding:7px;border-bottom:1px solid #e2e8f0;text-align:left}.payment-detail th{color:var(--navy)}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.metric{background:#f2f6fb;border-radius:10px;padding:10px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:18px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1;min-width:130px}.class-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.period-card{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}.receipt{max-width:560px;margin:0 auto;border:1px solid #bbb;padding:22px;color:#111;background:#fff}.receipt h2,.receipt h3{text-align:center;color:#111}.receipt .rline{display:flex;justify-content:space-between;border-bottom:1px dotted #aaa;padding:8px 0}.receipt .rline strong{color:#111}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:13px}}
+@media print{body{background:white}.no-print{display:none!important}.receipt{border:0}}
+</style></head>
+<body>
+<header><h1>അസാസുൽ ഉലൂം ഹയർ സെക്കൻഡറി മദ്രസ</h1><p>പനക്കോട് · വരിസംഖ്യ സംവിധാനം</p></header>
+<main>
+<section class="panel no-print" id="modePanel">
+ <h2>പ്രവേശനം</h2>
+ <div class="tabs"><button id="teacherMode" type="button">അധ്യാപക ലോഗിൻ</button><button class="secondary" id="studentMode" type="button">വിദ്യാർത്ഥിയുടെ റസിപ്റ്റ്</button></div>
+ <div id="teacherLogin">
+  <label for="email">ഇമെയിൽ</label><input id="email" type="email" autocomplete="username">
+  <label for="password">പാസ്‌വേഡ്</label><input id="password" type="password" autocomplete="current-password">
+  <button id="loginBtn" style="width:100%;margin-top:12px">ലോഗിൻ</button>
+ </div>
+ <div id="studentLogin" class="hidden">
+  <p class="muted">ദൈനംദിന പ്രവർത്തനത്തിൽ ഉപയോഗിക്കുന്ന വിദ്യാർത്ഥി കോഡും ജനനത്തീയതിയും നൽകുക.</p>
+  <label for="studentKey">വിദ്യാർത്ഥി കോഡ്</label><input id="studentKey" autocomplete="off">
+  <label for="dob">ജനനത്തീയതി</label><input id="dob" type="date">
+  <button id="studentLoginBtn" style="width:100%;margin-top:12px">റസിപ്റ്റ് കാണുക</button>
+ </div>
+ <p class="status" id="loginStatus" role="status"></p>
+</section>
+
+<section id="teacherApp" class="hidden">
+ <div class="panel no-print">
+  <div class="grid"><div><h2 id="teacherTitle">അധ്യാപക പേജ്</h2><span class="muted" id="teacherRole"></span></div><div><button class="secondary" id="logoutBtn" style="width:100%">ലോഗൗട്ട്</button></div></div>
+ </div>
+ <div class="panel no-print">
+  <h2>ക്ലാസ് ഫീസ് പട്ടിക</h2>
+  <label for="classSelect">ക്ലാസ് തിരഞ്ഞെടുക്കുക</label><select id="classSelect"></select>
+  <div id="classSummary" class="summary"></div>
+  <div class="table-wrap"><table class="fee-table"><thead><tr><th>കുട്ടിയുടെ പേര്</th><th>അടയ്ക്കേണ്ടത്</th><th>അടച്ചത്</th><th>ബാക്കി</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+  <p class="muted">ഓരോ കുട്ടിയുടെ പേരിൽ അമർത്തിയാൽ ഗഡുക്കൾ, തീയതി, റസിപ്റ്റ് നമ്പർ എന്നിവ കാണാം.</p>
+ </div>
+ <div class="panel no-print" id="paymentPanel">
+  <h2>ഫീസ് സ്വീകരിക്കുക</h2>
+  <p id="selectedStudent">പട്ടികയിൽ നിന്ന് കുട്ടിയെ തിരഞ്ഞെടുക്കുക.</p>
+  <div class="grid"><div><label for="payAmount">ഇന്ന് ലഭിച്ച തുക (₹)</label><input id="payAmount" type="number" min="1" step="1" placeholder="ഉദാ: 400"></div><div style="align-self:end"><button id="payBtn" style="width:100%">പണം സ്വീകരിച്ച് റസിപ്റ്റ് നൽകുക</button></div></div>
+  <p class="status" id="payStatus"></p>
+ </div>
+ <div class="panel no-print hidden" id="feeEditPanel">
+  <h2>വാർഷിക ഫീസ് തുക മാറ്റുക · പ്രധാന അധ്യാപകന് മാത്രം</h2>
+  <p id="editStudentName"></p><label for="annualFee">അടയ്ക്കേണ്ട വാർഷിക തുക (₹)</label><input id="annualFee" type="number" min="0" step="1">
+  <label for="feeReason">മാറ്റാനുള്ള കാരണം</label><input id="feeReason" maxlength="300" placeholder="ഉദാ: വർഷത്തിന്റെ മധ്യത്തിൽ അഡ്മിഷൻ എടുത്തു">
+  <button id="saveFeeBtn" class="gold" style="width:100%;margin-top:10px">തുക സംരക്ഷിക്കുക</button><p class="status" id="feeEditStatus"></p>
+ </div>
+ <div class="panel no-print">
+  <h2>മാസക്കണക്കുകൾ</h2><p class="muted">ക്ലോസ് ചെയ്ത മാസങ്ങളുടെ കണക്ക് കാണാം; പഴയ ഇടപാടുകൾ മാറ്റാൻ കഴിയില്ല.</p>
+  <div id="periodList"></div>
+ </div>
+ <div class="panel no-print hidden" id="closePanel">
+  <h2>മാസക്കണക്ക് ക്ലോസ് ചെയ്യുക · പ്രധാന അധ്യാപകന് മാത്രം</h2>
+  <div class="grid"><div><label for="handoverAmount">മാനേജ്മെന്റിന് കൈമാറിയ തുക (ഐച്ഛികം)</label><input id="handoverAmount" type="number" min="0"></div><div><label for="handoverDate">കൈമാറിയ തീയതി (ഐച്ഛികം)</label><input id="handoverDate" type="date"></div></div>
+  <p class="muted">ക്ലോസ് ചെയ്താൽ നിലവിലെ തുറന്ന കാലയളവ് പൂട്ടുകയും അടുത്ത കാലയളവ് സ്വയം തുറക്കുകയും ചെയ്യും.</p>
+  <button id="closeMonthBtn" class="danger" style="width:100%">CLOSE MONTH</button><p class="status" id="closeStatus"></p>
+ </div>
+</section>
+
+<section id="studentApp" class="hidden">
+ <div class="panel">
+  <div class="actions no-print"><button class="secondary" id="studentLogout">പുറത്തുകടക്കുക</button><button id="studentPrint">റസിപ്റ്റുകൾ പ്രിന്റ് ചെയ്യുക</button></div>
+  <h2 id="studentHeading">വിദ്യാർത്ഥിയുടെ വരിസംഖ്യ വിവരങ്ങൾ</h2>
+  <div id="studentAccount"></div>
+ </div>
+</section>
+</main>
+<script>
+(()=>{'use strict';
+const URL='https://nryrifmwzzdxwlxwencv.supabase.co';
+const KEY='sb_publishable_3yBW4LtifO9DmRN14rm85A_yqV8vm2c';
+const db=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+let teacher=null,model=null,selected=null,studentToken=null,studentAccount=null;
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const dateFmt=s=>s?new Date(s).toLocaleString('ml-IN',{dateStyle:'medium',timeStyle:'short'}):'—';
+function msg(id,t,ok=false){$(id).textContent=t;$(id).className='status '+(t?(ok?'good':'bad'):'')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showMode(student){$('teacherLogin').classList.toggle('hidden',student);$('studentLogin').classList.toggle('hidden',!student);$('teacherMode').classList.toggle('secondary',student);$('studentMode').classList.toggle('secondary',!student);msg('loginStatus','')}
+$('teacherMode').onclick=()=>showMode(false);$('studentMode').onclick=()=>showMode(true);
+$('loginBtn').onclick=async()=>{try{$('loginBtn').disabled=true;msg('loginStatus','ലോഗിൻ പരിശോധിക്കുന്നു...');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await loadTeacher();}catch(e){msg('loginStatus',e.message||'ലോഗിൻ പരാജയപ്പെട്ടു')}finally{$('loginBtn').disabled=false}};
+async function loadTeacher(){
+ const {data,error}=await db.rpc('daily_work_teacher_get_profile');if(error)throw error;teacher=Array.isArray(data)?data[0]:data;if(!teacher)throw Error('അധ്യാപക അക്കൗണ്ട് കണ്ടെത്തിയില്ല');
+ const {data:d,error:de}=await db.rpc('fee_get_dashboard');if(de)throw de;model=d;
+ $('modePanel').classList.add('hidden');$('teacherApp').classList.remove('hidden');$('teacherTitle').textContent=teacher.display_name||'അധ്യാപകൻ';$('teacherRole').textContent=teacher.role==='HEAD_TEACHER'?'പ്രധാന അധ്യാപകൻ':'ക്ലാസ് അധ്യാപകൻ';
+ $('closePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('feeEditPanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');
+ const classes=model.classes||[];$('classSelect').innerHTML=classes.map(c=>'<option value="'+esc(c.class_code)+'">'+esc(c.class_name||c.class_code)+'</option>').join('');
+ renderClass();renderPeriods();
+}
+function currentClass(){return (model?.classes||[]).find(c=>c.class_code===$('classSelect').value)}
+function renderClass(){
+ const c=currentClass();if(!c)return;
+ const students=c.students||[];let total=students.length,paid=0,partial=0,none=0,received=0,balance=0;
+ students.forEach(s=>{let b=Math.max(0,Number(s.annual_fee)-Number(s.paid_total));received+=Number(s.paid_total);balance+=b;if(Number(s.paid_total)>=Number(s.annual_fee))paid++;else if(Number(s.paid_total)>0)partial++;else none++});
+ $('classSummary').innerHTML=[['ആകെ കുട്ടികൾ',total],['പൂർണ്ണമായി അടച്ചവർ',paid],['ഭാഗികമായി അടച്ചവർ',partial],['ഒന്നും അടയ്ക്കാത്തവർ',none],['ആകെ ലഭിച്ചത്',money(received)],['ആകെ ബാലൻസ്',money(balance)]].map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');
+ $('studentRows').innerHTML=students.map(s=>{const bal=Math.max(0,Number(s.annual_fee)-Number(s.paid_total));return '<tr class="student-row" data-key="'+esc(s.student_key)+'"><td>'+esc(s.student_name)+'</td><td>'+money(s.annual_fee)+'</td><td class="'+(Number(s.paid_total)>=Number(s.annual_fee)?'paid':'')+'">'+money(s.paid_total)+'</td><td class="'+(bal>0?'balance':'paid')+'">'+money(bal)+'</td></tr><tr id="detail-'+esc(s.student_key)+'" class="hidden"><td colspan="4"><div class="payment-detail">'+paymentHistory(s)+'</div></td></tr>'}).join('');
+ $('studentRows').querySelectorAll('.student-row').forEach(tr=>tr.onclick=()=>{const key=tr.dataset.key;const s=students.find(x=>x.student_key===key);selected=s;$('selectedStudent').textContent=s.student_name+' · ബാക്കി '+money(Math.max(0,s.annual_fee-s.paid_total));$('editStudentName').textContent=s.student_name;$('annualFee').value=s.annual_fee;$('feeReason').value='';$('feeEditPanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');document.querySelectorAll('[id^="detail-"]').forEach(el=>el.classList.add('hidden'));$('detail-'+CSS.escape(key)).classList.remove('hidden')});
+}
+function paymentHistory(s){
+ const ps=s.payments||[];if(!ps.length)return '<p class="muted">ഇതുവരെ പണം ലഭിച്ചിട്ടില്ല.</p>';
+ return '<table><thead><tr><th>ഗഡു</th><th>തുക</th><th>തീയതി / സമയം</th><th>റസിപ്റ്റ്</th></tr></thead><tbody>'+ps.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+money(p.amount)+'</td><td>'+dateFmt(p.paid_at)+'</td><td><button class="secondary receipt-btn" data-id="'+p.id+'">'+esc(p.receipt_no)+'</button></td></tr>').join('')+'</tbody></table>';
+}
+$('classSelect').onchange=()=>{selected=null;$('selectedStudent').textContent='പട്ടികയിൽ നിന്ന് കുട്ടിയെ തിരഞ്ഞെടുക്കുക.';renderClass()};
+$('payBtn').onclick=async()=>{if(!selected)return msg('payStatus','ആദ്യം കുട്ടിയെ തിരഞ്ഞെടുക്കുക');const amount=Number($('payAmount').value);if(!Number.isInteger(amount)||amount<=0)return msg('payStatus','ശരിയായ തുക നൽകുക');try{$('payBtn').disabled=true;const {data,error}=await db.rpc('fee_record_payment',{p_student_key:selected.student_key,p_amount:amount});if(error)throw error;const {data:d,error:de}=await db.rpc('fee_get_dashboard');if(de)throw de;model=d;renderClass();renderPeriods();const c=currentClass();const s=c.students.find(x=>x.student_key===selected.student_key);const p=s.payments.find(x=>x.receipt_no===data.receipt_no);msg('payStatus','പേയ്‌മെന്റ് രേഖപ്പെടുത്തി. റസിപ്റ്റ്: '+data.receipt_no,true);$('payAmount').value='';if(p)printReceipt(s,p);selected=s;$('selectedStudent').textContent=s.student_name+' · ബാക്കി '+money(Math.max(0,s.annual_fee-s.paid_total));}catch(e){msg('payStatus',e.message||'പേയ്‌മെന്റ് രേഖപ്പെടുത്താനായില്ല')}finally{$('payBtn').disabled=false}};
+$('saveFeeBtn').onclick=async()=>{if(!selected)return;try{$('saveFeeBtn').disabled=true;const {error}=await db.rpc('fee_set_student_amount',{p_student_key:selected.student_key,p_amount:Number($('annualFee').value),p_reason:$('feeReason').value.trim()});if(error)throw error;const {data,error:e}=await db.rpc('fee_get_dashboard');if(e)throw e;model=data;renderClass();renderPeriods();msg('feeEditStatus','വാർഷിക ഫീസ് തുക പുതുക്കി.',true)}catch(e){msg('feeEditStatus',e.message||'തുക മാറ്റാനായില്ല')}finally{$('saveFeeBtn').disabled=false}};
+function printReceipt(s,p){
+ const before=Number(s.paid_total)-Number(p.amount);const balance=Math.max(0,Number(s.annual_fee)-Number(s.paid_total));
+ const w=window.open('','_blank');if(!w)return;
+ w.document.write('<!doctype html><html lang="ml"><meta charset="utf-8"><title>വരിസംഖ്യ റസിപ്റ്റ്</title><style>body{font-family:Arial,sans-serif;padding:25px;color:#111}.r{max-width:540px;margin:auto;border:1px solid #888;padding:24px}h2,h3{text-align:center;margin:6px}.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dotted #aaa}.no{text-align:center;margin:12px;font-weight:bold}@media print{button{display:none}}</style><div class="r"><h2>അസാസുൽ ഉലൂം ഹയർ സെക്കൻഡറി മദ്രസ</h2><h3>പനക്കോട്</h3><h3>വരിസംഖ്യ റസിപ്റ്റ്</h3><p class="no">റസിപ്റ്റ് നമ്പർ: '+esc(p.receipt_no)+'</p><p>വിദ്യാർത്ഥി: '+esc(s.student_name)+'</p><p>ക്ലാസ്: '+esc(currentClass()?.class_code||'')+'</p><p>വാർഷിക വരിസംഖ്യ: '+money(s.annual_fee)+'</p><div class="line"><span>മുമ്പ് ലഭിച്ചത്</span><b>'+money(before)+'</b></div><div class="line"><span>ഇന്ന് ലഭിച്ചത്</span><b>'+money(p.amount)+'</b></div><div class="line"><span>ആകെ ലഭിച്ചത്</span><b>'+money(s.paid_total)+'</b></div><div class="line"><span>ഇനി ലഭിക്കാനുള്ളത്</span><b>'+money(balance)+'</b></div><p>തുക സ്വീകരിച്ചത്: '+esc(p.receiver_name)+' ('+(p.receiver_role==='HEAD_TEACHER'?'പ്രധാന അധ്യാപകൻ':'ക്ലാസ് അധ്യാപകൻ')+')</p><p>തീയതി: '+dateFmt(p.paid_at)+'</p></div><script>window.onload=()=>window.print()<\/script></html>');w.document.close();
+}
+$('studentRows').onclick=e=>{const b=e.target.closest('.receipt-btn');if(!b)return;const c=currentClass();for(const s of c.students){const p=(s.payments||[]).find(x=>String(x.id)===b.dataset.id);if(p){printReceipt(s,p);break}}};
+function renderPeriods(){
+ const periods=model.periods||[];const classes=model.classes||[];$('periodList').innerHTML=periods.length?periods.map(f=>{let total=0,count=0;classes.forEach(c=>(c.students||[]).forEach(s=>(s.payments||[]).filter(p=>p.period_label===f.period_label).forEach(p=>{total+=Number(p.amount);count++})));return '<div class="period-card"><strong>'+esc(f.period_label)+'</strong> · '+(f.status==='CLOSED'?'<span class="paid">ക്ലോസ് ചെയ്തു</span>':'<span class="balance">തുറന്നിരിക്കുന്നു</span>')+'<p>ലഭിച്ച തുക: <b>'+money(total)+'</b> · ഇടപാടുകൾ: '+count+'</p>'+(f.status==='CLOSED'?'<p class="muted">ക്ലോസ് ചെയ്തത്: '+dateFmt(f.closed_at)+' · കൈമാറിയത്: '+(f.handover_amount==null?'—':money(f.handover_amount))+'</p>':'')+'</div>'}).join(''):'<p class="muted">മാസക്കണക്ക് ആരംഭിച്ചിട്ടില്ല.</p>';
+}
+$('closeMonthBtn').onclick=async()=>{if(!confirm('നിലവിലെ തുറന്ന മാസക്കണക്ക് ക്ലോസ് ചെയ്യട്ടേ? പിന്നീട് ഇടപാടുകൾ തിരുത്താൻ കഴിയില്ല.'))return;try{$('closeMonthBtn').disabled=true;const amount=$('handoverAmount').value===''?null:Number($('handoverAmount').value);const date=$('handoverDate').value||null;const {data,error}=await db.rpc('fee_close_month',{p_handover_amount:amount,p_handover_date:date});if(error)throw error;const {data:d,error:e}=await db.rpc('fee_get_dashboard');if(e)throw e;model=d;renderClass();renderPeriods();msg('closeStatus','മാസം ക്ലോസ് ചെയ്തു. അടുത്ത കാലയളവ് തുറന്നു: '+data.next_period,true)}catch(e){msg('closeStatus',e.message||'ക്ലോസ് ചെയ്യാനായില്ല')}finally{$('closeMonthBtn').disabled=false}};
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
+$('studentLoginBtn').onclick=async()=>{try{$('studentLoginBtn').disabled=true;msg('loginStatus','വിദ്യാർത്ഥി വിവരങ്ങൾ പരിശോധിക്കുന്നു...');const {data,error}=await db.rpc('daily_work_parent_login',{p_student_key:$('studentKey').value.trim(),p_dob:$('dob').value});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row?.token)throw Error('വിദ്യാർത്ഥി കോഡോ ജനനത്തീയതിയോ ശരിയല്ല');studentToken=row.token;const {data:a,error:e}=await db.rpc('fee_get_student_account',{p_token:studentToken});if(e)throw e;studentAccount=a;$('modePanel').classList.add('hidden');$('studentApp').classList.remove('hidden');renderStudentAccount()}catch(e){msg('loginStatus',e.message||'പ്രവേശിക്കാൻ കഴിഞ്ഞില്ല')}finally{$('studentLoginBtn').disabled=false}};
+function renderStudentAccount(){const a=studentAccount;$('studentHeading').textContent=a.student_name+' · വരിസംഖ്യ';const balance=Math.max(0,Number(a.annual_fee)-Number(a.paid_total));$('studentAccount').innerHTML='<div class="summary"><div class="metric"><small>അടയ്ക്കേണ്ടത്</small><strong>'+money(a.annual_fee)+'</strong></div><div class="metric"><small>ആകെ അടച്ചത്</small><strong class="paid">'+money(a.paid_total)+'</strong></div><div class="metric"><small>ബാക്കി</small><strong class="balance">'+money(balance)+'</strong></div><div class="metric"><small>ക്ലാസ്</small><strong>'+esc(a.class_code)+'</strong></div></div>'+(a.payments||[]).map(p=>'<div class="period-card"><strong>'+esc(p.receipt_no)+'</strong><p>തുക: '+money(p.amount)+' · തീയതി: '+dateFmt(p.paid_at)+'</p><p>സ്വീകരിച്ചത്: '+esc(p.receiver_name)+' ('+(p.receiver_role==='HEAD_TEACHER'?'പ്രധാന അധ്യാപകൻ':'ക്ലാസ് അധ്യാപകൻ')+')</p><button class="secondary student-receipt" data-no="'+esc(p.receipt_no)+'">റസിപ്റ്റ് പ്രിന്റ്</button></div>').join('')};
+$('studentAccount').onclick=e=>{const b=e.target.closest('.student-receipt');if(!b)return;const p=studentAccount.payments.find(x=>x.receipt_no===b.dataset.no);if(!p)return;const w=window.open('','_blank');if(!w)return;const before=studentAccount.payments.filter(x=>new Date(x.paid_at)<new Date(p.paid_at)).reduce((n,x)=>n+Number(x.amount),0);const balance=Math.max(0,studentAccount.annual_fee-studentAccount.paid_total);w.document.write('<!doctype html><html lang="ml"><meta charset="utf-8"><title>വരിസംഖ്യ റസിപ്റ്റ്</title><style>body{font-family:Arial;padding:25px}.r{max-width:540px;margin:auto;border:1px solid #888;padding:24px}.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dotted #aaa}h2,h3{text-align:center}</style><div class="r"><h2>അസാസുൽ ഉലൂം ഹയർ സെക്കൻഡറി മദ്രസ</h2><h3>പനക്കോട്</h3><h3>വരിസംഖ്യ റസിപ്റ്റ്</h3><p>റസിപ്റ്റ് നമ്പർ: '+esc(p.receipt_no)+'</p><p>വിദ്യാർത്ഥി: '+esc(studentAccount.student_name)+'</p><p>ക്ലാസ്: '+esc(studentAccount.class_code)+'</p><p>വാർഷിക വരിസംഖ്യ: '+money(studentAccount.annual_fee)+'</p><div class="line"><span>മുമ്പ് ലഭിച്ചത്</span><b>'+money(before)+'</b></div><div class="line"><span>ഇന്ന് ലഭിച്ചത്</span><b>'+money(p.amount)+'</b></div><div class="line"><span>ആകെ ലഭിച്ചത്</span><b>'+money(studentAccount.paid_total)+'</b></div><div class="line"><span>ഇനി ലഭിക്കാനുള്ളത്</span><b>'+money(balance)+'</b></div><p>തുക സ്വീകരിച്ചത്: '+esc(p.receiver_name)+'</p><p>തീയതി: '+dateFmt(p.paid_at)+'</p></div><script>window.onload=()=>window.print()<\/script></html>');w.document.close()};
+$('studentPrint').onclick=()=>window.print();$('studentLogout').onclick=async()=>{if(studentToken)await db.rpc('daily_work_parent_logout',{p_token:studentToken});location.reload()};
+})();
+</script></body></html>
