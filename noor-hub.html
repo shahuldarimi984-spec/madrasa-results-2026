@@ -257,7 +257,15 @@ function renderAdhkar(){
   box.replaceChildren();
   const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
   const h=document.createElement('h2');h.textContent='നിസ്കാരത്തിന് ശേഷമുള്ള ദിക്റുകൾ';detail.append(h);
-  const note=document.createElement('p');note.textContent='ഈ വിഭാഗത്തിലേക്കുള്ള ദിക്റുകൾ ചേർക്കാനായി കാത്തിരിക്കുന്നു.';note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';detail.append(note);
+  const pages=document.createElement('div');pages.style.cssText='display:grid;gap:12px;margin-top:12px';
+  ['after-prayer-dhikr-1.jpg','after-prayer-dhikr-2.jpg'].forEach((file,index)=>{
+   const img=document.createElement('img');
+   img.src=file;img.alt='നിസ്കാരത്തിന് ശേഷമുള്ള ദിക്റുകൾ - പേജ് '+(index+1);
+   img.loading=index===0?'eager':'lazy';
+   img.style.cssText='display:block;width:100%;height:auto;background:#fff;border:1px solid #e5dfcf;border-radius:6px';
+   pages.append(img);
+  });
+  detail.append(pages);
   const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← ദിക്റുകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക';
   back.addEventListener('click',showOptions);detail.append(back);
   box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
