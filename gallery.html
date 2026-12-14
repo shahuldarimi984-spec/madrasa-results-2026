@@ -51,6 +51,9 @@ footer{text-align:center;padding:24px;color:#65738a;font-size:13px}
 <a class="back" href="index.html">പ്രധാന പേജിലേക്ക് മടങ്ങുക</a>
 </div>
 
+<h2>പ്രധാന ചിത്രങ്ങൾ</h2>
+<div class="grid" id="featuredGallery"></div>
+
 <h2>പുതിയ ചിത്രങ്ങൾ</h2>
 <div id="newStatus">പുതിയ ചിത്രങ്ങൾ ലഭ്യമാക്കുന്നു...</div>
 <div class="grid" id="newGallery"></div>
@@ -98,6 +101,20 @@ function addPhoto(container,url,alt){
  container.appendChild(button);
 }
 
+
+function loadFeaturedPhotos(){
+ const gallery=document.getElementById('featuredGallery');
+ const featured=[
+  ['a7c7993b-62b0-4e1d-b78b-5361f03be2f7.jpg','മദ്രസയുടെ എമ്പ്ലം'],
+  ['e0d15153-e6c2-46d9-ba36-459390c07389.jpg','സമസ്ത എക്സിക്യൂട്ടീവ് കമ്മിറ്റി 2025'],
+  ['69263062-0329-494a-ab12-6eb233fe8a77.jpg','സമസ്ത നേതാക്കൾ']
+ ];
+ featured.forEach(([name,alt])=>{
+  const url=db.storage.from(BUCKET).getPublicUrl(name).data.publicUrl;
+  addPhoto(gallery,url,alt);
+ });
+}
+
 async function loadNewPhotos(){
  const status=document.getElementById('newStatus');
  const gallery=document.getElementById('newGallery');
@@ -110,7 +127,7 @@ async function loadNewPhotos(){
   if(error) throw error;
 
   const photos=(data||[]).filter(file=>
-   file.name && !file.name.startsWith('.')
+   file.name && !file.name.startsWith('.') && !['a7c7993b-62b0-4e1d-b78b-5361f03be2f7.jpg','e0d15153-e6c2-46d9-ba36-459390c07389.jpg','69263062-0329-494a-ab12-6eb233fe8a77.jpg'].includes(file.name)
   );
 
   gallery.replaceChildren();
@@ -142,6 +159,7 @@ function loadOldPhotos(){
  }
 }
 
+loadFeaturedPhotos();
 loadOldPhotos();
 loadNewPhotos();
 </script>
