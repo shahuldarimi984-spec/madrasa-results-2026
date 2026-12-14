@@ -77,10 +77,14 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
 .aum-brandbar .aum-place{margin-top:3px;font:750 10px/1.2 system-ui,Arial,sans-serif;letter-spacing:2px;color:#f0d58c}
 
 /* Floating vertical auto-scroll control stays reachable during long reading */
-#autoScrollFloat{display:none;position:fixed;right:7px;top:50%;transform:translateY(-50%);z-index:9999;writing-mode:vertical-rl;text-orientation:mixed;border:1px solid #d5b56f;border-radius:14px;background:#176044;color:#fff;padding:15px 10px;font:800 13px/1.2 system-ui,"Noto Sans Malayalam",sans-serif;box-shadow:0 3px 14px #0003;letter-spacing:.2px}
-#autoScrollFloat.visible{display:block}
+#autoScrollDock{display:none;position:fixed;right:5px;top:50%;transform:translateY(-50%);z-index:9999;align-items:center;gap:9px;flex-direction:column;padding:10px 7px;border:1px solid #d5b56f;border-radius:16px;background:#fffdf4;box-shadow:0 3px 16px #0003}
+#autoScrollDock.visible{display:flex}
+#autoScrollFloat{writing-mode:vertical-rl;text-orientation:mixed;min-height:112px;border:0;border-radius:11px;background:#176044;color:#fff;padding:12px 9px;font:800 12px/1.2 system-ui,"Noto Sans Malayalam",sans-serif}
 #autoScrollFloat.is-on{background:#8a3d22}
-@media(max-width:560px){#autoScrollFloat{right:4px;padding:13px 8px;font-size:12px}}
+#autoSpeedDock{height:155px;width:28px;min-width:28px;margin:0;padding:0;accent-color:#176044;writing-mode:vertical-lr;direction:rtl;touch-action:pan-y}
+#autoSpeedValue{font:800 11px/1 system-ui,sans-serif;color:#176044}
+#autoSpeedLabel{font:700 10px/1.2 system-ui,"Noto Sans Malayalam",sans-serif;color:#52675a;writing-mode:vertical-rl}
+@media(max-width:560px){#autoScrollDock{right:3px;gap:7px;padding:8px 5px}#autoScrollFloat{min-height:105px;font-size:11px;padding:10px 7px}#autoSpeedDock{height:140px}}
 /* Continuous Mushaf reading: remove all inter-page gaps and navigation clutter */
 #continuousMushafPages{font-size:0;line-height:0}
 #continuousMushafPages img{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
@@ -143,10 +147,15 @@ body.continuous-reading .mushaf-frame{padding:0!important;border:0!important;bor
 <div class="placeholder" id="otherContent"></div>
 </section>
 </main>
-<button id="autoScrollFloat" type="button" aria-label="ഓട്ടോ സ്ക്രോൾ ഓൺ അല്ലെങ്കിൽ ഓഫ്">↕ ഓട്ടോ സ്ക്രോൾ OFF</button>
+<div id="autoScrollDock" aria-label="ഓട്ടോമാറ്റിക് സ്ക്രോൾ നിയന്ത്രണങ്ങൾ">
+ <button id="autoScrollFloat" type="button" aria-label="ഓട്ടോ സ്ക്രോൾ ഓൺ അല്ലെങ്കിൽ ഓഫ്">↕ ഓട്ടോ സ്ക്രോൾ ON</button>
+ <label id="autoSpeedLabel" for="autoSpeedDock">സ്ക്രോൾ വേഗം</label>
+ <input id="autoSpeedDock" type="range" min="0.5" max="8" step="0.5" value="1.5" aria-label="ഓട്ടോ സ്ക്രോൾ വേഗം">
+ <strong id="autoSpeedValue">1.5</strong>
+</div>
 <script>
 const panels=['homePanel','quranPanel','readerPanel','otherPanel'].map(id=>document.getElementById(id));
-function show(id){panels.forEach(p=>p.classList.toggle('hidden',p.id!==id));const f=document.getElementById('autoScrollFloat');if(f)f.classList.toggle('visible',id==='readerPanel');window.scrollTo(0,0)}
+function show(id){panels.forEach(p=>p.classList.toggle('hidden',p.id!==id));const dock=document.getElementById('autoScrollDock');if(dock)dock.classList.toggle('visible',id==='readerPanel');window.scrollTo(0,0)}
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>show('homePanel')));
 const adhkarOptions = [
 "ഭക്ഷണം കഴിച്ചതിനു ശേഷം","ഉറങ്ങുന്നതിനു മുമ്പ്","യാത്ര പുറപ്പെടുമ്പോൾ","ഇടിയും മിന്നലും ഉണ്ടാകുമ്പോൾ","വാഹനത്തിൽ കയറുമ്പോൾ","വീട്ടിൽ പ്രവേശിക്കുമ്പോൾ","ചന്തയിൽ പ്രവേശിക്കുമ്പോൾ","പള്ളിയിൽ പ്രവേശിക്കുമ്പോൾ","പള്ളിയിൽ നിന്ന് പുറത്തുകടക്കുമ്പോൾ","ശൗചാലയത്തിൽ പ്രവേശിക്കുമ്പോൾ","ശൗചാലയത്തിൽ നിന്ന് പുറത്തുകടക്കുമ്പോൾ","ശുചീകരണത്തിനു ശേഷം","വേദന ശമിക്കുന്നതിനുള്ള പ്രാർത്ഥന","കണ്ണേറിൽ നിന്നുള്ള സംരക്ഷണത്തിനുള്ള പ്രാർത്ഥന","ഉറക്കത്തിൽ ഭയം തോന്നുമ്പോൾ","വിഷമഘട്ടങ്ങളിൽ","എന്തെങ്കിലും നഷ്ടപ്പെട്ടാൽ","വീട്ടിൽ നിന്ന് പുറത്തിറങ്ങുമ്പോൾ","കണ്ണാടിയിൽ നോക്കുമ്പോൾ","മോശം വാർത്ത കേൾക്കുമ്പോൾ","അത്ഭുതകരമായ കാര്യം കാണുമ്പോൾ","തിലാവത്തിന്റെ സുജൂദ് ചെയ്യുമ്പോൾ","ഒരാളോട് നന്ദി പറയുമ്പോൾ","അറിവ് വർധിക്കാൻ","ഉറക്കത്തിൽ നിന്ന് എഴുന്നേൽക്കുമ്പോൾ","ദേഷ്യം വരുമ്പോൾ","മഴ പെയ്യുമ്പോൾ","വസ്ത്രം അഴിക്കുമ്പോൾ","വസ്ത്രം ധരിക്കുമ്പോൾ","ചന്ദ്രോദയം കാണുമ്പോൾ","ഉറക്കം വരാതിരിക്കുമ്പോൾ","രോഗിയെ സന്ദർശിക്കുമ്പോൾ","ദാമ്പത്യബന്ധത്തിനു മുമ്പുള്ള പ്രാർത്ഥന","വിവാഹത്തിന്റെ ആദ്യ രാത്രിയിലെ പ്രാർത്ഥന"
@@ -266,6 +275,14 @@ const scrollSpeedValue=document.getElementById('scrollSpeedValue');
 scrollSpeedInput.addEventListener('input',()=>{
  autoScrollSpeed=Number(scrollSpeedInput.value)||2;
  scrollSpeedValue.textContent=autoScrollSpeed.toFixed(1).replace(/\\.0$/,'');
+ document.getElementById('autoSpeedDock').value=autoScrollSpeed;
+ document.getElementById('autoSpeedValue').textContent=autoScrollSpeed.toFixed(1).replace(/\\.0$/,'');
+});
+document.getElementById('autoSpeedDock').addEventListener('input',()=>{
+ autoScrollSpeed=Number(document.getElementById('autoSpeedDock').value)||1.5;
+ scrollSpeedInput.value=autoScrollSpeed;
+ scrollSpeedValue.textContent=autoScrollSpeed.toFixed(1).replace(/\\.0$/,'');
+ document.getElementById('autoSpeedValue').textContent=autoScrollSpeed.toFixed(1).replace(/\\.0$/,'');
 });
 let audio=new Audio();
 async function loadSurahs(){
