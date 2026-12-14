@@ -328,18 +328,25 @@ function updatePageControls(){
  document.getElementById('nextPage').classList.remove('hidden');
  document.getElementById('selfNextPage').disabled=currentPage>=604;
 }
-let continuousPages=null, continuousPageNodes=[];
+let continuousPages=null, continuousPageNodes=[], continuousAppendBusy=false;
 function pageImageUrl(n){return 'https://api.islamic.app/v1/mushaf/page/'+n+'.svg?font=uthmani&theme=light&width=900'}
-function appendContinuousPage(n){
- if(!continuousPages||n>604||continuousPageNodes.some(x=>Number(x.dataset.page)===n))return;
+async function appendContinuousPage(n){
+ if(!continuousPages||n>604||continuousPageNodes.some(x=>Number(x.dataset.page)===n))return false;
+ // ചിത്രം പൂർണ്ണമായി ഡൗൺലോഡ് ചെയ്ത് അളവ് ഉറപ്പാക്കിയ ശേഷമേ DOM-ലേക്ക് ചേർക്കൂ.
+ const src=pageImageUrl(n), preload=new Image();
+ preload.decoding='sync';preload.src=src;
+ try{if(preload.decode)await preload.decode();else await new Promise((resolve,reject)=>{preload.onload=resolve;preload.onerror=reject})}
+ catch(e){document.getElementById('readerStatus').textContent='പേജ് '+n+' ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുന്നു…';return false}
+ if(!continuousPages||!autoScrollOn)return false;
  const img=document.createElement('img');
- img.dataset.page=String(n);img.alt='ഖുർആൻ മുസ്ഹഫ് പേജ് '+n;img.loading=n<=currentPage+2?'eager':'lazy';
- img.src=pageImageUrl(n);
- img.style.cssText='display:block;width:100%;height:auto;margin:0;padding:0;border:0;background:#fffdf4';
+ img.dataset.page=String(n);img.alt='ഖുർആൻ മുസ്ഹഫ് പേജ് '+n;
+ img.decoding='sync';img.loading='eager';img.src=src;
+ img.style.cssText='display:block;width:100%;height:auto;aspect-ratio:0.703125;object-fit:fill;margin:0;padding:0;border:0;background:#fffdf4';
  continuousPages.append(img);continuousPageNodes.push(img);
+ return true;
 }
 function stopAutoScroll(){
- autoScrollOn=false;autoPageChanging=false;
+ autoScrollOn=false;autoPageChanging=false;continuousAppendBusy=false;
  if(scrollTimer){clearInterval(scrollTimer);scrollTimer=null}
  if(continuousPages){
   const visible=continuousPageNodes.find(x=>x.getBoundingClientRect().bottom>0);
@@ -355,34 +362,42 @@ function stopAutoScroll(){
  document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: OFF';
  updatePageControls();
 }
-document.getElementById('autoScroll').addEventListener('click',()=>{
+document.getElementById('autoScroll').addEventListener('click',async()=>{
  if(autoScrollOn){stopAutoScroll();return}
  autoScrollOn=true;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: ON';
- document.body.classList.add('continuous-reading');
- updatePageControls();
+ document.body.classList.add('continuous-reading');updatePageControls();
  const frame=document.querySelector('.mushaf-frame');
  const original=document.getElementById('mushafImage');
  continuousPages=document.createElement('div');continuousPages.id='continuousMushafPages';
  continuousPages.style.cssText='display:block;width:100%;margin:0;padding:0;line-height:0';
  original.classList.add('hidden');frame.append(continuousPages);
  continuousPageNodes=[];
- // ഇപ്പോഴുള്ള പേജും അതിന് പിന്നാലെയുള്ള പേജുകളും ഒരേ തുടർച്ചയായ കാഴ്ചയിൽ ചേർക്കുന്നു.
- appendContinuousPage(currentPage);
- appendContinuousPage(currentPage+1);
- appendContinuousPage(currentPage+2);
+ document.getElementById('readerStatus').textContent='തുടർച്ചയായ പേജുകൾ ലോഡ് ചെയ്യുന്നു…';
+ // ആദ്യം നിലവിലെ പേജും തൊട്ടടുത്ത പേജും പൂർണ്ണമായി ലോഡ് ചെയ്ത ശേഷമാണ് സ്ക്രോൾ തുടങ്ങുക.
+ const firstOK=await appendContinuousPage(currentPage);
+ const secondOK=firstOK&&await appendContinuousPage(currentPage+1);
+ if(!autoScrollOn)return;
+ if(!firstOK||!secondOK){
+  stopAutoScroll();document.getElementById('readerStatus').textContent='പേജുകൾ ലോഡ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';return;
+ }
  window.scrollTo({top:frame.getBoundingClientRect().top+window.scrollY,behavior:'auto'});
+ document.getElementById('readerStatus').textContent='തുടർച്ചയായ പാരായണം ആരംഭിച്ചു.';
  if(scrollTimer)clearInterval(scrollTimer);
- scrollTimer=setInterval(()=>{
-  if(document.getElementById('readerPanel').classList.contains('hidden')){stopAutoScroll();return}
-  const frameRect=frame.getBoundingClientRect();
-  const pageHeight=continuousPageNodes[0]?.getBoundingClientRect().height||window.innerHeight;
-  // അടുത്ത പേജുകൾ മുൻകൂട്ടി ചേർക്കുന്നു; പേജുകൾക്കിടയിൽ ഇടവേളയോ ബട്ടണുകളോ ഉണ്ടാകില്ല.
-  const last=Number(continuousPageNodes[continuousPageNodes.length-1]?.dataset.page||currentPage);
-  const lastRect=continuousPageNodes[continuousPageNodes.length-1]?.getBoundingClientRect();
-  if(last<604&&lastRect&&lastRect.top<window.innerHeight+pageHeight*1.5)appendContinuousPage(last+1);
-  const active=continuousPageNodes.find(x=>{const r=x.getBoundingClientRect();return r.bottom>window.innerHeight*0.35});
+ scrollTimer=setInterval(async()=>{
+  if(!document.getElementById('readerPanel').classList.contains('hidden')){}else{stopAutoScroll();return}
+  const lastNode=continuousPageNodes[continuousPageNodes.length-1];
+  const last=Number(lastNode?.dataset.page||currentPage);
+  const lastRect=lastNode?.getBoundingClientRect();
+  // സ്ക്രീനിൽ എത്തുന്നതിന് ഏറെ മുമ്പ് അടുത്ത ഒറ്റ പേജ് മാത്രം ലോഡ് ചെയ്യുന്നു.
+  if(last<604&&lastRect&&lastRect.top<window.innerHeight*2&&!continuousAppendBusy){
+   continuousAppendBusy=true;
+   await appendContinuousPage(last+1);
+   continuousAppendBusy=false;
+  }
+  const viewportLine=window.innerHeight*0.5;
+  const active=continuousPageNodes.find(x=>{const r=x.getBoundingClientRect();return r.top<=viewportLine&&r.bottom>viewportLine});
   if(active){currentPage=Number(active.dataset.page);document.getElementById('pageLabel').textContent='പേജ് '+currentPage+' / 604'}
-  if(currentPage>=604&&continuousPageNodes[continuousPageNodes.length-1]?.getBoundingClientRect().bottom<=0){
+  if(last>=604&&lastNode?.getBoundingClientRect().bottom<=0){
    stopAutoScroll();document.getElementById('readerStatus').textContent='അവസാന പേജിലെത്തി.';return;
   }
   window.scrollBy({top:autoScrollSpeed*1.5,behavior:'auto'});
