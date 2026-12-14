@@ -192,6 +192,24 @@ const adhkarTexts = {
 32:"بِسْمِ اللَّهِ، اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا",
 33:"بَارَكَ اللَّهُ لِكُلِّ وَاحِدٍ مِنَّا فِي صَاحِبِهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا جَبَلْتَهَا عَلَيْهِ"
 };
+function renderDua(){
+ document.getElementById('otherTitle').textContent='🤲 പ്രാർത്ഥനകൾ, ദുആകൾ';
+ document.getElementById('otherHint').textContent='ആവശ്യമായ പ്രാർത്ഥനയുടെ വിഭാഗം തിരഞ്ഞെടുക്കുക.';
+ const box=document.getElementById('otherContent');box.className='';
+ const categories=['കോമൺ പ്രാർത്ഥന','ഫർള് നിസ്കാര ശേഷമുള്ള പ്രാർത്ഥന','ബാങ്കിന് ശേഷമുള്ള പ്രാർത്ഥന','ഖബറിങ്കലുള്ള പ്രാർത്ഥന','വുളൂഇനു ശേഷം','റമളാനിലുള്ള പ്രാർത്ഥന','തറാവീഹ് & വിത്റിനു ശേഷമുള്ള പ്രാർത്ഥന'];
+ function showList(){
+  box.replaceChildren();const list=document.createElement('div');list.className='adhkar-list';
+  categories.forEach((name,i)=>{const b=document.createElement('button');b.className='adhkar-item';b.type='button';const n=document.createElement('b');n.textContent=i+1;const t=document.createElement('span');t.textContent=name;b.append(n,t);b.addEventListener('click',()=>showCategory(name));list.append(b)});
+  box.append(list);window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function showCategory(name){
+  box.replaceChildren();const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
+  const h=document.createElement('h2');h.textContent=name;detail.append(h);
+  const note=document.createElement('p');note.textContent='ഈ വിഭാഗത്തിലെ പ്രാർത്ഥനകൾ നിങ്ങൾ അയച്ചുതരുമ്പോൾ ഇവിടെ ചേർക്കാം.';note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';detail.append(note);
+  const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← പ്രാർത്ഥനകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക';back.addEventListener('click',showList);detail.append(back);box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
+ }
+ showList();show('otherPanel');
+}
 function renderAdhkar(){
  document.getElementById('otherTitle').textContent='📿 ദൈനംദിന ദിക്റുകൾ';
  document.getElementById('otherHint').textContent='സമയത്തിനും സന്ദർഭത്തിനും അനുയോജ്യമായ ദിക്റ് തിരഞ്ഞെടുക്കുക.';
@@ -290,7 +308,8 @@ document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click
  if(key==='haddad'){location.href='haddad.html';return}
  if(key==='mawlid'){location.href='mawlid-list.html';return}
  if(key==='adhkar'){renderAdhkar();return}
- const data={dua:['ദുആകൾ','പ്രധാനപ്പെട്ട ദുആകൾ','ദൈനംദിന ജീവിതത്തിൽ ആവശ്യമായ ദുആകൾ അറബി പാഠം, അർത്ഥം, ഓഡിയോ എന്നിവയോടെ ഇവിടെ ക്രമീകരിക്കാം.']};
+ if(key==='dua'){renderDua();return}
+ const data={};
  const item=data[key];document.getElementById('otherTitle').textContent=item[0];document.getElementById('otherHint').textContent=item[1];document.getElementById('otherContent').textContent=item[2];show('otherPanel');
 }));
 let surahs=[],currentPage=1,pageAyahs=[],audioIndex=0,audioPlaying=false,autoScrollOn=false,scrollTimer=null,autoAudioMode=false,pageAudioStarted=false,pageAudioFinished=false,pageScrollFinished=false;
