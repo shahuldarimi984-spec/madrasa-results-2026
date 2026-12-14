@@ -76,6 +76,11 @@ select,input{min-width:0;flex:1;padding:12px;border:1px solid #cbd9cd;border-rad
 .aum-brandbar .aum-brandname{font:900 17px/1.15 system-ui,Arial,sans-serif;letter-spacing:.7px;color:#fff}
 .aum-brandbar .aum-place{margin-top:3px;font:750 10px/1.2 system-ui,Arial,sans-serif;letter-spacing:2px;color:#f0d58c}
 
+/* Continuous Mushaf reading: remove all inter-page gaps and navigation clutter */
+#continuousMushafPages{font-size:0;line-height:0}
+#continuousMushafPages img{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
+body.continuous-reading #readerHead,body.continuous-reading .paging{display:none!important}
+body.continuous-reading .mushaf-frame{padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
 /* Smooth Mushaf page-turn transition */
 #mushafImage.page-enter{animation:mushafPageEnter .62s cubic-bezier(.22,.75,.25,1) both;transform-origin:top center}
 @keyframes mushafPageEnter{0%{opacity:.45;transform:translateY(34vh) scale(.985);clip-path:inset(0 0 72% 0)}65%{opacity:1;clip-path:inset(0 0 12% 0)}100%{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0 0 0 0)}}
@@ -323,36 +328,62 @@ function updatePageControls(){
  document.getElementById('nextPage').classList.remove('hidden');
  document.getElementById('selfNextPage').disabled=currentPage>=604;
 }
+let continuousPages=null, continuousPageNodes=[];
+function pageImageUrl(n){return 'https://api.islamic.app/v1/mushaf/page/'+n+'.svg?font=uthmani&theme=light&width=900'}
+function appendContinuousPage(n){
+ if(!continuousPages||n>604||continuousPageNodes.some(x=>Number(x.dataset.page)===n))return;
+ const img=document.createElement('img');
+ img.dataset.page=String(n);img.alt='ഖുർആൻ മുസ്ഹഫ് പേജ് '+n;img.loading=n<=currentPage+2?'eager':'lazy';
+ img.src=pageImageUrl(n);
+ img.style.cssText='display:block;width:100%;height:auto;margin:0;padding:0;border:0;background:#fffdf4';
+ continuousPages.append(img);continuousPageNodes.push(img);
+}
 function stopAutoScroll(){
  autoScrollOn=false;autoPageChanging=false;
  if(scrollTimer){clearInterval(scrollTimer);scrollTimer=null}
- document.body.style.paddingBottom='';
+ if(continuousPages){
+  const visible=continuousPageNodes.find(x=>x.getBoundingClientRect().bottom>0);
+  const resumePage=visible?Number(visible.dataset.page):currentPage;
+  currentPage=Math.max(1,Math.min(604,resumePage));
+  continuousPages.remove();continuousPages=null;continuousPageNodes=[];
+  const img=document.getElementById('mushafImage');img.classList.remove('hidden');img.src=pageImageUrl(currentPage);
+  document.getElementById('pageJump').value=currentPage;
+  document.getElementById('pageLabel').textContent='പേജ് '+currentPage+' / 604';
+  document.getElementById('prevPage').disabled=currentPage===1;document.getElementById('nextPage').disabled=currentPage===604;
+ }
+ document.body.classList.remove('continuous-reading');
  document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: OFF';
  updatePageControls();
 }
 document.getElementById('autoScroll').addEventListener('click',()=>{
  if(autoScrollOn){stopAutoScroll();return}
  autoScrollOn=true;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: ON';
+ document.body.classList.add('continuous-reading');
  updatePageControls();
- // പേജ് പൂർണ്ണമായി മുകളിലേക്ക് സ്ക്രോൾ ചെയ്യാൻ ഡോക്യുമെന്റിന് ആവശ്യമായ താഴത്തെ സ്ഥലം നൽകുക.
  const frame=document.querySelector('.mushaf-frame');
- document.body.style.paddingBottom=(Math.ceil(frame?.getBoundingClientRect().height||window.innerHeight)+window.innerHeight)+'px';
+ const original=document.getElementById('mushafImage');
+ continuousPages=document.createElement('div');continuousPages.id='continuousMushafPages';
+ continuousPages.style.cssText='display:block;width:100%;margin:0;padding:0;line-height:0';
+ original.classList.add('hidden');frame.append(continuousPages);
+ continuousPageNodes=[];
+ // ഇപ്പോഴുള്ള പേജും അതിന് പിന്നാലെയുള്ള പേജുകളും ഒരേ തുടർച്ചയായ കാഴ്ചയിൽ ചേർക്കുന്നു.
+ appendContinuousPage(currentPage);
+ appendContinuousPage(currentPage+1);
+ appendContinuousPage(currentPage+2);
+ window.scrollTo({top:frame.getBoundingClientRect().top+window.scrollY,behavior:'auto'});
  if(scrollTimer)clearInterval(scrollTimer);
  scrollTimer=setInterval(()=>{
   if(document.getElementById('readerPanel').classList.contains('hidden')){stopAutoScroll();return}
-  if(autoPageChanging)return;
-  const page=document.querySelector('.mushaf-frame');
-  if(!page)return;
-  const pageRect=page.getBoundingClientRect();
-  const pageBottom=pageRect.bottom;
-  // പേജിന്റെ മുഴുവൻ ഭാഗവും സ്ക്രീനിന് മുകളിലെത്തിയാൽ അടുത്ത പേജ് ലോഡ് ചെയ്യുക.
-  if(pageBottom<=0){
-   pageScrollFinished=true;
-   if(!pageAudioStarted||pageAudioFinished){
-    if(currentPage>=604){stopAutoScroll();document.getElementById('readerStatus').textContent='അവസാന പേജിലെത്തി.';return}
-    advanceAutoPage();
-   }
-   return;
+  const frameRect=frame.getBoundingClientRect();
+  const pageHeight=continuousPageNodes[0]?.getBoundingClientRect().height||window.innerHeight;
+  // അടുത്ത പേജുകൾ മുൻകൂട്ടി ചേർക്കുന്നു; പേജുകൾക്കിടയിൽ ഇടവേളയോ ബട്ടണുകളോ ഉണ്ടാകില്ല.
+  const last=Number(continuousPageNodes[continuousPageNodes.length-1]?.dataset.page||currentPage);
+  const lastRect=continuousPageNodes[continuousPageNodes.length-1]?.getBoundingClientRect();
+  if(last<604&&lastRect&&lastRect.top<window.innerHeight+pageHeight*1.5)appendContinuousPage(last+1);
+  const active=continuousPageNodes.find(x=>{const r=x.getBoundingClientRect();return r.bottom>window.innerHeight*0.35});
+  if(active){currentPage=Number(active.dataset.page);document.getElementById('pageLabel').textContent='പേജ് '+currentPage+' / 604'}
+  if(currentPage>=604&&continuousPageNodes[continuousPageNodes.length-1]?.getBoundingClientRect().bottom<=0){
+   stopAutoScroll();document.getElementById('readerStatus').textContent='അവസാന പേജിലെത്തി.';return;
   }
   window.scrollBy({top:autoScrollSpeed*1.5,behavior:'auto'});
  },30);
