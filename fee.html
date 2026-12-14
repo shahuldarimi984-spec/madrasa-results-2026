@@ -77,6 +77,22 @@ button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 14px
   <p class="muted">ക്ലോസ് ചെയ്താൽ നിലവിലെ തുറന്ന കാലയളവ് പൂട്ടുകയും അടുത്ത കാലയളവ് സ്വയം തുറക്കുകയും ചെയ്യും.</p>
   <button id="closeMonthBtn" class="danger" style="width:100%">CLOSE MONTH</button><p class="status" id="closeStatus"></p>
  </div>
+ <div class="panel no-print hidden" id="financePanel">
+  <h2>മാസത്തെ വരവ്–ചെലവ് കണക്ക്</h2>
+  <p class="muted">വരിസംഖ്യ വരവ് വിദ്യാർത്ഥികളുടെ പേയ്‌മെന്റുകളിൽ നിന്ന് സ്വയം കണക്കാക്കും. മറ്റു വരവുകളും ചെലവുകളും ഇവിടെ രേഖപ്പെടുത്തുക.</p>
+  <label for="financePeriod">മാസം തിരഞ്ഞെടുക്കുക</label><select id="financePeriod"></select>
+  <div class="summary" id="financeSummary"></div>
+  <div class="period-card" id="settlementSummary"></div>
+  <h3>മറ്റ് വരവ് / ചെലവ് ചേർക്കുക</h3>
+  <div class="grid">
+   <div><label for="entryType">ഇനം</label><select id="entryType"><option value="INCOME">മറ്റ് വരവ്</option><option value="EXPENSE">ചെലവ്</option></select></div>
+   <div><label for="entryCategory">വിഭാഗം</label><select id="entryCategory"><option>മറ്റ് വരവ്</option><option>അധ്യാപകരുടെ ശമ്പളം</option><option>സ്റ്റേഷനറി സാധനങ്ങൾ</option><option>പഠനോപകരണങ്ങൾ</option><option>വൈദ്യുതി / വെള്ളം</option><option>അറ്റകുറ്റപ്പണി</option><option>മറ്റ് ചെലവ്</option></select></div>
+  </div>
+  <label for="entryDescription">വിശദീകരണം</label><input id="entryDescription" maxlength="250" placeholder="ഉദാ: അധ്യാപകരുടെ ഈ മാസത്തെ ശമ്പളം">
+  <div class="grid"><div><label for="entryAmount">തുക (₹)</label><input id="entryAmount" type="number" min="1" step="1"></div><div><label for="entryDate">തീയതി</label><input id="entryDate" type="date"></div></div>
+  <button id="addEntryBtn" class="green" style="width:100%;margin-top:10px">വരവ് / ചെലവ് രേഖപ്പെടുത്തുക</button><p class="status" id="entryStatus"></p>
+  <h3>ഈ മാസത്തെ വിശദമായ വരവ്–ചെലവ്</h3><div id="entryList"></div>
+ </div>
 </section>
 
 <section id="studentApp" class="hidden">
@@ -105,9 +121,9 @@ async function loadTeacher(){
  const {data,error}=await db.rpc('daily_work_teacher_get_profile');if(error)throw error;teacher=Array.isArray(data)?data[0]:data;if(!teacher)throw Error('അധ്യാപക അക്കൗണ്ട് കണ്ടെത്തിയില്ല');
  const {data:d,error:de}=await db.rpc('fee_get_dashboard');if(de)throw de;model=d;
  $('modePanel').classList.add('hidden');$('teacherApp').classList.remove('hidden');$('teacherTitle').textContent=teacher.display_name||'അധ്യാപകൻ';$('teacherRole').textContent=teacher.role==='HEAD_TEACHER'?'പ്രധാന അധ്യാപകൻ':'ക്ലാസ് അധ്യാപകൻ';
- $('closePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('feeEditPanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');
+ $('closePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('feeEditPanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('financePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');
  const classes=model.classes||[];$('classSelect').innerHTML=classes.map(c=>'<option value="'+esc(c.class_code)+'">'+esc(c.class_name||c.class_code)+'</option>').join('');
- renderClass();renderPeriods();
+ renderClass();renderPeriods();if(teacher.role==='HEAD_TEACHER')await loadFinance();
 }
 function currentClass(){return (model?.classes||[]).find(c=>c.class_code===$('classSelect').value)}
 function renderClass(){
@@ -169,6 +185,40 @@ function renderPeriods(){
  }).join(''):'<p class="muted">മാസക്കണക്ക് ആരംഭിച്ചിട്ടില്ല.</p>';
 }
 $('closeMonthBtn').onclick=async()=>{if(!confirm('നിലവിലെ തുറന്ന മാസക്കണക്ക് ക്ലോസ് ചെയ്യട്ടേ? പിന്നീട് ഇടപാടുകൾ തിരുത്താൻ കഴിയില്ല.'))return;try{$('closeMonthBtn').disabled=true;const amount=$('handoverAmount').value===''?null:Number($('handoverAmount').value);const date=$('handoverDate').value||null;const {data,error}=await db.rpc('fee_close_month',{p_handover_amount:amount,p_handover_date:date});if(error)throw error;const {data:d,error:e}=await db.rpc('fee_get_dashboard');if(e)throw e;model=d;renderClass();renderPeriods();msg('closeStatus','മാസം ക്ലോസ് ചെയ്തു. അടുത്ത കാലയളവ് തുറന്നു: '+data.next_period,true)}catch(e){msg('closeStatus',e.message||'ക്ലോസ് ചെയ്യാനായില്ല')}finally{$('closeMonthBtn').disabled=false}};
+
+let financeModel=null;
+async function loadFinance(){
+ try{
+  const {data,error}=await db.rpc('fee_get_finance');if(error)throw error;financeModel=data;
+  const periods=financeModel.periods||[];
+  $('financePeriod').innerHTML=periods.map(p=>'<option value="'+p.id+'">'+esc(p.period_label)+(p.status==='OPEN'?' · തുറന്നിരിക്കുന്നു':' · ക്ലോസ് ചെയ്തു')+'</option>').join('');
+  const open=periods.find(p=>p.status==='OPEN');if(open)$('financePeriod').value=open.id;
+  renderFinance();
+ }catch(e){msg('entryStatus',e.message||'മാസക്കണക്ക് ലഭിച്ചില്ല')}
+}
+function renderFinance(){
+ const p=(financeModel?.periods||[]).find(x=>x.id===$('financePeriod').value);if(!p){$('financeSummary').innerHTML='';$('entryList').innerHTML='';$('settlementSummary').textContent='മാസക്കണക്ക് ലഭ്യമല്ല';return}
+ const fee=Number(p.fee_income||0),other=Number(p.other_income||0),expense=Number(p.expense_total||0),income=fee+other,net=income-expense;
+ $('financeSummary').innerHTML=[['വരിസംഖ്യ വരവ്',money(fee)],['മറ്റ് വരവ്',money(other)],['ആകെ വരവ്',money(income)],['ആകെ ചെലവ്',money(expense)]].map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');
+ $('settlementSummary').innerHTML='<h3>മാസാവസാന ബാക്കി</h3><p>ആകെ വരവ്: <b>'+money(income)+'</b> − ആകെ ചെലവ്: <b>'+money(expense)+'</b></p><p style="font-size:19px"><b>'+(net>=0?'കമ്മിറ്റിക്ക് കൈമാറാനുള്ള ബാക്കി':'കമ്മിറ്റിയിൽ നിന്ന് മദ്രസയ്ക്ക് ലഭിക്കാനുള്ള ബാക്കി')+': '+money(Math.abs(net))+'</b></p><p class="muted">'+(p.status==='OPEN'?'മാസം തുറന്നിരിക്കുന്നു. വരവ്–ചെലവ് രേഖപ്പെടുത്താം.':'ഈ മാസത്തെ കണക്ക് ക്ലോസ് ചെയ്തതാണ്; പഴയ രേഖകൾ മാറ്റാനാവില്ല.')+'</p>';
+ $('entryList').innerHTML=(p.entries||[]).length?(p.entries||[]).map(e=>'<div class="period-card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(e.category)+' · '+(e.entry_type==='INCOME'?'വരവ്':'ചെലവ്')+'</b><b class="'+(e.entry_type==='INCOME'?'paid':'balance')+'">'+money(e.amount)+'</b></div><div>'+esc(e.description)+'</div><small class="muted">'+esc(e.entry_date)+'</small></div>').join(''):'<p class="muted">ഈ മാസത്തിൽ മറ്റ് വരവോ ചെലവോ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>';
+ const open=p.status==='OPEN';$('entryType').disabled=!open;$('entryCategory').disabled=!open;$('entryDescription').disabled=!open;$('entryAmount').disabled=!open;$('entryDate').disabled=!open;$('addEntryBtn').disabled=!open;
+}
+$('financePeriod').onchange=renderFinance;
+$('entryType').onchange=()=>{if($('entryType').value==='INCOME')$('entryCategory').value='മറ്റ് വരവ്';else $('entryCategory').value='അധ്യാപകരുടെ ശമ്പളം'};
+$('addEntryBtn').onclick=async()=>{
+ const periodId=$('financePeriod').value,amount=Number($('entryAmount').value),description=$('entryDescription').value.trim();
+ if(!periodId)return msg('entryStatus','മാസം തിരഞ്ഞെടുക്കുക');
+ if(!Number.isInteger(amount)||amount<=0)return msg('entryStatus','ശരിയായ തുക നൽകുക');
+ if(!description)return msg('entryStatus','വിശദീകരണം നൽകുക');
+ try{$('addEntryBtn').disabled=true;
+  const {error}=await db.rpc('fee_add_monthly_entry',{p_period_id:periodId,p_entry_type:$('entryType').value,p_category:$('entryCategory').value,p_description:description,p_amount:amount,p_entry_date:$('entryDate').value||null});
+  if(error)throw error;
+  const {data,error:e}=await db.rpc('fee_get_finance');if(e)throw e;financeModel=data;
+  renderFinance();$('entryDescription').value='';$('entryAmount').value='';msg('entryStatus','വരവ് / ചെലവ് രേഖപ്പെടുത്തി.',true);
+ }catch(e){msg('entryStatus',e.message||'രേഖപ്പെടുത്താനായില്ല')}finally{$('addEntryBtn').disabled=false;renderFinance()}
+};
+
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();location.reload()};
 async function loadStudentOptions(){const code=$('studentClass').value,gender=$('studentGender').value;const sel=$('studentName');sel.innerHTML='<option value="">ലോഡ് ചെയ്യുന്നു...</option>';sel.disabled=true;if(!code||!gender){sel.innerHTML='<option value="">ആദ്യം ക്ലാസും വിഭാഗവും തിരഞ്ഞെടുക്കുക</option>';return}const {data,error}=await db.rpc('daily_work_parent_student_list',{p_class_code:code,p_gender:gender});if(error){sel.innerHTML='<option value="">പട്ടിക ലഭ്യമല്ല</option>';return}studentOptions=data||[];sel.innerHTML='<option value="">വിദ്യാർത്ഥിയെ തിരഞ്ഞെടുക്കുക</option>'+studentOptions.map(s=>'<option value="'+esc(s.student_key)+'">'+esc(s.student_name)+'</option>').join('');sel.disabled=!studentOptions.length}
 $('studentClass').onchange=loadStudentOptions;$('studentGender').onchange=loadStudentOptions;
