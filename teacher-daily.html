@@ -19,6 +19,20 @@
 <header><h1>Azazul Uloom Madrasa</h1><p>Teacher Dashboard · Daily Work</p></header><main>
 <section class="panel" id="loginPanel"><h2>Teacher Login</h2><p class="small">Sign in using your authorized teacher account.</p><label for="email">Email</label><input id="email" type="email" autocomplete="username"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><button class="primary" id="loginBtn">Sign In</button><p id="loginStatus" role="status" aria-live="polite"></p></section>
 <section class="hidden" id="app">
+<section class="panel hidden" id="galleryAdminPanel">
+<h2>📸 മദ്രസ ചിത്രശേഖരം · Photo Gallery</h2>
+<p class="small">പ്രധാന അധ്യാപകന് മാത്രം ചിത്രങ്ങൾ ചേർക്കാനും നീക്കം ചെയ്യാനും കഴിയും. ഇവിടെ ചേർക്കുന്ന ചിത്രങ്ങൾ പ്രധാന പേജിലെ “ക്യാമറ കണ്ണിലൂടെ” ഗാലറിയിൽ സ്വയം പ്രത്യക്ഷപ്പെടും.</p>
+<label for="galleryFiles">ഫോണിൽ നിന്ന് ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കുക (ഒന്നിലധികം തിരഞ്ഞെടുക്കാം)</label>
+<input id="galleryFiles" type="file" accept="image/*" multiple>
+<p class="small">ഓരോ ചിത്രവും പരമാവധി 15 MB. JPG, PNG, WEBP തുടങ്ങിയ ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കാം.</p>
+<button class="primary" id="galleryUploadBtn" type="button">ചിത്രങ്ങൾ അപ്‌ലോഡ് ചെയ്യുക</button>
+<p id="galleryStatus" role="status" aria-live="polite"></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h2 style="font-size:17px">ഗാലറിയിലുള്ള പുതിയ ചിത്രങ്ങൾ</h2>
+<div id="galleryAdminList"><div class="empty">Loading...</div></div>
+<button class="secondary" id="galleryRefreshBtn" type="button">പട്ടിക പുതുക്കുക</button>
+</section>
+
 <section class="panel"><h2>വരിസംഖ്യ സംവിധാനം</h2><p class="small">വാർഷിക ഫീസ് സ്വീകരിക്കൽ, റസിപ്റ്റുകൾ, ക്ലാസ് തിരിച്ചുള്ള ബാലൻസ്, മാസക്കണക്കുകൾ.</p><a href="fee.html" style="display:block;text-align:center;background:#17345f;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:800">വരിസംഖ്യ സംവിധാനം തുറക്കുക</a></section>
 
 <div class="panel row"><div><h2 id="teacherName">Teacher</h2><span class="role" id="teacherRole"></span><p class="small" id="teacherScope"></p></div><div><button class="secondary" id="logoutBtn">Sign Out</button></div></div>
@@ -82,7 +96,7 @@ async function enterApp(){
   await withTeacherTimeout(loadProfile(),'Teacher profile');
   say('loginStatus','ക്ലാസ് വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
   await withTeacherTimeout(loadTargets(),'Class details');
-  setupReportClasses();setupStudyAdmin();audienceUI();
+  setupReportClasses();setupStudyAdmin();setupGalleryAdmin();audienceUI();
   $('loginPanel').classList.add('hidden');$('app').classList.remove('hidden');say('loginStatus','');
   if(window.AUMPush)window.AUMPush.addButton({db,actorType:'teacher',container:$('app')});
   Promise.allSettled([loadNotes(),loadParentComments()]);
@@ -279,6 +293,68 @@ async function deleteStudyLesson(item){
  }catch(e){sgSay(e.message||'നീക്കം ചെയ്യാനായില്ല.')}
 }
 
+const GALLERY_BUCKET='madrasa-gallery';
+function gallerySay(message,ok=false){$('galleryStatus').textContent=message;$('galleryStatus').className=message?(ok?'good':'bad'):''}
+function setupGalleryAdmin(){
+ const panel=$('galleryAdminPanel');
+ const allowed=!!teacher&&teacher.role==='HEAD_TEACHER';
+ panel.classList.toggle('hidden',!allowed);
+ if(!allowed)return;
+ if(panel.dataset.ready==='1'){loadGalleryAdminList();return}
+ panel.dataset.ready='1';
+ $('galleryUploadBtn').addEventListener('click',uploadGalleryPhotos);
+ $('galleryRefreshBtn').addEventListener('click',loadGalleryAdminList);
+ loadGalleryAdminList();
+}
+async function loadGalleryAdminList(){
+ const box=$('galleryAdminList');box.textContent='ചിത്രങ്ങൾ പരിശോധിക്കുന്നു...';
+ try{
+  const {data,error}=await db.storage.from(GALLERY_BUCKET).list('',{limit:200,sortBy:{column:'created_at',order:'desc'}});
+  if(error)throw error;
+  const files=(data||[]).filter(x=>x.name&&!x.name.startsWith('.'));
+  box.replaceChildren();
+  if(!files.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='ഇതുവരെ പുതിയ ചിത്രങ്ങളില്ല.';box.append(empty);return}
+  files.forEach(file=>{
+   const row=document.createElement('div');row.className='note';
+   const name=document.createElement('div');name.className='meta';name.textContent=file.name;
+   const image=document.createElement('img');image.src=db.storage.from(GALLERY_BUCKET).getPublicUrl(file.name).data.publicUrl;image.alt='Gallery photo';image.loading='lazy';image.style.cssText='display:block;width:100%;max-height:180px;object-fit:contain;border-radius:9px;margin:8px 0;background:#f2f4f7';
+   const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='ഈ ചിത്രം നീക്കം ചെയ്യുക';
+   del.addEventListener('click',()=>deleteGalleryPhoto(file.name,del));
+   row.append(name,image,del);box.append(row);
+  });
+ }catch(e){box.textContent='ചിത്രങ്ങളുടെ പട്ടിക ലഭിച്ചില്ല: '+(e.message||'')}
+}
+async function uploadGalleryPhotos(){
+ const input=$('galleryFiles'),files=Array.from(input.files||[]);
+ if(!teacher||teacher.role!=='HEAD_TEACHER')return gallerySay('പ്രധാന അധ്യാപകന് മാത്രമാണ് ഈ അനുമതി.');
+ if(!files.length)return gallerySay('ആദ്യം ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കുക.');
+ const invalid=files.find(f=>!f.type.startsWith('image/')||f.size>15*1024*1024);
+ if(invalid)return gallerySay(invalid.size>15*1024*1024?'ഓരോ ചിത്രവും 15 MB-ൽ താഴെയായിരിക്കണം.':'ചിത്ര ഫയലുകൾ മാത്രം തിരഞ്ഞെടുക്കുക.');
+ $('galleryUploadBtn').disabled=true;gallerySay(files.length+' ചിത്രം(ങ്ങൾ) അപ്‌ലോഡ് ചെയ്യുന്നു...');
+ let success=0,failed=[];
+ try{
+  for(const file of files){
+   const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+   const path=crypto.randomUUID()+'.'+ext;
+   const {error}=await db.storage.from(GALLERY_BUCKET).upload(path,file,{contentType:file.type||'image/jpeg',upsert:false});
+   if(error)failed.push(file.name+': '+error.message);else success++;
+  }
+  input.value='';
+  if(failed.length)gallerySay(success+' ചിത്രം(ങ്ങൾ) ചേർത്തു. '+failed.length+' എണ്ണം അപ്‌ലോഡ് ആയില്ല: '+failed.join(' | '));
+  else gallerySay(success+' ചിത്രം(ങ്ങൾ) വിജയകരമായി ഗാലറിയിൽ ചേർത്തു.',true);
+  await loadGalleryAdminList();
+ }catch(e){gallerySay(e.message||'ചിത്രങ്ങൾ അപ്‌ലോഡ് ചെയ്യാനായില്ല.')}
+ finally{$('galleryUploadBtn').disabled=false}
+}
+async function deleteGalleryPhoto(path,button){
+ if(!teacher||teacher.role!=='HEAD_TEACHER')return gallerySay('പ്രധാന അധ്യാപകന് മാത്രമാണ് ഈ അനുമതി.');
+ if(!confirm('ഈ ചിത്രം ഗാലറിയിൽ നിന്ന് നീക്കം ചെയ്യണോ?'))return;
+ button.disabled=true;
+ try{
+  const {error}=await db.storage.from(GALLERY_BUCKET).remove([path]);if(error)throw error;
+  gallerySay('ചിത്രം നീക്കം ചെയ്തു.',true);await loadGalleryAdminList();
+ }catch(e){gallerySay(e.message||'ചിത്രം നീക്കം ചെയ്യാനായില്ല.');button.disabled=false}
+}
 function setupReportClasses(){let items=classesForTeacher().filter(x=>String(x.class_code)!=='1').map(x=>({class_code:x.class_code,label:classLabel(x)}));if(teacher&&teacher.role==='HEAD_TEACHER')items.unshift({class_code:'CLASS1',label:'STD 1'});setOptions($('reportClass'),items,'Select Class',x=>x.label,x=>x.class_code)}
 function todayIST(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v={};parts.forEach(p=>v[p.type]=p.value);return v.year+'-'+v.month+'-'+v.day}
 function makeDates(s){let a=[],d=new Date(s+'T00:00:00Z');for(let i=0;i<10;i++){let x=new Date(d);x.setUTCDate(x.getUTCDate()+i);a.push(x.toISOString().slice(0,10))}return a}function dateLabel(s){let p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]:s}
