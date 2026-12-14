@@ -118,6 +118,19 @@ function msg(id,t,ok=false){$(id).textContent=t;$(id).className='status '+(t?(ok
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showMode(student){$('teacherLogin').classList.toggle('hidden',student);$('studentLogin').classList.toggle('hidden',!student);$('teacherMode').classList.toggle('secondary',student);$('studentMode').classList.toggle('secondary',!student);msg('loginStatus','')}
 $('teacherMode').onclick=()=>showMode(false);$('studentMode').onclick=()=>showMode(true);
+async function resumeTeacherSession(){
+ try{
+  const {data:{user},error}=await db.auth.getUser();
+  if(error||!user)return;
+  msg('loginStatus','നിലവിലുള്ള അധ്യാപക ലോഗിൻ പരിശോധിക്കുന്നു...');
+  await loadTeacher();
+  msg('loginStatus','');
+ }catch(e){
+  $('modePanel').classList.remove('hidden');
+  $('teacherApp').classList.add('hidden');
+  msg('loginStatus','അധ്യാപക പ്രവേശനം സ്ഥിരീകരിക്കാനായില്ല. അധ്യാപകരുടെ പേജിൽ വീണ്ടും ലോഗിൻ ചെയ്ത് ശ്രമിക്കുക.');
+ }
+}
 $('loginBtn').onclick=async()=>{try{$('loginBtn').disabled=true;msg('loginStatus','ലോഗിൻ പരിശോധിക്കുന്നു...');const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await loadTeacher();}catch(e){msg('loginStatus',e.message||'ലോഗിൻ പരാജയപ്പെട്ടു')}finally{$('loginBtn').disabled=false}};
 async function loadTeacher(){
  const {data,error}=await db.rpc('daily_work_teacher_get_profile');if(error)throw error;teacher=Array.isArray(data)?data[0]:data;if(!teacher)throw Error('അധ്യാപക അക്കൗണ്ട് കണ്ടെത്തിയില്ല');
@@ -228,5 +241,6 @@ $('studentLoginBtn').onclick=async()=>{try{$('studentLoginBtn').disabled=true;ms
 function renderStudentAccount(){const a=studentAccount;$('studentHeading').textContent=a.student_name+' · വരിസംഖ്യ';const balance=Math.max(0,Number(a.annual_fee)-Number(a.paid_total));$('studentAccount').innerHTML='<div class="summary"><div class="metric"><small>അടയ്ക്കേണ്ടത്</small><strong>'+money(a.annual_fee)+'</strong></div><div class="metric"><small>ആകെ അടച്ചത്</small><strong class="paid">'+money(a.paid_total)+'</strong></div><div class="metric"><small>ബാക്കി</small><strong class="balance">'+money(balance)+'</strong></div><div class="metric"><small>ക്ലാസ്</small><strong>'+esc(a.class_code)+'</strong></div></div>'+(a.payments||[]).map(p=>'<div class="period-card"><strong>'+esc(p.receipt_no)+'</strong><p>തുക: '+money(p.amount)+' · തീയതി: '+dateFmt(p.paid_at)+'</p><p>സ്വീകരിച്ചത്: '+esc(p.receiver_name)+' ('+(p.receiver_role==='HEAD_TEACHER'?'പ്രധാന അധ്യാപകൻ':'ക്ലാസ് അധ്യാപകൻ')+')</p><button class="secondary student-receipt" data-no="'+esc(p.receipt_no)+'">റസിപ്റ്റ് പ്രിന്റ്</button></div>').join('')};
 $('studentAccount').onclick=e=>{const b=e.target.closest('.student-receipt');if(!b)return;const p=studentAccount.payments.find(x=>x.receipt_no===b.dataset.no);if(!p)return;const w=window.open('','_blank');if(!w)return;const before=Number(p.paid_before||0);const balance=Number(p.balance_after||0);w.document.write('<!doctype html><html lang="ml"><meta charset="utf-8"><title>വരിസംഖ്യ റസിപ്റ്റ്</title><style>body{font-family:Arial;padding:25px}.r{max-width:540px;margin:auto;border:1px solid #888;padding:24px}.line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dotted #aaa}h2,h3{text-align:center}</style><div class="r"><h2>അസാസുൽ ഉലൂം ഹയർ സെക്കൻഡറി മദ്രസ</h2><h3>പനക്കോട്</h3><h3>വരിസംഖ്യ റസിപ്റ്റ്</h3><p>റസിപ്റ്റ് നമ്പർ: '+esc(p.receipt_no)+'</p><p>വിദ്യാർത്ഥി: '+esc(studentAccount.student_name)+'</p><p>ക്ലാസ്: '+esc(studentAccount.class_code)+'</p><p>വാർഷിക വരിസംഖ്യ: '+money(p.annual_fee_snapshot)+'</p><div class="line"><span>മുമ്പ് ലഭിച്ചത്</span><b>'+money(before)+'</b></div><div class="line"><span>ഇന്ന് ലഭിച്ചത്</span><b>'+money(p.amount)+'</b></div><div class="line"><span>ആകെ ലഭിച്ചത്</span><b>'+money(Number(p.paid_before||0)+Number(p.amount))+'</b></div><div class="line"><span>ഇനി ലഭിക്കാനുള്ളത്</span><b>'+money(balance)+'</b></div><p>തുക സ്വീകരിച്ചത്: '+esc(p.receiver_name)+' ('+(p.receiver_role==='HEAD_TEACHER'?'പ്രധാന അധ്യാപകൻ':'ക്ലാസ് അധ്യാപകൻ')+')</p><p>തീയതി: '+dateFmt(p.paid_at)+'</p></div><script>window.onload=()=>window.print()<\/script></html>');w.document.close()};
 $('studentPrint').onclick=()=>window.print();$('studentLogout').onclick=async()=>{if(studentToken)await db.rpc('daily_work_parent_logout',{p_token:studentToken});location.reload()};
+resumeTeacherSession();
 })();
 </script></body></html>
