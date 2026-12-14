@@ -100,10 +100,7 @@ footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}
     <h2 id="welcome">സ്വാഗതം</h2>
     <p class="small" id="reportWindow"></p>
     <button class="secondary" id="logoutBtn" type="button">പുറത്തുകടക്കുക</button>
-  </div>
- <section class="panel" style="border:1px solid #b9d4c8;background:#f1fbf5;margin:12px 0"><h2 style="margin:0 0 8px;color:#17643b">വരിസംഖ്യ / ഫീസ്</h2><p class="small">നിങ്ങളുടെ വരിസംഖ്യ അടവുകൾ, ബാക്കി തുക, റസിപ്റ്റുകൾ എന്നിവ കാണാൻ ഇവിടെ അമർത്തുക.</p><a href="fee.html" style="display:block;text-align:center;background:#16794b;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:800">എന്റെ ഫീസ് വിവരങ്ങൾ കാണുക</a></section>
-
-  <section class="panel">
+  </div><section class="panel">
     <h2>അധ്യാപകന്റെ പ്രത്യേക നിർദ്ദേശങ്ങൾ</h2>
     <p class="small">അധ്യാപകൻ നൽകിയ നിർദ്ദേശങ്ങൾ ഇവിടെ കാണാം. വായിച്ചശേഷം “വായിച്ചു” അമർത്തുക.</p>
     <div id="teacherNotes"><p class="small">നിർദ്ദേശങ്ങൾ പരിശോധിക്കുന്നു...</p></div>
@@ -154,6 +151,8 @@ footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}
     <button class="secondary" id="sendComment" type="button">അഭിപ്രായം അയക്കുക</button>
     <p id="commentStatus" role="status"></p>
   </section>
+
+  <section class="panel" id="studentFeePanel"><h2>വരിസംഖ്യ / ഫീസ് വിവരങ്ങൾ</h2><p class="small" id="studentFeeStatus">ഫീസ് വിവരങ്ങൾ ലഭ്യമാക്കുന്നു...</p><div id="studentFeeDetails"></div></section>
 </section>
 </main>
 <footer>അസാസുൽ ഉലൂം മദ്രസ · പനക്കോട്</footer>
@@ -302,7 +301,8 @@ function showDashboard() {
   $("reportWindow").textContent = `റിപ്പോർട്ട് ദിവസം: ${prettyDate(reportDate)} · ഇന്ത്യൻ സമയം രാവിലെ 5 മുതൽ അടുത്ത ദിവസം രാവിലെ 5 വരെ`;
   loadDashboard();
 }
-async function loadDashboard() { await Promise.all([loadReport(),loadNotes()]); }
+async function loadFeeAccount(){const box=$("studentFeeDetails"),status=$("studentFeeStatus");try{const {data,error}=await db.rpc("fee_get_class1_student_account",{p_token:session.token});if(error)throw error;if(!data)throw Error("ഫീസ് വിവരങ്ങൾ ലഭ്യമല്ല");const annual=Number(data.annual_fee)||0,paid=Number(data.paid_total)||0,balance=Math.max(0,annual-paid);status.textContent="വിദ്യാർത്ഥിയുടെ ഫീസ് കണക്ക്";box.replaceChildren();const summary=document.createElement("div");summary.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0";[["വാർഷിക ഫീസ്",annual],["ആകെ അടച്ചത്",paid],["ബാക്കി",balance]].forEach(([label,value])=>{const item=document.createElement("div");item.style.cssText="background:#f3f7fb;border:1px solid #dce4ef;border-radius:10px;padding:11px";const b=document.createElement("strong");b.textContent=label;const v=document.createElement("div");v.style.cssText="font-size:18px;font-weight:850;color:#17345f;margin-top:4px";v.textContent="₹"+value.toLocaleString("en-IN");item.append(b,v);summary.append(item)});box.append(summary);const heading=document.createElement("h3");heading.textContent="അടച്ച തുകകളുടെ റസിപ്റ്റുകൾ";heading.style.cssText="font-size:16px;color:#17345f;margin:14px 0 8px";box.append(heading);if(!data.payments?.length){const empty=document.createElement("p");empty.className="small";empty.textContent="ഇതുവരെ ഫീസ് അടച്ചിട്ടില്ല.";box.append(empty)}else{data.payments.forEach(p=>{const row=document.createElement("div");row.style.cssText="border:1px solid #dce4ef;border-radius:10px;padding:10px;margin:8px 0";const top=document.createElement("strong");top.textContent="റസിപ്റ്റ് നമ്പർ: "+p.receipt_no+" · ₹"+Number(p.amount).toLocaleString("en-IN");const meta=document.createElement("div");meta.className="small";meta.textContent=(p.paid_at?new Date(p.paid_at).toLocaleString("ml-IN"):"")+" · "+(p.receiver_name||"")+" · "+(p.receiver_role==="HEAD_TEACHER"?"പ്രധാന അധ്യാപകൻ":"ക്ലാസ് അധ്യാപകൻ");row.append(top,meta);box.append(row)})}}catch(e){status.textContent="ഫീസ് വിവരങ്ങൾ ലഭിച്ചില്ല: "+(e.message||"വീണ്ടും ശ്രമിക്കുക");box.replaceChildren()}}
+async function loadDashboard() { await Promise.all([loadReport(),loadNotes()]); await loadFeeAccount(); }
 async function loadReport() {
   $("reportState").textContent = "റിപ്പോർട്ട് പരിശോധിക്കുന്നു...";
   $("reportStatus").textContent = "";
