@@ -60,7 +60,12 @@ button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 14px
   <div id="classSummary" class="summary"></div>
   <div class="list-tools"><input id="studentSearch" type="search" placeholder="വിദ്യാർത്ഥിയുടെ പേര് തിരയുക..."><select id="studentFilter"><option value="ALL">എല്ലാ കുട്ടികളും</option><option value="DUE">ബാക്കി ഉള്ളവർ മാത്രം</option><option value="PART">ഭാഗികമായി അടച്ചവർ</option><option value="NONE">ഒന്നും അടയ്ക്കാത്തവർ</option><option value="FULL">പൂർണ്ണമായി അടച്ചവർ</option></select></div>
   <div class="muted" id="listCount"></div>
-  <button type="button" class="secondary" id="classPdfBtn" style="width:100%;margin:8px 0">ഈ ക്ലാസ് ലിസ്റ്റ് PDF ആക്കുക</button>
+  <div class="filter-buttons" style="margin:10px 0">
+   <button type="button" class="green" id="pdfFullBtn">പൂർണ്ണമായി അടച്ചവർ PDF</button>
+   <button type="button" class="gold" id="pdfPartBtn">ഭാഗികമായി അടച്ചവർ PDF</button>
+   <button type="button" class="danger" id="pdfNoneBtn">ഒന്നും അടയ്ക്കാത്തവർ PDF</button>
+   <button type="button" class="secondary" id="pdfAllBtn">മുഴുവൻ കുട്ടികളും PDF</button>
+  </div>
   <div class="table-wrap"><table class="fee-table"><thead><tr><th>വിദ്യാർത്ഥിയുടെ പേര്</th><th>അടയ്ക്കേണ്ട തുക</th><th>ഗഡുക്കൾ</th><th>ആകെ അടച്ചത്</th><th>ബാക്കി</th></tr></thead><tbody id="studentRows"></tbody></table></div>
   <p class="muted">തിരഞ്ഞെടുത്ത ക്ലാസിലെ കുട്ടികളുടെ വിവരങ്ങൾ മാത്രം കാണാം. പേര് അമർത്തിയാൽ ആ കുട്ടിയെ ഫീസ് സ്വീകരിക്കാനായി തിരഞ്ഞെടുക്കാം.</p>
   </div>
@@ -148,9 +153,16 @@ async function loadTeacher(){
  const classes=model.classes||[];$('classSelect').innerHTML='<option value="">ആദ്യം ക്ലാസ് തിരഞ്ഞെടുക്കുക</option>'+classes.map(c=>'<option value="'+esc(c.class_code)+'">'+esc(c.class_name||c.class_code)+'</option>').join('');
  renderClass();renderPeriods();if(teacher.role==='HEAD_TEACHER')await loadFinance();
 }
-function exportClassPdf(){
+function exportClassPdf(mode='ALL'){
  const c=currentClass();if(!c)return msg('payStatus','ആദ്യം ക്ലാസ് തിരഞ്ഞെടുക്കുക.');
- const students=[...(c.students||[])].sort((a,b)=>String(a.student_name||'').localeCompare(String(b.student_name||''),'ml'));
+ const all=[...(c.students||[])];
+ const students=all.filter(s=>{
+  const fee=Number(s.annual_fee)||0,got=Number(s.paid_total)||0,bal=Math.max(0,fee-got);
+  const status=bal===0?'FULL':got===0?'NONE':'PART';
+  return mode==='ALL'||status===mode;
+ }).sort((a,b)=>String(a.student_name||'').localeCompare(String(b.student_name||''),'ml'));
+ if(!students.length)return msg('payStatus','ഈ വിഭാഗത്തിൽ കുട്ടികളില്ല. PDF തയ്യാറാക്കിയില്ല.');
+ const modeTitle=mode==='FULL'?'പൂർണ്ണമായി ഫീസ് അടച്ചവർ':mode==='PART'?'ഭാഗികമായി ഫീസ് അടച്ചവർ':mode==='NONE'?'ഫീസ് ഒന്നും അടയ്ക്കാത്തവർ':'മുഴുവൻ കുട്ടികളുടെ ഫീസ് പട്ടിക';
  const totals={full:0,part:0,none:0,fee:0,paid:0,balance:0};
  const rows=students.map((s,i)=>{
   const fee=Number(s.annual_fee)||0,got=Number(s.paid_total)||0,bal=Math.max(0,fee-got);
@@ -160,16 +172,19 @@ function exportClassPdf(){
   return '<tr class="'+status+'"><td class="num">'+(i+1)+'</td><td class="name">'+esc(s.student_name||'')+'</td><td>'+money(fee)+'</td><td>'+money(got)+'</td><td>'+money(bal)+'</td><td class="status">'+label+'</td></tr>';
  }).join('');
  const w=window.open('','_blank');if(!w)return msg('payStatus','PDF തയ്യാറാക്കാൻ പുതിയ വിൻഡോ തുറക്കാനായില്ല. ബ്രൗസറിൽ പോപ്പ്-അപ്പ് അനുവദിക്കുക.');
- w.document.write('<!doctype html><html lang="ml"><head><meta charset="utf-8"><title>വരിസംഖ്യ · '+esc(c.class_name||c.class_code)+'</title><style>'+
- 'body{font-family:Arial,"Noto Sans Malayalam",sans-serif;color:#17212b;margin:22px}h2,h3{text-align:center;margin:5px}p{text-align:center;margin:5px 0 14px}.summary{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-around;margin:16px 0}.summary span{padding:8px 12px;border:1px solid #ddd;border-radius:8px;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5df;padding:8px;text-align:right}th{background:#edf3fb}td.name,th.name{text-align:left}.num{width:30px}.full{background:#e8f6ed;color:#16794b;font-weight:bold}.none{background:#fdeaea;color:#b42323;font-weight:bold}.part{background:#fff1df;color:#b96512;font-weight:bold}.status{text-align:center}.foot{margin-top:14px;font-size:11px;color:#555;text-align:left}@page{size:A4;margin:12mm}@media print{body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.no-print{display:none}}'+
- '</style></head><body><h2>അസാസുൽ ഉലൂം ഹയർ സെക്കൻഡറി മദ്രസ</h2><h3>പനക്കോട് · വരിസംഖ്യ പട്ടിക</h3><p><b>ക്ലാസ്: '+esc(c.class_name||c.class_code)+'</b> · ആകെ കുട്ടികൾ: '+students.length+'</p>'+
+ w.document.write('<!doctype html><html lang="ml"><head><meta charset="utf-8"><title>'+modeTitle+' · '+esc(c.class_name||c.class_code)+'</title><style>'+
+ 'body{font-family:Arial,"Noto Sans Malayalam",sans-serif;color:#17212b;margin:22px}h2,h3{text-align:center;margin:5px}p{text-align:center;margin:5px 0 14px}.summary{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-around;margin:16px 0}.summary span{padding:8px 12px;border:1px solid #ddd;border-radius:8px;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5df;padding:8px;text-align:right}th{background:#edf3fb}td.name,th.name{text-align:left}.num{width:30px}.full{background:#e8f6ed;color:#16794b;font-weight:bold}.none{background:#fdeaea;color:#b42323;font-weight:bold}.part{background:#fff1df;color:#b96512;font-weight:bold}.status{text-align:center}.foot{margin-top:14px;font-size:11px;color:#555;text-align:left}@page{size:A4;margin:12mm}@media print{body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
+ '</style></head><body><h2>അസാസുൽ ഉലൂം ഹയർ സെക്കൻഡറി മദ്രസ</h2><h3>പനക്കോട് · '+modeTitle+'</h3><p><b>ക്ലാസ്: '+esc(c.class_name||c.class_code)+'</b> · ഈ ലിസ്റ്റിലെ കുട്ടികൾ: '+students.length+'</p>'+
  '<div class="summary"><span class="full">പൂർണ്ണമായി അടച്ചവർ: '+totals.full+'</span><span class="part">ഭാഗികമായി അടച്ചവർ: '+totals.part+'</span><span class="none">ഒന്നും അടയ്ക്കാത്തവർ: '+totals.none+'</span></div>'+
  '<table><thead><tr><th>ക്രമം</th><th class="name">വിദ്യാർത്ഥിയുടെ പേര്</th><th>അടയ്ക്കേണ്ടത്</th><th>അടച്ചത്</th><th>ബാക്കി</th><th>നില</th></tr></thead><tbody>'+rows+'</tbody></table>'+
  '<p class="foot">പച്ച: പൂർണ്ണമായി അടച്ചു · ഓറഞ്ച്: ഭാഗികമായി അടച്ചു · ചുവപ്പ്: ഒന്നും അടച്ചിട്ടില്ല</p><p class="foot">തയ്യാറാക്കിയ തീയതി: '+new Date().toLocaleDateString('en-IN')+'</p>'+
  '<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>');
  w.document.close();
 }
-$('classPdfBtn').onclick=exportClassPdf;
+$('pdfFullBtn').onclick=()=>exportClassPdf('FULL');
+$('pdfPartBtn').onclick=()=>exportClassPdf('PART');
+$('pdfNoneBtn').onclick=()=>exportClassPdf('NONE');
+$('pdfAllBtn').onclick=()=>exportClassPdf('ALL');
 function currentClass(){return (model?.classes||[]).find(c=>c.class_code===$('classSelect').value)}
 function renderClass(){
  const c=currentClass();$('classFeeDetails').classList.toggle('hidden',!c);if(!c){$('classSummary').innerHTML='';$('studentRows').innerHTML='';$('listCount').textContent='';$('studentSearch').value='';$('studentFilter').value='ALL';$('paymentPanel').classList.add('hidden');$('feeEditPanel').classList.add('hidden');return;}$('paymentPanel').classList.remove('hidden');
