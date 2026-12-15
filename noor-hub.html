@@ -196,7 +196,7 @@ function renderDua(){
  document.getElementById('otherTitle').textContent='🤲 പ്രാർത്ഥനകൾ, സ്വലാത്തുകൾ';
  document.getElementById('otherHint').textContent='ആവശ്യമായ പ്രാർത്ഥനയുടെ വിഭാഗം തിരഞ്ഞെടുക്കുക.';
  const box=document.getElementById('otherContent');box.className='';
- const categories=['കോമൺ പ്രാർത്ഥന','നിസ്കാരങ്ങളുടെ ശേഷമുള്ള പ്രാർത്ഥന','ബാങ്കിന് ശേഷമുള്ള പ്രാർത്ഥന','ഖബറിങ്കലുള്ള പ്രാർത്ഥന','വുളൂഇനു ശേഷം','റമളാനിലുള്ള പ്രാർത്ഥന','തറാവീഹ് & വിത്റിനു ശേഷമുള്ള പ്രാർത്ഥന'];
+ const categories=['കോമൺ പ്രാർത്ഥന','നിസ്കാരങ്ങളുടെ ശേഷമുള്ള പ്രാർത്ഥന','ബാങ്കിന് ശേഷമുള്ള പ്രാർത്ഥന','ഖബറിങ്കലുള്ള പ്രാർത്ഥന','വുളൂഇനു ശേഷം','റമളാനിലുള്ള പ്രാർത്ഥന','തറാവീഹ് & വിത്റിനു ശേഷമുള്ള പ്രാർത്ഥന','സ്വലാത്തുന്നാരിയ','സ്വലാത്തുൽ ഫാത്തിഹ്','സ്വലാത്തുത്ത്വിബ്ബ്','സ്വലാത്തുൽ മുൻജിയ','സ്വലാത്തുത്താജ്'];
  const prayerOptions=['ളുഹ്ർ നിസ്കാര ശേഷം','അസർ നിസ്കാര ശേഷം','മഗ്‌രിബ് നിസ്കാര ശേഷം','ഇശാ നിസ്കാര ശേഷം','സുബ്ഹി നിസ്കാര ശേഷം'];
  function makeBack(label,handler,detail){
   const back=document.createElement('button');back.className='back';back.type='button';back.textContent=label;back.addEventListener('click',handler);detail.append(back);
