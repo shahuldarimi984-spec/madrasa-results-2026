@@ -240,7 +240,12 @@ function renderDua(){
   if(name==='നിസ്കാരങ്ങളുടെ ശേഷമുള്ള പ്രാർത്ഥന'){showFardList();return;}
   box.replaceChildren();const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
   const h=document.createElement('h2');h.textContent=name;detail.append(h);
-  if(name==='കോമൺ പ്രാർത്ഥന'){
+  if(name==='ബാങ്കിന് ശേഷമുള്ള പ്രാർത്ഥന'){
+   const note=document.createElement('p');
+   note.textContent='اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَالدَّرَجَةَ الرَّفِيعَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ وَارْزُقْنَا شَفَاعَتَهُ يَوْمَ الْقِيَامَةِ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ ○';
+   note.lang='ar';note.dir='rtl';note.style.cssText='text-align:justify;direction:rtl;font-family:serif;font-size:clamp(22px,5.4vw,30px);font-weight:600;line-height:2.15;color:#17251d;padding:18px 8px;white-space:normal';
+   detail.append(note);
+  }else if(name==='കോമൺ പ്രാർത്ഥന'){
    const pages=document.createElement('div');pages.style.cssText='display:grid;gap:12px;margin-top:14px';
    ['common-dua-1.jpg','common-dua-2.jpg','common-dua-3.jpg'].forEach((file,index)=>{
     const img=document.createElement('img');img.src=file;img.alt='കോമൺ പ്രാർത്ഥന - പേജ് '+(index+1);img.loading=index===0?'eager':'lazy';img.style.cssText='display:block;width:100%;height:auto;background:#fff;border:1px solid #e5dfcf;border-radius:6px';pages.append(img);
