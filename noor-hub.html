@@ -161,7 +161,7 @@ body.continuous-reading .mushaf-frame{padding:0!important;border:0!important;bor
   <div id="readerStatus">സൂറത്ത് തിരഞ്ഞെടുക്കുക; മുസ്ഹഫ് പേജ് തുറക്കും.</div>
  </aside>
 </div>
-<div class="paging"><button id="prevPage">← മുൻ പേജ്</button><span id="pageLabel">പേജ് 1 / 604</span><button class="primary" id="nextPage">അടുത്ത പേജ് →</button><button class="self-next" id="selfNextPage">✓ ഓതിക്കഴിഞ്ഞു · അടുത്ത പേജ്</button></div>
+<div class="paging"><button id="prevPage">← മുൻ പേജ്</button><span id="pageLabel">പേജ് 1 / 604</span><button class="primary" id="nextPage">അടുത്ത പേജ് →</button></div>
 </section>
 <section id="otherPanel" class="panel hidden">
 <button class="back" data-home>← പ്രധാന ലിസ്റ്റ്</button><h2 id="otherTitle"></h2><p class="hint" id="otherHint"></p>
@@ -555,7 +555,7 @@ async function loadMushafPage(n){
 }
 document.getElementById('prevPage').addEventListener('click',()=>loadMushafPage(currentPage-1));
 document.getElementById('nextPage').addEventListener('click',()=>loadMushafPage(currentPage+1));
-document.getElementById('selfNextPage').addEventListener('click',()=>{if(currentPage>=604)return;autoAudioMode=false;stopAudio();if(autoScrollOn)advanceAutoPage();else loadMushafPage(currentPage+1)});
+
 document.getElementById('goPage').addEventListener('click',()=>loadMushafPage(document.getElementById('pageJump').value));
 document.getElementById('pageJump').addEventListener('keydown',e=>{if(e.key==='Enter')loadMushafPage(e.target.value)});
 document.getElementById('backSurahs').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();askSaveAndExit(()=>show('quranPanel'))});
@@ -588,7 +588,6 @@ audio.addEventListener('ended',()=>{
 let autoPageChanging=false;
 function updatePageControls(){
  document.getElementById('nextPage').classList.remove('hidden');
- document.getElementById('selfNextPage').disabled=currentPage>=604;
 }
 let continuousPages=null, continuousPageNodes=[], continuousAppendBusy=false, continuousNextPage=1;
 function pageImageUrl(n){return 'https://api.islamic.app/v1/mushaf/page/'+n+'.svg?font=uthmani&theme=light&width=900'}
