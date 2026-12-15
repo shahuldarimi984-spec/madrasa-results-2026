@@ -132,6 +132,19 @@ button{font:inherit;cursor:pointer}
 .friends-message{margin:15px 0;padding:14px;border-radius:18px;background:linear-gradient(120deg,#fff0c8,#e7f7ff);border:2px dashed #e7b96e;text-align:center;color:#8a5b31;font-weight:950;line-height:1.8}
 .friends-poem{margin-top:19px;padding:15px 12px;border-radius:22px;background:linear-gradient(145deg,#eaf6ff,#fff2d8 55%,#f7eaff);border:2px solid #cfe0f1;box-shadow:0 5px 14px #526c8a12}
 .friends-poem h3{text-align:center;margin:0 0 12px;color:#5578a6;font-size:22px}.friends-poem .friends-stanza{margin:10px 0;padding:12px 8px;border-radius:15px;background:#ffffffdf;text-align:center;color:#4b5d7b;font-size:16.5px;font-weight:900;line-height:1.95}
+/* Class 1 - Lesson 6(2): little songbook */
+.kids-songs-page{padding:13px;border-radius:25px;background:linear-gradient(150deg,#fff0f5,#fff9df 42%,#eaf7ff);color:#4a5473}
+.kids-songs-hero{padding:23px 12px;border-radius:22px;text-align:center;background:linear-gradient(130deg,#7158bd,#bd6da9 55%,#f39b79);color:white;box-shadow:0 7px 18px #79549a30}
+.kids-songs-hero .ks-deco{font-size:30px;letter-spacing:7px}.kids-songs-hero .ks-label{display:inline-block;margin-top:8px;padding:5px 15px;border-radius:20px;background:#fff0bd;color:#76501f;font-weight:950}.kids-songs-hero h2{margin:9px 0 0;color:#fff;font-size:26px;font-weight:950}
+.kids-songs-intro{margin:14px 2px 18px;text-align:center;color:#6b5b8d;font-weight:850;line-height:1.8}
+.ks-song{margin:14px 0;padding:14px 12px;border-radius:20px;background:#fff;border:2px solid #eadcf5;box-shadow:0 4px 13px #604c7814}
+.ks-song:nth-of-type(odd){background:linear-gradient(145deg,#fff,#fff5e8);border-color:#f2dcb7}.ks-song:nth-of-type(even){background:linear-gradient(145deg,#fff,#f0f7ff);border-color:#d5e5f7}
+.ks-song-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}.ks-song-num{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:13px;background:#f5e6ff;color:#7952a4;font-weight:950;font-size:18px}.ks-song-title{color:#67518d;font-size:17px;font-weight:950}
+.ks-song-lines{padding:12px 8px;border-radius:14px;background:#ffffffdc;text-align:center;color:#435b78;font-size:16px;font-weight:850;line-height:2.05;white-space:normal}
+.ks-song-lines .ks-stanza{margin:0 0 12px}.ks-song-lines .ks-stanza:last-child{margin-bottom:0}
+.ks-song-lines .ks-chorus{color:#a05283;font-weight:950}
+.ks-song-foot{text-align:center;margin:16px 0 2px;color:#896b9f;font-weight:900}
+
 
 
 @media(max-width:360px){.uppa-facts{grid-template-columns:1fr}.uppa-fact{min-height:0}}
@@ -955,6 +968,44 @@ function openClassOneDiniyyatLessons(){
       <div class="friends-stanza">ബന്ധുജനങ്ങൾ എല്ലാവരുമായ്<br>ബന്ധം നന്നായ് പോർക്കേണം<br>ചുറ്റിലുമുള്ള അയൽവാസികളെ<br>ഉറ്റവരെപ്പോൽ കാണേണം</div>
       <div class="friends-stanza">സഹപാഠികളോടൊല്ലാം നമ്മൾ<br>സൗഹാർദ്ദത്തിൽ കഴിയേണം<br>സത്യം നമ്മുടെ ഉള്ളിനുള്ളിൽ<br>നിത്യം ശോഭ പരത്തേണം</div>
      </section>
+    </article>`;
+  }else if(title.startsWith('പാഠം 6 (2)')){
+   panel.innerHTML=`
+    <article class="kids-songs-page">
+     <header class="kids-songs-hero"><div class="ks-deco">🎵 🌈 🎶</div><span class="ks-label">പാഠം 6 (2)</span><h2>കുട്ടിപ്പാട്ടുകൾ</h2></header>
+     <p class="kids-songs-intro">നമുക്ക് പാട്ടുപാടാം... സന്തോഷത്തോടെ പഠിക്കാം! 🎈</p>
+     <section class="ks-song"><div class="ks-song-head"><span class="ks-song-num">1</span><span class="ks-song-title">ആദ്യത്തെ പാട്ട്</span></div>
+      <div class="ks-song-lines">
+       <div class="ks-stanza">അഹദവൻ അല്ലാഹ് അയ്യല്ലോ<br>ആലമിൻ അനുഗ്രഹം നബിയേറേ<br>ഇസ്ലാം ദീൻ പഠിപ്പിക്കാൻ,<br>ഈമാൻ ചെൽബിലുറപ്പിക്കാൻ,<br>ഉത്തമ ജനതയെ സൃഷ്ടിക്കാൻ,<br>ഊറ്റം കൊണ്ടൊരു നബിയാണേ,</div>
+       <div class="ks-stanza">ജ്ജുവാം പാതയിൽ ഉമ്മത്തിനെ<br>എന്നും സ്വിഫിരമായ് നിർത്തിടാൻ<br>ഏവർക്കും വഴി കാണിച്ചു.<br>ഐശര്യത്തിന് പ്രാർത്ഥിച്ചു.<br>ഒരുമ നിറഞ്ഞൊരു ജനതയ്ക്കായ്<br>ഓടി നടന്നു പ്രയത്നിച്ചു.<br>ഔഷധമായി പ്രയാസത്തിൽ<br>അവിയ രാജശിരോമണിയാർ</div>
+      </div>
+     </section>
+     <section class="ks-song"><div class="ks-song-head"><span class="ks-song-num">2</span><span class="ks-song-title">രണ്ടാമത്തെ പാട്ട്</span></div>
+      <div class="ks-song-lines">
+       <div class="ks-stanza">അല്ലാഹ് പടച്ചു സ്വർഗ്ഗാരാമം<br>അനുബുള്ളടിമയെ പാർപ്പിക്കാൻ<br>അല്ലാഹ് പടച്ചു നരകത്തിക്കുഴി<br>അഹങ്കാരികളെ ശിക്ഷിക്കാൻ</div>
+       <div class="ks-stanza">സത്യമതത്തിൽ സ്വിഫിരമായാൽ<br>സത്കർമ്മങ്ങൾ പതിവായാൽ<br>സ്വപ്നം പോലെ വസിക്കാനായി<br>സ്വർഗ്ഗം നമുക്ക് ലഭിച്ചിടും</div>
+       <div class="ks-stanza">ദീനിസ്ലാമിന് എതിരായാൽ<br>തിമകൾ മാത്രം ചെയ്തെന്നാൽ<br>തീക്കുണ്ടത്തിൽ വീണിടും<br>നീ കാത്തിടണേ യാ അല്ലാഹ്.</div>
+      </div>
+     </section>
+     <section class="ks-song"><div class="ks-song-head"><span class="ks-song-num">3</span><span class="ks-song-title">മൂന്നാമത്തെ പാട്ട്</span></div>
+      <div class="ks-song-lines">
+       <div class="ks-stanza">അദബിൽ ബെഞ്ചിലിരുന്നാടെ,<br>ബാഅ് ബാഅ് തുറന്നാടെ.<br>ചുണ്ടുകൾ രണ്ടും തമ്മിൽ ചേർത്ത്<br>ബ... ബി... ബു... ബ്... പറഞ്ഞാടെ.</div>
+       <div class="ks-stanza">തേങ്ങാപ്പൂളും തോണിയും പോലെ<br>തികൾ കലയും കൊട്ടയും പോലെ<br>തെറ്റാതിപ്പോൾ വരച്ചാടെ,<br>താഴെത്താരു കുത്തിടാടെ.</div>
+      </div>
+     </section>
+     <section class="ks-song"><div class="ks-song-head"><span class="ks-song-num">4</span><span class="ks-song-title">നാലാമത്തെ പാട്ട്</span></div>
+      <div class="ks-song-lines">
+       <div class="ks-stanza">ബക്ക എന്നൊരു ബലദുണ്ടേ അതിൽ<br>ബറക്കത്തുള്ളൊരു ബൈത്തുണ്ടേ.<br>ബദലില്ലാത്ത ബത്തുലാണേ അവർ<br>ബദറൊളി നബിതൻ ബിൻതാണേ</div>
+       <div class="ks-stanza">ബിഷ്റ് ത്തുടിക്കും ബീവിയുടെ<br>ചൽബകം ഉപ്പതൻ ഹുബ്ബാണേ.<br>അക്കഥയെല്ലാം ബുസ്താനിൽ ഒരു<br>ബുൽബുൽ പാടിയിരിപ്പുണ്ടേ.</div>
+      </div>
+     </section>
+     <section class="ks-song"><div class="ks-song-head"><span class="ks-song-num">5</span><span class="ks-song-title">അലിഫ് എന്നക്ഷരം എങ്ങനെയാ?</span></div>
+      <div class="ks-song-lines">
+       <div class="ks-stanza">ഒരു വര, ചെറു വര, കുറിയ വര<br>താഴെത്തേക്കൊരു കുത്തു വര<br>കുത്തനെ നിൽക്കും ഒറ്റ വര</div>
+       <div class="ks-stanza">അലിഫിനു മുകളിൽ ഫത്ത് ഹിട്ടാൽ<br>അലിഫക്ഷരം ഉടൻ അ... ആ... ആ...<br><br>അലിഫിനു കീഴെ കസ്റിട്ടാൽ<br>അലിഫ് കരയും ഇ... ഇ... ഇ...<br><br>അലിഫിന് മീതെ ളമ്മായാൽ<br>അലിഫക്ഷരമതാ ഉ... ഉ... ഉ...</div>
+      </div>
+     </section>
+     <p class="ks-song-foot">🌟 പാട്ടുപാടി നമുക്ക് പഠിക്കാം! 🌟</p>
     </article>`;
   }else{
    panel.innerHTML='<div class="diniyyat-lesson-page"><h3 class="diniyyat-section-title">ഈ പാഠത്തിന്റെ നോട്ടുകൾ ഉടൻ ചേർക്കുന്നതാണ്.</h3></div>';
