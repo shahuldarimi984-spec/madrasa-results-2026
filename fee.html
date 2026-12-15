@@ -211,7 +211,7 @@ function renderStudentRows(){
 }
 function paymentHistory(s){
  const ps=s.payments||[];if(!ps.length)return '<p class="muted">ഇതുവരെ പണം ലഭിച്ചിട്ടില്ല.</p>';
- return '<table><thead><tr><th>ഗഡു</th><th>തുക</th><th>തീയതി / സമയം</th><th>റസിപ്റ്റ്</th></tr></thead><tbody>'+ps.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+money(p.effective_amount??p.amount)+'</td><td>'+dateFmt(p.paid_at)+'</td><td><button class="secondary receipt-btn" data-id="'+p.id+'">'+esc(p.receipt_no)+'</button>'+(teacher.role==='HEAD_TEACHER'&&p.period_status==='OPEN'?' <button class="gold adjust-btn" data-id="'+p.id+'">തിരുത്തൽ</button>':'')+'</td></tr>').join('')+'</tbody></table>';
+ return '<table><thead><tr><th>ഗഡു</th><th>തുക</th><th>തീയതി / സമയം</th><th>റസിപ്റ്റ്</th></tr></thead><tbody>'+ps.map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+money(p.effective_amount??p.amount)+'</td><td>'+dateFmt(p.paid_at)+'</td><td><button class="secondary receipt-btn" data-id="'+p.id+'">'+esc(p.receipt_no)+'</button>'+(teacher.role==='HEAD_TEACHER'?' <button class="gold adjust-btn" data-id="'+p.id+'">തിരുത്തൽ</button>':'')+'</td></tr>').join('')+'</tbody></table>';
 }
 $('classSelect').onchange=()=>{selected=null;$('selectedStudent').textContent='പട്ടികയിൽ നിന്ന് കുട്ടിയെ തിരഞ്ഞെടുക്കുക.';$('payAmount').value='';msg('payStatus','');renderClass()};
 $('studentSearch').oninput=renderStudentRows;$('studentFilter').onchange=renderStudentRows;
