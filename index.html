@@ -116,6 +116,23 @@ button{font:inherit;cursor:pointer}
 .ustad-reminder{margin:15px 0;padding:14px;border-radius:17px;background:linear-gradient(120deg,#e2f7ed,#fff0c9);border:2px dashed #83c7ae;text-align:center;color:#27685c;font-weight:950;line-height:1.8}
 .ustad-poem{margin-top:19px;padding:15px 12px;border-radius:21px;background:linear-gradient(145deg,#fff0c9,#e8f6ff 55%,#e8f8ee);border:2px solid #c7e4d9;box-shadow:0 5px 14px #23685b12}
 .ustad-poem h3{text-align:center;margin:0 0 12px;color:#16766d;font-size:22px}.ustad-poem .ustad-stanza{margin:10px 0;padding:12px 8px;border-radius:14px;background:#ffffffdf;text-align:center;color:#385b63;font-size:17px;font-weight:900;line-height:1.95}
+/* Class 1 - Lesson 6(1): playful friendship comic theme */
+.friends-lesson-page{padding:13px;border-radius:24px;background:linear-gradient(155deg,#fff8df,#effaff 48%,#f5edff);color:#3f5275}
+.friends-hero{padding:22px 12px;border-radius:22px;text-align:center;background:linear-gradient(130deg,#ff9a56,#ffbf62 52%,#f28bb4);color:#fff;box-shadow:0 7px 18px #b76b4728}
+.friends-hero .friends-bubbles{font-size:30px;letter-spacing:6px}.friends-hero .friends-label{display:inline-block;margin-top:7px;padding:5px 15px;border-radius:20px;background:#fff4c8;color:#89552a;font-weight:950}.friends-hero h2{margin:9px 0 0;color:#fff;font-size:27px;font-weight:950}
+.friends-art{margin:14px auto 18px;padding:10px;max-width:355px;border-radius:21px;background:#fff;border:2px solid #f5d9a8;box-shadow:0 5px 14px #765b3815;text-align:center}
+.friends-art svg{display:block;width:100%;height:auto}.friends-art small{display:block;margin-top:5px;color:#9b633d;font-weight:900}
+.friends-title{text-align:center;margin:18px 0 12px;color:#d16e48;font-size:20px;font-weight:950}
+.friends-rules{display:grid;grid-template-columns:1fr;gap:9px}
+.friends-rule{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:#fff;border:1.5px solid #f2dfbd;box-shadow:0 3px 9px #7c60300d}
+.friends-rule:nth-child(4n+1){background:#fff4df;border-color:#f4dfb1}.friends-rule:nth-child(4n+2){background:#eaf8ff;border-color:#cce8f6}.friends-rule:nth-child(4n+3){background:#f5efff;border-color:#e0d4f7}.friends-rule:nth-child(4n){background:#effbea;border-color:#d5edc9}
+.friends-rule .friends-icon{width:41px;height:41px;flex:0 0 41px;display:grid;place-items:center;border-radius:14px;background:#ffffffc9;font-size:22px}
+.friends-rule .friends-text{font-size:15.5px;font-weight:900;line-height:1.7;color:#485c78}
+.friends-arabic{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:10px;background:#fff0c8;direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:21px;font-weight:900;color:#9b5b25}
+.friends-message{margin:15px 0;padding:14px;border-radius:18px;background:linear-gradient(120deg,#fff0c8,#e7f7ff);border:2px dashed #e7b96e;text-align:center;color:#8a5b31;font-weight:950;line-height:1.8}
+.friends-poem{margin-top:19px;padding:15px 12px;border-radius:22px;background:linear-gradient(145deg,#eaf6ff,#fff2d8 55%,#f7eaff);border:2px solid #cfe0f1;box-shadow:0 5px 14px #526c8a12}
+.friends-poem h3{text-align:center;margin:0 0 12px;color:#5578a6;font-size:22px}.friends-poem .friends-stanza{margin:10px 0;padding:12px 8px;border-radius:15px;background:#ffffffdf;text-align:center;color:#4b5d7b;font-size:16.5px;font-weight:900;line-height:1.95}
+
 
 @media(max-width:360px){.uppa-facts{grid-template-columns:1fr}.uppa-fact{min-height:0}}
 
@@ -894,6 +911,49 @@ function openClassOneDiniyyatLessons(){
       <h3>🎵 ഉസ്താദ്</h3>
       <div class="ustad-stanza">അറിവിൻ വെളിച്ചം നമുക്ക് പകരും<br>അറിവിൽ കോർക്കും ഉസ്താദ്<br>സന്മാർഗത്തിൽ നമ്മെ നയിക്കും<br>സദ്ഗുണമേകും ഉസ്താദ്</div>
       <div class="ustad-stanza">എന്നും ജീവിതവഴിയിൽ നമ്മൾ<br>അവരെ ബഹുമാനിക്കേണം<br>എല്ലാ കാലവുമവരെ നമ്മൾ<br>ആദരത്താൽ ഓർക്കിക്കേണം</div>
+     </section>
+    </article>`;
+  }else if(title.startsWith('പാഠം 6 (1)')){
+   panel.innerHTML=`
+    <article class="friends-lesson-page">
+     <header class="friends-hero"><div class="friends-bubbles">🌈 🧸 ⭐</div><span class="friends-label">പാഠം 6 (1)</span><h2>നമ്മുടെ കൂട്ടുകാർ</h2></header>
+     <div class="friends-art" role="img" aria-label="ഒരുമിച്ച് കളിക്കുകയും പരസ്പരം സഹായിക്കുകയും ചെയ്യുന്ന കുട്ടികളുടെ ചിത്രം">
+      <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+       <defs><linearGradient id="friendbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c9"/><stop offset="1" stop-color="#e4f5ff"/></linearGradient></defs>
+       <rect x="2" y="2" width="336" height="186" rx="18" fill="url(#friendbg)"/>
+       <circle cx="45" cy="37" r="17" fill="#fff" opacity=".8"/><circle cx="293" cy="34" r="19" fill="#fff" opacity=".8"/>
+       <path d="M0 150Q75 127 170 151T340 148V190H0Z" fill="#b9e2a7"/>
+       <path d="M40 45q14-20 28 0q14-20 28 0" fill="none" stroke="#e6a4c5" stroke-width="7" stroke-linecap="round"/>
+       <circle cx="100" cy="85" r="23" fill="#d99b78"/><path d="M78 81Q79 52 103 58Q124 62 122 84Q101 72 78 81" fill="#58433d"/>
+       <path d="M72 157Q69 111 99 109Q129 111 132 157Z" fill="#f18a65"/>
+       <circle cx="170" cy="72" r="24" fill="#e5b08a"/><path d="M146 68Q149 39 173 45Q195 49 194 72Q171 59 146 68" fill="#453c48"/>
+       <path d="M139 157Q137 101 170 98Q204 101 202 157Z" fill="#6b9bd0"/>
+       <circle cx="241" cy="87" r="22" fill="#c98c6c"/><path d="M219 83Q218 55 244 61Q265 64 263 87Q244 73 219 83" fill="#493c35"/>
+       <path d="M212 157Q209 112 241 110Q272 112 273 157Z" fill="#a58bd1"/>
+       <path d="M121 117Q145 103 153 112M191 112Q208 100 221 119" fill="none" stroke="#d99b78" stroke-width="10" stroke-linecap="round"/>
+       <path d="M151 116Q170 132 191 115" fill="none" stroke="#e5b08a" stroke-width="9" stroke-linecap="round"/>
+       <path d="M54 112l5 9 10 2-7 7 2 10-10-5-9 5 2-10-7-7 10-2zM290 111l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f2bf55"/>
+       <path d="M142 30q9-13 18 0q9-13 18 0q-9 15-18 20q-9-5-18-20" fill="#f18bad"/>
+      </svg>
+      <small>നല്ല കൂട്ടുകാർ ഒരുമിച്ച് ചിരിക്കും, സഹായിക്കും! 🥰</small>
+     </div>
+     <h3 class="friends-title">💛 നല്ല കൂട്ടുകാരുടെ ഗുണങ്ങൾ</h3>
+     <div class="friends-rules">
+      <div class="friends-rule"><span class="friends-icon">🫶</span><span class="friends-text">വിഷമിക്കുമ്പോൾ നമ്മെ സഹായിക്കാനെത്തുന്ന ആളാണ് നമ്മുടെ യഥാർത്ഥ സുഹൃത്ത്</span></div>
+      <div class="friends-rule"><span class="friends-icon">🌟</span><span class="friends-text">നല്ല കാര്യങ്ങൾക്ക് സഹായിക്കുന്നവരാണ് നല്ല കൂട്ടുകാർ</span></div>
+      <div class="friends-rule"><span class="friends-icon">🚫</span><span class="friends-text">ചീത്ത കാര്യങ്ങളിൽ നാം ആരെയും സഹായിക്കരുത്</span></div>
+      <div class="friends-rule"><span class="friends-icon">🙅</span><span class="friends-text">ചീത്ത കാര്യങ്ങൾ ചെയ്യുന്നവരോട് കൂട്ടുകൂടുകയും ചെയ്യരുത്</span></div>
+      <div class="friends-rule"><span class="friends-icon">😊</span><span class="friends-text">സൽജനങ്ങളോട് കൂട്ടുകൂടുന്നവരെ അല്ലാഹുവും ജനങ്ങളും ഇഷ്ടപ്പെടും</span></div>
+      <div class="friends-rule"><span class="friends-icon">⚠️</span><span class="friends-text">പലരും ചീത്ത സ്വഭാവികളാവുന്നത് ദുഷിച്ച കൂട്ടുകാരെക്കൊണ്ടാണ്</span></div>
+      <div class="friends-rule"><span class="friends-icon">🤲</span><span class="friends-text">നമുക്ക് നല്ല കാര്യം ചെയ്തു തന്നാൽ അവരോട് പറയണം<br><span class="friends-arabic">جَزَاكَ اللّٰهُ خَيْرًا</span></span></div>
+      <div class="friends-rule"><span class="friends-icon">💚</span><span class="friends-text">നല്ലവരോട് കൂട്ടുകൂടുന്നവരെ അല്ലാഹു ഇഷ്ടപ്പെടും</span></div>
+     </div>
+     <div class="friends-message">🌼 നല്ല കൂട്ടുകാരെ തിരഞ്ഞെടുക്കാം. നമുക്കും നല്ല കൂട്ടുകാരാകാം! 🌼</div>
+     <section class="friends-poem">
+      <h3>🎵 നല്ല കൂട്ടുകാർ</h3>
+      <div class="friends-stanza">നമ്മിൽ നല്ല സ്വഭാവഗുണങ്ങൾ<br>നമ്മൾ നട്ടുവളർത്തേണം<br>തമ്മിൽ തമ്മിൽ സ്നേഹിച്ചിടും<br>തങ്കമനസ്സുകളാകേണം</div>
+      <div class="friends-stanza">ബന്ധുജനങ്ങൾ എല്ലാവരുമായ്<br>ബന്ധം നന്നായ് പോർക്കേണം<br>ചുറ്റിലുമുള്ള അയൽവാസികളെ<br>ഉറ്റവരെപ്പോൽ കാണേണം</div>
+      <div class="friends-stanza">സഹപാഠികളോടൊല്ലാം നമ്മൾ<br>സൗഹാർദ്ദത്തിൽ കഴിയേണം<br>സത്യം നമ്മുടെ ഉള്ളിനുള്ളിൽ<br>നിത്യം ശോഭ പരത്തേണം</div>
      </section>
     </article>`;
   }else{
