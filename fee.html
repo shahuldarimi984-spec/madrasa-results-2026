@@ -70,16 +70,6 @@ button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 14px
   <label for="feeReason">മാറ്റാനുള്ള കാരണം</label><input id="feeReason" maxlength="300" placeholder="ഉദാ: വർഷത്തിന്റെ മധ്യത്തിൽ അഡ്മിഷൻ എടുത്തു">
   <button id="saveFeeBtn" class="gold" style="width:100%;margin-top:10px">തുക സംരക്ഷിക്കുക</button><p class="status" id="feeEditStatus"></p>
  </div>
- <div class="panel no-print">
-  <h2>ക്ലോസിംഗ് റിപ്പോർട്ടുകൾ</h2><p class="muted">ഓരോ തവണ ക്ലോസ് ചെയ്ത തീയതി പരിധിയുടെയും കണക്ക് പ്രത്യേകം കാണാം. പഴയ കാലയളവിൽ തിരുത്തൽ നടത്താൻ പ്രധാന അധ്യാപകന് കാരണം രേഖപ്പെടുത്തണം.</p>
-  <div id="periodList"></div>
- </div>
- <div class="panel no-print hidden" id="closePanel">
-  <h2>ഇപ്പോഴത്തെ കണക്കുകാലയളവ് ക്ലോസ് ചെയ്യുക · പ്രധാന അധ്യാപകന് മാത്രം</h2>
-  <div class="grid"><div><label for="handoverAmount">മാനേജ്മെന്റിന് കൈമാറിയ തുക (ഐച്ഛികം)</label><input id="handoverAmount" type="number" min="0"></div><div><label for="handoverDate">കൈമാറിയ തീയതി (ഐച്ഛികം)</label><input id="handoverDate" type="date"></div></div>
-  <p class="muted">ക്ലോസ് ചെയ്യാൻ നിശ്ചിത അവസാന തീയതി നൽകേണ്ടതില്ല. നിങ്ങൾ ക്ലോസ് ചെയ്യുന്ന ദിവസം വരെയുള്ള ഫീസ്, മറ്റു വരവുകൾ, ചെലവുകൾ ഉൾപ്പെടും. പിറ്റേ ദിവസം മുതൽ പുതിയ കണക്ക് സ്വയം തുടങ്ങും.</p>
-  <button id="closeMonthBtn" class="danger" style="width:100%">CLOSE PERIOD</button><p class="status" id="closeStatus"></p>
- </div>
  <div class="panel no-print hidden" id="financePanel">
   <h2>കണക്കുകാലയളവിലെ വരവ്–ചെലവ്</h2>
   <p class="muted">ഈ കാലയളവിലെ വരിസംഖ്യ സ്വയം കണക്കാക്കും. മറ്റു വരവുകളും ചെലവുകളും ഇവിടെ രേഖപ്പെടുത്താം.</p>
@@ -95,7 +85,17 @@ button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 14px
   <div class="grid"><div><label for="entryAmount">തുക (₹)</label><input id="entryAmount" type="number" min="1" step="1"></div><div><label for="entryDate">തീയതി</label><input id="entryDate" type="date"></div></div>
   <button id="addEntryBtn" class="green" style="width:100%;margin-top:10px">വരവ് / ചെലവ് രേഖപ്പെടുത്തുക</button><p class="status" id="entryStatus"></p>
   <h3>ഈ കാലയളവിലെ വിശദമായ വരവ്–ചെലവ്</h3><div id="entryList"></div>
+ </div> <div class="panel no-print hidden" id="closePanel">
+  <h2>ഇപ്പോഴത്തെ കണക്കുകാലയളവ് ക്ലോസ് ചെയ്യുക · പ്രധാന അധ്യാപകന് മാത്രം</h2>
+  <div class="grid"><div><label for="handoverAmount">മാനേജ്മെന്റിന് കൈമാറിയ തുക (ഐച്ഛികം)</label><input id="handoverAmount" type="number" min="0"></div><div><label for="handoverDate">കൈമാറിയ തീയതി (ഐച്ഛികം)</label><input id="handoverDate" type="date"></div></div>
+  <p class="muted">ക്ലോസ് ചെയ്യാൻ നിശ്ചിത അവസാന തീയതി നൽകേണ്ടതില്ല. നിങ്ങൾ ക്ലോസ് ചെയ്യുന്ന ദിവസം വരെയുള്ള ഫീസ്, മറ്റു വരവുകൾ, ചെലവുകൾ ഉൾപ്പെടും. പിറ്റേ ദിവസം മുതൽ പുതിയ കണക്ക് സ്വയം തുടങ്ങും.</p>
+  <button id="closeMonthBtn" class="danger" style="width:100%">CLOSE PERIOD</button><p class="status" id="closeStatus"></p>
  </div>
+ <div class="panel no-print hidden" id="periodPanel">
+  <h2>ക്ലോസിംഗ് റിപ്പോർട്ടുകൾ</h2><p class="muted">ഓരോ തവണ ക്ലോസ് ചെയ്ത തീയതി പരിധിയുടെയും കണക്ക് പ്രത്യേകം കാണാം. പഴയ കാലയളവിൽ തിരുത്തൽ നടത്താൻ പ്രധാന അധ്യാപകന് കാരണം രേഖപ്പെടുത്തണം.</p>
+  <div id="periodList"></div>
+ </div>
+
 </section>
 
 <section id="studentApp" class="hidden">
@@ -137,7 +137,7 @@ async function loadTeacher(){
  const {data,error}=await db.rpc('daily_work_teacher_get_profile');if(error)throw error;teacher=Array.isArray(data)?data[0]:data;if(!teacher)throw Error('അധ്യാപക അക്കൗണ്ട് കണ്ടെത്തിയില്ല');
  const {data:d,error:de}=await db.rpc('fee_get_dashboard');if(de)throw de;model=d;
  $('modePanel').classList.add('hidden');$('teacherApp').classList.remove('hidden');$('teacherTitle').textContent=teacher.display_name||'അധ്യാപകൻ';$('teacherRole').textContent=teacher.role==='HEAD_TEACHER'?'പ്രധാന അധ്യാപകൻ':'ക്ലാസ് അധ്യാപകൻ';
- $('closePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('feeEditPanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('financePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');
+ $('closePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('feeEditPanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('financePanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');$('periodPanel').classList.toggle('hidden',teacher.role!=='HEAD_TEACHER');
  const classes=model.classes||[];$('classSelect').innerHTML='<option value="">ആദ്യം ക്ലാസ് തിരഞ്ഞെടുക്കുക</option>'+classes.map(c=>'<option value="'+esc(c.class_code)+'">'+esc(c.class_name||c.class_code)+'</option>').join('');
  renderClass();renderPeriods();if(teacher.role==='HEAD_TEACHER')await loadFinance();
 }
@@ -162,7 +162,7 @@ function renderStudentRows(){
  $('listCount').textContent='കാണിക്കുന്നത് '+students.length+' / '+(c.students||[]).length+' കുട്ടികൾ';
  $('studentRows').innerHTML=students.map(s=>{
   const fee=Number(s.annual_fee),got=Number(s.paid_total),bal=Math.max(0,fee-got);
-  const installments=(s.payments||[]).map((p,i)=>'<details class="installment-detail"><summary>ഗഡു '+(i+1)+' · '+money(p.effective_amount??p.amount)+'</summary><div class="payment-detail"><div><b>അടച്ചത്:</b> '+dateFmt(p.paid_at)+'</div><div><b>റസിപ്റ്റ് നമ്പർ:</b> '+esc(p.receipt_no||'—')+'</div><div><b>ലഭിച്ച തുക:</b> '+money(p.effective_amount??p.amount)+'</div><div><b>തുക സ്വീകരിച്ച അധ്യാപകൻ:</b> '+esc(p.receiver_name||'—')+'</div></div></details>').join('')||'<span class="muted">ഇതുവരെ ലഭിച്ചിട്ടില്ല</span>';
+  const installments=(s.payments||[]).map((p,i)=>'<details class="installment-detail"><summary>ഗഡു '+(i+1)+' · '+money(p.effective_amount??p.amount)+'</summary><div class="payment-detail"><div><b>അടച്ചത്:</b> '+dateFmt(p.paid_at)+'</div><div><b>റസിപ്റ്റ് നമ്പർ:</b> '+esc(p.receipt_no||'—')+'</div><div><b>ലഭിച്ച തുക:</b> '+money(p.effective_amount??p.amount)+'</div><div><b>തുക സ്വീകരിച്ച അധ്യാപകൻ:</b> '+esc(p.receiver_name||'—')+'</div>'+(teacher.role==='HEAD_TEACHER'?'<button type="button" class="gold adjust-btn" data-id="'+p.id+'" style="margin-top:8px">പ്രധാന അധ്യാപകന്റെ തിരുത്തൽ</button>':'')+'</div></details>').join('')||'<span class="muted">ഇതുവരെ ലഭിച്ചിട്ടില്ല</span>';
   return '<tr class="student-row" data-key="'+esc(s.student_key)+'"><td>'+esc(s.student_name)+'</td><td>'+money(fee)+'</td><td class="installments">'+installments+'</td><td class="'+(got>0?'paid':'')+'">'+money(got)+'</td><td class="'+(bal>0?'balance':'paid')+'">'+money(bal)+'</td></tr>';
  }).join('')||'<tr><td colspan="5" style="text-align:center;padding:18px">ഈ തിരച്ചിലിൽ കുട്ടികളെ കണ്ടെത്തിയില്ല.</td></tr>';
  $('studentRows').querySelectorAll('.student-row').forEach(tr=>tr.onclick=()=>{
