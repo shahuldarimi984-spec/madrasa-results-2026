@@ -232,6 +232,7 @@ function renderDua(){
    note.textContent='ഈ പ്രാർത്ഥനയുടെ ഉള്ളടക്കം ലഭിക്കുമ്പോൾ ഇവിടെ ചേർക്കാം.';
    note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';
   }
+  note.lang='ar';note.dir='rtl';note.style.cssText='text-align:justify;direction:rtl;font-family:serif;font-size:clamp(22px,5.4vw,30px);font-weight:600;line-height:2.15;color:#17251d;padding:18px 8px;white-space:normal';
   detail.append(note);
   makeBack('← നിസ്കാരങ്ങളുടെ പട്ടികയിലേക്ക് മടങ്ങുക',showFardList,detail);box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
  }
