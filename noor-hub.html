@@ -118,7 +118,7 @@ body.continuous-reading .mushaf-frame{padding:0!important;border:0!important;bor
 <button data-section="haddad"><span class="ico">🕯️</span><span>ഹദ്ദാദ്<small>റാതീബ് പാരായണം</small></span></button>
 <button data-section="mawlid"><span class="ico">🌹</span><span>മൗലിദുകൾ<small>മൗലിദ് പാരായണങ്ങൾ</small></span></button>
 <button data-section="adhkar"><span class="ico">📿</span><span>ദിക്റുകൾ<small>ദൈനംദിന ദിക്റുകൾ</small></span></button>
-<button data-section="dua"><span class="ico">🤲</span><span>ദുആകൾ<small>പ്രധാനപ്പെട്ട പ്രാർത്ഥനകൾ</small></span></button>
+<button data-section="dua"><span class="ico">🤲</span><span>പ്രാർത്ഥനകൾ സ്വലാത്തുകൾ<small>പ്രധാനപ്പെട്ട പ്രാർത്ഥനകൾ</small></span></button>
 </div>
 </section>
 <section id="quranPanel" class="panel hidden">
@@ -193,7 +193,7 @@ const adhkarTexts = {
 33:"بَارَكَ اللَّهُ لِكُلِّ وَاحِدٍ مِنَّا فِي صَاحِبِهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا جَبَلْتَهَا عَلَيْهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا جَبَلْتَهَا عَلَيْهِ"
 };
 function renderDua(){
- document.getElementById('otherTitle').textContent='🤲 പ്രാർത്ഥനകൾ, ദുആകൾ';
+ document.getElementById('otherTitle').textContent='🤲 പ്രാർത്ഥനകൾ, സ്വലാത്തുകൾ';
  document.getElementById('otherHint').textContent='ആവശ്യമായ പ്രാർത്ഥനയുടെ വിഭാഗം തിരഞ്ഞെടുക്കുക.';
  const box=document.getElementById('otherContent');box.className='';
  const categories=['കോമൺ പ്രാർത്ഥന','നിസ്കാരങ്ങളുടെ ശേഷമുള്ള പ്രാർത്ഥന','ബാങ്കിന് ശേഷമുള്ള പ്രാർത്ഥന','ഖബറിങ്കലുള്ള പ്രാർത്ഥന','വുളൂഇനു ശേഷം','റമളാനിലുള്ള പ്രാർത്ഥന','തറാവീഹ് & വിത്റിനു ശേഷമുള്ള പ്രാർത്ഥന'];
