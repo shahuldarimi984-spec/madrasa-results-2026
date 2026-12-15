@@ -57,7 +57,7 @@ button{font:inherit;cursor:pointer}
 .study-lesson-resources{display:grid;gap:12px;margin-top:14px}
 
 #studyGuideSection .study-diniyyat-heading{margin:0 0 4px;color:#17345f;font-size:19px}
-#studyGuideSection .study-diniyyat-lesson{width:100%;text-align:right;border:1px solid #dce4ef;border-radius:13px;background:#fff;padding:15px 16px;color:#17345f;font:inherit;font-weight:800;box-shadow:0 4px 12px #17345f0d;cursor:pointer}
+#studyGuideSection .study-diniyyat-lesson{width:100%;display:block;text-align:left;direction:ltr;border:1px solid #dce4ef;border-radius:13px;background:#fff;padding:15px 16px;color:#17345f;font:inherit;font-weight:800;box-shadow:0 4px 12px #17345f0d;cursor:pointer}
 #studyGuideSection .study-diniyyat-lesson:active{transform:scale(.99)}
 #studyGuideSection .study-diniyyat-detail{background:#fff;border:1px solid #dce4ef;border-radius:13px;padding:18px;min-height:180px;margin-top:12px}
 #studyGuideSection .study-diniyyat-detail h3{margin:0 0 14px;color:#17345f}
@@ -617,7 +617,7 @@ function setStudySubjects(cls){
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
 
 function openClassOneDiniyyatLessons(){
- const titles=['പാഠം ഒന്ന് – നമ്മുടെ നബി','പാഠം രണ്ട് – അല്ലാഹു','പാഠം മൂന്ന് – ഉമ്മ','പാഠം നാല് – ഉപ്പ','പാഠം അഞ്ച് – ഉസ്താദ്','പാഠം 6 (1) – നമ്മുടെ കൂട്ടുകാർ','പാഠം 6 (2) – കുട്ടിപ്പാട്ടുകൾ'];
+ const titles=['പാഠം 1 – നമ്മുടെ നബി','പാഠം 2 – അല്ലാഹു','പാഠം 3 – ഉമ്മ','പാഠം 4 – ഉപ്പ','പാഠം 5 – ഉസ്താദ്','പാഠം 6 (1) – നമ്മുടെ കൂട്ടുകാർ','പാഠം 6 (2) – കുട്ടിപ്പാട്ടുകൾ'];
  const host=document.querySelector('#studySubjectView .subject-grid');
  const note=document.getElementById('studySubjectNote');
  const old=document.getElementById('studyDiniyyatLessons');if(old)old.remove();
