@@ -664,7 +664,7 @@ function openClassOneDiniyyatLessons(){
   box.innerHTML='';
   const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);
   const panel=studyElement('section','study-diniyyat-detail');
-  if(title.includes('അല്ലാഹു')){
+  if(title.startsWith('പാഠം 2')){
    panel.innerHTML=`
     <article class="allah-lesson-page">
      <header class="allah-hero"><div class="allah-stars">✦ 🌙 ✦</div><span class="allah-label">പാഠം 2</span><h2>അല്ലാഹു</h2></header>
@@ -691,7 +691,7 @@ function openClassOneDiniyyatLessons(){
       <div class="allah-verse">അല്ലാഹു; അവനേകൻ മാത്രം<br>അല്ലാതില്ലൊരു സൃഷ്ടാവ്<br>അവനാണെല്ലാം ഇരു ലോകത്തിൽ<br>അധിപൻ സർവ്വനിയന്താവ്</div>
      </section>
     </article>`;
-  }else{
+  }else if(title.startsWith('പാഠം 1')){
    panel.innerHTML=`
    <article class="diniyyat-lesson-page">
     <header class="diniyyat-hero"><div class="moon">🌙 ⭐</div><span class="diniyyat-tag">പാഠം 1</span><h2>നമ്മുടെ നബി</h2><p>മുഹമ്മദ് (സ)</p></header>
@@ -726,6 +726,8 @@ function openClassOneDiniyyatLessons(){
      <p>ആമിന എന്നവരാണുമ്മാ<br>അബ്ദുല്ലാഹ് അവരുപ്പയുമാ<br>നബിയോടുള്ള മഹബ്ബത്താണേ<br>വിജയത്തിൻ വഴി ഓർക്കേണം</p>
     </section>
    </article>`;
+  }else{
+   panel.innerHTML='<div class="diniyyat-lesson-page"><h3 class="diniyyat-section-title">ഈ പാഠത്തിന്റെ നോട്ടുകൾ ഉടൻ ചേർക്കുന്നതാണ്.</h3></div>';
   }
   box.append(back,panel);
  }
