@@ -240,7 +240,14 @@ function renderDua(){
   if(name==='നിസ്കാരങ്ങളുടെ ശേഷമുള്ള പ്രാർത്ഥന'){showFardList();return;}
   box.replaceChildren();const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
   const h=document.createElement('h2');h.textContent=name;detail.append(h);
-  if(name==='ബാങ്കിന് ശേഷമുള്ള പ്രാർത്ഥന'){
+  if(name==='വുളൂഇനു ശേഷം'){
+   const heading1=document.createElement('h3');heading1.textContent='മുൻകൈ രണ്ടും കഴുകുമ്പോൾ ചൊല്ലുക.';heading1.style.cssText='color:#c52e42;text-align:center;font-size:18px;line-height:1.8;margin:18px 0 8px';detail.append(heading1);
+   const dua1=document.createElement('p');dua1.textContent='أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ○ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ○ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ ○ الْحَمْدُ لِلَّهِ الَّذِي جَعَلَ الْمَاءَ طَهُورًا';
+   dua1.lang='ar';dua1.dir='rtl';dua1.style.cssText='text-align:justify;direction:rtl;font-family:serif;font-size:clamp(22px,5.4vw,30px);font-weight:600;line-height:2.15;color:#17251d;padding:8px 8px 18px;white-space:normal';detail.append(dua1);
+   const heading2=document.createElement('h3');heading2.textContent='വുളൂഅ് ശേഷം ഖിബ്‌ലക്ക് മുന്നിട്ട് ആകാശത്തേക്ക് കൈ ഉയർത്തി ചൊല്ലുക.';heading2.style.cssText='color:#c52e42;text-align:center;font-size:18px;line-height:1.8;margin:18px 0 8px';detail.append(heading2);
+   const dua2=document.createElement('p');dua2.textContent='أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ ○ اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ ○ وَاجْعَلْنِي مِنْ عِبَادِكَ الصَّالِحِينَ ○ سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ ○';
+   dua2.lang='ar';dua2.dir='rtl';dua2.style.cssText='text-align:justify;direction:rtl;font-family:serif;font-size:clamp(22px,5.4vw,30px);font-weight:600;line-height:2.15;color:#17251d;padding:8px';detail.append(dua2);
+  }else if(name==='ബാങ്കിന് ശേഷമുള്ള പ്രാർത്ഥന'){
    const note=document.createElement('p');
    note.textContent='اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَالدَّرَجَةَ الرَّفِيعَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ وَارْزُقْنَا شَفَاعَتَهُ يَوْمَ الْقِيَامَةِ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ ○';
    note.lang='ar';note.dir='rtl';note.style.cssText='text-align:justify;direction:rtl;font-family:serif;font-size:clamp(22px,5.4vw,30px);font-weight:600;line-height:2.15;color:#17251d;padding:18px 8px;white-space:normal';
