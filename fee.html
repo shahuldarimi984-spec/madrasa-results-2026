@@ -52,7 +52,7 @@ button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 14px
 <p class="muted">മുമ്പ് ലഭിച്ച തുകകൾ ഓരോ കുട്ടിയുടെയും പേരിൽ ഒറ്റ പേയ്‌മെന്റായി ചേർക്കും. പുതിയ രസീത് നമ്പർ സിസ്റ്റം നൽകും. നിലവിൽ പേയ്‌മെന്റ് രേഖയുള്ള കുട്ടികളെ വീണ്ടും ചേർക്കില്ല.</p>
 <div class="summary" id="bulkFeeSummary"></div><p class="status" id="bulkFeeStatus"></p>
 <button id="bulkFeeBtn" class="gold" style="width:100%">എല്ലാ പഴയ ഫീസും ഒറ്റത്തവണ രേഖപ്പെടുത്തുക</button>
-<p class="muted">നിലവിലെ മാസം തുറന്ന നിലയിൽ തുടരും. CLOSE PERIOD അമർത്തരുത്.</p></div>
+<p class="muted">നിലവിലെ മാസം തുറന്ന നിലയിൽ തുടരും. CLOSE NOW അമർത്തരുത്.</p></div>
 <div class="panel no-print">
   <h2>ക്ലാസ് ഫീസ് പട്ടിക</h2>
   <label for="classSelect">ക്ലാസ് തിരഞ്ഞെടുക്കുക</label><select id="classSelect"><option value="">ആദ്യം ക്ലാസ് തിരഞ്ഞെടുക്കുക</option></select>
@@ -83,7 +83,7 @@ button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 14px
  <div class="panel no-print hidden" id="closePanel">
   <h2>ഇപ്പോഴത്തെ കണക്കുകാലയളവ് ക്ലോസ് ചെയ്യുക · പ്രധാന അധ്യാപകന് മാത്രം</h2>
   <div class="grid"><div><label for="handoverAmount">മാനേജ്മെന്റിന് കൈമാറിയ തുക (ഐച്ഛികം)</label><input id="handoverAmount" type="number" min="0"></div><div><label for="handoverDate">കൈമാറിയ തീയതി (ഐച്ഛികം)</label><input id="handoverDate" type="date"></div></div>
-  <p class="muted">ഇന്ന് വരെയുള്ള ഫീസ് വരവ്, മറ്റ് വരവുകൾ, ചെലവുകൾ എന്നിവ ഉൾപ്പെടുത്തി കണക്ക് ക്ലോസ് ചെയ്യും. നാളെ മുതൽ പുതിയ കാലയളവ് തുടങ്ങും. വരവോ ചെലവോ ഇല്ലെങ്കിൽ ചേർക്കേണ്ടതില്ല.</p>
+  <p class="muted">ക്ലോസ് ചെയ്യാൻ നിശ്ചിത അവസാന തീയതി നൽകേണ്ടതില്ല. നിങ്ങൾ ക്ലോസ് ചെയ്യുന്ന ദിവസം വരെയുള്ള ഫീസ്, മറ്റു വരവുകൾ, ചെലവുകൾ ഉൾപ്പെടും. പിറ്റേ ദിവസം മുതൽ പുതിയ കണക്ക് സ്വയം തുടങ്ങും.</p>
   <button id="closeMonthBtn" class="danger" style="width:100%">CLOSE PERIOD</button><p class="status" id="closeStatus"></p>
  </div>
  <div class="panel no-print hidden" id="financePanel">
@@ -236,14 +236,14 @@ function renderPeriods(){
   return '<div class="period-card"><strong>'+esc(f.period_label)+'</strong><p class="muted">'+esc(f.period_start||'')+' മുതൽ '+esc(f.period_end||'')+' വരെ</p> · '+(f.status==='CLOSED'?'<span class="paid">ക്ലോസ് ചെയ്തു</span>':'<span class="balance">തുറന്നിരിക്കുന്നു</span>')+'<p>ആകെ ലഭിച്ചത്: <b>'+money(overall)+'</b> · ഇടപാടുകൾ: '+count+'</p><details><summary>ക്ലാസ് തിരിച്ചുള്ള കണക്ക് കാണുക</summary><div style="margin-top:8px">'+breakdown+'</div></details>'+(f.status==='CLOSED'?'<p class="muted">മാസം ക്ലോസ് ചെയ്തത്: '+dateFmt(f.closed_at)+'</p><p><b>കമ്മിറ്റിക്ക് / മാനേജ്മെന്റിന് കൈമാറിയത്:</b> '+(f.handover_amount==null?'വിവരം നൽകിയിട്ടില്ല':money(f.handover_amount))+'</p><p><b>കൈമാറിയ തീയതി:</b> '+(f.handover_date?dateFmt(f.handover_date):'വിവരം നൽകിയിട്ടില്ല')+'</p>':'')+'</div>';
  }).join(''):'<p class="muted">മാസക്കണക്ക് ആരംഭിച്ചിട്ടില്ല.</p>';
 }
-$('closeMonthBtn').onclick=async()=>{if(!confirm('ഇന്ന് വരെയുള്ള തുറന്ന കണക്കുകാലയളവ് ക്ലോസ് ചെയ്ത് നാളെ മുതൽ പുതിയ കണക്ക് തുടങ്ങട്ടേ? ഇന്നത്തെ തീയതി വരെയുള്ള ഫീസ്, മറ്റു വരവ്, ചെലവ് എന്നിവ ഈ റിപ്പോർട്ടിൽ ഉൾപ്പെടും.'))return;try{$('closeMonthBtn').disabled=true;const amount=$('handoverAmount').value===''?null:Number($('handoverAmount').value);const date=$('handoverDate').value||null;const {data,error}=await db.rpc('fee_close_month',{p_handover_amount:amount,p_handover_date:date});if(error)throw error;const {data:d,error:e}=await db.rpc('fee_get_dashboard');if(e)throw e;model=d;renderClass();renderPeriods();await loadFinance();msg('closeStatus','കണക്ക് ക്ലോസ് ചെയ്തു. പുതിയ കാലയളവ്: '+data.next_period+' ('+data.next_start+' മുതൽ '+data.next_end+' വരെ)',true)}catch(e){msg('closeStatus',e.message||'ക്ലോസ് ചെയ്യാനായില്ല')}finally{$('closeMonthBtn').disabled=false}};
+$('closeMonthBtn').onclick=async()=>{if(!confirm('ഇന്ന് വരെയുള്ള തുറന്ന കണക്കുകാലയളവ് ക്ലോസ് ചെയ്ത് നാളെ മുതൽ പുതിയ കണക്ക് തുടങ്ങട്ടേ? ഇന്നത്തെ തീയതി വരെയുള്ള ഫീസ്, മറ്റു വരവ്, ചെലവ് എന്നിവ ഈ റിപ്പോർട്ടിൽ ഉൾപ്പെടും.'))return;try{$('closeMonthBtn').disabled=true;const amount=$('handoverAmount').value===''?null:Number($('handoverAmount').value);const date=$('handoverDate').value||null;const {data,error}=await db.rpc('fee_close_month',{p_handover_amount:amount,p_handover_date:date});if(error)throw error;const {data:d,error:e}=await db.rpc('fee_get_dashboard');if(e)throw e;model=d;renderClass();renderPeriods();await loadFinance();msg('closeStatus','കണക്ക് ക്ലോസ് ചെയ്തു. പുതിയ കണക്ക് നാളെ മുതൽ തുടങ്ങും: '+data.next_start,true)}catch(e){msg('closeStatus',e.message||'ക്ലോസ് ചെയ്യാനായില്ല')}finally{$('closeMonthBtn').disabled=false}};
 
 let financeModel=null;
 async function loadFinance(){
  try{
   const {data,error}=await db.rpc('fee_get_finance');if(error)throw error;financeModel=data;
   const periods=financeModel.periods||[];
-  $('financePeriod').innerHTML=periods.map(p=>'<option value="'+p.id+'">'+esc(p.period_label)+' ('+esc(p.period_start||'')+' – '+esc(p.period_end||'')+')'+(p.status==='OPEN'?' · തുറന്നിരിക്കുന്നു':' · ക്ലോസ് ചെയ്തു')+'</option>').join('');
+  $('financePeriod').innerHTML=periods.map(p=>'<option value="'+p.id+'">'+esc(p.period_label)+(p.status==='OPEN'?' · തുറന്നിരിക്കുന്നു':' · ക്ലോസ് ചെയ്തു')+'</option>').join('');
   const open=periods.find(p=>p.status==='OPEN');if(open)$('financePeriod').value=open.id;
   renderFinance();
  }catch(e){msg('entryStatus',e.message||'കണക്കുകാലയളവ് ലഭിച്ചില്ല')}
