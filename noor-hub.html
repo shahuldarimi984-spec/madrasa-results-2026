@@ -216,7 +216,15 @@ function renderDua(){
  function showFardPrayer(name){
   box.replaceChildren();const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
   const h=document.createElement('h2');h.textContent=name;detail.append(h);
-  const note=document.createElement('p');note.textContent='ഈ പ്രാർത്ഥനയുടെ ഉള്ളടക്കം ലഭിക്കുമ്പോൾ ഇവിടെ ചേർക്കാം.';note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';detail.append(note);
+  const note=document.createElement('p');
+  if(name==='ളുഹ്ർ നിസ്കാര ശേഷം'){
+   note.textContent='الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ○ اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ ○ اللَّهُمَّ اغْفِرْ لَنَا ذُنُوبَنَا وَخَطَايَانَا كُلَّهَا ○ اللَّهُمَّ أَنْعِشْنَا وَاجْبُرْنَا وَاهْدِنَا لِصَالِحِ الْأَعْمَالِ وَالْأَخْلَاقِ ○ إِنَّهُ لَا يَهْدِي لِصَالِحِهَا وَلَا يَصْرِفُ سَيِّئَهَا إِلَّا أَنْتَ تَوَفَّنَا مُسْلِمِينَ وَأَلْحِقْنَا بِالصَّالِحِينَ ○ اللَّهُمَّ اكْتُبْ لِكُلِّ وَاحِدٍ مِنَّا بَرَاءَةً مِنَ النَّارِ وَأَمَانًا مِنَ الْعَذَابِ وَخَلَاصًا مِنَ الْحِسَابِ وَجَوَازًا عَلَى الصِّرَاطِ وَنَصِيبًا مِنَ الْجَنَّةِ وَالْفَوْزَ بِالْجَنَّةِ وَالنَّجَاةَ مِنَ النَّارِ ○ اللَّهُمَّ اغْفِرْ لَنَا وَارْحَمْنَا وَلِوَالِدِينَا وَلِمَشَايِخِنَا وَلِأَسَاتِذَتِنَا وَلِأَصْحَابِنَا وَلِأَحْبَابِنَا وَلِجِيرَانِنَا وَلِمَنْ أَحَبَّ وَأَحْسَنَ إِلَيْنَا وَلِمَنْ لَهُ حَقٌّ عَلَيْنَا وَلِجَمِيعِ أُمَّةِ سَيِّدِنَا مُحَمَّدٍ ﷺ ○ وَقِنَا شَرَّ مَا قَضَيْتَ ○ اللَّهُمَّ احْفَظْنَا يَا فَيَّاضُ مِنْ جَمِيعِ الْبَلَايَا وَالْأَعْدَاءِ وَالْأَمْرَاضِ ○ رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ ○ وَتُبْ عَلَيْنَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ ○ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ ○';
+   note.lang='ar';note.dir='rtl';note.style.cssText='text-align:justify;direction:rtl;font-family:serif;font-size:clamp(22px,5.4vw,30px);font-weight:600;line-height:2.15;color:#17251d;padding:18px 8px;white-space:normal';
+  }else{
+   note.textContent='ഈ പ്രാർത്ഥനയുടെ ഉള്ളടക്കം ലഭിക്കുമ്പോൾ ഇവിടെ ചേർക്കാം.';
+   note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';
+  }
+  detail.append(note);
   makeBack('← നിസ്കാരങ്ങളുടെ പട്ടികയിലേക്ക് മടങ്ങുക',showFardList,detail);box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
  }
  function showCategory(name){
