@@ -55,6 +55,14 @@ button{font:inherit;cursor:pointer}
 #studyGuideSection .subject-view{margin-top:18px}
 #studyGuideSection .subject-grid.class-one-layout{grid-auto-flow:column;grid-template-rows:repeat(2,minmax(132px,auto));grid-template-columns:repeat(2,minmax(0,1fr))}
 .study-lesson-resources{display:grid;gap:12px;margin-top:14px}
+
+#studyGuideSection .study-diniyyat-heading{margin:0 0 4px;color:#17345f;font-size:19px}
+#studyGuideSection .study-diniyyat-lesson{width:100%;text-align:right;border:1px solid #dce4ef;border-radius:13px;background:#fff;padding:15px 16px;color:#17345f;font:inherit;font-weight:800;box-shadow:0 4px 12px #17345f0d;cursor:pointer}
+#studyGuideSection .study-diniyyat-lesson:active{transform:scale(.99)}
+#studyGuideSection .study-diniyyat-detail{background:#fff;border:1px solid #dce4ef;border-radius:13px;padding:18px;min-height:180px;margin-top:12px}
+#studyGuideSection .study-diniyyat-detail h3{margin:0 0 14px;color:#17345f}
+#studyGuideSection .study-diniyyat-detail p{color:#65748a}
+
 .study-resource-card{background:#fff;border:1px solid #dce4ef;border-radius:13px;padding:14px;box-shadow:0 4px 12px #17345f0d}
 .study-resource-card h3{margin:0 0 8px;color:#172b4d;font-size:17px}
 .study-resource-card p{white-space:pre-wrap;line-height:1.6}
@@ -604,9 +612,38 @@ function setStudySubjects(cls){
  const grid=document.querySelector('#studySubjectView .subject-grid');
  grid.classList.toggle('class-one-layout',cls==='STD 1');
  grid.innerHTML=subjects.map(s=>'<button type="button" class="subject-card '+s.key+'" data-subject="'+s.key+'"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">'+s.ar+'</strong><b>'+s.en+'</b></button>').join('');
- grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(cls==='STD 2'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class2HifzMonths)}else if(cls==='STD 3'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class3HifzMonths)}else if(cls==='STD 4'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class4HifzMonths)}else if(cls==='STD 5'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class5HifzMonths)}else if(cls==='STD 6'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class6HifzMonths)}else if(cls==='STD 7'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class7HifzMonths)}else if(cls==='STD 8'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class8HifzMonths)}else if(['STD 2','STD 3','STD 4','STD 5','STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 2'?class2QuranMonths:cls==='STD 3'?class3QuranMonths:cls==='STD 4'?class4QuranMonths:cls==='STD 5'?class5QuranMonths:cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
+ grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(cls==='STD 2'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class2HifzMonths)}else if(cls==='STD 3'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class3HifzMonths)}else if(cls==='STD 4'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class4HifzMonths)}else if(cls==='STD 5'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class5HifzMonths)}else if(cls==='STD 6'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class6HifzMonths)}else if(cls==='STD 7'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class7HifzMonths)}else if(cls==='STD 8'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class8HifzMonths)}else if(['STD 2','STD 3','STD 4','STD 5','STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 2'?class2QuranMonths:cls==='STD 3'?class3QuranMonths:cls==='STD 4'?class4QuranMonths:cls==='STD 5'?class5QuranMonths:cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else if(cls==='STD 1'&&btn.dataset.subject==='diniyyat'){openClassOneDiniyyatLessons()}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
 }
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+
+function openClassOneDiniyyatLessons(){
+ const titles=['പാഠം ഒന്ന് – നമ്മുടെ നബി','പാഠം രണ്ട് – അല്ലാഹു','പാഠം മൂന്ന് – ഉമ്മ','പാഠം നാല് – ഉപ്പ','പാഠം അഞ്ച് – ഉസ്താദ്','പാഠം 6 (1) – നമ്മുടെ കൂട്ടുകാർ','പാഠം 6 (2) – കുട്ടിപ്പാട്ടുകൾ'];
+ const host=document.querySelector('#studySubjectView .subject-grid');
+ const note=document.getElementById('studySubjectNote');
+ const old=document.getElementById('studyDiniyyatLessons');if(old)old.remove();
+ const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();
+ const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.id='studySubjectExit';exit.type='button';
+ const box=studyElement('div','study-lesson-resources');box.id='studyDiniyyatLessons';
+ function showList(){
+  box.innerHTML='';
+  const heading=studyElement('h3','study-diniyyat-heading','ദീനിയാത്തും അഖ്‌ലാഖും');
+  box.append(heading);
+  titles.forEach(title=>{
+   const b=studyElement('button','study-diniyyat-lesson',title);b.type='button';
+   b.addEventListener('click',()=>showLesson(title));box.append(b);
+  });
+ }
+ function showLesson(title){
+  box.innerHTML='';
+  const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);
+  const panel=studyElement('section','study-diniyyat-detail');
+  panel.append(studyElement('h3','',title),studyElement('p','','ഈ പാഠത്തിന്റെ നോട്ട്സ് പിന്നീട് ചേർക്കാം.'));
+  box.append(back,panel);
+ }
+ exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;note.hidden=false;});
+ note.after(exit,box);showList();
+}
+
 
 const class8QuranMonths=[
  {name:'ശവ്വാൽ',en:'Shawwal',juz:11,start:[9,93],end:[11,5]},
