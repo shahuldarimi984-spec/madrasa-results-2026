@@ -104,6 +104,23 @@ body.continuous-reading .mushaf-frame{padding:0!important;border:0!important;bor
 .adhkar-item b{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;background:#e8f1e6;color:#176044}
 .adhkar-detail{margin-top:12px;background:#fffdf6;border:1px solid #d9dfce;border-radius:13px;padding:16px}
 .adhkar-arabic{font-family:serif;font-size:27px;line-height:2.1;text-align:right;direction:rtl;color:#183d2e;white-space:pre-line}
+
+/* Qur'an Khatm tracker */
+#khatmModal{position:fixed;inset:0;z-index:10050;background:#071d16b8;display:none;align-items:center;justify-content:center;padding:18px}
+#khatmModal.open{display:flex}
+.khatm-card{width:min(440px,100%);background:#fffdf6;border:1px solid #d8c18b;border-radius:20px;padding:22px 18px;box-shadow:0 18px 60px #0005;text-align:center}
+.khatm-card .crescent{font-size:32px;margin-bottom:7px}
+.khatm-card h3{margin:0 0 8px;color:#164b37;font-size:20px}
+.khatm-card p{margin:7px 0;color:#52675a;line-height:1.8;font-size:14px}
+.khatm-progress{height:9px;background:#e7eee5;border-radius:20px;overflow:hidden;margin:13px 0 6px}
+.khatm-progress span{display:block;height:100%;background:linear-gradient(90deg,#176044,#d2ad5c);width:0}
+.khatm-actions{display:grid;gap:8px;margin-top:15px}
+.khatm-actions button{border:0;border-radius:11px;padding:12px;font-weight:850;background:#176044;color:white}
+.khatm-actions button.secondary{background:#edf5ed;color:#20563e;border:1px solid #c6d9c9}
+.khatm-actions button.muted{background:#f6eee7;color:#81512e;border:1px solid #ead8c6}
+#khatmProgressBox{margin:12px 0 14px;padding:13px;border:1px solid #d9e5d8;border-radius:13px;background:#f8fbf5}
+#khatmProgressText{font-size:12px;color:#52675a;font-weight:750}
+
 </style>
 </head>
 <body>
@@ -150,6 +167,17 @@ body.continuous-reading .mushaf-frame{padding:0!important;border:0!important;bor
 <div class="placeholder" id="otherContent"></div>
 </section>
 </main>
+
+<div id="khatmModal" role="dialog" aria-modal="true" aria-labelledby="khatmTitle">
+ <div class="khatm-card">
+  <div class="crescent">🌙</div>
+  <h3 id="khatmTitle">ഖുർആൻ ഖത്മ്</h3>
+  <p id="khatmMessage"></p>
+  <div id="khatmProgressBox" hidden><div class="khatm-progress"><span id="khatmProgressBar"></span></div><div id="khatmProgressText"></div></div>
+  <div class="khatm-actions" id="khatmActions"></div>
+ </div>
+</div>
+
 <div id="autoScrollDock" aria-label="ഓട്ടോമാറ്റിക് സ്ക്രോൾ നിയന്ത്രണങ്ങൾ">
  <button id="autoScrollFloat" type="button" aria-label="ഓട്ടോ സ്ക്രോൾ ഓൺ അല്ലെങ്കിൽ ഓഫ്">↕ ഓട്ടോ സ്ക്രോൾ ON</button>
  <label id="autoSpeedLabel" for="autoSpeedDock">സ്ക്രോൾ വേഗം</label>
@@ -403,7 +431,7 @@ function renderAdhkar(){
 }
 document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>{
  const key=b.dataset.section;
- if(key==='quran'){show('quranPanel');loadSurahs();return}
+ if(key==='quran'){show('quranPanel');loadSurahs();offerResume();return}
  if(key==='majlis'){location.href='majlisunnoor.html';return}
  if(key==='haddad'){location.href='haddad.html';return}
  if(key==='mawlid'){location.href='mawlid-list.html';return}
@@ -412,6 +440,40 @@ document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click
  const data={};
  const item=data[key];document.getElementById('otherTitle').textContent=item[0];document.getElementById('otherHint').textContent=item[1];document.getElementById('otherContent').textContent=item[2];show('otherPanel');
 }));
+
+/* Device-local Khatm progress: stays on this phone/browser only */
+const KHATM_KEY='aum_noor_hub_quran_khatm_v1';
+function getKhatm(){try{return JSON.parse(localStorage.getItem(KHATM_KEY)||'null')}catch(e){return null}}
+function setKhatm(page){const p=Math.max(1,Math.min(604,Number(page)||1));const old=getKhatm()||{};const data={page:p,updatedAt:new Date().toISOString(),startedAt:old.startedAt||new Date().toISOString(),completedAt:p===604?(old.completedAt||new Date().toISOString()):null};localStorage.setItem(KHATM_KEY,JSON.stringify(data));}
+function khatmModal(title,message,buttons,progress){
+ const modal=document.getElementById('khatmModal'),actions=document.getElementById('khatmActions'),box=document.getElementById('khatmProgressBox');
+ document.getElementById('khatmTitle').textContent=title;document.getElementById('khatmMessage').textContent=message;actions.replaceChildren();
+ if(progress){box.hidden=false;document.getElementById('khatmProgressBar').style.width=progress.percent+'%';document.getElementById('khatmProgressText').textContent=progress.text}else box.hidden=true;
+ buttons.forEach(item=>{const b=document.createElement('button');b.type='button';b.textContent=item.label;if(item.kind)b.className=item.kind;b.addEventListener('click',()=>{modal.classList.remove('open');item.run()});actions.append(b)});
+ modal.classList.add('open');
+}
+function askSaveAndExit(destination){
+ if(autoScrollOn)stopAutoScroll();
+ const saved=getKhatm();const page=Math.max(1,currentPage||1);
+ khatmModal('ഇന്നത്തെ പാരായണം ഇവിടെ അവസാനിപ്പിക്കുകയാണോ?','നിങ്ങൾ ഇപ്പോൾ എത്തിയ മുസ്ഹഫ് പേജ് നാളത്തെ ഓത്തിനായി ഈ ഫോണിൽ മാത്രം സൂക്ഷിക്കട്ടേ?',[
+  {label:'അതെ, സ്ഥലം സേവ് ചെയ്യുക',run:()=>{setKhatm(page);stopAudio();destination()}},
+  {label:'സേവ് ചെയ്യാതെ പുറത്തുകടക്കുക',kind:'secondary',run:()=>{stopAudio();destination()}},
+  {label:'ഇവിടെത്തന്നെ തുടരുക',kind:'muted',run:()=>{}}
+ ],{percent:Math.round((page/604)*100),text:'ഇപ്പോഴത്തെ സ്ഥാനം: പേജ് '+page+' / 604 · '+Math.round((page/604)*100)+'% പൂർത്തിയായി'});
+}
+function offerResume(){
+ const saved=getKhatm();if(!saved||!saved.page)return;
+ const p=Math.max(1,Math.min(604,Number(saved.page)||1)),pct=Math.round(p/604*100);
+ khatmModal('🌙 ഇന്നലത്തെ ഓത്ത് തുടരട്ടേ?','കഴിഞ്ഞ തവണ നിങ്ങൾ പേജ് '+p+'-ൽ ഓത്ത് നിർത്തിയിരുന്നു. അവിടെനിന്ന് തുടരാമോ?',[
+  {label:'അതെ, ബാക്കിയുള്ള ഭാഗം തുറക്കുക',run:()=>{openSavedPage(p)}},
+  {label:'പുതിയ ഓത്ത് ആരംഭിക്കുക',kind:'secondary',run:()=>{localStorage.removeItem(KHATM_KEY);document.getElementById('surahSearch').value='';renderSurahs()}},
+  {label:'പിന്നീട് തീരുമാനിക്കാം',kind:'muted',run:()=>{}}
+ ],{percent:pct,text:'ഖുർആൻ പുരോഗതി: '+pct+'% · മുസ്ഹഫ് പേജ് '+p+' / 604'});
+}
+async function openSavedPage(p){
+ show('readerPanel');document.getElementById('surahTitle').textContent='ഖുർആൻ الكريم';document.getElementById('surahInfo').textContent='നിങ്ങൾ മുമ്പ് നിർത്തിയ സ്ഥലത്തുനിന്ന് തുടരാം';await loadMushafPage(p);
+}
+
 let surahs=[],currentPage=1,pageAyahs=[],audioIndex=0,audioPlaying=false,autoScrollOn=false,scrollTimer=null,autoAudioMode=false,pageAudioStarted=false,pageAudioFinished=false,pageScrollFinished=false;
 let autoScrollSpeed=1.5;
 const scrollSpeedInput=document.getElementById('scrollSpeed');
@@ -463,7 +525,7 @@ document.getElementById('nextPage').addEventListener('click',()=>loadMushafPage(
 document.getElementById('selfNextPage').addEventListener('click',()=>{if(currentPage>=604)return;autoAudioMode=false;stopAudio();if(autoScrollOn)advanceAutoPage();else loadMushafPage(currentPage+1)});
 document.getElementById('goPage').addEventListener('click',()=>loadMushafPage(document.getElementById('pageJump').value));
 document.getElementById('pageJump').addEventListener('keydown',e=>{if(e.key==='Enter')loadMushafPage(e.target.value)});
-document.getElementById('backSurahs').addEventListener('click',()=>{stopAudio();show('quranPanel')});
+document.getElementById('backSurahs').addEventListener('click',()=>askSaveAndExit(()=>show('quranPanel')));
 function stopAudio(){audio.pause();audioPlaying=false;document.getElementById('audioPlay').textContent='▶ പാരായണം കേൾക്കുക'}
 async function playPageAudio(){
  if(!pageAyahs.length){document.getElementById('readerStatus').textContent='ഓഡിയോയ്ക്കുള്ള ആയത്തുകൾ ലഭ്യമല്ല.';return}
@@ -587,6 +649,6 @@ document.getElementById('autoScroll').addEventListener('click',async()=>{
   window.scrollBy({top:autoScrollSpeed*1.5,behavior:'auto'});
  },30);
 });
-document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{stopAudio();show('homePanel')}));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>{if(!document.getElementById('readerPanel').classList.contains('hidden'))askSaveAndExit(()=>show('homePanel'));else show('homePanel')}));
 </script>
 </body></html>
