@@ -101,6 +101,22 @@ button{font:inherit;cursor:pointer}
 .uppa-message{margin:15px 0;padding:14px;border-radius:17px;background:linear-gradient(120deg,#fff0c9,#ffe8dc);border:2px dashed #e6bd76;text-align:center;color:#79501d;font-weight:950;line-height:1.8}
 .uppa-poem{margin-top:19px;padding:15px 12px;border-radius:21px;background:linear-gradient(145deg,#e6f1ff,#fff0d9 58%,#f0eaff);border:2px solid #cbdcf2;box-shadow:0 5px 14px #31557b14}
 .uppa-poem h3{text-align:center;margin:0 0 12px;color:#315d8a;font-size:22px}.uppa-poem .uppa-stanza{margin:10px 0;padding:12px 7px;border-radius:14px;background:#ffffffd9;text-align:center;color:#3d5875;font-size:17px;font-weight:900;line-height:1.95}
+/* Class 1 - Lesson 5: cheerful classroom chalkboard theme */
+.ustad-lesson-page{padding:14px;border-radius:23px;background:linear-gradient(150deg,#f1fff9,#effaff 52%,#fff8e8);color:#254c58}
+.ustad-hero{padding:22px 12px;border-radius:20px;text-align:center;background:linear-gradient(130deg,#087b78,#20a69a 58%,#7ac7ae);color:#fff;box-shadow:0 7px 18px #176d6828}
+.ustad-hero .ustad-stars{font-size:30px;letter-spacing:7px}.ustad-hero .ustad-label{display:inline-block;margin-top:7px;padding:5px 15px;border-radius:20px;background:#fff0bd;color:#76521b;font-weight:950}.ustad-hero h2{margin:9px 0 0;color:#fff;font-size:29px;font-weight:950}
+.ustad-picture{margin:14px auto 18px;padding:10px;max-width:350px;border-radius:20px;background:#fff;border:2px solid #c9e9df;box-shadow:0 5px 15px #286b6518;text-align:center}
+.ustad-picture svg{display:block;width:100%;height:auto}.ustad-picture small{display:block;margin-top:5px;color:#27766d;font-weight:850}
+.ustad-heading{text-align:center;margin:18px 0 12px;color:#087b78;font-size:20px;font-weight:950}
+.ustad-facts{display:grid;grid-template-columns:1fr;gap:9px}
+.ustad-fact{display:flex;align-items:center;gap:11px;padding:12px;border-radius:15px;background:#fff;border:1.5px solid #cde8df;box-shadow:0 3px 10px #1d63540e}
+.ustad-fact:nth-child(3n+1){background:#fff6df;border-color:#f0dfaa}.ustad-fact:nth-child(3n+2){background:#eaf7ff;border-color:#cce6f4}.ustad-fact:nth-child(3n){background:#effbed;border-color:#d5edcc}
+.ustad-fact .ustad-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#ffffffc9;font-size:23px}
+.ustad-fact .ustad-text{font-size:15.5px;font-weight:900;line-height:1.7;color:#345b60}
+.ustad-reminder{margin:15px 0;padding:14px;border-radius:17px;background:linear-gradient(120deg,#e2f7ed,#fff0c9);border:2px dashed #83c7ae;text-align:center;color:#27685c;font-weight:950;line-height:1.8}
+.ustad-poem{margin-top:19px;padding:15px 12px;border-radius:21px;background:linear-gradient(145deg,#fff0c9,#e8f6ff 55%,#e8f8ee);border:2px solid #c7e4d9;box-shadow:0 5px 14px #23685b12}
+.ustad-poem h3{text-align:center;margin:0 0 12px;color:#16766d;font-size:22px}.ustad-poem .ustad-stanza{margin:10px 0;padding:12px 8px;border-radius:14px;background:#ffffffdf;text-align:center;color:#385b63;font-size:17px;font-weight:900;line-height:1.95}
+
 @media(max-width:360px){.uppa-facts{grid-template-columns:1fr}.uppa-fact{min-height:0}}
 
 /* Class 1 - Lesson 3: warm mother-and-child scrapbook theme */
@@ -835,6 +851,49 @@ function openClassOneDiniyyatLessons(){
       <h3>🎵 ഉപ്പ</h3>
       <div class="uppa-stanza">ഉപ്പാ ഉപ്പാ പൊന്നുപ്പാ<br>തുണയായെന്നും പൊന്നുപ്പാ<br>രാവും പകലും കഷ്ടപ്പെട്ട്<br>ഭാരം പേറും പൊന്നുപ്പാ</div>
       <div class="uppa-stanza">ഉപ്പയിലിഷ്ടം ചൊരിയേണം<br>ഉത്തമരാകാൻ അത് വേണം<br>അവരുടെ തൃപ്തിയിലെന്നും റബ്ബിൻ<br>തൃപ്തിയുമുണ്ടെന്നറിയേണം</div>
+     </section>
+    </article>`;
+  }else if(title.startsWith('പാഠം 5')){
+   panel.innerHTML=`
+    <article class="ustad-lesson-page">
+     <header class="ustad-hero"><div class="ustad-stars">📚 ✨ 🖍️</div><span class="ustad-label">പാഠം 5</span><h2>ഉസ്താദ്</h2></header>
+     <div class="ustad-picture" role="img" aria-label="ക്ലാസ് മുറിയിൽ കുട്ടികൾക്ക് പഠിപ്പിക്കുന്ന ഉസ്താദിന്റെ ചിത്രം">
+      <svg viewBox="0 0 340 185" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+       <defs><linearGradient id="ustadbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e1f7f0"/><stop offset="1" stop-color="#fff0ce"/></linearGradient></defs>
+       <rect x="2" y="2" width="336" height="181" rx="17" fill="url(#ustadbg)"/>
+       <rect x="27" y="20" width="286" height="82" rx="9" fill="#246c5d" stroke="#b8874c" stroke-width="5"/>
+       <text x="170" y="54" font-size="17" text-anchor="middle" fill="#fff5c9" font-weight="bold">بِسْمِ اللّٰهِ</text>
+       <path d="M95 73q16-18 32 0q16-18 32 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+       <path d="M0 151Q85 136 170 151T340 150V185H0Z" fill="#c3e5ce"/>
+       <circle cx="171" cy="119" r="19" fill="#d9a17c"/>
+       <path d="M151 117Q151 94 173 96Q193 98 191 116Q177 108 151 117" fill="#51403c"/>
+       <path d="M136 178Q132 137 153 131Q172 123 190 132Q210 142 205 178Z" fill="#397da0"/>
+       <path d="M154 134Q132 141 116 126M190 136Q212 122 226 109" fill="none" stroke="#d9a17c" stroke-width="10" stroke-linecap="round"/>
+       <path d="M224 107l12-24" stroke="#d7a84c" stroke-width="5" stroke-linecap="round"/>
+       <circle cx="69" cy="139" r="13" fill="#dca27e"/><path d="M53 178Q50 151 68 151Q86 151 85 178Z" fill="#e6a45f"/>
+       <circle cx="270" cy="139" r="13" fill="#dca27e"/><path d="M253 178Q251 151 270 151Q289 151 287 178Z" fill="#8a83bd"/>
+       <path d="M37 31l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1zM299 116l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f0bd56"/>
+      </svg>
+      <small>അറിവിന്റെ വെളിച്ചം പകരുന്ന ഉസ്താദ് 🌟</small>
+     </div>
+     <h3 class="ustad-heading">📖 ഉസ്താദിനെക്കുറിച്ചുള്ള കാര്യങ്ങൾ</h3>
+     <div class="ustad-facts">
+      <div class="ustad-fact"><span class="ustad-icon">📚</span><span class="ustad-text">നമുക്ക് അറിവ് പഠിപ്പിച്ചു തരുന്നത് : ഉസ്താദ്</span></div>
+      <div class="ustad-fact"><span class="ustad-icon">🕌</span><span class="ustad-text">നമുക്ക് ഇസ്ലാം ദീൻ പഠിപ്പിച്ചു തരുന്നത് : ഉസ്താദ്</span></div>
+      <div class="ustad-fact"><span class="ustad-icon">🏅</span><span class="ustad-text">അറിവ് പഠിപ്പിച്ചു തരുന്നവർക്ക് വലിയ സ്ഥാനമുണ്ട്</span></div>
+      <div class="ustad-fact"><span class="ustad-icon">💚</span><span class="ustad-text">ഉസ്താദുമാരെ നാം ബഹുമാനിക്കണം</span></div>
+      <div class="ustad-fact"><span class="ustad-icon">👂</span><span class="ustad-text">അവരുടെ വാക്കുകൾ അനുസരിക്കണം</span></div>
+      <div class="ustad-fact"><span class="ustad-icon">🤲</span><span class="ustad-text">അവർക്കു വേണ്ടി പ്രാർത്ഥിക്കണം</span></div>
+      <div class="ustad-fact"><span class="ustad-icon">🌍</span><span class="ustad-text">അധ്യാപകൻ ഏത് മതത്തിൽ പെട്ടവരായാലും അവരെ ബഹുമാനിക്കണം</span></div>
+      <div class="ustad-fact"><span class="ustad-icon">🧭</span><span class="ustad-text">സ്വർഗത്തിലേക്കുള്ള നമ്മുടെ വഴികാട്ടികളാണ് : മതം പഠിപ്പിക്കുന്നവർ</span></div>
+      <div class="ustad-fact"><span class="ustad-icon">🌷</span><span class="ustad-text">ഉസ്താദുമാരെ വെറുപ്പിക്കരുത്</span></div>
+      <div class="ustad-fact"><span class="ustad-icon">⭐</span><span class="ustad-text">നല്ലവരിൽ ഉൾപ്പെടാൻ നാം ശ്രമിക്കണം</span></div>
+     </div>
+     <div class="ustad-reminder">💛 ഉസ്താദിനെ ബഹുമാനിക്കാം, അവരുടെ വാക്കുകൾ അനുസരിക്കാം, അവർക്കായി പ്രാർത്ഥിക്കാം.</div>
+     <section class="ustad-poem">
+      <h3>🎵 ഉസ്താദ്</h3>
+      <div class="ustad-stanza">അറിവിൻ വെളിച്ചം നമുക്ക് പകരും<br>അറിവിൽ കോർക്കും ഉസ്താദ്<br>സന്മാർഗത്തിൽ നമ്മെ നയിക്കും<br>സദ്ഗുണമേകും ഉസ്താദ്</div>
+      <div class="ustad-stanza">എന്നും ജീവിതവഴിയിൽ നമ്മൾ<br>അവരെ ബഹുമാനിക്കേണം<br>എല്ലാ കാലവുമവരെ നമ്മൾ<br>ആദരത്താൽ ഓർക്കിക്കേണം</div>
      </section>
     </article>`;
   }else{
