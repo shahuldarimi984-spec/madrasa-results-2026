@@ -87,6 +87,24 @@ button{font:inherit;cursor:pointer}
 .allah-fact.dua-row{align-items:flex-start;flex-direction:column;gap:5px}.allah-fact.dua-row .allah-copy{width:100%}.allah-fact.dua-row .allah-dua{width:100%;text-align:center;direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:24px;font-weight:900;color:#12614d;line-height:1.7}
 .allah-reminder{margin:16px 0;padding:13px;border-radius:17px;background:linear-gradient(120deg,#e5f4ff,#e8fff0);border:2px dashed #8ac9b2;text-align:center;color:#23634f;font-weight:900}
 .allah-poem{margin-top:20px;padding:15px 12px;border-radius:22px;background:linear-gradient(145deg,#e6f5ff,#f4eaff 55%,#fff0d9);border:2px solid #c8dff0}.allah-poem h3{text-align:center;margin:0 0 12px;color:#315c91;font-size:22px}.allah-poem .allah-verse{margin:9px 0;padding:12px 7px;border-radius:14px;background:#ffffffd9;text-align:center;color:#38516e;font-size:17px;font-weight:900;line-height:1.9}.allah-poem .allah-verse:last-child{background:#e7f8e9;color:#246347}
+/* Class 1 - Lesson 3: warm mother-and-child scrapbook theme */
+.umm-lesson-page{padding:13px;border-radius:24px;background:linear-gradient(155deg,#fff0f4,#fff8ed 48%,#f4efff);color:#65445b}
+.umm-hero{position:relative;padding:22px 13px 18px;border-radius:22px;text-align:center;background:linear-gradient(135deg,#bd5687,#e58ba5 55%,#f2b7a5);color:#fff;box-shadow:0 7px 18px #a34b7628}
+.umm-hero .umm-flower{font-size:31px;letter-spacing:7px}.umm-hero .umm-badge{display:inline-block;margin-top:7px;padding:5px 15px;border-radius:20px;background:#fff2d6;color:#9a4e69;font-weight:950}.umm-hero h2{margin:9px 0 0;color:#fff;font-size:29px;font-weight:950}
+.umm-picture{margin:14px auto 18px;max-width:350px;padding:12px;border-radius:20px;background:#fff;border:2px solid #f6d5df;box-shadow:0 5px 15px #9d5b7820;text-align:center}
+.umm-picture svg{display:block;width:100%;height:auto}.umm-picture small{display:block;margin-top:5px;color:#a05274;font-weight:850}
+.umm-heading{text-align:center;margin:18px 0 12px;color:#a34f76;font-size:20px;font-weight:950}
+.umm-points{display:grid;grid-template-columns:1fr;gap:9px}
+.umm-point{display:flex;align-items:center;gap:11px;padding:12px;border-radius:16px;background:#fff;border:1.5px solid #f2d6e0;box-shadow:0 3px 10px #914d6d10}
+.umm-point:nth-child(3n+1){background:#fff0f3;border-color:#f6d1df}.umm-point:nth-child(3n+2){background:#fff7e8;border-color:#f4e0b5}.umm-point:nth-child(3n){background:#f4efff;border-color:#ddd3fa}
+.umm-point .umm-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:#ffffffc9;font-size:23px}
+.umm-point .umm-text{font-size:16px;font-weight:900;line-height:1.7;color:#68485d}
+.umm-love-note{margin:16px 0;padding:14px;border-radius:18px;background:linear-gradient(120deg,#ffe1eb,#fff0d7);border:2px dashed #e6a3b8;text-align:center;color:#9b4f70;font-weight:950;font-size:17px}
+.umm-poem{margin-top:19px;padding:15px 12px;border-radius:22px;background:linear-gradient(145deg,#f8eaff,#ffeaf0 55%,#fff3db);border:2px solid #e8c9ec;box-shadow:0 5px 14px #79517d14}
+.umm-poem h3{text-align:center;margin:0 0 12px;color:#98517e;font-size:22px}
+.umm-poem .umm-stanza{margin:10px 0;padding:12px 8px;border-radius:15px;background:#ffffffd9;text-align:center;color:#694b69;font-size:17px;font-weight:900;line-height:1.95}
+@media(max-width:360px){.umm-point{padding:10px}.umm-point .umm-text{font-size:15px}}
+
 @media(max-width:360px){.allah-fact{gap:8px;padding:10px}.allah-fact .allah-copy{font-size:14px}.allah-fact .allah-answer{font-size:19px}}
 @media(max-width:360px){.diniyyat-facts{grid-template-columns:1fr}}
 
@@ -726,6 +744,49 @@ function openClassOneDiniyyatLessons(){
      <p>ആമിന എന്നവരാണുമ്മാ<br>അബ്ദുല്ലാഹ് അവരുപ്പയുമാ<br>നബിയോടുള്ള മഹബ്ബത്താണേ<br>വിജയത്തിൻ വഴി ഓർക്കേണം</p>
     </section>
    </article>`;
+  }else if(title.startsWith('പാഠം 3')){
+   panel.innerHTML=`
+    <article class="umm-lesson-page">
+     <header class="umm-hero"><div class="umm-flower">🌸 💗 🌸</div><span class="umm-badge">പാഠം 3</span><h2>ഉമ്മ</h2></header>
+     <div class="umm-picture" role="img" aria-label="ഉമ്മയും കുഞ്ഞും ചേർന്നുള്ള സ്നേഹപൂർണ്ണമായ ചിത്രം">
+      <svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+       <defs><linearGradient id="ummbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe1ed"/><stop offset="1" stop-color="#fff1d8"/></linearGradient></defs>
+       <rect x="2" y="2" width="336" height="186" rx="18" fill="url(#ummbg)"/>
+       <circle cx="42" cy="35" r="12" fill="#fff" opacity=".8"/><circle cx="300" cy="40" r="16" fill="#fff" opacity=".7"/>
+       <path d="M22 166Q42 125 62 166M279 166Q299 125 319 166" fill="none" stroke="#91bd83" stroke-width="7" stroke-linecap="round"/>
+       <path d="M85 174Q75 104 116 79Q151 57 181 86Q202 107 196 174Z" fill="#b95d88"/>
+       <path d="M110 84Q104 38 148 29Q192 27 199 74Q181 104 133 96Z" fill="#583d58"/>
+       <ellipse cx="154" cy="78" rx="31" ry="37" fill="#e8ae8f"/>
+       <path d="M123 70Q125 32 158 31Q189 37 188 67Q171 53 150 55Q136 56 123 70" fill="#583d58"/>
+       <path d="M180 104Q216 84 239 113Q254 131 239 153Q218 169 190 148Z" fill="#f0c19d"/>
+       <ellipse cx="218" cy="124" rx="22" ry="25" fill="#e8ae8f"/>
+       <path d="M197 113Q199 88 224 95Q243 102 239 119Q222 108 197 113" fill="#7b5271"/>
+       <path d="M172 112Q193 95 207 116Q216 132 199 145" fill="none" stroke="#e8ae8f" stroke-width="12" stroke-linecap="round"/>
+       <path d="M115 174Q140 146 177 170" fill="none" stroke="#f5d6df" stroke-width="7" stroke-linecap="round"/>
+       <path d="M63 52l5 10 11 2-8 7 2 11-10-6-10 6 2-11-8-7 11-2zM271 72l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f4bd58"/>
+       <path d="M44 122q8-14 16 0q8-14 16 0q-8 16-16 22q-8-6-16-22M268 27q6-10 12 0q6-10 12 0q-6 12-12 17q-6-5-12-17" fill="#e88cac"/>
+      </svg>
+      <small>ഉമ്മയുടെ സ്നേഹം 💗</small>
+     </div>
+     <h3 class="umm-heading">💞 ഉമ്മയെക്കുറിച്ചുള്ള കാര്യങ്ങൾ</h3>
+     <div class="umm-points">
+      <div class="umm-point"><span class="umm-icon">🤰</span><span class="umm-text">പത്തു മാസത്തോളം നമ്മെ ഗർഭം ധരിച്ചു പ്രസവിച്ചു</span></div>
+      <div class="umm-point"><span class="umm-icon">🫶</span><span class="umm-text">കഷ്ടപ്പെട്ട് വളർത്തി</span></div>
+      <div class="umm-point"><span class="umm-icon">🛁</span><span class="umm-text">കുളിപ്പിച്ച് വസ്ത്രം ധരിപ്പിച്ചു</span></div>
+      <div class="umm-point"><span class="umm-icon">💗</span><span class="umm-text">വേദനിച്ചു പ്രസവിച്ചു</span></div>
+      <div class="umm-point"><span class="umm-icon">🌈</span><span class="umm-text">സ്വർഗം മാതാക്കളുടെ പാദങ്ങൾക്കു കീഴിലാണ്</span></div>
+      <div class="umm-point"><span class="umm-icon">🌷</span><span class="umm-text">എത്ര വലുതായാലും നമുക്ക് എല്ലാറ്റിനും ഉമ്മ തന്നെ വേണം</span></div>
+      <div class="umm-point"><span class="umm-icon">💝</span><span class="umm-text">ഉമ്മയെ നന്നായി സ്നേഹിക്കണം</span></div>
+      <div class="umm-point"><span class="umm-icon">🙏</span><span class="umm-text">വളരെയേറെ ബഹുമാനിക്കണം</span></div>
+      <div class="umm-point"><span class="umm-icon">🌼</span><span class="umm-text">ഉമ്മ പറയുന്നതെല്ലാം അനുസരിക്കണം</span></div>
+     </div>
+     <div class="umm-love-note">💗 ഉമ്മയെ സ്നേഹിക്കാം, ബഹുമാനിക്കാം, അനുസരിക്കാം 💗</div>
+     <section class="umm-poem">
+      <h3>🎵 ഉമ്മ</h3>
+      <div class="umm-stanza">ഉമ്മാ ഉമ്മാ പൊന്നുമ്മാ<br>ജന്മം നൽകിയ പൊന്നുമ്മാ<br>പോറ്റിവളർത്തും ഉമ്മിയ്ക്കും<br>വസ്ത്രമലക്കും പൊന്നുമ്മാ</div>
+      <div class="umm-stanza">ഉമ്മയെ നാം സ്നേഹിക്കേണം<br>നന്മകളിൽ ചാരിയേണം<br>അവരുടെ കാലിനടിയിൽ നമ്മുടെ<br>സ്വർഗം ഉണ്ടെന്നോർക്കേണം</div>
+     </section>
+    </article>`;
   }else{
    panel.innerHTML='<div class="diniyyat-lesson-page"><h3 class="diniyyat-section-title">ഈ പാഠത്തിന്റെ നോട്ടുകൾ ഉടൻ ചേർക്കുന്നതാണ്.</h3></div>';
   }
