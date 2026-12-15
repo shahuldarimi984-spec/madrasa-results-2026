@@ -196,13 +196,31 @@ function renderDua(){
  document.getElementById('otherTitle').textContent='🤲 പ്രാർത്ഥനകൾ, ദുആകൾ';
  document.getElementById('otherHint').textContent='ആവശ്യമായ പ്രാർത്ഥനയുടെ വിഭാഗം തിരഞ്ഞെടുക്കുക.';
  const box=document.getElementById('otherContent');box.className='';
- const categories=['കോമൺ പ്രാർത്ഥന','ഫർള് നിസ്കാര ശേഷമുള്ള പ്രാർത്ഥന','ബാങ്കിന് ശേഷമുള്ള പ്രാർത്ഥന','ഖബറിങ്കലുള്ള പ്രാർത്ഥന','വുളൂഇനു ശേഷം','റമളാനിലുള്ള പ്രാർത്ഥന','തറാവീഹ് & വിത്റിനു ശേഷമുള്ള പ്രാർത്ഥന'];
+ const categories=['കോമൺ പ്രാർത്ഥന','നിസ്കാരങ്ങളുടെ ശേഷമുള്ള പ്രാർത്ഥന','ബാങ്കിന് ശേഷമുള്ള പ്രാർത്ഥന','ഖബറിങ്കലുള്ള പ്രാർത്ഥന','വുളൂഇനു ശേഷം','റമളാനിലുള്ള പ്രാർത്ഥന','തറാവീഹ് & വിത്റിനു ശേഷമുള്ള പ്രാർത്ഥന'];
+ const prayerOptions=['ളുഹ്ർ നിസ്കാര ശേഷം','അസർ നിസ്കാര ശേഷം','മഗ്‌രിബ് നിസ്കാര ശേഷം','ഇശാ നിസ്കാര ശേഷം','സുബ്ഹി നിസ്കാര ശേഷം'];
+ function makeBack(label,handler,detail){
+  const back=document.createElement('button');back.className='back';back.type='button';back.textContent=label;back.addEventListener('click',handler);detail.append(back);
+ }
  function showList(){
   box.replaceChildren();const list=document.createElement('div');list.className='adhkar-list';
   categories.forEach((name,i)=>{const b=document.createElement('button');b.className='adhkar-item';b.type='button';const n=document.createElement('b');n.textContent=i+1;const t=document.createElement('span');t.textContent=name;b.append(n,t);b.addEventListener('click',()=>showCategory(name));list.append(b)});
   box.append(list);window.scrollTo({top:0,behavior:'smooth'});
  }
+ function showFardList(){
+  box.replaceChildren();const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
+  const h=document.createElement('h2');h.textContent='നിസ്കാരങ്ങളുടെ ശേഷമുള്ള പ്രാർത്ഥന';detail.append(h);
+  const list=document.createElement('div');list.className='adhkar-list';
+  prayerOptions.forEach((name,i)=>{const b=document.createElement('button');b.className='adhkar-item';b.type='button';const n=document.createElement('b');n.textContent=i+1;const t=document.createElement('span');t.textContent=name;b.append(n,t);b.addEventListener('click',()=>showFardPrayer(name));list.append(b)});
+  detail.append(list);makeBack('← പ്രാർത്ഥനകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക',showList,detail);box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function showFardPrayer(name){
+  box.replaceChildren();const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
+  const h=document.createElement('h2');h.textContent=name;detail.append(h);
+  const note=document.createElement('p');note.textContent='ഈ പ്രാർത്ഥനയുടെ ഉള്ളടക്കം ലഭിക്കുമ്പോൾ ഇവിടെ ചേർക്കാം.';note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';detail.append(note);
+  makeBack('← നിസ്കാരങ്ങളുടെ പട്ടികയിലേക്ക് മടങ്ങുക',showFardList,detail);box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
+ }
  function showCategory(name){
+  if(name==='നിസ്കാരങ്ങളുടെ ശേഷമുള്ള പ്രാർത്ഥന'){showFardList();return;}
   box.replaceChildren();const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
   const h=document.createElement('h2');h.textContent=name;detail.append(h);
   if(name==='കോമൺ പ്രാർത്ഥന'){
@@ -214,7 +232,7 @@ function renderDua(){
   }else{
    const note=document.createElement('p');note.textContent='ഈ വിഭാഗത്തിലെ പ്രാർത്ഥനകൾ നിങ്ങൾ അയച്ചുതരുമ്പോൾ ഇവിടെ ചേർക്കാം.';note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';detail.append(note);
   }
-  const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← പ്രാർത്ഥനകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക';back.addEventListener('click',showList);detail.append(back);box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
+  makeBack('← പ്രാർത്ഥനകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക',showList,detail);box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
  }
  showList();show('otherPanel');
 }
