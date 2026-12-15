@@ -491,7 +491,7 @@ function askSaveAndExit(destination){
  khatmModal('ഇന്നത്തെ പാരായണം ഇവിടെ അവസാനിപ്പിക്കുകയാണോ?','നിങ്ങൾ ഇപ്പോൾ എത്തിയ മുസ്ഹഫ് പേജ് നാളത്തെ ഓത്തിനായി ഈ ഫോണിൽ മാത്രം സൂക്ഷിക്കട്ടേ?',[
   {label:'അതെ, സ്ഥലം സേവ് ചെയ്യുക',run:()=>{setKhatm(page);stopAudio();destination()}},
   {label:'സേവ് ചെയ്യാതെ പുറത്തുകടക്കുക',kind:'secondary',run:()=>{stopAudio();destination()}},
-  {label:'ഇവിടെത്തന്നെ തുടരുക',kind:'muted',run:()=>{}}
+  {label:'ഇവിടെത്തന്നെ തുടരുക',kind:'muted',run:()=>{readerBackPromptOpen=false}}
  ],{percent:Math.round((page/604)*100),text:'ഇപ്പോഴത്തെ സ്ഥാനം: പേജ് '+page+' / 604 · '+Math.round((page/604)*100)+'% പൂർത്തിയായി'});
 }
 function offerResume(){
