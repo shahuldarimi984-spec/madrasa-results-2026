@@ -75,6 +75,19 @@ button{font:inherit;cursor:pointer}
 .diniyyat-art{margin-top:14px;padding:10px;border-radius:18px;background:linear-gradient(#e5f8ff,#fff8dd);text-align:center}.diniyyat-art svg{width:100%;max-width:330px}.diniyyat-art small{display:block;color:#38627b;font-weight:800}
 .diniyyat-poem{margin-top:18px;padding:15px 10px;border-radius:18px;background:linear-gradient(145deg,#fff0c9,#ffe5ef);border:2px solid #f4d38d}
 .diniyyat-poem h3{text-align:center;color:#8b5412!important;font-size:21px;margin:0 0 10px!important}.diniyyat-poem p{margin:8px 0;padding:10px 6px;border-radius:12px;background:#ffffffc9;text-align:center;color:#3d4562!important;font-size:17px;font-weight:850;line-height:1.9}
+.allah-lesson-page{padding:14px;border-radius:22px;background:linear-gradient(160deg,#effff3,#f0fbff 48%,#fff8df);color:#244b48}
+.allah-hero{padding:23px 14px;border-radius:22px;text-align:center;background:linear-gradient(135deg,#176b58,#38a67c 55%,#8acb8d);color:#fff;box-shadow:0 7px 18px #145b4328}
+.allah-hero .allah-stars{font-size:30px;letter-spacing:8px}.allah-hero .allah-label{display:inline-block;margin-top:7px;padding:5px 14px;border-radius:20px;background:#fff1bf;color:#755015;font-weight:950}.allah-hero h2{margin:10px 0 0;color:#fff;font-size:30px;font-weight:950}
+.allah-chant{margin:14px 0;padding:20px 9px;border-radius:20px;background:linear-gradient(135deg,#fff1c9,#fffdf1);border:2px solid #f0d27e;text-align:center;box-shadow:0 4px 12px #987b2b16}
+.allah-chant .arabic{display:block;direction:rtl;unicode-bidi:isolate;font-family:"Noto Naskh Arabic",serif;font-size:clamp(24px,7vw,32px);font-weight:900;line-height:2;color:#17624f}.allah-chant small{display:block;margin-top:8px;color:#8b671b;font-weight:850}
+.allah-facts-title{text-align:center;margin:20px 0 12px;color:#176b58;font-size:20px;font-weight:950}.allah-facts{display:grid;grid-template-columns:1fr;gap:9px}
+.allah-fact{display:flex;align-items:center;gap:11px;padding:12px;border-radius:15px;background:#fff;border:1.5px solid #cfeadd;box-shadow:0 3px 9px #185b4110}
+.allah-fact:nth-child(3n+1){background:#fff8df;border-color:#f1df9e}.allah-fact:nth-child(3n+2){background:#eaf8ff;border-color:#c8e9f6}.allah-fact:nth-child(3n){background:#effbea;border-color:#d4edc8}
+.allah-fact .allah-icon{flex:0 0 39px;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#ffffffc9;font-size:22px}.allah-fact .allah-copy{flex:1;min-width:0;font-size:15px;line-height:1.65;font-weight:850;color:#385d58}.allah-fact .allah-answer{flex:0 0 auto;direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:22px;font-weight:900;color:#12614d}
+.allah-fact.dua-row{align-items:flex-start;flex-direction:column;gap:5px}.allah-fact.dua-row .allah-copy{width:100%}.allah-fact.dua-row .allah-dua{width:100%;text-align:center;direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:24px;font-weight:900;color:#12614d;line-height:1.7}
+.allah-reminder{margin:16px 0;padding:13px;border-radius:17px;background:linear-gradient(120deg,#e5f4ff,#e8fff0);border:2px dashed #8ac9b2;text-align:center;color:#23634f;font-weight:900}
+.allah-poem{margin-top:20px;padding:15px 12px;border-radius:22px;background:linear-gradient(145deg,#e6f5ff,#f4eaff 55%,#fff0d9);border:2px solid #c8dff0}.allah-poem h3{text-align:center;margin:0 0 12px;color:#315c91;font-size:22px}.allah-poem .allah-verse{margin:9px 0;padding:12px 7px;border-radius:14px;background:#ffffffd9;text-align:center;color:#38516e;font-size:17px;font-weight:900;line-height:1.9}.allah-poem .allah-verse:last-child{background:#e7f8e9;color:#246347}
+@media(max-width:360px){.allah-fact{gap:8px;padding:10px}.allah-fact .allah-copy{font-size:14px}.allah-fact .allah-answer{font-size:19px}}
 @media(max-width:360px){.diniyyat-facts{grid-template-columns:1fr}}
 
 .study-resource-card{background:#fff;border:1px solid #dce4ef;border-radius:13px;padding:14px;box-shadow:0 4px 12px #17345f0d}
@@ -651,7 +664,35 @@ function openClassOneDiniyyatLessons(){
   box.innerHTML='';
   const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);
   const panel=studyElement('section','study-diniyyat-detail');
-  panel.innerHTML=`
+  if(title.includes('അല്ലാഹു')){
+   panel.innerHTML=`
+    <article class="allah-lesson-page">
+     <header class="allah-hero"><div class="allah-stars">✦ 🌙 ✦</div><span class="allah-label">പാഠം 2</span><h2>അല്ലാഹു</h2></header>
+     <section class="allah-chant"><span class="arabic">اللّٰهُ اللّٰهُ اللّٰهُ اللّٰهُ اللّٰهُ اللّٰهُ</span><span class="arabic">اللّٰهُ اللّٰهُ اللّٰهُ لَا إِلٰهَ إِلَّا اللّٰهُ</span><small>അല്ലാഹുവിനെ ഓർക്കാം</small></section>
+     <h3 class="allah-facts-title">🌿 അല്ലാഹുവിനെക്കുറിച്ചുള്ള അറിവുകൾ</h3>
+     <div class="allah-facts">
+      <div class="allah-fact"><span class="allah-icon">🌱</span><span class="allah-copy">നമ്മെ സൃഷ്ടിച്ചത്</span><span class="allah-answer">الله</span></div>
+      <div class="allah-fact"><span class="allah-icon">🤲</span><span class="allah-copy">ആരാധനക്കർഹൻ</span><span class="allah-answer">الله</span></div>
+      <div class="allah-fact"><span class="allah-icon">🌍</span><span class="allah-copy">എല്ലാം പടച്ചവൻ</span><span class="allah-answer">الله</span></div>
+      <div class="allah-fact"><span class="allah-icon">🍎</span><span class="allah-copy">എല്ലാ ജീവികൾക്കും ആഹാരം നൽകുന്നവൻ</span><span class="allah-answer">الله</span></div>
+      <div class="allah-fact"><span class="allah-icon">🌼</span><span class="allah-copy">നമ്മെ ജീവിപ്പിക്കുകയും മരിപ്പിക്കുകയും ചെയ്യുന്നവൻ</span><span class="allah-answer">الله</span></div>
+      <div class="allah-fact"><span class="allah-icon">👂</span><span class="allah-copy">എല്ലാം കേൾക്കുന്നതും കാണുന്നതും അറിയുന്നതും</span><span class="allah-answer">الله</span></div>
+      <div class="allah-fact dua-row"><span class="allah-icon">🍽️</span><span class="allah-copy">ഭക്ഷണം കഴിക്കാൻ തുടങ്ങുമ്പോൾ നാം ചൊല്ലണം</span><span class="allah-dua">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</span></div>
+      <div class="allah-fact dua-row"><span class="allah-icon">😊</span><span class="allah-copy">ഭക്ഷണം കഴിച്ചു കഴിഞ്ഞാൽ നാം ചൊല്ലണം</span><span class="allah-dua">الْحَمْدُ لِلّٰهِ</span></div>
+      <div class="allah-fact dua-row"><span class="allah-icon">📚</span><span class="allah-copy">നാം ഏത് നല്ല കാര്യവും തുടങ്ങുമ്പോഴെല്ലാം പറയണം</span><span class="allah-dua">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</span></div>
+      <div class="allah-fact dua-row"><span class="allah-icon">☝️</span><span class="allah-copy">യഥാർത്ഥ ആരാധ്യൻ അല്ലാഹു അല്ലാതെ മറ്റാരുമില്ല</span><span class="allah-dua">لَا إِلٰهَ إِلَّا اللّٰهُ</span></div>
+      <div class="allah-fact dua-row"><span class="allah-icon">👋</span><span class="allah-copy">നാം സലാം പറയണം</span><span class="allah-dua">السَّلَامُ عَلَيْكُمْ</span></div>
+      <div class="allah-fact dua-row"><span class="allah-icon">💚</span><span class="allah-copy">നാം സലാം മടക്കണം</span><span class="allah-dua">وَعَلَيْكُمُ السَّلَامُ</span></div>
+     </div>
+     <div class="allah-reminder">🌟 എല്ലാം അറിയുകയും കാണുകയും കേൾക്കുകയും ചെയ്യുന്നവൻ അല്ലാഹു</div>
+     <section class="allah-poem"><h3>🌈 അല്ലാഹു</h3>
+      <div class="allah-verse">മണ്ണും വിണ്ണും മഴയും വെയിലും<br>ഒക്കെ പടച്ചവനാരാണ്?<br>കണ്ണിൽ കാണും ഭംഗികളല്ലാം<br>ഇവിടെ വരച്ചുവന്നതാരാണ്?</div>
+      <div class="allah-verse">തണ്ണീർത്തടവും കാടും മേടും<br>പരിപാലിച്ചുവന്നതാരാണ്?<br>എണ്ണിത്തീരാ ജീവികളങ്ങൾ<br>സംരക്ഷിച്ചുവന്നതാരാണ്?</div>
+      <div class="allah-verse">അല്ലാഹു; അവനേകൻ മാത്രം<br>അല്ലാതില്ലൊരു സൃഷ്ടാവ്<br>അവനാണെല്ലാം ഇരു ലോകത്തിൽ<br>അധിപൻ സർവ്വനിയന്താവ്</div>
+     </section>
+    </article>`;
+  }else{
+   panel.innerHTML=`
    <article class="diniyyat-lesson-page">
     <header class="diniyyat-hero"><div class="moon">🌙 ⭐</div><span class="diniyyat-tag">പാഠം 1</span><h2>നമ്മുടെ നബി</h2><p>മുഹമ്മദ് (സ)</p></header>
     <h3 class="diniyyat-section-title">🌟 നബിയെക്കുറിച്ചുള്ള അറിവുകൾ</h3>
@@ -685,6 +726,7 @@ function openClassOneDiniyyatLessons(){
      <p>ആമിന എന്നവരാണുമ്മാ<br>അബ്ദുല്ലാഹ് അവരുപ്പയുമാ<br>നബിയോടുള്ള മഹബ്ബത്താണേ<br>വിജയത്തിൻ വഴി ഓർക്കേണം</p>
     </section>
    </article>`;
+  }
   box.append(back,panel);
  }
  exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;note.hidden=false;});
