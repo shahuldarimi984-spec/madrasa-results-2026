@@ -612,7 +612,7 @@ function stopAutoScroll(){
 }
 document.getElementById('autoScrollFloat').addEventListener('click',()=>document.getElementById('autoScroll').click());
 document.getElementById('autoScroll').addEventListener('click',async()=>{
- if(autoScrollOn){stopAutoScroll();return}
+ if(autoScrollOn){stopAutoScroll();offerSaveStopped();return}
  autoScrollOn=true;document.getElementById('autoScroll').textContent='↕ ഓട്ടോ സ്ക്രോൾ: ON';
  document.getElementById('autoScrollFloat').textContent='Ⅱ ഓട്ടോ സ്ക്രോൾ OFF';document.getElementById('autoScrollFloat').classList.add('is-on');
  document.body.classList.add('continuous-reading');updatePageControls();
