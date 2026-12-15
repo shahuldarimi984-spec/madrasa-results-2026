@@ -87,6 +87,22 @@ button{font:inherit;cursor:pointer}
 .allah-fact.dua-row{align-items:flex-start;flex-direction:column;gap:5px}.allah-fact.dua-row .allah-copy{width:100%}.allah-fact.dua-row .allah-dua{width:100%;text-align:center;direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:24px;font-weight:900;color:#12614d;line-height:1.7}
 .allah-reminder{margin:16px 0;padding:13px;border-radius:17px;background:linear-gradient(120deg,#e5f4ff,#e8fff0);border:2px dashed #8ac9b2;text-align:center;color:#23634f;font-weight:900}
 .allah-poem{margin-top:20px;padding:15px 12px;border-radius:22px;background:linear-gradient(145deg,#e6f5ff,#f4eaff 55%,#fff0d9);border:2px solid #c8dff0}.allah-poem h3{text-align:center;margin:0 0 12px;color:#315c91;font-size:22px}.allah-poem .allah-verse{margin:9px 0;padding:12px 7px;border-radius:14px;background:#ffffffd9;text-align:center;color:#38516e;font-size:17px;font-weight:900;line-height:1.9}.allah-poem .allah-verse:last-child{background:#e7f8e9;color:#246347}
+/* Class 1 - Lesson 4: bright little-workshop theme */
+.uppa-lesson-page{padding:14px;border-radius:23px;background:linear-gradient(155deg,#eef6ff,#f5f1ff 52%,#fff5e7);color:#25415f}
+.uppa-hero{padding:22px 13px;border-radius:21px;text-align:center;background:linear-gradient(130deg,#274c77,#397eb1 55%,#69a8b8);color:#fff;box-shadow:0 7px 17px #24476a2b}
+.uppa-hero .uppa-tools{font-size:31px;letter-spacing:6px}.uppa-hero .uppa-label{display:inline-block;margin-top:7px;padding:5px 15px;border-radius:18px;background:#ffe7a8;color:#785018;font-weight:950}.uppa-hero h2{margin:9px 0 0;color:#fff;font-size:29px;font-weight:950}
+.uppa-illustration{margin:14px auto 18px;padding:11px;max-width:350px;border-radius:19px;background:#fff;border:2px solid #d7e7fa;box-shadow:0 4px 13px #31557b18;text-align:center}
+.uppa-illustration svg{display:block;width:100%;height:auto}.uppa-illustration small{display:block;margin-top:5px;color:#426c91;font-weight:850}
+.uppa-heading{text-align:center;margin:18px 0 12px;color:#315f8e;font-size:20px;font-weight:950}
+.uppa-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.uppa-fact{min-height:120px;padding:13px 10px;border-radius:17px;text-align:center;background:#fff;border:1.5px solid #d9e7f7;box-shadow:0 3px 10px #254b7112}
+.uppa-fact:nth-child(4n+1){background:#fff1d8;border-color:#f4dca8}.uppa-fact:nth-child(4n+2){background:#e9f5ff;border-color:#cce3f7}.uppa-fact:nth-child(4n+3){background:#f0edff;border-color:#dcd3fa}.uppa-fact:nth-child(4n){background:#eaf8ef;border-color:#ccebd4}
+.uppa-fact .uppa-icon{display:block;font-size:28px;margin-bottom:6px}.uppa-fact .uppa-text{display:block;color:#4b6682;font-size:14px;font-weight:850;line-height:1.6}.uppa-fact strong{display:block;margin-top:5px;color:#244c76;font-size:16px;line-height:1.5}
+.uppa-message{margin:15px 0;padding:14px;border-radius:17px;background:linear-gradient(120deg,#fff0c9,#ffe8dc);border:2px dashed #e6bd76;text-align:center;color:#79501d;font-weight:950;line-height:1.8}
+.uppa-poem{margin-top:19px;padding:15px 12px;border-radius:21px;background:linear-gradient(145deg,#e6f1ff,#fff0d9 58%,#f0eaff);border:2px solid #cbdcf2;box-shadow:0 5px 14px #31557b14}
+.uppa-poem h3{text-align:center;margin:0 0 12px;color:#315d8a;font-size:22px}.uppa-poem .uppa-stanza{margin:10px 0;padding:12px 7px;border-radius:14px;background:#ffffffd9;text-align:center;color:#3d5875;font-size:17px;font-weight:900;line-height:1.95}
+@media(max-width:360px){.uppa-facts{grid-template-columns:1fr}.uppa-fact{min-height:0}}
+
 /* Class 1 - Lesson 3: warm mother-and-child scrapbook theme */
 .umm-lesson-page{padding:13px;border-radius:24px;background:linear-gradient(155deg,#fff0f4,#fff8ed 48%,#f4efff);color:#65445b}
 .umm-hero{position:relative;padding:22px 13px 18px;border-radius:22px;text-align:center;background:linear-gradient(135deg,#bd5687,#e58ba5 55%,#f2b7a5);color:#fff;box-shadow:0 7px 18px #a34b7628}
@@ -785,6 +801,40 @@ function openClassOneDiniyyatLessons(){
       <h3>🎵 ഉമ്മ</h3>
       <div class="umm-stanza">ഉമ്മാ ഉമ്മാ പൊന്നുമ്മാ<br>ജന്മം നൽകിയ പൊന്നുമ്മാ<br>പോറ്റിവളർത്തും ഉമ്മിയ്ക്കും<br>വസ്ത്രമലക്കും പൊന്നുമ്മാ</div>
       <div class="umm-stanza">ഉമ്മയെ നാം സ്നേഹിക്കേണം<br>നന്മകളിൽ ചാരിയേണം<br>അവരുടെ കാലിനടിയിൽ നമ്മുടെ<br>സ്വർഗം ഉണ്ടെന്നോർക്കേണം</div>
+     </section>
+    </article>`;
+  }else if(title.startsWith('പാഠം 4')){
+   panel.innerHTML=`
+    <article class="uppa-lesson-page">
+     <header class="uppa-hero"><div class="uppa-tools">🧰 ⭐ 🛠️</div><span class="uppa-label">പാഠം 4</span><h2>ഉപ്പ</h2></header>
+     <div class="uppa-illustration" role="img" aria-label="കുടുംബത്തിനായി അധ്വാനിക്കുന്ന പിതാവിനെ സൂചിപ്പിക്കുന്ന ചിത്രം">
+      <svg viewBox="0 0 340 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+       <defs><linearGradient id="uppabg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f4ff"/><stop offset="1" stop-color="#fff0d4"/></linearGradient></defs>
+       <rect x="2" y="2" width="336" height="171" rx="17" fill="url(#uppabg)"/>
+       <circle cx="282" cy="34" r="18" fill="#ffd56d"/>
+       <path d="M0 139Q90 121 170 140T340 137V175H0Z" fill="#b7dcae"/>
+       <path d="M39 136V78H92V136" fill="#f3c987"/><path d="M31 79L65 49L100 79Z" fill="#d88d62"/><rect x="57" y="99" width="18" height="37" rx="8" fill="#fff1d8"/>
+       <path d="M139 143Q128 92 163 68Q195 51 220 78Q238 98 230 143Z" fill="#315c86"/>
+       <circle cx="183" cy="62" r="25" fill="#dca37f"/><path d="M159 59Q158 30 185 29Q211 32 207 58Q190 47 159 59" fill="#4b3b3a"/>
+       <path d="M151 95Q128 100 118 124M211 95Q237 98 249 120" fill="none" stroke="#dca37f" stroke-width="13" stroke-linecap="round"/>
+       <rect x="236" y="105" width="42" height="34" rx="5" fill="#d9a24d" stroke="#a9772e" stroke-width="3"/><path d="M247 105V97Q257 84 268 97V105" fill="none" stroke="#a9772e" stroke-width="4"/>
+       <path d="M112 37l5 10 11 2-8 7 2 11-10-6-10 6 2-11-8-7 11-2zM31 34l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f2bd58"/>
+       <path d="M126 151h117" stroke="#8ab87e" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <small>കുടുംബത്തിനായി അധ്വാനിക്കുന്ന ഉപ്പ 💙</small>
+     </div>
+     <h3 class="uppa-heading">💙 ഉപ്പയെക്കുറിച്ച് അറിയാം</h3>
+     <div class="uppa-facts">
+      <div class="uppa-fact"><span class="uppa-icon">💊</span><span class="uppa-text">നമുക്ക് രോഗം വന്നാൽ</span><strong>മരുന്ന് വാങ്ങി തരുന്നത് : പിതാവ്</strong></div>
+      <div class="uppa-fact"><span class="uppa-icon">👕</span><span class="uppa-text">നമുക്ക് വസ്ത്രം</span><strong>വാങ്ങി തരുന്നത് : പിതാവ്</strong></div>
+      <div class="uppa-fact"><span class="uppa-icon">📚</span><span class="uppa-text">നമുക്ക് പഠനോപകരണങ്ങൾ</span><strong>വാങ്ങി തരുന്നത് : പിതാവ്</strong></div>
+      <div class="uppa-fact"><span class="uppa-icon">🧰</span><span class="uppa-text">വളരെ കഷ്ടപ്പെട്ട് ജോലി ചെയ്താണ്</span><strong>ഇതിനുള്ള പണം കണ്ടെത്തുന്നത്</strong></div>
+     </div>
+     <div class="uppa-message">💛 ഉപ്പയുടെ സ്നേഹവും അധ്വാനവും ഓർക്കാം. ഉപ്പയെ ബഹുമാനിക്കാം.</div>
+     <section class="uppa-poem">
+      <h3>🎵 ഉപ്പ</h3>
+      <div class="uppa-stanza">ഉപ്പാ ഉപ്പാ പൊന്നുപ്പാ<br>തുണയായെന്നും പൊന്നുപ്പാ<br>രാവും പകലും കഷ്ടപ്പെട്ട്<br>ഭാരം പേറും പൊന്നുപ്പാ</div>
+      <div class="uppa-stanza">ഉപ്പയിലിഷ്ടം ചൊരിയേണം<br>ഉത്തമരാകാൻ അത് വേണം<br>അവരുടെ തൃപ്തിയിലെന്നും റബ്ബിൻ<br>തൃപ്തിയുമുണ്ടെന്നറിയേണം</div>
      </section>
     </article>`;
   }else{
