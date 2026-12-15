@@ -205,7 +205,15 @@ function renderDua(){
  function showCategory(name){
   box.replaceChildren();const detail=document.createElement('div');detail.className='adhkar-detail';detail.setAttribute('aria-live','polite');
   const h=document.createElement('h2');h.textContent=name;detail.append(h);
-  const note=document.createElement('p');note.textContent='ഈ വിഭാഗത്തിലെ പ്രാർത്ഥനകൾ നിങ്ങൾ അയച്ചുതരുമ്പോൾ ഇവിടെ ചേർക്കാം.';note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';detail.append(note);
+  if(name==='കോമൺ പ്രാർത്ഥന'){
+   const pages=document.createElement('div');pages.style.cssText='display:grid;gap:12px;margin-top:14px';
+   ['common-dua-1.jpg','common-dua-2.jpg','common-dua-3.jpg'].forEach((file,index)=>{
+    const img=document.createElement('img');img.src=file;img.alt='കോമൺ പ്രാർത്ഥന - പേജ് '+(index+1);img.loading=index===0?'eager':'lazy';img.style.cssText='display:block;width:100%;height:auto;background:#fff;border:1px solid #e5dfcf;border-radius:6px';pages.append(img);
+   });
+   detail.append(pages);
+  }else{
+   const note=document.createElement('p');note.textContent='ഈ വിഭാഗത്തിലെ പ്രാർത്ഥനകൾ നിങ്ങൾ അയച്ചുതരുമ്പോൾ ഇവിടെ ചേർക്കാം.';note.style.cssText='text-align:center;color:#63756a;padding:18px 8px;line-height:1.8';detail.append(note);
+  }
   const back=document.createElement('button');back.className='back';back.type='button';back.textContent='← പ്രാർത്ഥനകളുടെ പട്ടികയിലേക്ക് മടങ്ങുക';back.addEventListener('click',showList);detail.append(back);box.append(detail);window.scrollTo({top:0,behavior:'smooth'});
  }
  showList();show('otherPanel');
