@@ -62,6 +62,20 @@ button{font:inherit;cursor:pointer}
 #studyGuideSection .study-diniyyat-detail{background:#fff;border:1px solid #dce4ef;border-radius:13px;padding:18px;min-height:180px;margin-top:12px}
 #studyGuideSection .study-diniyyat-detail h3{margin:0 0 14px;color:#17345f}
 #studyGuideSection .study-diniyyat-detail p{color:#65748a}
+.diniyyat-lesson-page{padding:14px;border-radius:22px;background:linear-gradient(145deg,#fff8df,#eaf8ff,#fff0f5);color:#17345f}
+.diniyyat-hero{text-align:center;padding:22px 12px;border-radius:19px;background:linear-gradient(130deg,#155b91,#36a4b6);color:white}
+.diniyyat-hero .moon{font-size:34px}.diniyyat-hero h2{margin:8px 0 3px;color:#fff;font-size:27px}.diniyyat-hero p{margin:0;color:#fff;font-size:18px;font-weight:900}
+.diniyyat-tag{display:inline-block;background:#fff0c7;color:#81500e;border-radius:20px;padding:5px 13px;font-weight:900}
+.diniyyat-section-title{font-size:19px;color:#174a70;margin:18px 0 10px}
+.diniyyat-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.diniyyat-fact{padding:13px 8px;text-align:center;border-radius:15px;background:#fff;border:2px solid #dceeff;box-shadow:0 3px 10px #17345f12}
+.diniyyat-fact:nth-child(4n+1){background:#fff0d7;border-color:#ffe0a8}.diniyyat-fact:nth-child(4n+2){background:#e9f7ff;border-color:#c7eaff}.diniyyat-fact:nth-child(4n+3){background:#eff9e9;border-color:#d7edc8}.diniyyat-fact:nth-child(4n){background:#fff0f5;border-color:#f8d5e2}
+.diniyyat-fact .ico{display:block;font-size:26px}.diniyyat-fact small{display:block;color:#61758a;font-weight:800;font-size:13px}.diniyyat-fact strong{display:block;color:#173e68;font-size:17px;margin-top:4px;line-height:1.5}
+.diniyyat-special{margin-top:12px;padding:14px;border-radius:16px;background:#eee7ff;text-align:center;color:#553a8c;font-weight:900}.diniyyat-special b{display:block;font-size:23px;margin-top:5px}
+.diniyyat-art{margin-top:14px;padding:10px;border-radius:18px;background:linear-gradient(#e5f8ff,#fff8dd);text-align:center}.diniyyat-art svg{width:100%;max-width:330px}.diniyyat-art small{display:block;color:#38627b;font-weight:800}
+.diniyyat-poem{margin-top:18px;padding:15px 10px;border-radius:18px;background:linear-gradient(145deg,#fff0c9,#ffe5ef);border:2px solid #f4d38d}
+.diniyyat-poem h3{text-align:center;color:#8b5412!important;font-size:21px;margin:0 0 10px!important}.diniyyat-poem p{margin:8px 0;padding:10px 6px;border-radius:12px;background:#ffffffc9;text-align:center;color:#3d4562!important;font-size:17px;font-weight:850;line-height:1.9}
+@media(max-width:360px){.diniyyat-facts{grid-template-columns:1fr}}
 
 .study-resource-card{background:#fff;border:1px solid #dce4ef;border-radius:13px;padding:14px;box-shadow:0 4px 12px #17345f0d}
 .study-resource-card h3{margin:0 0 8px;color:#172b4d;font-size:17px}
@@ -637,7 +651,40 @@ function openClassOneDiniyyatLessons(){
   box.innerHTML='';
   const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);
   const panel=studyElement('section','study-diniyyat-detail');
-  panel.append(studyElement('h3','',title),studyElement('p','','ഈ പാഠത്തിന്റെ നോട്ട്സ് പിന്നീട് ചേർക്കാം.'));
+  panel.innerHTML=`
+   <article class="diniyyat-lesson-page">
+    <header class="diniyyat-hero"><div class="moon">🌙 ⭐</div><span class="diniyyat-tag">നമ്മുടെ പ്രിയപ്പെട്ട പാഠം</span><h2>നമ്മുടെ നബി</h2><p>മുഹമ്മദ് (സ)</p></header>
+    <h3 class="diniyyat-section-title">🌟 നബിയെക്കുറിച്ചുള്ള അറിവുകൾ</h3>
+    <div class="diniyyat-facts">
+     <div class="diniyyat-fact"><span class="ico">💚</span><small>നമ്മുടെ നബിയുടെ പേര്</small><strong>മുഹമ്മദ് (സ)</strong></div>
+     <div class="diniyyat-fact"><span class="ico">🌷</span><small>നബിയുടെ മാതാവ്</small><strong>ആമിന ബീവി</strong></div>
+     <div class="diniyyat-fact"><span class="ico">🤍</span><small>നബിയുടെ പിതാവ്</small><strong>അബ്ദുല്ല</strong></div>
+     <div class="diniyyat-fact"><span class="ico">🕋</span><small>നബി ജനിച്ച സ്ഥലം</small><strong>മക്ക</strong></div>
+     <div class="diniyyat-fact"><span class="ico">🕌</span><small>നബി വഫാത്തായത്</small><strong>മദീനയിൽ</strong></div>
+     <div class="diniyyat-fact"><span class="ico">🌴</span><small>നബിയുടെ ഗോത്രം</small><strong>ഖുറൈശ്</strong></div>
+     <div class="diniyyat-fact"><span class="ico">📜</span><small>നബിയുടെ വംശം</small><strong>ഹാശിം</strong></div>
+     <div class="diniyyat-fact"><span class="ico">⭐</span><small>സൃഷ്ടികളിൽ ഏറ്റവും ശ്രേഷ്ഠൻ</small><strong>മുഹമ്മദ് (സ)</strong></div>
+     <div class="diniyyat-fact"><span class="ico">📖</span><small>നുബുവ്വത്ത് ലഭിച്ചു</small><strong>നാൽപ്പതാം വയസ്സിൽ</strong></div>
+     <div class="diniyyat-fact"><span class="ico">🌙</span><small>നബി വഫാത്തായി</small><strong>അറുപത്തി മൂന്നാം വയസ്സിൽ</strong></div>
+    </div>
+    <div class="diniyyat-special">നബിയുടെ പേര് കേൾക്കുമ്പോൾ പറയണം<b>ﷺ</b></div>
+    <div class="diniyyat-art" role="img" aria-label="മസ്ജിദിന്റെ വർണ്ണാഭമായ ചിത്രം">
+     <svg viewBox="0 0 330 145" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="278" cy="25" r="14" fill="#ffd56b"/><circle cx="284" cy="19" r="13" fill="#e5f8ff"/>
+      <path d="M0 120Q80 108 165 120T330 120V145H0Z" fill="#a9dca7"/>
+      <path d="M28 120V73H60V120M22 73L44 55L66 73Z" fill="#efc36b"/><path d="M83 120V65H247V120Z" fill="#fff0d4"/>
+      <path d="M75 65Q165 -9 255 65Z" fill="#3b9b9b"/><path d="M158 20V8M152 14H164" stroke="#ffd56b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M104 120V92Q104 72 123 72Q142 72 142 92V120M188 120V92Q188 72 207 72Q226 72 226 92V120" fill="#4d82ad"/>
+      <path d="M155 120V89Q165 70 175 89V120" fill="#dcae5d"/>
+      <path d="M15 38l4 8 9 1-7 6 2 8-8-4-8 4 2-8-7-6 9-1zM307 67l3 6 7 1-5 5 1 7-6-4-6 4 2-7-6-5 7-1z" fill="#f2c85d"/>
+     </svg><small>മനോഹരമായ മസ്ജിദ് ചിത്രം</small>
+    </div>
+    <section class="diniyyat-poem"><h3>📚 നമ്മുടെ നബി</h3>
+     <p>നേർ പകർന്നൊരു നബിയാണേ<br>പേര് മുഹമ്മദ് എന്നാണ്<br>(സ)<br>പേരിൽ കൂടെ പറയേണം</p>
+     <p>മക്കയിലാണേ തിരുജന്മം<br>മരണം പുണ്യമദീനയിലും<br>പ്രായം അറുപത്തിമൂന്നായപ്പോൾ<br>ആണ് വഫാത്തെന്നറിയേണം</p>
+     <p>ആമിന എന്നവരാണുമ്മാ<br>അബ്ദുല്ലാഹ് അവരുപ്പയുമാ<br>നബിയോടുള്ള മഹബ്ബത്താണേ<br>വിജയത്തിൻ വഴി ഓർക്കേണം</p>
+    </section>
+   </article>`;
   box.append(back,panel);
  }
  exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;note.hidden=false;});
