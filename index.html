@@ -775,8 +775,6 @@ function openClassOneDiniyyatLessons(){
    panel.innerHTML=`
    <article class="diniyyat-lesson-page">
     <header class="diniyyat-hero"><div class="moon">🌙 ⭐</div><span class="diniyyat-tag">പാഠം 1</span><h2>നമ്മുടെ നബി</h2><p>മുഹമ്മദ് (സ)</p></header>
-    <button type="button" class="nabi-audio-btn" id="nabiAudioBtn" style="display:block;width:100%;margin:14px 0;padding:15px;border:0;border-radius:16px;background:linear-gradient(120deg,#167c78,#2458a6);color:#fff;font-size:18px;font-weight:900;box-shadow:0 5px 14px #174b7430">🔊 ചോദ്യം കേൾക്കാം</button>
-    <p style="text-align:center;color:#426078;font-weight:750;margin:0 0 12px">നമ്മുടെ നബി ആരാണ്? — ഉത്തരം കേൾക്കൂ</p>
     <h3 class="diniyyat-section-title">🌟 നബിയെക്കുറിച്ചുള്ള അറിവുകൾ</h3>
     <div class="diniyyat-facts">
      <div class="diniyyat-fact"><span class="ico">💚</span><small>നമ്മുടെ നബിയുടെ പേര്</small><strong>മുഹമ്മദ് (സ)</strong></div>
@@ -808,22 +806,7 @@ function openClassOneDiniyyatLessons(){
      <p>ആമിന എന്നവരാണുമ്മാ<br>അബ്ദുല്ലാഹ് അവരുപ്പയുമാ<br>നബിയോടുള്ള മഹബ്ബത്താണേ<br>വിജയത്തിൻ വഴി ഓർക്കേണം</p>
     </section>
    </article>`;
-   const nabiAudioBtn=panel.querySelector('#nabiAudioBtn');
-   nabiAudioBtn.addEventListener('click',()=>{
-    if(!('speechSynthesis' in window)){alert('ഈ ബ്രൗസറിൽ ശബ്ദസൗകര്യം ലഭ്യമല്ല.');return;}
-    window.speechSynthesis.cancel();
-    nabiAudioBtn.textContent='🔊 കേൾക്കുന്നു...';
-    const question=new SpeechSynthesisUtterance('നമ്മുടെ നബി ആരാണ്?');
-    question.lang='ml-IN';question.rate=0.82;question.pitch=1;
-    const answer=new SpeechSynthesisUtterance('മുഹമ്മദ് സല്ലല്ലാഹു അലൈഹി വസല്ലം.');
-    answer.lang='ml-IN';answer.rate=0.82;answer.pitch=1;
-    answer.onend=()=>{nabiAudioBtn.textContent='🔊 വീണ്ടും കേൾക്കാം';};
-    question.onerror=()=>{nabiAudioBtn.textContent='🔊 വീണ്ടും കേൾക്കാം';};
-    answer.onerror=()=>{nabiAudioBtn.textContent='🔊 വീണ്ടും കേൾക്കാം';};
-    window.speechSynthesis.speak(question);
-    window.speechSynthesis.speak(answer);
-   });
-  }else if(title.startsWith('പാഠം 3')){
+    }else if(title.startsWith('പാഠം 3')){
    panel.innerHTML=`
     <article class="umm-lesson-page">
      <header class="umm-hero"><div class="umm-flower">🌸 💗 🌸</div><span class="umm-badge">പാഠം 3</span><h2>ഉമ്മ</h2></header>
