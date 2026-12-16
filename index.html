@@ -461,6 +461,42 @@ button{font:inherit;cursor:pointer}
 
 }
 
+
+/* Class 2 Lisanul Quran – Lesson 1 */
+.lisan1-page{padding:13px;border-radius:22px;background:linear-gradient(145deg,#e8f7f2,#f7fbff 48%,#fff5e8);color:#24435a}
+.lisan1-top{text-align:center;padding:18px 10px;border-radius:19px;background:linear-gradient(130deg,#176c62,#249b83 55%,#83c9a8);color:#fff;box-shadow:0 6px 16px #176c6228}
+.lisan1-top .l1-small{display:inline-block;padding:4px 13px;border-radius:18px;background:#fff0c8;color:#80531b;font-weight:950}
+.lisan1-top h2{margin:9px 0 0;color:#fff;font-family:"Noto Naskh Arabic",serif;font-size:clamp(28px,8vw,38px);line-height:1.6}
+.lisan1-top p{margin:2px 0 0;color:#eafff4;font-weight:850}
+.l1-focus{margin:13px 0;padding:11px;border:2px dashed #e5b84f;border-radius:16px;background:#fff9e7;text-align:center;color:#6f501b;font-weight:900;line-height:1.8}
+.l1-focus b{color:#d52f43;font-family:"Noto Naskh Arabic",serif;font-size:26px}
+.l1-word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.l1-word{min-width:0;padding:12px 7px;border-radius:16px;text-align:center;background:#fff;border:1.5px solid #d8e9e4;box-shadow:0 3px 10px #24435a10}
+.l1-word:nth-child(4n+1){background:#fff3dc;border-color:#f1d9a4}.l1-word:nth-child(4n+2){background:#e9f6ff;border-color:#c9e5f6}.l1-word:nth-child(4n+3){background:#f1edff;border-color:#ddd4f8}.l1-word:nth-child(4n){background:#eaf8ed;border-color:#cde9d2}
+.l1-emoji{display:block;font-size:43px;line-height:1.25;margin-bottom:5px}
+.l1-ar{display:block;direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:clamp(21px,5.8vw,27px);font-weight:950;line-height:1.8;color:#254f75}
+.l1-ar .ana{color:#d62843}
+.l1-ml{display:block;margin-top:3px;color:#526b78;font-size:14px;font-weight:850;line-height:1.6}
+.l1-practice{margin-top:18px;padding:13px;border-radius:19px;background:linear-gradient(145deg,#fff1d8,#f0f7ff);border:2px solid #ead5a4}
+.l1-practice h3{margin:0 0 10px;text-align:center;color:#79531d;font-size:20px}
+.l1-practice .l1-sub{margin:0 0 12px;text-align:center;color:#64788b;font-weight:850}
+.l1-readchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.l1-chip{padding:11px 5px;border-radius:13px;background:#fff;text-align:center;border:1px solid #e3d7bd}
+.l1-chip .l1-ar{font-size:23px}
+.l1-fill-list{display:grid;gap:9px}
+.l1-fill{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:#ffffffdc;border:1px solid #d9e5e5}
+.l1-fill .l1-emoji{font-size:34px;margin:0;flex:0 0 42px}
+.l1-fill .l1-ar{flex:1;text-align:right;font-size:24px}
+.l1-blank{display:inline-block;min-width:64px;border-bottom:2px dotted #bd8b36}
+.l1-quran{margin-top:16px;padding:13px;border-radius:18px;background:#edf8ef;border:1.5px solid #cde6ce}
+.l1-quran h3{text-align:center;margin:0 0 10px;color:#286744}
+.l1-quran p{margin:8px 0;padding:11px 5px;border-radius:12px;background:#fff;text-align:center;direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:23px;font-weight:900;line-height:1.9;color:#285b42}
+.l1-copy{margin-top:15px;padding:13px;border-radius:17px;background:#f2edff;border:1.5px solid #dcd0f5;text-align:center}
+.l1-copy h3{margin:0 0 8px;color:#634d91}
+.l1-copy .copy-ar{direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:28px;letter-spacing:8px;color:#6c5a91;line-height:2}
+.l1-note{margin-top:12px;text-align:center;color:#64788b;font-size:13px;font-weight:800}
+@media(max-width:360px){.l1-word-grid{gap:6px}.l1-word{padding:9px 4px}.l1-emoji{font-size:36px}}
+
 </style>
 </head>
 <body>
@@ -742,10 +778,43 @@ function openClassTwoLisanLessons(){
  function showLesson(title){
   box.innerHTML='';
   const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);
-  const panel=studyElement('section','study-diniyyat-detail');
-  panel.append(studyElement('h3','',title));
-  panel.append(studyElement('p','','ഈ പാഠത്തിന്റെ ഉള്ളടക്കം പിന്നീട് ചേർക്കാം.'));
-  box.append(back,panel);
+  box.append(back);
+  if(title!=='പാഠം 1'){
+   const panel=studyElement('section','study-diniyyat-detail');panel.append(studyElement('h3','',title));panel.append(studyElement('p','','ഈ പാഠത്തിന്റെ ഉള്ളടക്കം പിന്നീട് ചേർക്കാം.'));box.append(panel);return;
+  }
+  const page=studyElement('section','lisan1-page');
+  page.innerHTML=`
+   <header class="lisan1-top"><span class="l1-small">الدَّرْسُ الأَوَّلُ</span><h2>أَنَا دَارِسٌ</h2><p>പാഠം 1 · أنا എന്ന വാക്ക് പഠിക്കാം</p></header>
+   <div class="l1-focus">ഈ പാഠത്തിലെ പ്രധാന വാക്ക്<br><b>أَنَا</b><br>അർത്ഥം: ഞാൻ</div>
+   <div class="l1-word-grid">
+    <article class="l1-word"><span class="l1-emoji" role="img" aria-label="മുയൽ">🐇</span><span class="l1-ar"><span class="ana">أَنَا</span> أَرْنَبٌ</span><span class="l1-ml">ഞാൻ മുയലാകുന്നു</span></article>
+    <article class="l1-word"><span class="l1-emoji" role="img" aria-label="കൈതച്ചക്ക">🍍</span><span class="l1-ar"><span class="ana">أَنَا</span> أَنَانَاسٌ</span><span class="l1-ml">ഞാൻ കൈതച്ചക്കയാകുന്നു</span></article>
+    <article class="l1-word"><span class="l1-emoji" role="img" aria-label="അണ്ണാൻ">🐿️</span><span class="l1-ar"><span class="ana">أَنَا</span> سِنْجَابٌ</span><span class="l1-ml">ഞാൻ അണ്ണാനാകുന്നു</span></article>
+    <article class="l1-word"><span class="l1-emoji" role="img" aria-label="വാഴപ്പഴം">🍌</span><span class="l1-ar"><span class="ana">أَنَا</span> مَوْزٌ</span><span class="l1-ml">ഞാൻ വാഴപ്പഴമാകുന്നു</span></article>
+    <article class="l1-word"><span class="l1-emoji" role="img" aria-label="അധ്യാപകൻ">👨‍🏫</span><span class="l1-ar"><span class="ana">أَنَا</span> أُسْتَاذٌ</span><span class="l1-ml">ഞാൻ ഉസ്താദാകുന്നു</span></article>
+    <article class="l1-word"><span class="l1-emoji" role="img" aria-label="വിദ്യാർത്ഥി">👦🏻</span><span class="l1-ar"><span class="ana">أَنَا</span> دَارِسٌ</span><span class="l1-ml">ഞാൻ വിദ്യാർത്ഥിയാകുന്നു</span></article>
+    <article class="l1-word"><span class="l1-emoji" role="img" aria-label="വിദ്യാർത്ഥിനി">👧🏻</span><span class="l1-ar"><span class="ana">أَنَا</span> دَارِسَةٌ</span><span class="l1-ml">ഞാൻ വിദ്യാർത്ഥിനിയാകുന്നു</span></article>
+    <article class="l1-word"><span class="l1-emoji" role="img" aria-label="പൂവ്">🌼</span><span class="l1-ar"><span class="ana">أَنَا</span> زَهْرَةٌ</span><span class="l1-ml">ഞാൻ പൂവാകുന്നു</span></article>
+   </div>
+   <section class="l1-practice"><h3>هَيَّا نَقْرَأْ</h3><p class="l1-sub">നമുക്ക് വായിക്കാം</p><div class="l1-readchips">
+    <div class="l1-chip"><span class="l1-ar"><span class="ana">أَنَا</span> بَاسِمٌ</span><span class="l1-ml">ഞാൻ ബാസിം</span></div>
+    <div class="l1-chip"><span class="l1-ar"><span class="ana">أَنَا</span> لُبْنَةٌ</span><span class="l1-ml">ഞാൻ ലുബ്ന</span></div>
+    <div class="l1-chip"><span class="l1-ar"><span class="ana">أَنَا</span> دَارِسٌ</span><span class="l1-ml">ഞാൻ വിദ്യാർത്ഥി</span></div>
+    <div class="l1-chip"><span class="l1-ar"><span class="ana">أَنَا</span> دَارِسَةٌ</span><span class="l1-ml">ഞാൻ വിദ്യാർത്ഥിനി</span></div>
+   </div></section>
+   <section class="l1-practice"><h3>نَكْتُبُ</h3><p class="l1-sub">നമുക്ക് എഴുതാം · ചിത്രത്തിന് അനുയോജ്യമായ വാക്ക് പൂരിപ്പിക്കുക</p><div class="l1-fill-list">
+    <div class="l1-fill"><span class="l1-emoji">🐇</span><span class="l1-ar"><span class="ana">أَنَا</span> <span class="l1-blank"></span></span></div>
+    <div class="l1-fill"><span class="l1-emoji">🍌</span><span class="l1-ar"><span class="ana">أَنَا</span> <span class="l1-blank"></span></span></div>
+    <div class="l1-fill"><span class="l1-emoji">🐿️</span><span class="l1-ar"><span class="ana">أَنَا</span> <span class="l1-blank"></span></span></div>
+    <div class="l1-fill"><span class="l1-emoji">🍍</span><span class="l1-ar"><span class="ana">أَنَا</span> <span class="l1-blank"></span></span></div>
+   </div></section>
+   <section class="l1-quran"><h3>نَقْرَأُ مِنَ الْقُرْآنِ · ഖുർആനിൽ നിന്ന് വായിക്കാം</h3>
+    <p>وَأَنَا مِنَ الْمُسْلِمِينَ</p><p>وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ</p>
+   </section>
+   <section class="l1-copy"><h3>هَيَّا نَنْسَخْ · നമുക്ക് പകർത്തി എഴുതാം</h3><div class="copy-ar">أَنَا　أَنَا　أَنَا</div><div class="copy-ar">أَنَا　أَنَا　أَنَا</div></section>
+   <p class="l1-note">ഓർമ്മിക്കുക: എല്ലാ വാക്യങ്ങളിലും أَنَا എന്ന വാക്കാണ് ചുവപ്പ് നിറത്തിൽ കാണിച്ചിരിക്കുന്നത്.</p>
+  `;
+  box.append(page);
  }
  showList();host.after(exit,box);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;document.getElementById('studySubjectNote').hidden=false});
 }
