@@ -462,6 +462,35 @@ button{font:inherit;cursor:pointer}
 }
 
 
+/* Class 2 Lisanul Quran – Lesson 8 */
+.l8-picture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.l8-picture-card{min-width:0;padding:11px 7px;border-radius:17px;background:#fff;border:1.5px solid #d5e7e2;text-align:center;box-shadow:0 3px 10px #24435a10}
+.l8-picture-card:nth-child(3n+1){background:#fff5df}.l8-picture-card:nth-child(3n+2){background:#eaf6ff}.l8-picture-card:nth-child(3n){background:#f1edff}
+.l8-illustration{font-size:43px;line-height:1.35;min-height:58px}
+.l8-ar{direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:clamp(20px,5.4vw,26px);font-weight:950;line-height:1.9;color:#254f75}
+.l8-meaning{font-size:13px;font-weight:850;color:#526b78;line-height:1.6}
+.l8-red{color:#d62843!important;font-weight:1000}
+.l8-big{font-family:"Noto Naskh Arabic",serif;font-size:30px}
+.l8-focus{text-align:center;background:#fff7e4;border:2px dashed #e1b34a}
+.l8-focus>b{display:block;font-family:"Noto Naskh Arabic",serif;font-size:55px;line-height:1.3;color:#d62843}
+.l8-focus-ml{font-size:14px;font-weight:850;color:#79531d}
+.l8-word-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.l8-word-table>div{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:9px 6px;border-radius:13px;background:#fff;border:1px solid #d9e5e5;text-align:center;align-items:center}
+.l8-word-table span,.l8-word-table strong{direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:21px;font-weight:950;color:#254f75}
+.l8-word-table b,.l8-word-table em{font-size:12px;color:#526b78;font-style:normal}
+.l8-memory{background:#fff9e8;border-color:#e8d39c}
+.l8-rule{display:grid;gap:7px;margin:12px 0}
+.l8-rule-row{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:9px;border-radius:12px;background:#fff;border:1px solid #eadfbe;text-align:center;align-items:center}
+.l8-rule-row span,.l8-rule-row strong{direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:21px;font-weight:950;color:#254f75}
+.l8-rule-row b,.l8-rule-row em{font-size:12px;font-style:normal;color:#526b78}
+.l8-summary{text-align:center!important;padding:10px;border-radius:12px;background:#fff0c8;color:#79531d!important;font-weight:950}
+.l8-question{direction:rtl;text-align:right;padding:11px;margin:8px 0;border-radius:12px;background:#fff;border:1px solid #d9e5e5;font-family:"Noto Naskh Arabic",serif;font-size:21px;font-weight:900;line-height:1.8}
+.l8-dialog{display:flex;align-items:center;gap:13px;padding:11px;margin:8px 0;border-radius:13px;background:#fff;border:1px solid #d9e5e5}
+.l8-dialog>span{font-size:34px;min-width:42px;text-align:center}
+.l8-dialog>div{display:grid;gap:3px}
+.l8-dialog b,.l8-dialog strong{direction:rtl;font-family:"Noto Naskh Arabic",serif;font-size:22px;color:#254f75}
+.l8-dialog small{font-size:12px;color:#526b78;font-weight:800}
+@media(max-width:380px){.l8-word-table>div,.l8-rule-row{grid-template-columns:1fr 1fr}.l8-ar{font-size:19px}}
 /* Class 2 Lisanul Quran – Lesson 1 */
 .lisan1-page{padding:13px;border-radius:22px;background:linear-gradient(145deg,#e8f7f2,#f7fbff 48%,#fff5e8);color:#24435a}
 .lisan1-top{text-align:center;padding:18px 10px;border-radius:19px;background:linear-gradient(130deg,#176c62,#249b83 55%,#83c9a8);color:#fff;box-shadow:0 6px 16px #176c6228}
@@ -1064,6 +1093,74 @@ function openClassTwoLisanLessons(){
      </div>
      <p class="l3-summary">ആണിനോട്: <span class="ana">أَنْتَ</span>　|　പെണ്ണിനോട്: <span class="ana">أَنْتِ</span></p>
      <p>മുൻപത്തെ പാഠത്തിൽ പഠിച്ച <span class="ana">أَنَا</span> എന്ന വാക്കും മറക്കരുത്. <span class="ana">أَنَا</span> എന്നാൽ <strong>ഞാൻ</strong> എന്നാണ്.</p>
+    </section>
+   `;
+   box.append(page);return;
+  }
+  if(title==='പാഠം 8'){
+   const page=studyElement('section','lisan1-page lisan8-page');
+   page.innerHTML=`
+    <header class="lisan1-top l8-top">
+     <span class="l1-small">الدَّرْسُ الثَّامِنُ</span>
+     <h2>اللَّهُ رَبِّي</h2>
+     <p>പാഠം 8 · അല്ലാഹു എന്റെ റബ്ബാണ്</p>
+    </header>
+    <div class="l1-focus l8-focus">
+     <div>ഈ പാഠത്തിലെ പ്രധാനപ്പെട്ട അക്ഷരം</div>
+     <b>ي</b>
+     <div class="l8-focus-ml">അവസാനത്തിൽ ي ചേർക്കുമ്പോൾ “എന്റെ” എന്ന അർത്ഥം ലഭിക്കുന്നു.</div>
+    </div>
+    <section class="l8-picture-grid">
+     <article class="l8-picture-card"><div class="l8-illustration">👨🏻‍🏫👦🏻</div><div class="l8-ar">هَذَا أُسْتَاذِ<span class="l8-red">ي</span></div><div class="l8-meaning">ഇത് എന്റെ ഉസ്താദാണ്.</div></article>
+     <article class="l8-picture-card"><div class="l8-illustration">👦🏻🤝👦🏻</div><div class="l8-ar">هَذَا أَخِ<span class="l8-red">ي</span></div><div class="l8-meaning">ഇത് എന്റെ സഹോദരനാണ്.</div></article>
+     <article class="l8-picture-card"><div class="l8-illustration">👧🏻🤝👧🏻</div><div class="l8-ar">هَذِهِ أُخْتِ<span class="l8-red">ي</span></div><div class="l8-meaning">ഇത് എന്റെ സഹോദരിയാണ്.</div></article>
+     <article class="l8-picture-card"><div class="l8-illustration">📘🧒🏻</div><div class="l8-ar">ذَلِكَ كِتَابِ<span class="l8-red">ي</span></div><div class="l8-meaning">അത് എന്റെ പുസ്തകമാണ്.</div></article>
+     <article class="l8-picture-card"><div class="l8-illustration">🎒</div><div class="l8-ar">تِلْكَ حَقِيبَتِ<span class="l8-red">ي</span></div><div class="l8-meaning">അത് എന്റെ ബാഗാണ്.</div></article>
+     <article class="l8-picture-card"><div class="l8-illustration">🤲🏻🕌</div><div class="l8-ar">اللَّهُ رَبِّي<br>مُحَمَّدٌ نَبِيِّي</div><div class="l8-meaning">അല്ലാഹു എന്റെ റബ്ബാണ്. മുഹമ്മദ് എന്റെ നബിയാണ്.</div></article>
+    </section>
+    <section class="l1-practice l8-practice">
+     <h3>نَتَعَلَّمُ · നമുക്ക് പഠിക്കാം</h3>
+     <p class="l1-sub">വാക്കിന്റെ അവസാനം ചുവന്ന നിറത്തിൽ കാണുന്ന ي ശ്രദ്ധിക്കുക.</p>
+     <div class="l8-word-table">
+      <div><span>أُسْتَاذٌ</span><b>ഉസ്താദ്</b><strong>أُسْتَاذِ<span class="l8-red">ي</span></strong><em>എന്റെ ഉസ്താദ്</em></div>
+      <div><span>أَخٌ</span><b>സഹോദരൻ</b><strong>أَخِ<span class="l8-red">ي</span></strong><em>എന്റെ സഹോദരൻ</em></div>
+      <div><span>أُمٌّ</span><b>ഉമ്മ</b><strong>أُمِّ<span class="l8-red">ي</span></strong><em>എന്റെ ഉമ്മ</em></div>
+      <div><span>أَبٌ</span><b>ഉപ്പ</b><strong>أَبِ<span class="l8-red">ي</span></strong><em>എന്റെ ഉപ്പ</em></div>
+      <div><span>قَلَمٌ</span><b>പേന</b><strong>قَلَمِ<span class="l8-red">ي</span></strong><em>എന്റെ പേന</em></div>
+      <div><span>مِرْسَمٌ</span><b>പെൻസിൽ</b><strong>مِرْسَمِ<span class="l8-red">ي</span></strong><em>എന്റെ പെൻസിൽ</em></div>
+     </div>
+    </section>
+    <section class="l1-memory l8-memory">
+     <h3>ഓർമ്മിക്കുക</h3>
+     <p>മക്കളേ, ഈ പാഠത്തിൽ വാക്കിന്റെ അവസാനം വരുന്ന <span class="l8-red l8-big">ي</span> ആണ് നാം പ്രധാനമായും പഠിക്കുന്നത്.</p>
+     <p>ഒരു വാക്കിന്റെ അവസാനം ഈ <span class="l8-red l8-big">ي</span> ചേർത്താൽ അതിന് <strong>“എന്റെ”</strong> എന്ന അർത്ഥം ലഭിക്കും.</p>
+     <div class="l8-rule"><div class="l8-rule-row"><span>أُسْتَاذٌ</span><b>ഉസ്താദ്</b><strong>أُسْتَاذِ<span class="l8-red">ي</span></strong><em>എന്റെ ഉസ്താദ്</em></div>
+      <div class="l8-rule-row"><span>أُمٌّ</span><b>ഉമ്മ</b><strong>أُمِّ<span class="l8-red">ي</span></strong><em>എന്റെ ഉമ്മ</em></div>
+      <div class="l8-rule-row"><span>قَلَمٌ</span><b>പേന</b><strong>قَلَمِ<span class="l8-red">ي</span></strong><em>എന്റെ പേന</em></div>
+      <div class="l8-rule-row"><span>مِرْسَمٌ</span><b>പെൻസിൽ</b><strong>مِرْسَمِ<span class="l8-red">ي</span></strong><em>എന്റെ പെൻസിൽ</em></div>
+     </div>
+     <p class="l8-summary">ഓർമ്മിക്കൂ: <span class="l8-red l8-big">ي</span> = എന്റെ</p>
+    </section>
+    <section class="l1-quran l8-quran">
+     <h3>نَقْرَأُ مِنَ الْقُرْآنِ · ഖുർആനിൽ നിന്ന് വായിക്കാം</h3>
+     <p>إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ</p>
+     <div class="l3-translation"><p>തീർച്ചയായും എന്റെ നമസ്കാരവും എന്റെ ആരാധനാകർമ്മങ്ങളും എന്റെ ജീവിതവും എന്റെ മരണവും ലോകരക്ഷിതാവായ അല്ലാഹുവിനാകുന്നു.</p></div>
+    </section>
+    <section class="l1-practice l8-exercise">
+     <h3>نَخْتَارُ الْجَوَابَ مِنَ الْقَوْسَيْنِ</h3><p class="l1-sub">ബ്രാക്കറ്റിൽ നിന്ന് ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക.</p>
+     <div class="l8-question">١. هَذَا ________ (أَخِي / أُخْتِي)</div>
+     <div class="l8-question">٢. هَذِهِ ________ (أَخِي / أُخْتِي)</div>
+     <div class="l8-question">٣. ذَلِكَ ________ (كِتَابِي / حَقِيبَتِي)</div>
+     <div class="l8-question">٤. تِلْكَ ________ (كِتَابِي / حَقِيبَتِي)</div>
+    </section>
+    <section class="l1-practice l8-exercise">
+     <h3>نَسْأَلُ وَنُجِيبُ كَمَا فِي الْمِثَالِ</h3><p class="l1-sub">ഉദാഹരണത്തിലുള്ളതുപോലെ ചോദിക്കുകയും ഉത്തരം പറയുകയും ചെയ്യാം.</p>
+     <div class="l8-dialog"><span>✏️</span><div><b>مَا هَذَا؟</b><strong>هَذَا قَلَمِي</strong><small>ഇതെന്താണ്? · ഇത് എന്റെ പേനയാണ്.</small></div></div>
+     <div class="l8-dialog"><span>👩🏻</span><div><b>مَنْ هَذِهِ؟</b><strong>هَذِهِ أُمِّي</strong><small>ഇതാരാണ്? · ഇത് എന്റെ ഉമ്മയാണ്.</small></div></div>
+     <div class="l8-dialog"><span>👨🏻‍🏫</span><div><b>مَنْ هَذَا؟</b><strong>هَذَا أُسْتَاذِي</strong><small>ഇതാരാണ്? · ഇത് എന്റെ ഉസ്താദാണ്.</small></div></div>
+    </section>
+    <section class="l1-copy l8-copy"><h3>هَيَّا نَنْسَخْ · നമുക്ക് പകർത്തി എഴുതാം</h3>
+     <div class="copy-ar">أُسْتَاذِي　أَخِي　أُخْتِي</div><div class="copy-ar">أُمِّي　أَبِي　قَلَمِي</div><div class="copy-ar">مِرْسَمِي　كِتَابِي　حَقِيبَتِي</div>
     </section>
    `;
    box.append(page);return;
