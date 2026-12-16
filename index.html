@@ -888,8 +888,12 @@ function openClassTwoLisanLessons(){
    const b=studyElement('button','study-diniyyat-lesson',title);b.type='button';
    b.addEventListener('click',()=>showLesson(title));box.append(b);
    if(index===2){
-    const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','Model Exam · الاختبار النموذجي');exam.type='button';
-    exam.addEventListener('click',()=>showLesson('Model Exam'));box.append(exam);
+    const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','Model Exam 1 · الاختبار النموذجي');exam.type='button';
+    exam.addEventListener('click',()=>showLesson('Model Exam 1'));box.append(exam);
+   }
+   if(index===6){
+    const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','Model Exam 2 · الاختبار النموذجي');exam.type='button';
+    exam.addEventListener('click',()=>showLesson('Model Exam 2'));box.append(exam);
    }
   });
  }
@@ -897,7 +901,7 @@ function openClassTwoLisanLessons(){
   box.innerHTML='';
   const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);
   box.append(back);
-  if(title==='Model Exam'){
+  if(title==='Model Exam 1'){
    const page=studyElement('section','lisan1-page lisan-model-exam');
    page.innerHTML=`
     <div class="lisan-exam-toolbar"><button type="button" class="lisan-print-btn" onclick="window.print()">طباعة / PDF</button></div>
@@ -944,6 +948,69 @@ function openClassTwoLisanLessons(){
        <div class="lisan-exam-q">٢. ابْنٌ – أَنْتَ <span class="lisan-exam-line"></span></div>
        <div class="lisan-exam-q">٣. بِنْتٌ – أَنْتِ <span class="lisan-exam-line"></span></div>
        <small class="lisan-exam-mark">٢ × ٣ = ٦</small>
+      </section>
+     </div>
+     <footer class="lisan-exam-footer">بِالتَّوْفِيقِ وَالنَّجَاحِ</footer>
+    </div>
+   `;
+   box.append(page);return;
+  }
+  if(title==='Model Exam 2'){
+   const page=studyElement('section','lisan1-page lisan-model-exam');
+   page.innerHTML=`
+    <div class="lisan-exam-toolbar"><button type="button" class="lisan-print-btn" onclick="window.print()">طباعة / PDF</button></div>
+    <div class="lisan-exam-paper">
+     <header class="lisan-exam-heading">
+      <div class="lisan-exam-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>مَدْرَسَةُ أَسَاسِ الْعُلُومِ الثَّانَوِيَّةُ</h1>
+      <h2>لِسَانُ الْقُرْآنِ</h2><h3>نَمُوذَجُ الْأَسْئِلَةِ – الدُّرُوسُ ١–٧</h3>
+      <div class="lisan-exam-student">اِسْمُ الطَّالِبِ / الطَّالِبَةِ: <span></span></div>
+      <div class="lisan-exam-meta"><span>الزَّمَنُ: ٤٥ دَقِيقَةً</span><span>مَجْمُوعُ الدَّرَجَاتِ: ٤٠</span><span>التَّارِيخُ: __________</span></div>
+     </header>
+     <div class="lisan-exam-columns">
+      <section class="lisan-exam-section"><h3>١. صِلِ الصُّورَةَ بِالْكَلِمَةِ الْمُنَاسِبَةِ</h3>
+       <div class="lisan-exam-match"><div class="lisan-match-pics"><div>🥭</div><div>🐱</div><div>🚲</div><div>🐦</div></div><div class="lisan-match-words"><div>قِطَّةٌ</div><div>دَرَّاجَةٌ</div><div>مَانْجَا</div><div>بَبَّغَاءٌ</div></div></div>
+       <small class="lisan-exam-mark">١ × ٤ = ٤</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٢. اِخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ مِنَ الْقَوْسَيْنِ</h3>
+       <div class="lisan-exam-q">١. (أَنَا / أَنْتَ / أَنْتِ) أَبٌ. <small>(أَتَحَدَّثُ عَنْ نَفْسِي)</small></div>
+       <div class="lisan-exam-q">٢. (هَذَا / هَذِهِ / تِلْكَ) بِنْتٌ. <small>(أُشِيرُ إِلَى بِنْتٍ قَرِيبَةٍ)</small></div>
+       <div class="lisan-exam-q">٣. (أَنْتَ / أَنْتِ / أَنَا) أُسْتَاذٌ. <small>(أُخَاطِبُ رَجُلًا)</small></div>
+       <div class="lisan-exam-q">٤. (ذَلِكَ / تِلْكَ / هَذِهِ) بُرْتُقَالٌ. <small>(اِسْمٌ مُذَكَّرٌ)</small></div>
+       <div class="lisan-exam-q">٥. (ذَلِكَ / تِلْكَ / هَذَا) تُفَّاحَةٌ. <small>(اِسْمٌ مُؤَنَّثٌ)</small></div>
+       <div class="lisan-exam-q">٦. (فِي / عَلَى / أَيْنَ) الْجَيْبِ قَلَمٌ. <small>(الْقَلَمُ دَاخِلَ الْجَيْبِ)</small></div>
+       <div class="lisan-exam-q">٧. (فِي / عَلَى / مَنْ) الشَّجَرَةِ بَبَّغَاءٌ. <small>(الطَّائِرُ فَوْقَ الشَّجَرَةِ)</small></div>
+       <small class="lisan-exam-mark">١ × ٧ = ٧</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٣. اُكْتُبِ الْكَلِمَةَ الْمُنَاسِبَةَ تَحْتَ الصُّورَةِ</h3>
+       <div class="lisan-exam-pictures"><div>🍉<span></span></div><div>🖊️<span></span></div><div>🌳<span></span></div><div>🚗<span></span></div></div>
+       <small class="lisan-exam-mark">١ × ٤ = ٤</small>
+      </section>
+     </div>
+     <div class="lisan-exam-page-break"></div>
+     <div class="lisan-exam-columns lisan-exam-page-two">
+      <section class="lisan-exam-section"><h3>٤. أَجِبْ عَنِ الْأَسْئِلَةِ الْآتِيَةِ</h3>
+       <div class="lisan-exam-q">١. أَيْنَ الْحَمَامَةُ؟ <span class="lisan-exam-inline">🕊️</span><span class="lisan-exam-line"></span></div>
+       <div class="lisan-exam-q">٢. أَيْنَ الدَّرَّاجَةُ؟ <span class="lisan-exam-inline">🚲</span><span class="lisan-exam-line"></span></div>
+       <div class="lisan-exam-q">٣. مَا هَذَا؟ <span class="lisan-exam-inline">🖊️</span><span class="lisan-exam-line"></span></div>
+       <small class="lisan-exam-mark">٢ × ٣ = ٦</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٥. اُكْتُبْ مَعْنَى الْكَلِمَاتِ الْآتِيَةِ</h3>
+       <div class="lisan-exam-q">١. أَيْنَ : __________________</div><div class="lisan-exam-q">٢. فِي : __________________</div><div class="lisan-exam-q">٣. عَلَى : __________________</div><div class="lisan-exam-q">٤. ذَلِكَ : __________________</div><div class="lisan-exam-q">٥. تِلْكَ : __________________</div>
+       <small class="lisan-exam-mark">١ × ٥ = ٥</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٦. اِخْتَرِ الْجَوَابَ الصَّحِيحَ</h3>
+       <div class="lisan-exam-q">١. أَيْنَ الْمُعَلِّمُ؟ <small>(الْمُعَلِّمُ فِي الصَّفِّ / هَذَا مُعَلِّمٌ)</small></div>
+       <div class="lisan-exam-q">٢. أَيْنَ الْقَلَمُ؟ <small>(الْقَلَمُ فِي الْجَيْبِ / هَذَا قَلَمٌ)</small></div>
+       <div class="lisan-exam-q">٣. أَيْنَ الْكَعْبَةُ؟ <small>(الْكَعْبَةُ بِمَكَّةَ / هَذِهِ كَعْبَةٌ)</small></div>
+       <small class="lisan-exam-mark">٢ × ٣ = ٦</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٧. أَكْمِلِ الْجُمَلَ بِالْكَلِمَةِ الْمُنَاسِبَةِ</h3>
+       <div class="lisan-exam-q">١. ________ بُرْتُقَالٌ. <small>(ذَلِكَ / تِلْكَ)</small></div>
+       <div class="lisan-exam-q">٢. ________ تُفَّاحَةٌ. <small>(ذَلِكَ / تِلْكَ)</small></div>
+       <div class="lisan-exam-q">٣. ________ الْمَاءُ؟ <small>(أَيْنَ / مَنْ)</small></div>
+       <div class="lisan-exam-q">٤. الْمَاءُ ________ الدَّلْوِ. <small>(فِي / عَلَى)</small></div>
+       <small class="lisan-exam-mark">٢ × ٤ = ٨</small>
       </section>
      </div>
      <footer class="lisan-exam-footer">بِالتَّوْفِيقِ وَالنَّجَاحِ</footer>
