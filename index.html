@@ -905,31 +905,53 @@ function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)
 function openClassThreeLisanLessons(){
  const titles=['الدَّرْسُ الأَوَّلُ','الدَّرْسُ الثَّانِي','الدَّرْسُ الثَّالِثُ','الدَّرْسُ الرَّابِعُ','الدَّرْسُ الْخَامِسُ','الدَّرْسُ السَّادِسُ','الدَّرْسُ السَّابِعُ','الدَّرْسُ الثَّامِنُ','الدَّرْسُ التَّاسِعُ','الدَّرْسُ الْعَاشِرُ'];
  const host=document.querySelector('#studySubjectView .subject-grid');
- const old=document.getElementById('studyDiniyyatLessons');if(old)old.remove();
- const oldLisan=document.getElementById('studyClassTwoLisanLessons');if(oldLisan)oldLisan.remove();
- const oldThree=document.getElementById('studyClassThreeLisanLessons');if(oldThree)oldThree.remove();
- const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();
+ ['studyDiniyyatLessons','studyClassTwoLisanLessons','studyClassThreeLisanLessons','studySubjectExit'].forEach(id=>{const el=document.getElementById(id);if(el)el.remove()});
  const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.id='studySubjectExit';exit.type='button';
  const box=studyElement('div','study-lesson-resources');box.id='studyClassThreeLisanLessons';
- function showList(){
-  box.innerHTML='';
-  box.append(studyElement('h3','study-diniyyat-heading','لِسَانُ الْقُرْآنِ · മൂന്നാം ക്ലാസ്'));
-  titles.forEach((title,index)=>{
-   const b=studyElement('button','study-diniyyat-lesson',title);b.type='button';
-   b.addEventListener('click',()=>showLesson(title));box.append(b);
-   if(index===2){const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','الاِخْتِبَارُ النَّمُوذَجِيُّ الأَوَّلُ · Model Exam 1');exam.type='button';exam.addEventListener('click',()=>showLesson('Model Exam 1'));box.append(exam);}
-   if(index===6){const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','الاِخْتِبَارُ النَّمُوذَجِيُّ الثَّانِي · Model Exam 2');exam.type='button';exam.addEventListener('click',()=>showLesson('Model Exam 2'));box.append(exam);}
-  });
- }
+ function showList(){box.innerHTML='';box.append(studyElement('h3','study-diniyyat-heading','لِسَانُ الْقُرْآنِ · മൂന്നാം ക്ലാസ്'));titles.forEach((t,i)=>{const q=studyElement('button','study-diniyyat-lesson',t);q.type='button';q.addEventListener('click',()=>showLesson(t));box.append(q);if(i===2||i===6){const e=studyElement('button','study-diniyyat-lesson lisan-model-exam-button',i===2?'الاِخْتِبَارُ النَّمُوذَجِيُّ الأَوَّلُ · Model Exam 1':'الاِخْتِبَارُ النَّمُوذَجِيُّ الثَّانِي · Model Exam 2');e.type='button';e.addEventListener('click',()=>showLesson(i===2?'Model Exam 1':'Model Exam 2'));box.append(e)}})}
  function showLesson(title){
-  box.innerHTML='';
-  const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.addEventListener('click',showList);box.append(back);
-  const panel=studyElement('section','study-diniyyat-detail');
-  panel.append(studyElement('h3','',title));
-  panel.append(studyElement('p','','ഈ പാഠത്തിന്റെ ഉള്ളടക്കം അടുത്ത ഘട്ടത്തിൽ ചേർക്കാം.'));
-  box.append(panel);
+  box.innerHTML='';const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.addEventListener('click',showList);box.append(back);
+  if(title!=='الدَّرْسُ الأَوَّلُ'){const p=studyElement('section','study-diniyyat-detail');p.innerHTML='<h3>'+title+'</h3><p>ഈ പാഠത്തിന്റെ ഉള്ളടക്കം അടുത്ത ഘട്ടത്തിൽ ചേർക്കാം.</p>';box.append(p);return}
+  const page=studyElement('section','study-diniyyat-detail ct3-lesson');
+  page.innerHTML='<style>'+
+  '.ct3-lesson{max-width:900px;margin:18px auto;padding:16px;background:linear-gradient(145deg,#fffdf7,#f4eddf);border:1px solid #d8c69e;border-radius:22px;color:#302719}'+
+  '.ct3-board{margin:8px auto 25px;max-width:740px;padding:25px 12px;background:linear-gradient(135deg,#713d30,#a65b49,#71392f);border:8px solid #d5b77e;border-radius:18px;box-shadow:0 8px 0 #573b2b,0 13px 25px #39231335;text-align:center;color:white}.ct3-board h2{margin:0;font: bold 36px serif;text-shadow:0 3px 4px #30150f}'+
+  '.ct3-line{background:white;border:1px solid #eadfc9;border-right:5px solid #b88b4c;border-radius:13px;padding:12px;margin:10px auto;text-align:center}.ct3-ar{font-family:serif;font-size:clamp(23px,4vw,31px);line-height:1.9;direction:rtl}.ct3-meaning{font-size:14px;color:#52634d;font-weight:600}.ct3-heading{margin:28px auto 15px;padding:14px;text-align:center;border-radius:14px;background:linear-gradient(90deg,#eadbbd,#fff8e8,#eadbbd);border:1px solid #d8c394}.ct3-heading h2{margin:0;color:#77412e}.ct3-hero{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;background:#e9f4ee;padding:18px;border-radius:16px}.ct3-hero .ct3-ar{font-size:38px;color:#245b49}.ct3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.ct3-card{background:#fff;border:1px solid #e8ddca;border-radius:15px;padding:13px;text-align:center}.ct3-pic{height:85px;background:#f5f3e9;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:53px;margin-bottom:8px}.ct3-card .ct3-ar{font-size:23px}.ct3-red{color:#d52f35;font-weight:bold}.ct3-memory{margin-top:25px;padding:17px;background:#edf5eb;border:2px solid #b8d2b9;border-radius:17px;line-height:1.9}.ct3-memory h2{text-align:center;color:#286247}.ct3-vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}.ct3-vocab div{background:white;border:1px solid #d8e5d7;border-radius:10px;padding:8px;text-align:center}.ct3-vocab b{display:block;color:#b13b35;font: bold 23px serif;direction:rtl}'+
+  '</style>'+
+  '<div class="ct3-board"><h2>الدُّعَاءُ</h2></div>'+
+  '<div class="ct3-line"><div class="ct3-ar">أَدْعُوكَ يَا رَبِّي يَا عَالِمَ الْغَيْبِ</div><div class="ct3-meaning">അദൃശ്യകാര്യങ്ങൾ അറിയുന്ന എന്റെ രക്ഷിതാവേ, നിന്നോട് ഞാൻ പ്രാർത്ഥിക്കുന്നു.</div></div>'+
+  '<div class="ct3-line"><div class="ct3-ar">يَسِّرْ وَزِدْ عِلْمِي بِالْفَهْمِ وَالْأَدَبِ</div><div class="ct3-meaning">എനിക്ക് കാര്യങ്ങൾ എളുപ്പമാക്കുകയും ഗ്രഹണശക്തിയും നല്ല സ്വഭാവവും നൽകി അറിവ് വർധിപ്പിക്കുകയും ചെയ്യേണമേ.</div></div>'+
+  '<div class="ct3-line"><div class="ct3-ar">وَارْحَمْ أَبِي أُمِّي وَاحْفَظْهُمَا رَبِّي</div><div class="ct3-meaning">എന്റെ ഉപ്പയോടും ഉമ്മയോടും കരുണ കാണിക്കുകയും അവരെ കാത്തുരക്ഷിക്കുകയും ചെയ്യേണമേ.</div></div>'+
+  '<div class="ct3-line"><div class="ct3-ar">وَفِّقْ لِأُسْتَاذِي تَيْسِيرَ أَبْوَابِي</div><div class="ct3-meaning">എന്റെ ഉസ്താദിന് നന്മ നൽകുകയും എനിക്ക് അറിവിന്റെ വാതിലുകൾ എളുപ്പമാക്കുകയും ചെയ്യേണമേ.</div></div>'+
+  '<div class="ct3-line"><div class="ct3-ar">يَا رَبِّ جَمِّلْنِي بِلِسَانِي الْعَرَبِي</div><div class="ct3-meaning">എന്റെ രക്ഷിതാവേ, അറബി ഭാഷയിൽ എന്നെ മികവുറ്റവനാക്കേണമേ.</div></div>'+
+  '<div class="ct3-line"><div class="ct3-ar">أَرْجُوكَ يَا رَبِّي تَفَوُّقَ فِي قَلْبِي</div><div class="ct3-meaning">എന്റെ മനസ്സിൽ മികവും വിജയവും നൽകേണമേ എന്ന് നിന്നോട് അപേക്ഷിക്കുന്നു.</div></div>'+
+  '<div class="ct3-heading"><h2>الدَّرْسُ الأَوَّلُ</h2><div>ഒന്നാം പാഠം · هَذَا قَلَمِي</div></div>'+
+  '<div class="ct3-hero"><div style="font-size:65px">🖊️</div><div><div class="ct3-ar">هَذَا قَلَمِي</div><div class="ct3-meaning">ഇത് എന്റെ പേനയാണ്.</div></div></div>'+
+  '<div class="ct3-grid">'+
+  '<div class="ct3-card"><div class="ct3-pic">👦🏻🤝👧🏻</div><div class="ct3-ar"><span class="ct3-red">أَنَا</span> دَارِسٌ، <span class="ct3-red">أَنْتَ</span> أَخِي</div><div class="ct3-meaning">ഞാൻ വിദ്യാർത്ഥിയാണ്. നീ എന്റെ സഹോദരനാണ്.</div></div>'+
+  '<div class="ct3-card"><div class="ct3-pic">👧🏻📚</div><div class="ct3-ar"><span class="ct3-red">أَنَا</span> دَارِسَةٌ، <span class="ct3-red">أَنْتِ</span> أُخْتِي</div><div class="ct3-meaning">ഞാൻ വിദ്യാർത്ഥിനിയാണ്. നീ എന്റെ സഹോദരിയാണ്.</div></div>'+
+  '<div class="ct3-card"><div class="ct3-pic">🐈🌳</div><div class="ct3-ar"><span class="ct3-red">هَذِهِ</span> هِرَّةٌ، الْهِرَّةُ <span class="ct3-red">عَلَى</span> الشَّجَرَةِ</div><div class="ct3-meaning">ഇത് പൂച്ചയാണ്. പൂച്ച മരത്തിന്റെ മുകളിലാണ്.</div></div>'+
+  '<div class="ct3-card"><div class="ct3-pic">🖊️🧥</div><div class="ct3-ar"><span class="ct3-red">هَذَا</span> قَلَمِي، الْقَلَمُ <span class="ct3-red">فِي</span> الْجَيْبِ</div><div class="ct3-meaning">ഇത് എന്റെ പേനയാണ്. പേന പോക്കറ്റിലാണ്.</div></div>'+
+  '<div class="ct3-card"><div class="ct3-pic">👨🏻‍👦🏻</div><div class="ct3-ar"><span class="ct3-red">هَذَا</span> أَبِي، <span class="ct3-red">هَذِهِ</span> أُمِّي</div><div class="ct3-meaning">ഇത് എന്റെ ഉപ്പയാണ്. ഇത് എന്റെ ഉമ്മയാണ്.</div></div>'+
+  '<div class="ct3-card"><div class="ct3-pic">🙋🏻‍♂️🙋🏻‍♀️</div><div class="ct3-ar"><span class="ct3-red">مَنْ</span> هَذَا؟ <span class="ct3-red">مَنْ</span> هَذِهِ؟</div><div class="ct3-meaning">ഇദ്ദേഹം ആര്? ഇവൾ ആര്?</div></div>'+
+  '</div>'+
+  '<div class="ct3-heading"><h2>വാക്യങ്ങളും പദങ്ങളും</h2><div>ചിത്രങ്ങളിലൂടെ പഠിക്കാം</div></div>'+
+  '<div class="ct3-grid">'+
+  '<div class="ct3-card"><div class="ct3-pic">🐓</div><div class="ct3-ar"><span class="ct3-red">مَا</span> ذَلِكَ؟ — ذَلِكَ دِيكٌ</div><div class="ct3-meaning">അത് എന്താണ്? — അത് പൂവൻകോഴിയാണ്.</div></div>'+
+  '<div class="ct3-card"><div class="ct3-pic">🐔</div><div class="ct3-ar"><span class="ct3-red">مَا</span> تِلْكَ؟ — تِلْكَ دَجَاجَةٌ</div><div class="ct3-meaning">അത് എന്താണ്? — അത് പിടക്കോഴിയാണ്.</div></div>'+
+  '<div class="ct3-card"><div class="ct3-pic">🎒📚</div><div class="ct3-ar"><span class="ct3-red">أَيْنَ</span> الْحَقِيبَةُ؟ — الْحَقِيبَةُ <span class="ct3-red">عَلَى</span> الطَّاوِلَةِ</div><div class="ct3-meaning">ബാഗ് എവിടെയാണ്? — ബാഗ് മേശപ്പുറത്താണ്.</div></div>'+
+  '<div class="ct3-card"><div class="ct3-pic">📖🎒</div><div class="ct3-ar"><span class="ct3-red">أَيْنَ</span> الْكِتَابُ؟ — الْكِتَابُ <span class="ct3-red">فِي</span> الْحَقِيبَةِ</div><div class="ct3-meaning">പുസ്തകം എവിടെയാണ്? — പുസ്തകം ബാഗിനുള്ളിലാണ്.</div></div>'+
+  '</div>'+
+  '<div class="ct3-line"><div class="ct3-ar">عِنْدِي جَوَّالٌ وَاحِدٌ</div><div class="ct3-meaning">എന്റെ കൈവശം ഒരു മൊബൈൽ ഫോണുണ്ട്.</div><div class="ct3-ar">عِنْدِي قَلَمَانِ اثْنَانِ</div><div class="ct3-meaning">എന്റെ കൈവശം രണ്ട് പേനകളുണ്ട്.</div><div class="ct3-ar">عِنْدِي ثَلَاثَةُ كُتُبٍ</div><div class="ct3-meaning">എന്റെ കൈവശം മൂന്ന് പുസ്തകങ്ങളുണ്ട്.</div><div class="ct3-ar">لِي أَرْبَعَةُ أَصْدِقَاءَ</div><div class="ct3-meaning">എനിക്ക് നാല് സുഹൃത്തുക്കളുണ്ട്.</div><div class="ct3-ar">فِي مَدْرَسَتِي خَمْسَةُ أَسَاتِذَةٍ</div><div class="ct3-meaning">എന്റെ മദ്രസയിൽ അഞ്ച് ഉസ്താദുമാരുണ്ട്.</div></div>'+
+  '<div class="ct3-memory"><h2>ഓർമ്മിക്കാം</h2><p>മക്കളേ, ഈ പാഠത്തിൽ നമ്മൾ ചില പദങ്ങൾ പഠിച്ചു. അവയുടെ അർത്ഥവും ഉപയോഗവും നോക്കാം.</p>'+
+  '<div class="ct3-vocab"><div><b>أَنَا</b>ഞാൻ</div><div><b>أَنْتَ</b>നീ (ആൺകുട്ടിയോട്)</div><div><b>أَنْتِ</b>നീ (പെൺകുട്ടിയോട്)</div><div><b>هَذَا</b>ഇത് (ആൺലിംഗം)</div><div><b>هَذِهِ</b>ഇത് (സ്ത്രീലിംഗം)</div><div><b>فِي</b>ഉള്ളിൽ / അകത്ത്</div><div><b>عَلَى</b>മുകളിൽ / മേൽ</div><div><b>مَنْ؟</b>ആര്?</div><div><b>مَا؟</b>എന്ത്?</div><div><b>ذَلِكَ</b>അത് (ആൺലിംഗം)</div><div><b>تِلْكَ</b>അത് (സ്ത്രീലിംഗം)</div><div><b>أَيْنَ؟</b>എവിടെ?</div></div>'+
+  '<p><b>أَنَا</b> എന്നാൽ ഞാൻ. <b>دَارِسٌ</b> വിദ്യാർത്ഥി. <b>أَنَا دَارِسٌ</b> — ഞാൻ വിദ്യാർത്ഥിയാണ്. <b>أُمٌّ</b> — ഉമ്മ.</p>'+
+  '<p><b>أَنْتَ</b> ആൺകുട്ടിയോട് “നീ” എന്നും <b>أَنْتِ</b> പെൺകുട്ടിയോട് “നീ” എന്നും പറയാൻ ഉപയോഗിക്കുന്നു. <b>أَنْتَ مُحَمَّدٌ</b> — നീ മുഹമ്മദാണ്. <b>أَنْتِ فَاطِمَةُ</b> — നീ ഫാതിമയാണ്.</p>'+
+  '<p><b>هَذَا</b> ആൺലിംഗ പദത്തിനും <b>هَذِهِ</b> സ്ത്രീലിംഗ പദത്തിനും “ഇത്” എന്ന് പറയാൻ. <b>هَذَا قَلَمٌ</b> — ഇത് പേനയാണ്. <b>هَذِهِ هِرَّةٌ</b> — ഇത് പൂച്ചയാണ്.</p>'+
+  '<p><b>فِي</b> ഉള്ളിൽ എന്നും <b>عَلَى</b> മുകളിൽ എന്നും സൂചിപ്പിക്കുന്നു. <b>مَنْ؟</b> ആളെക്കുറിച്ച് ആര് എന്നും <b>مَا؟</b> വസ്തുവിനെക്കുറിച്ച് എന്ത് എന്നും ചോദിക്കുന്നു. <b>أَيْنَ؟</b> സ്ഥലം ചോദിക്കാൻ എവിടെ എന്നാണ്. <b>ذَلِكَ</b>, <b>تِلْكَ</b> അകലെയുള്ള ആൺലിംഗ, സ്ത്രീലിംഗ വസ്തുക്കളെ സൂചിപ്പിക്കുന്നു.</p></div>';
+  box.append(page);
  }
- box.append(exit);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false;});
+ box.append(exit);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
  host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;showList();
 }
 function openClassTwoLisanLessons(){
