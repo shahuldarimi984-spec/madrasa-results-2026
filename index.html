@@ -501,6 +501,9 @@ button{font:inherit;cursor:pointer}
 .l1-memory .ana{color:#d6294b}
 .l1-memory-examples{margin-top:8px;padding:9px;border-radius:13px;background:#fff;border:1px solid #f0dfb8}
 .l1-memory-examples p{font-family:"Noto Naskh Arabic",serif;font-size:19px}
+.l2-focus b{font-family:"Noto Naskh Arabic",serif;font-size:27px;letter-spacing:2px}
+.lisan2-page .l1-ar .ana,.lisan2-page .l1-chip .ana,.lisan2-page .l1-fill .ana{color:#d6294b}
+.lisan2-page .l1-word{min-height:150px}
 @media(max-width:360px){.l1-word-grid{gap:6px}.l1-word{padding:9px 4px}.l1-emoji{font-size:36px}}
 
 </style>
@@ -785,6 +788,38 @@ function openClassTwoLisanLessons(){
   box.innerHTML='';
   const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);
   box.append(back);
+  if(title==='പാഠം 2'){
+   const page=studyElement('section','lisan1-page lisan2-page');
+   page.innerHTML=`
+    <header class="lisan1-top"><span class="l1-small">الدَّرْسُ الثَّانِي</span><h2>هَذَا بَيْتٌ</h2><p>പാഠം 2</p></header>
+    <div class="l1-focus l2-focus">ഈ പാഠത്തിലെ പ്രധാന വാക്കുകൾ<br><b><span class="ana">هَذَا</span> · <span class="ana">هَذِهِ</span></b></div>
+    <div class="l1-word-grid">
+     <article class="l1-word"><span class="l1-emoji">👦🏻</span><span class="l1-ar"><span class="ana">هَذَا</span> ابْنٌ</span><span class="l1-ml">ഇത് കുട്ടിയാകുന്നു (ആൺകുട്ടി)</span></article>
+     <article class="l1-word"><span class="l1-emoji">👧🏻</span><span class="l1-ar"><span class="ana">هَذِهِ</span> بِنْتٌ</span><span class="l1-ml">ഇത് പെൺകുട്ടിയാകുന്നു</span></article>
+     <article class="l1-word"><span class="l1-emoji">🐓</span><span class="l1-ar"><span class="ana">هَذَا</span> دِيكٌ</span><span class="l1-ml">ഇത് പൂവൻകോഴിയാണ്</span></article>
+     <article class="l1-word"><span class="l1-emoji">🐔</span><span class="l1-ar"><span class="ana">هَذِهِ</span> دَجَاجَةٌ</span><span class="l1-ml">ഇത് പിടക്കോഴിയാണ്</span></article>
+     <article class="l1-word"><span class="l1-emoji">🏠</span><span class="l1-ar"><span class="ana">هَذَا</span> بَيْتٌ</span><span class="l1-ml">ഇത് വീടാണ്</span></article>
+     <article class="l1-word"><span class="l1-emoji">🐄</span><span class="l1-ar"><span class="ana">هَذِهِ</span> بَقَرَةٌ</span><span class="l1-ml">ഇത് പശുവാണ്</span></article>
+    </div>
+    <section class="l1-practice"><h3>هَيَّا نَقْرَأْ</h3><p class="l1-sub">നമുക്ക് വായിക്കാം</p><div class="l1-readchips">
+     <div class="l1-chip"><span class="l1-ar"><span class="ana">هَذَا</span> بَابٌ</span><span class="l1-ml">ഇത് വാതിലാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar"><span class="ana">هَذِهِ</span> شَجَرَةٌ</span><span class="l1-ml">ഇത് മരമാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar"><span class="ana">هَذَا</span> كُرْسِيٌّ</span><span class="l1-ml">ഇത് കസേരയാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar"><span class="ana">هَذِهِ</span> سَيَّارَةٌ</span><span class="l1-ml">ഇത് കാറാണ്</span></div>
+    </div></section>
+    <section class="l1-practice"><h3>نَكْتُبُ</h3><p class="l1-sub">നമുക്ക് എഴുതാം · ചിത്രത്തിന് അനുയോജ്യമായ വാക്ക് പൂരിപ്പിക്കുക</p><div class="l1-fill-list">
+     <div class="l1-fill"><span class="l1-emoji">🐄</span><span class="l1-ar"><span class="ana">هَذِهِ</span> <span class="l1-blank"></span></span></div>
+     <div class="l1-fill"><span class="l1-emoji">🐓</span><span class="l1-ar"><span class="l1-blank"></span> دِيكٌ</span></div>
+     <div class="l1-fill"><span class="l1-emoji">🐿️</span><span class="l1-ar"><span class="l1-blank"></span></span></div>
+     <div class="l1-fill"><span class="l1-emoji">🌼</span><span class="l1-ar"><span class="l1-blank"></span></span></div>
+    </div></section>
+    <section class="l1-quran"><h3>نَقْرَأُ مِنَ الْقُرْآنِ · ഖുർആനിൽ നിന്ന് വായിക്കാം</h3>
+     <p>إِنَّ هَذِهِ تَذْكِرَةٌ</p><p>فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ</p>
+    </section>
+    <section class="l1-copy"><h3>هَيَّا نَنْسَخْ · നമുക്ക് പകർത്തി എഴുതാം</h3><div class="copy-ar">هَذَا　هَذَا　هَذَا</div><div class="copy-ar">هَذِهِ　هَذِهِ　هَذِهِ</div></section>
+   `;
+   box.append(page);return;
+  }
   if(title!=='പാഠം 1'){
    const panel=studyElement('section','study-diniyyat-detail');panel.append(studyElement('h3','',title));panel.append(studyElement('p','','ഈ പാഠത്തിന്റെ ഉള്ളടക്കം പിന്നീട് ചേർക്കാം.'));box.append(panel);return;
   }
