@@ -528,6 +528,20 @@ button{font:inherit;cursor:pointer}
 .l3-memory{background:linear-gradient(145deg,#fff5f5,#fffdf8);border-color:#d99aa7}
 .l3-memory .l2-rule p{font-size:19px}
 .l3-summary{padding:12px;border-radius:12px;background:#fce8ed;text-align:center;font-weight:900;color:#713347;line-height:2}
+.lisan-model-exam{background:#fffdf8;padding:14px;border:2px solid #d8b66b;border-radius:18px}
+.lisan-exam-top h2{font-family:"Noto Naskh Arabic",serif;font-size:27px}
+.lisan-exam-top .l1-small{font-family:"Noto Naskh Arabic",serif;font-size:14px}
+.lisan-exam-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px;margin:10px 0 14px;background:#f6edda;border-radius:10px;font-weight:900;color:#59472b;direction:rtl}
+.lisan-exam-section{margin:13px 0;padding:12px;border:1px solid #e5d8bd;border-radius:13px;background:#fff}
+.lisan-exam-section h3{font-family:"Noto Naskh Arabic",serif;font-size:17px;line-height:1.8;color:#684d28;text-align:right;border-bottom:1px solid #eee2cf;padding-bottom:7px;margin:0 0 8px}
+.lisan-exam-q{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:19px;line-height:2.1;padding:2px 0;color:#263b50}
+.lisan-exam-q small{font-family:inherit;font-size:13px;color:#876b45}
+.lisan-exam-pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lisan-exam-pictures div{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:1px solid #eadfcf;border-radius:12px;font-size:38px}
+.lisan-exam-pictures span{width:100%;border-bottom:1px dotted #777;height:18px}
+.lisan-exam-line{display:block;border-bottom:1px dotted #777;height:20px;margin:0 12px}
+.lisan-exam-footer{text-align:center;font-family:"Noto Naskh Arabic",serif;font-size:23px;color:#79562c;padding:14px;font-weight:900}
+.lisan-model-exam-button{background:#8a5a9c!important;color:#fff!important;border-color:#734985!important}
 @media(max-width:360px){.l1-word-grid{gap:6px}.l1-word{padding:9px 4px}.l1-emoji{font-size:36px}}
 
 </style>
@@ -803,15 +817,47 @@ function openClassTwoLisanLessons(){
  function showList(){
   box.innerHTML='';
   box.append(studyElement('h3','study-diniyyat-heading','ലിസാനുൽ ഖുർആൻ'));
-  titles.forEach(title=>{
+  titles.forEach((title,index)=>{
    const b=studyElement('button','study-diniyyat-lesson',title);b.type='button';
    b.addEventListener('click',()=>showLesson(title));box.append(b);
+   if(index===2){
+    const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','Model Exam · الاختبار النموذجي');exam.type='button';
+    exam.addEventListener('click',()=>showLesson('Model Exam'));box.append(exam);
+   }
   });
  }
  function showLesson(title){
   box.innerHTML='';
   const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);
   box.append(back);
+  if(title==='Model Exam'){
+   const page=studyElement('section','lisan1-page lisan-model-exam');
+   page.innerHTML=`
+    <header class="lisan1-top lisan-exam-top"><span class="l1-small">مَدْرَسَةُ أَسَاسِ الْعُلُومِ الثَّانَوِيَّةُ · بَانَاكُّود</span><h2>الِاخْتِبَارُ النَّمُوذَجِيُّ</h2><p>مَادَّةُ لِسَانِ الْقُرْآنِ · الصَّفُّ الثَّانِي</p></header>
+    <div class="lisan-exam-meta"><span>الزَّمَنُ: ٤٥ دَقِيقَةً</span><span>الدَّرَجَةُ: ٢٥</span></div>
+    <section class="lisan-exam-section"><h3>السُّؤَالُ الْأَوَّلُ: أَكْمِلِ الْفَرَاغَ بِالْكَلِمَةِ الْمُنَاسِبَةِ</h3>
+     <div class="lisan-exam-q"><b>١.</b> ______ أَرْنَبٌ.</div><div class="lisan-exam-q"><b>٢.</b> ______ ابْنٌ.</div><div class="lisan-exam-q"><b>٣.</b> ______ بِنْتٌ.</div><div class="lisan-exam-q"><b>٤.</b> ______ أُسْتَاذٌ. <small>(تُخَاطِبُ رَجُلًا)</small></div><div class="lisan-exam-q"><b>٥.</b> ______ دَارِسَةٌ. <small>(تُخَاطِبِينَ بِنْتًا)</small></div>
+    </section>
+    <section class="lisan-exam-section"><h3>السُّؤَالُ الثَّانِي: اخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ</h3>
+     <div class="lisan-exam-q"><b>١.</b> (هَذَا / هَذِهِ) دَجَاجَةٌ.</div><div class="lisan-exam-q"><b>٢.</b> (هَذَا / هَذِهِ) بَيْتٌ.</div><div class="lisan-exam-q"><b>٣.</b> (أَنْتَ / أَنْتِ) بِنْتٌ.</div><div class="lisan-exam-q"><b>٤.</b> (أَنْتَ / أَنْتِ) ابْنٌ.</div><div class="lisan-exam-q"><b>٥.</b> (أَنَا / أَنْتَ) دَارِسٌ. <small>(تَتَحَدَّثُ عَنْ نَفْسِكَ)</small></div>
+    </section>
+    <section class="lisan-exam-section"><h3>السُّؤَالُ الثَّالِثُ: اُنْظُرْ إِلَى الصُّورَةِ وَاكْتُبِ الْكَلِمَةَ الْمُنَاسِبَةَ</h3>
+     <div class="lisan-exam-pictures"><div>🐇<span>________________</span></div><div>🏠<span>________________</span></div><div>🐓<span>________________</span></div><div>🐄<span>________________</span></div><div>🚗<span>________________</span></div></div>
+    </section>
+    <section class="lisan-exam-section"><h3>السُّؤَالُ الرَّابِعُ: اكْتُبْ مَعْنَى الْكَلِمَاتِ الْآتِيَةِ</h3>
+     <div class="lisan-exam-q"><b>١.</b> أَنَا : ____________________</div><div class="lisan-exam-q"><b>٢.</b> هَذَا : ____________________</div><div class="lisan-exam-q"><b>٣.</b> هَذِهِ : ____________________</div><div class="lisan-exam-q"><b>٤.</b> أَنْتَ : ____________________</div><div class="lisan-exam-q"><b>٥.</b> أَنْتِ : ____________________</div>
+    </section>
+    <section class="lisan-exam-section"><h3>السُّؤَالُ الْخَامِسُ: اكْتُبْ بِاللُّغَةِ الْعَرَبِيَّةِ</h3>
+     <div class="lisan-exam-q"><b>١.</b> ഞാൻ മുയലാണ്. <span class="lisan-exam-line"></span></div>
+     <div class="lisan-exam-q"><b>٢.</b> ഇത് ആൺകുട്ടിയാണ്. <span class="lisan-exam-line"></span></div>
+     <div class="lisan-exam-q"><b>٣.</b> ഇത് പെൺകുട്ടിയാണ്. <span class="lisan-exam-line"></span></div>
+     <div class="lisan-exam-q"><b>٤.</b> നീ ആൺകുട്ടിയാണ്. <span class="lisan-exam-line"></span></div>
+     <div class="lisan-exam-q"><b>٥.</b> നീ പെൺകുട്ടിയാണ്. <span class="lisan-exam-line"></span></div>
+    </section>
+    <footer class="lisan-exam-footer">بِالتَّوْفِيقِ وَالنَّجَاحِ</footer>
+   `;
+   box.append(page);return;
+  }
   if(title==='പാഠം 3'){
    const page=studyElement('section','lisan1-page lisan3-page');
    page.innerHTML=`
