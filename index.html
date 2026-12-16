@@ -517,6 +517,17 @@ button{font:inherit;cursor:pointer}
 .fem-ta{color:#d6294b;font-weight:1000}
 .l2-ta-rule small{display:block;text-align:center;line-height:1.8;color:#65543b;font-size:13px;font-weight:750;margin-top:7px}
 .l2-summary{padding:10px;border-radius:12px;background:#fce8ed;text-align:center!important;color:#703347!important;font-weight:900!important}
+.l3-focus b{font-family:"Noto Naskh Arabic",serif;font-size:27px}
+.l3-focus-ml{margin-top:6px;font-size:13px;color:#6b5260;font-weight:800}
+.lisan3-page .ana{color:#d6294b;font-family:"Noto Naskh Arabic",serif;font-weight:900}
+.lisan3-page .l1-word{min-height:170px}
+.lisan3-page .l1-ar{line-height:2}
+.l3-song .l1-chip{min-width:0}
+.l3-translation{border-top:1px solid #e6d8c5;margin-top:8px;padding-top:6px}
+.l3-translation p{font-family:inherit;font-size:13px;line-height:1.8;color:#65543b;margin:5px 0}
+.l3-memory{background:linear-gradient(145deg,#fff5f5,#fffdf8);border-color:#d99aa7}
+.l3-memory .l2-rule p{font-size:19px}
+.l3-summary{padding:12px;border-radius:12px;background:#fce8ed;text-align:center;font-weight:900;color:#713347;line-height:2}
 @media(max-width:360px){.l1-word-grid{gap:6px}.l1-word{padding:9px 4px}.l1-emoji{font-size:36px}}
 
 </style>
@@ -801,6 +812,56 @@ function openClassTwoLisanLessons(){
   box.innerHTML='';
   const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);
   box.append(back);
+  if(title==='പാഠം 3'){
+   const page=studyElement('section','lisan1-page lisan3-page');
+   page.innerHTML=`
+    <header class="lisan1-top"><span class="l1-small">الدَّرْسُ الثَّالِثُ</span><h2>أَنْتَ ابْنٌ</h2><p>പാഠം 3</p></header>
+    <div class="l1-focus l3-focus">ഈ പാഠത്തിലെ പ്രധാന വാക്കുകൾ<br><b><span class="ana">أَنْتَ</span> · <span class="ana">أَنْتِ</span></b><div class="l3-focus-ml">നീ (ആൺകുട്ടിയോട്) · നീ (പെൺകുട്ടിയോട്)</div></div>
+    <div class="l1-word-grid">
+     <article class="l1-word"><span class="l1-emoji">👩🏻‍🏫👦🏻</span><span class="l1-ar"><span class="ana">أَنَا</span> بِنْتٌ<br><span class="ana">أَنْتَ</span> ابْنٌ</span><span class="l1-ml">ഞാൻ പെൺകുട്ടിയാണ്.<br>നീ ആൺകുട്ടിയാണ്.</span></article>
+     <article class="l1-word"><span class="l1-emoji">👦🏻👧🏻</span><span class="l1-ar"><span class="ana">أَنَا</span> ابْنٌ<br><span class="ana">أَنْتِ</span> بِنْتٌ</span><span class="l1-ml">ഞാൻ ആൺകുട്ടിയാണ്.<br>നീ പെൺകുട്ടിയാണ്.</span></article>
+     <article class="l1-word"><span class="l1-emoji">👨🏻‍🏫👦🏻👧🏻</span><span class="l1-ar"><span class="ana">أَنَا</span> أُسْتَاذٌ<br><span class="ana">أَنْتَ</span> ابْنٌ<br><span class="ana">أَنْتِ</span> بِنْتٌ</span><span class="l1-ml">ഞാൻ ഉസ്താദാണ്.<br>നീ ആൺകുട്ടിയാണ്.<br>നീ പെൺകുട്ടിയാണ്.</span></article>
+    </div>
+    <section class="l1-practice l3-song"><h3>هَيَّا نُنْشِدُ</h3><p class="l1-sub">നമുക്ക് പാട്ടുപാടാം</p><div class="l1-readchips">
+     <div class="l1-chip"><span class="l1-ar">هَذَا ابْنِي</span><span class="l1-ml">ഇത് എന്റെ മകനാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar">هَذَا جَدِّي</span><span class="l1-ml">ഇത് എന്റെ മുത്തച്ഛനാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar"><span class="ana">أَنْتَ</span> أَبِي</span><span class="l1-ml">നീ എന്റെ വാപ്പയാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar"><span class="ana">أَنْتَ</span> نُورِي</span><span class="l1-ml">നീ എന്റെ പ്രകാശമാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar">هَذِهِ بِنْتِي</span><span class="l1-ml">ഇത് എന്റെ മകളാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar">هَذِهِ أُمِّي</span><span class="l1-ml">ഇത് എന്റെ ഉമ്മയാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar"><span class="ana">أَنْتِ</span> أُمِّي</span><span class="l1-ml">നീ എന്റെ ഉമ്മയാണ്</span></div>
+     <div class="l1-chip"><span class="l1-ar"><span class="ana">أَنْتَ</span> سِرِّي</span><span class="l1-ml">നീ എന്റെ രഹസ്യമാണ്</span></div>
+    </div></section>
+    <section class="l1-practice"><h3>نَكْتُبُ كَمَا فِي الْمِثَالِ</h3><p class="l1-sub">ഉദാഹരണത്തിലുള്ളതുപോലെ എഴുതാം</p><div class="l1-fill-list">
+     <div class="l1-fill"><span class="l1-emoji">👩🏻‍🏫👦🏻</span><span class="l1-ar"><span class="ana">أَنْتَ</span> ابْنٌ</span></div>
+     <div class="l1-fill"><span class="l1-emoji">👦🏻👧🏻</span><span class="l1-ar"><span class="l1-blank"></span> بِنْتٌ</span></div>
+     <div class="l1-fill"><span class="l1-emoji">👨🏻‍🏫</span><span class="l1-ar"><span class="l1-blank"></span> أُسْتَاذٌ</span></div>
+     <div class="l1-fill"><span class="l1-emoji">👩🏻‍🎓</span><span class="l1-ar"><span class="l1-blank"></span> دَارِسَةٌ</span></div>
+    </div></section>
+    <section class="l1-quran"><h3>نَقْرَأُ مِنَ الْقُرْآنِ · ഖുർആനിൽ നിന്ന് വായിക്കാം</h3>
+     <p>فَذَكِّرْ إِنَّمَا أَنْتَ مُذَكِّرٌ</p><p>أَنْتَ الْعَلِيمُ الْحَكِيمُ</p>
+     <div class="l3-translation"><p>ഓർമ്മിപ്പിക്കുക; തീർച്ചയായും നീ ഓർമ്മിപ്പിക്കുന്നവൻ മാത്രമാണ്.</p><p>നീ തന്നെയാണ് സർവ്വജ്ഞനും യുക്തിമാനുമായവൻ.</p></div>
+    </section>
+    <section class="l1-copy"><h3>هَيَّا نَنْسَخْ · നമുക്ക് പകർത്തി എഴുതാം</h3><div class="copy-ar">أَنْتَ　أَنْتَ　أَنْتَ</div><div class="copy-ar">أَنْتِ　أَنْتِ　أَنْتِ</div></section>
+    <section class="l1-memory l3-memory"><h3>ഓർമ്മിക്കുക</h3>
+     <p><span class="ana">أَنْتَ</span> എന്നാൽ <strong>നീ</strong> (ആണിനോട് പറയുമ്പോൾ) എന്നാണ്.</p>
+     <p><span class="ana">أَنْتِ</span> എന്നാൽ <strong>നീ</strong> (പെണ്ണിനോട് പറയുമ്പോൾ) എന്നാണ്.</p>
+     <div class="l2-rule"><div class="l2-rule-title">പെൺകുട്ടിയോട് പറയുമ്പോൾ</div>
+      <p><span class="ana">أَنْتِ</span> بِنْتٌ — നീ പെൺകുട്ടിയാണ്.</p>
+      <p><span class="ana">أَنْتِ</span> فَاطِمَةُ — നീ ഫാത്തിമയാണ്.</p>
+      <p><span class="ana">أَنْتِ</span> خَدِيجَةُ — നീ ഖദീജയാണ്.</p>
+     </div>
+     <div class="l2-rule"><div class="l2-rule-title">ആൺകുട്ടിയോട് പറയുമ്പോൾ</div>
+      <p><span class="ana">أَنْتَ</span> وَلَدٌ — നീ ആൺകുട്ടിയാണ്.</p>
+      <p><span class="ana">أَنْتَ</span> أَبٌ — നീ വാപ്പയാണ്.</p>
+      <p><span class="ana">أَنْتَ</span> أُسْتَاذٌ — നീ ഉസ്താദാണ്.</p>
+     </div>
+     <p class="l3-summary">ആണിനോട്: <span class="ana">أَنْتَ</span>　|　പെണ്ണിനോട്: <span class="ana">أَنْتِ</span></p>
+     <p>മുൻപത്തെ പാഠത്തിൽ പഠിച്ച <span class="ana">أَنَا</span> എന്ന വാക്കും മറക്കരുത്. <span class="ana">أَنَا</span> എന്നാൽ <strong>ഞാൻ</strong> എന്നാണ്.</p>
+    </section>
+   `;
+   box.append(page);return;
+  }
   if(title==='പാഠം 2'){
    const page=studyElement('section','lisan1-page lisan2-page');
    page.innerHTML=`
