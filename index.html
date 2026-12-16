@@ -924,6 +924,10 @@ function openClassTwoLisanLessons(){
     const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','Model Exam 2 · الاختبار النموذجي');exam.type='button';
     exam.addEventListener('click',()=>showLesson('Model Exam 2'));box.append(exam);
    }
+   if(index===9){
+    const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','Model Exam 3 · الاختبار الشامل');exam.type='button';
+    exam.addEventListener('click',()=>showLesson('Model Exam 3'));box.append(exam);
+   }
   });
  }
  function showLesson(title){
@@ -1044,6 +1048,119 @@ function openClassTwoLisanLessons(){
      </div>
      <footer class="lisan-exam-footer">بِالتَّوْفِيقِ وَالنَّجَاحِ</footer>
     </div>
+   `;
+   box.append(page);return;
+  }
+  if(title==='Model Exam 3'){
+   const page=studyElement('section','lisan1-page lisan-model-exam lisan-final-exam');
+   page.innerHTML=`
+    <div class="lisan-exam-toolbar"><button type="button" class="lisan-print-btn" onclick="window.print()">طباعة / PDF</button></div>
+    <div class="lisan-exam-paper lisan-final-paper">
+     <header class="lisan-exam-heading">
+      <div class="lisan-exam-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h1>مَدْرَسَةُ أَسَاسِ الْعُلُومِ الثَّانَوِيَّةُ</h1>
+      <h2>لِسَانُ الْقُرْآنِ</h2><h3>نَمُوذَجُ الْأَسْئِلَةِ الشَّامِلُ – الدُّرُوسُ ١–١٠</h3>
+      <div class="lisan-exam-student">اِسْمُ الطَّالِبِ / الطَّالِبَةِ: <span></span></div>
+      <div class="lisan-exam-meta"><span>الزَّمَنُ: ٤٥ دَقِيقَةً</span><span>مَجْمُوعُ الدَّرَجَاتِ: ٥٠</span><span>التَّارِيخُ: __________</span></div>
+     </header>
+     <div class="lisan-exam-columns">
+      <section class="lisan-exam-section"><h3>١. صِلِ الْكَلِمَةَ بِمَعْنَاهَا الْمُنَاسِبِ</h3>
+       <div class="lisan-final-match"><div><b>أَنَا</b><b>هَذَا</b><b>أَنْتِ</b><b>مَنْ؟</b><b>أَيْنَ؟</b></div><div><span>എവിടെ?</span><span>ഞാൻ</span><span>നീ (പെൺകുട്ടിയോട്)</span><span>ഇത് (ആൺലിംഗം)</span><span>ആര്?</span></div></div>
+       <small class="lisan-exam-mark">١ × ٥ = ٥</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٢. اِخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ مِنَ الْقَوْسَيْنِ</h3>
+       <div class="lisan-exam-q">١. (أَنَا / أَنْتَ / أَنْتِ) جَاسِمٌ. <small>(أَتَحَدَّثُ عَنْ نَفْسِي)</small></div>
+       <div class="lisan-exam-q">٢. (هَذَا / هَذِهِ / تِلْكَ) حَقِيبَةٌ. <small>(أُشِيرُ إِلَى حَقِيبَةٍ قَرِيبَةٍ)</small></div>
+       <div class="lisan-exam-q">٣. (أَنْتَ / أَنْتِ / أَنَا) بِنْتٌ. <small>(أُخَاطِبُ بِنْتًا)</small></div>
+       <div class="lisan-exam-q">٤. (ذَلِكَ / تِلْكَ / هَذِهِ) بُرْتُقَالٌ. <small>(اِسْمٌ مُذَكَّرٌ)</small></div>
+       <div class="lisan-exam-q">٥. (ذَلِكَ / تِلْكَ / هَذَا) تُفَّاحَةٌ. <small>(اِسْمٌ مُؤَنَّثٌ)</small></div>
+       <div class="lisan-exam-q">٦. الْكِتَابُ (فِي / عَلَى / أَيْنَ) الْحَقِيبَةِ. <small>(دَاخِلَ الْحَقِيبَةِ)</small></div>
+       <div class="lisan-exam-q">٧. الْغُرَابُ (فِي / عَلَى / مَنْ) الشَّجَرَةِ. <small>(فَوْقَ الشَّجَرَةِ)</small></div>
+       <small class="lisan-exam-mark">١ × ٧ = ٧</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٣. اُكْتُبِ الْكَلِمَةَ الْمُنَاسِبَةَ تَحْتَ الصُّورَةِ</h3>
+       <div class="lisan-exam-pictures"><div>🐓<span></span></div><div>🍎<span></span></div><div>🚲<span></span></div><div>🎒<span></span></div></div>
+       <small class="lisan-exam-mark">١ × ٤ = ٤</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٤. أَكْمِلِ الْجُمَلَ بِالْكَلِمَةِ الْمُنَاسِبَةِ مِنَ الْقَوْسَيْنِ</h3>
+       <div class="lisan-exam-q">١. ............ قَلَمِي. <small>(هَذَا / هَذِهِ)</small></div>
+       <div class="lisan-exam-q">٢. ............ أُخْتِي. <small>(هَذَا / هَذِهِ)</small></div>
+       <div class="lisan-exam-q">٣. ............ أَبِي؟ <small>(مَنْ / مَا)</small></div>
+       <div class="lisan-exam-q">٤. ............ الْكِتَابُ؟ <small>(أَيْنَ / مَنْ)</small></div>
+       <small class="lisan-exam-mark">٢ × ٤ = ٨</small>
+      </section>
+     </div>
+     <div class="lisan-exam-page-break"></div>
+     <div class="lisan-exam-columns lisan-exam-page-two">
+      <section class="lisan-exam-section"><h3>٥. اُكْتُبْ مَعْنَى الْكَلِمَاتِ الْآتِيَةِ</h3>
+       <div class="lisan-exam-q">١. ذَلِكَ : __________________</div><div class="lisan-exam-q">٢. تِلْكَ : __________________</div><div class="lisan-exam-q">٣. عَلَى : __________________</div><div class="lisan-exam-q">٤. فِي : __________________</div><div class="lisan-exam-q">٥. ـِي : __________________</div>
+       <small class="lisan-exam-mark">١ × ٥ = ٥</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٦. أَجِبْ عَنِ الْأَسْئِلَةِ الْآتِيَةِ</h3>
+       <div class="lisan-exam-q">١. مَا هَذَا؟ <span class="lisan-exam-inline">📘</span><span class="lisan-exam-line"></span></div>
+       <div class="lisan-exam-q">٢. مَنْ هَذَا؟ <span class="lisan-exam-inline">👦🏻</span><span class="lisan-exam-line"></span></div>
+       <div class="lisan-exam-q">٣. أَيْنَ الْقَلَمُ؟ <small>(فِي الْجَيْبِ)</small><span class="lisan-exam-line"></span></div>
+       <div class="lisan-exam-q">٤. مَنْ أَنْتَ؟ <small>(جَاسِمٌ)</small><span class="lisan-exam-line"></span></div>
+       <small class="lisan-exam-mark">٢ × ٤ = ٨</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٧. اُكْتُبِ الْعَدَدَ بِالْأَرْقَامِ</h3>
+       <div class="lisan-exam-q">١. خَمْسَةٌ : ______</div><div class="lisan-exam-q">٢. ثَمَانِيَةٌ : ______</div><div class="lisan-exam-q">٣. سَبْعَةٌ : ______</div><div class="lisan-exam-q">٤. عَشَرَةٌ : ______</div>
+       <small class="lisan-exam-mark">١ × ٤ = ٤</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٨. أَكْمِلِ الْجُمَلَ بِالْكَلِمَةِ الْمُنَاسِبَةِ</h3>
+       <div class="lisan-exam-q">١. هَذَا قَلَمُـ............. <small>(ـِي)</small></div>
+       <div class="lisan-exam-q">٢. هَذِهِ حَقِيبَتُـ............. <small>(ـِي)</small></div>
+       <div class="lisan-exam-q">٣. ............ الشَّجَرَةِ غُرَابٌ. <small>(عَلَى / فِي)</small></div>
+       <div class="lisan-exam-q">٤. الْكِتَابُ ............ الْحَقِيبَةِ. <small>(فِي / عَلَى)</small></div>
+       <small class="lisan-exam-mark">١ × ٤ = ٤</small>
+      </section>
+      <section class="lisan-exam-section"><h3>٩. اُكْتُبِ الْجُمْلَةَ بِالْعَرَبِيَّةِ</h3>
+       <div class="lisan-exam-q">١. എന്റെ പേര് ജാസിം. <span class="lisan-exam-line"></span></div>
+       <div class="lisan-exam-q">٢. ഇത് എന്റെ പേനയാണ്. <span class="lisan-exam-line"></span></div>
+       <div class="lisan-exam-q">٣. ഞാൻ രണ്ടാം ക്ലാസിൽ പഠിക്കുന്നു. <span class="lisan-exam-line"></span></div>
+       <small class="lisan-exam-mark">٢ × ٣ = ٦</small>
+      </section>
+     </div>
+     <footer class="lisan-exam-footer">بِالتَّوْفِيقِ وَالنَّجَاحِ</footer>
+    </div>
+    <style>
+     .lisan-final-exam .lisan-final-paper{max-width:820px;margin:0 auto;background:#fff;border:1px solid #e1d4cc;border-radius:12px;padding:15px}
+     .lisan-final-exam .lisan-exam-heading{background:#fff!important;border:1px solid #d8b5a5;border-radius:10px;padding:10px;text-align:center}
+     .lisan-final-exam .lisan-exam-heading h1{font-size:21px;margin:4px 0}.lisan-final-exam .lisan-exam-heading h2{font-size:19px;margin:3px}.lisan-final-exam .lisan-exam-heading h3{font-size:15px;margin:4px}
+     .lisan-final-exam .lisan-exam-bismillah{font-size:16px}.lisan-final-exam .lisan-exam-student{margin:8px 0;font-size:14px}.lisan-final-exam .lisan-exam-student span{display:inline-block;width:55%;border-bottom:1px solid #333}
+     .lisan-final-exam .lisan-exam-meta{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;background:#fff!important;font-size:12px;padding:5px}
+     .lisan-final-exam .lisan-exam-columns{display:block;columns:2;column-gap:12px;margin-top:10px}
+     .lisan-final-exam .lisan-exam-section{display:inline-block;vertical-align:top;width:100%;break-inside:avoid;margin:0 0 9px;padding:8px;border:1px solid #e4c5b7;border-radius:9px;background:#fff}
+     .lisan-final-exam .lisan-exam-section h3{font-size:13px;line-height:1.5;background:#f6edf2;padding:6px;border-radius:6px;margin:0 0 7px}
+     .lisan-final-exam .lisan-exam-q{font-size:12px;line-height:1.6;padding:3px 0;border-bottom:1px dotted #ddd}
+     .lisan-final-exam .lisan-exam-q small{display:inline;font-size:10px;color:#555}
+     .lisan-final-exam .lisan-exam-mark{font-size:10px;display:block;text-align:left;color:#9a3151;margin-top:5px}
+     .lisan-final-exam .lisan-exam-match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+     .lisan-final-exam .lisan-exam-match>div{display:grid;gap:4px}
+     .lisan-final-exam .lisan-exam-match>div>*{padding:3px;border-bottom:1px dotted #bbb;text-align:center}
+     .lisan-final-exam .lisan-exam-pictures{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+     .lisan-final-exam .lisan-exam-pictures>div{font-size:25px;text-align:center;display:grid;gap:5px}
+     .lisan-final-exam .lisan-exam-pictures span{height:18px;border-bottom:1px solid #555}
+     .lisan-final-exam .lisan-exam-inline{font-size:18px;margin:0 5px}
+     .lisan-final-exam .lisan-exam-line{display:block;border-bottom:1px dotted #555;height:18px}
+     .lisan-final-match{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:rtl}
+     .lisan-final-match>div{display:grid;gap:5px}.lisan-final-match b,.lisan-final-match span{border:1px solid #ead8ce;border-radius:5px;padding:4px;text-align:center;font-size:12px}
+     .lisan-final-exam .lisan-exam-footer{text-align:center;padding:8px;font-weight:bold}
+     @media(max-width:520px){.lisan-final-exam .lisan-exam-columns{columns:1}.lisan-final-exam .lisan-final-match b,.lisan-final-match span{font-size:11px}}
+     @media print{
+      @page{size:A4 portrait;margin:8mm}
+      .lisan-final-exam .lisan-exam-paper{width:194mm!important;max-width:none!important;padding:0!important;border:0!important;margin:0!important}
+      .lisan-final-exam .lisan-exam-heading{padding:5mm!important}
+      .lisan-final-exam .lisan-exam-columns{display:block!important;columns:2!important;column-gap:5mm!important}
+      .lisan-final-exam .lisan-exam-section{margin-bottom:2mm!important;padding:2mm!important}
+      .lisan-final-exam .lisan-exam-section h3{font-size:9.5pt!important;padding:1.5mm!important;margin-bottom:1mm!important}
+      .lisan-final-exam .lisan-exam-q{font-size:9pt!important;line-height:1.35!important;padding:1mm 0!important}
+      .lisan-final-exam .lisan-exam-q small{font-size:7.5pt!important}
+      .lisan-final-exam .lisan-exam-mark{font-size:7.5pt!important}
+      .lisan-final-exam .lisan-exam-page-break{display:block!important;break-before:page!important;page-break-before:always!important;height:0!important}
+      .lisan-final-exam .lisan-exam-page-two{break-before:page!important;page-break-before:always!important}
+     }
+    </style>
    `;
    box.append(page);return;
   }
