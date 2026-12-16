@@ -591,6 +591,26 @@ button{font:inherit;cursor:pointer}
 .lisan-model-exam-button{background:#8a5a9c!important;color:#fff!important;border-color:#734985!important}
 @media(max-width:360px){.l1-word-grid{gap:6px}.l1-word{padding:9px 4px}.l1-emoji{font-size:36px}}
 
+
+.l4-focus{background:linear-gradient(135deg,#fff8f1,#fff);border:1px solid #e9c8b9;border-radius:18px;padding:16px;text-align:center;font-weight:900}
+.l4-focus-words{display:flex;justify-content:center;gap:22px;margin-top:10px}
+.l4-focus-words span{display:flex;flex-direction:column;min-width:110px;background:#fff;border:1px solid #e5c1b2;border-radius:13px;padding:8px}
+.l4-focus-words b{font-family:"Noto Naskh Arabic",serif;color:#d42d4f;font-size:32px}
+.l4-focus-words small{font-size:14px;color:#555}
+.l4-lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.l4-card{background:#fff;border:1px solid #ead4d4;border-radius:17px;padding:13px;text-align:center;box-shadow:0 5px 14px #51343b12}
+.l4-picture{font-size:62px;line-height:1.35}
+.l4-ar{font-family:"Noto Naskh Arabic",serif;font-size:24px;font-weight:900;direction:rtl}
+.l4-answer{font-family:"Noto Naskh Arabic",serif;font-size:23px;font-weight:900;color:#344b60;direction:rtl;margin-top:6px}
+.l4-ml{font-size:14px;color:#665b55;margin-top:5px}
+.l4-pic{font-size:27px}
+.l4-dialog{display:flex;align-items:center;gap:15px;background:#fff;border:1px solid #d6e4e8;border-radius:14px;padding:12px;margin:10px 0}
+.l4-dialog>div{flex:1}
+.l4-dialog .l4-picture{min-width:65px;text-align:center}
+.l4-quran p{font-family:"Noto Naskh Arabic",serif;font-size:25px;font-weight:900;direction:rtl}
+.l4-memory p{line-height:1.9}
+.l4-memory .ana,.l4-focus-words b{color:#d62849}
+@media(max-width:520px){.l4-lesson-grid{gap:8px}.l4-card{padding:9px}.l4-picture{font-size:48px}.l4-ar{font-size:20px}.l4-answer{font-size:19px}.l4-ml{font-size:12px}}
 </style>
 </head>
 <body>
@@ -978,6 +998,40 @@ function openClassTwoLisanLessons(){
      <p class="l3-summary">ആണിനോട്: <span class="ana">أَنْتَ</span>　|　പെണ്ണിനോട്: <span class="ana">أَنْتِ</span></p>
      <p>മുൻപത്തെ പാഠത്തിൽ പഠിച്ച <span class="ana">أَنَا</span> എന്ന വാക്കും മറക്കരുത്. <span class="ana">أَنَا</span> എന്നാൽ <strong>ഞാൻ</strong> എന്നാണ്.</p>
     </section>
+   `;
+   box.append(page);return;
+  }
+  if(title==='പാഠം 4'){
+   const page=studyElement('section','lisan1-page lisan4-page');
+   page.innerHTML=`
+    <header class="lisan1-top l4-top"><span class="l1-small">الدَّرْسُ الرَّابِعُ</span><h2>مَا هَذَا؟</h2><p>പാഠം 4</p></header>
+    <div class="l1-focus l4-focus"><div>ഈ പാഠത്തിലെ പ്രധാനപ്പെട്ട ചോദ്യവാക്കുകൾ</div><div class="l4-focus-words"><span><b>مَا</b><small>എന്ത്?</small></span><span><b>مَنْ</b><small>ആര്?</small></span></div></div>
+    <section class="l4-lesson-grid">
+     <article class="l4-card"><div class="l4-picture">🥭</div><div class="l4-ar"><span class="ana">مَا</span> هَذَا؟</div><div class="l4-answer">هَذَا مَانْجَا</div><div class="l4-ml">ഇതെന്താണ്? · ഇത് മാങ്ങയാണ്.</div></article>
+     <article class="l4-card"><div class="l4-picture">🐱</div><div class="l4-ar"><span class="ana">مَا</span> هَذِهِ؟</div><div class="l4-answer">هَذِهِ هِرَّةٌ</div><div class="l4-ml">ഇതെന്താണ്? · ഇത് പൂച്ചയാണ്.</div></article>
+     <article class="l4-card"><div class="l4-picture">👦🏻</div><div class="l4-ar"><span class="ana">مَنْ</span> هَذَا؟</div><div class="l4-answer">هَذَا بَاسِمٌ</div><div class="l4-ml">ഇതാരാണ്? · ഇത് ബാസിമാണ്.</div></article>
+     <article class="l4-card"><div class="l4-picture">👧🏻</div><div class="l4-ar"><span class="ana">مَنْ</span> هَذِهِ؟</div><div class="l4-answer">هَذِهِ بِنْتٌ</div><div class="l4-ml">ഇതാരാണ്? · ഇത് പെൺകുട്ടിയാണ്.</div></article>
+    </section>
+    <section class="l1-practice l4-reading"><h3>هَيَّا نَقْرَأْ</h3><p class="l1-sub">നമുക്ക് വായിക്കാം</p>
+     <div class="l1-readchips">
+      <div class="l1-chip"><span class="l4-ar">هَذَا قَلَمٌ</span><span class="l1-ml">ഇത് പേനയാണ്</span><span class="l4-pic">🖊️</span></div>
+      <div class="l1-chip"><span class="l4-ar">هَذِهِ زَهْرَةٌ</span><span class="l1-ml">ഇത് പൂവാണ്</span><span class="l4-pic">🌼</span></div>
+      <div class="l1-chip"><span class="l4-ar">هَذَا أَخِي</span><span class="l1-ml">ഇത് എന്റെ സഹോദരനാണ്</span><span class="l4-pic">👦🏻</span></div>
+      <div class="l1-chip"><span class="l4-ar">هَذِهِ أُخْتِي</span><span class="l1-ml">ഇത് എന്റെ സഹോദരിയാണ്</span><span class="l4-pic">👧🏻</span></div>
+     </div>
+    </section>
+    <section class="l1-practice l4-exercise"><h3>نَسْأَلُ وَنُجِيبُ كَمَا فِي الْمِثَالِ</h3><p class="l1-sub">ഉദാഹരണത്തിലുള്ളതുപോലെ ചോദിക്കുകയും ഉത്തരം പറയുകയും ചെയ്യാം</p>
+     <div class="l4-dialog"><span class="l4-picture">📕</span><div><div class="l4-ar"><span class="ana">مَا</span> هَذَا؟</div><div class="l4-answer">هَذَا كِتَابٌ</div><div class="l4-ml">ഇതെന്താണ്? · ഇത് പുസ്തകമാണ്.</div></div></div>
+     <div class="l4-dialog"><span class="l4-picture">👦🏻</span><div><div class="l4-ar"><span class="ana">مَنْ</span> هَذَا؟</div><div class="l4-answer">هَذَا وَلَدٌ</div><div class="l4-ml">ഇതാരാണ്? · ഇത് ആൺകുട്ടിയാണ്.</div></div></div>
+     <div class="l4-dialog"><span class="l4-picture">👧🏻</span><div><div class="l4-ar"><span class="ana">مَنْ</span> هَذِهِ؟</div><div class="l4-answer">هَذِهِ بِنْتٌ</div><div class="l4-ml">ഇതാരാണ്? · ഇത് പെൺകുട്ടിയാണ്.</div></div></div>
+     <div class="l4-dialog"><span class="l4-picture">🐱</span><div><div class="l4-ar"><span class="ana">مَا</span> هَذِهِ؟</div><div class="l4-answer">هَذِهِ هِرَّةٌ</div><div class="l4-ml">ഇതെന്താണ്? · ഇത് പൂച്ചയാണ്.</div></div></div>
+    </section>
+    <section class="l1-quran l4-quran"><h3>نَقْرَأُ مِنَ الْقُرْآنِ · ഖുർആനിൽ നിന്ന് വായിക്കാം</h3>
+     <p>الْقَارِعَةُ ۝ مَا الْقَارِعَةُ</p><div class="l3-translation"><p>ഖാരിഅഃ! എന്താണ് ഖാരിഅഃ?</p></div>
+     <p>مَنْ فَعَلَ هَذَا بِآلِهَتِنَا</p><div class="l3-translation"><p>നമ്മുടെ ദൈവങ്ങളോട് ഇത് ചെയ്തത് ആരാണ്?</p></div>
+    </section>
+    <section class="l1-copy l4-copy"><h3>هَيَّا نَنْسَخْ · നമുക്ക് പകർത്തി എഴുതാം</h3><div class="copy-ar">مَا هَذَا؟　مَا هَذَا؟　مَا هَذَا؟</div><div class="copy-ar">مَنْ هَذَا؟　مَنْ هَذَا؟　مَنْ هَذَا؟</div></section>
+    <section class="l1-memory l4-memory"><h3>ഓർമ്മിക്കുക</h3><p><span class="ana">مَا</span> എന്നാൽ <strong>എന്ത്?</strong> എന്നാണ്. ഒരു വസ്തുവിനെക്കുറിച്ച് ചോദിക്കാനാണ് <span class="ana">مَا</span> ഉപയോഗിക്കുന്നത്.</p><p><span class="ana">مَنْ</span> എന്നാൽ <strong>ആര്?</strong> എന്നാണ്. ഒരു വ്യക്തിയെക്കുറിച്ച് ചോദിക്കാനാണ് <span class="ana">مَنْ</span> ഉപയോഗിക്കുന്നത്.</p><div class="l2-rule"><div class="l2-rule-title">ഉദാഹരണങ്ങൾ</div><p><span class="ana">مَا</span> هَذَا؟ — ഇതെന്താണ്?</p><p><span class="ana">مَا</span> هَذِهِ؟ — ഇതെന്താണ്?</p><p><span class="ana">مَنْ</span> هَذَا؟ — ഇതാരാണ്?</p><p><span class="ana">مَنْ</span> هَذِهِ؟ — ഇതാരാണ്?</p></div><p>മുൻപത്തെ പാഠങ്ങളിൽ പഠിച്ച <span class="ana">أَنَا</span>، <span class="ana">هَذَا</span>، <span class="ana">هَذِهِ</span>، <span class="ana">أَنْتَ</span>، <span class="ana">أَنْتِ</span> എന്നീ വാക്കുകളും മറക്കരുത്.</p></section>
    `;
    box.append(page);return;
   }
