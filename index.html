@@ -541,6 +541,14 @@ button{font:inherit;cursor:pointer}
 .lisan-exam-pictures span{width:100%;border-bottom:1px dotted #777;height:18px}
 .lisan-exam-line{display:block;border-bottom:1px dotted #777;height:20px;margin:0 12px}
 .lisan-exam-footer{text-align:center;font-family:"Noto Naskh Arabic",serif;font-size:23px;color:#79562c;padding:14px;font-weight:900}
+.lisan-exam-match{display:grid;grid-template-columns:1fr 1fr;gap:20px;direction:rtl;align-items:center;padding:8px}
+.lisan-match-pics,.lisan-match-words{display:grid;gap:9px}
+.lisan-match-pics div,.lisan-match-words div{min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #dfcda9;border-radius:9px;background:#fffaf0;font-size:29px}
+.lisan-match-words div{font-family:"Noto Naskh Arabic",serif;font-size:21px;font-weight:900;color:#344b60}
+.lisan-exam-mark{display:block;text-align:left;direction:ltr;color:#9b493e;font-weight:900;margin-top:7px}
+.lisan-exam-inline{font-size:25px;margin:0 8px}
+.lisan-exam-section .lisan-exam-q{padding:3px 0}
+.lisan-exam-section .lisan-exam-line{margin-top:2px}
 .lisan-model-exam-button{background:#8a5a9c!important;color:#fff!important;border-color:#734985!important}
 @media(max-width:360px){.l1-word-grid{gap:6px}.l1-word{padding:9px 4px}.l1-emoji{font-size:36px}}
 
@@ -833,26 +841,35 @@ function openClassTwoLisanLessons(){
   if(title==='Model Exam'){
    const page=studyElement('section','lisan1-page lisan-model-exam');
    page.innerHTML=`
-    <header class="lisan1-top lisan-exam-top"><span class="l1-small">مَدْرَسَةُ أَسَاسِ الْعُلُومِ الثَّانَوِيَّةُ · بَانَاكُّود</span><h2>الِاخْتِبَارُ النَّمُوذَجِيُّ</h2><p>مَادَّةُ لِسَانِ الْقُرْآنِ · الصَّفُّ الثَّانِي</p></header>
-    <div class="lisan-exam-meta"><span>الزَّمَنُ: ٤٥ دَقِيقَةً</span><span>الدَّرَجَةُ: ٢٥</span></div>
-    <section class="lisan-exam-section"><h3>السُّؤَالُ الْأَوَّلُ: أَكْمِلِ الْفَرَاغَ بِالْكَلِمَةِ الْمُنَاسِبَةِ</h3>
-     <div class="lisan-exam-q"><b>١.</b> ______ أَرْنَبٌ.</div><div class="lisan-exam-q"><b>٢.</b> ______ ابْنٌ.</div><div class="lisan-exam-q"><b>٣.</b> ______ بِنْتٌ.</div><div class="lisan-exam-q"><b>٤.</b> ______ أُسْتَاذٌ. <small>(تُخَاطِبُ رَجُلًا)</small></div><div class="lisan-exam-q"><b>٥.</b> ______ دَارِسَةٌ. <small>(تُخَاطِبِينَ بِنْتًا)</small></div>
+    <header class="l1-top lisan-exam-top"><span class="l1-small">مَدْرَسَةُ أَسَاسِ الْعُلُومِ الثَّانَوِيَّةُ · بَانَاكُّود</span><h2>لِسَانُ الْقُرْآنِ</h2><p>نَمُوذَجُ الْأَسْئِلَةِ · الصَّفُّ الثَّانِي</p><h3>الِاخْتِبَارُ النَّمُوذَجِيُّ</h3></header>
+    <div class="lisan-exam-meta"><span>الزَّمَنُ: ٤٥ دَقِيقَةً</span><span>مَجْمُوعُ الدَّرَجَاتِ: ٣٠</span><span>التَّارِيخُ: __________</span></div>
+    <section class="lisan-exam-section"><h3>١. صِلْ بَيْنَ الصُّورَةِ وَالْكَلِمَةِ الْمُنَاسِبَةِ</h3><div class="lisan-exam-match">
+     <div class="lisan-match-pics"><div>🐇</div><div>🐓</div><div>🏠</div><div>🍌</div></div>
+     <div class="lisan-match-words"><div>بَيْتٌ</div><div>أَرْنَبٌ</div><div>مَوْزٌ</div><div>دِيكٌ</div></div>
+    </div><small class="lisan-exam-mark">١ × ٤ = ٤</small></section>
+    <section class="lisan-exam-section"><h3>٢. أَكْمِلِ الْفَرَاغَ بِالْكَلِمَةِ الْمُنَاسِبَةِ: (أَنَا، هَذَا، هَذِهِ، أَنْتَ، أَنْتِ)</h3>
+     <div class="lisan-exam-q">١. ______ أَرْنَبٌ.</div><div class="lisan-exam-q">٢. ______ بِنْتٌ.</div><div class="lisan-exam-q">٣. ______ دِيكٌ.</div><div class="lisan-exam-q">٤. ______ ابْنٌ. <small>(خِطَابٌ لِوَلَدٍ)</small></div><div class="lisan-exam-q">٥. ______ دَارِسَةٌ. <small>(خِطَابٌ لِبِنْتٍ)</small></div>
+     <small class="lisan-exam-mark">١ × ٥ = ٥</small>
     </section>
-    <section class="lisan-exam-section"><h3>السُّؤَالُ الثَّانِي: اخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ</h3>
-     <div class="lisan-exam-q"><b>١.</b> (هَذَا / هَذِهِ) دَجَاجَةٌ.</div><div class="lisan-exam-q"><b>٢.</b> (هَذَا / هَذِهِ) بَيْتٌ.</div><div class="lisan-exam-q"><b>٣.</b> (أَنْتَ / أَنْتِ) بِنْتٌ.</div><div class="lisan-exam-q"><b>٤.</b> (أَنْتَ / أَنْتِ) ابْنٌ.</div><div class="lisan-exam-q"><b>٥.</b> (أَنَا / أَنْتَ) دَارِسٌ. <small>(تَتَحَدَّثُ عَنْ نَفْسِكَ)</small></div>
+    <section class="lisan-exam-section"><h3>٣. اُكْتُبِ اسْمَ الصُّورَةِ الْآتِيَةِ</h3><div class="lisan-exam-pictures">
+     <div>🐄<span></span></div><div>🌼<span></span></div><div>🚗<span></span></div><div>🌳<span></span></div>
+    </div><small class="lisan-exam-mark">١ × ٤ = ٤</small></section>
+    <section class="lisan-exam-section"><h3>٤. أَجِبْ عَنِ الْأَسْئِلَةِ الْآتِيَةِ</h3>
+     <div class="lisan-exam-q">١. مَا هَذَا؟ <span class="lisan-exam-inline">🏠</span><span class="lisan-exam-line"></span></div>
+     <div class="lisan-exam-q">٢. مَا هَذِهِ؟ <span class="lisan-exam-inline">🐔</span><span class="lisan-exam-line"></span></div>
+     <div class="lisan-exam-q">٣. مَنْ هَذَا؟ <span class="lisan-exam-inline">👦🏻</span><span class="lisan-exam-line"></span></div>
+     <div class="lisan-exam-q">٤. مَنْ هَذِهِ؟ <span class="lisan-exam-inline">👧🏻</span><span class="lisan-exam-line"></span></div>
+     <small class="lisan-exam-mark">٢ × ٤ = ٨</small>
     </section>
-    <section class="lisan-exam-section"><h3>السُّؤَالُ الثَّالِثُ: اُنْظُرْ إِلَى الصُّورَةِ وَاكْتُبِ الْكَلِمَةَ الْمُنَاسِبَةَ</h3>
-     <div class="lisan-exam-pictures"><div>🐇<span>________________</span></div><div>🏠<span>________________</span></div><div>🐓<span>________________</span></div><div>🐄<span>________________</span></div><div>🚗<span>________________</span></div></div>
+    <section class="lisan-exam-section"><h3>٥. اُكْتُبْ مَعْنَى الْكَلِمَاتِ الْآتِيَةِ</h3>
+     <div class="lisan-exam-q">١. أَنَا : __________________</div><div class="lisan-exam-q">٢. هَذَا : __________________</div><div class="lisan-exam-q">٣. هَذِهِ : __________________</div><div class="lisan-exam-q">٤. أَنْتَ : __________________</div><div class="lisan-exam-q">٥. أَنْتِ : __________________</div>
+     <small class="lisan-exam-mark">١ × ٥ = ٥</small>
     </section>
-    <section class="lisan-exam-section"><h3>السُّؤَالُ الرَّابِعُ: اكْتُبْ مَعْنَى الْكَلِمَاتِ الْآتِيَةِ</h3>
-     <div class="lisan-exam-q"><b>١.</b> أَنَا : ____________________</div><div class="lisan-exam-q"><b>٢.</b> هَذَا : ____________________</div><div class="lisan-exam-q"><b>٣.</b> هَذِهِ : ____________________</div><div class="lisan-exam-q"><b>٤.</b> أَنْتَ : ____________________</div><div class="lisan-exam-q"><b>٥.</b> أَنْتِ : ____________________</div>
-    </section>
-    <section class="lisan-exam-section"><h3>السُّؤَالُ الْخَامِسُ: كَوِّنْ جُمَلًا صَحِيحَةً مِنَ الْكَلِمَاتِ الْآتِيَةِ</h3>
-     <div class="lisan-exam-q"><b>١.</b> أَنَا + أَرْنَبٌ <span class="lisan-exam-line"></span></div>
-     <div class="lisan-exam-q"><b>٢.</b> هَذَا + ابْنٌ <span class="lisan-exam-line"></span></div>
-     <div class="lisan-exam-q"><b>٣.</b> هَذِهِ + بِنْتٌ <span class="lisan-exam-line"></span></div>
-     <div class="lisan-exam-q"><b>٤.</b> أَنْتَ + ابْنٌ <span class="lisan-exam-line"></span></div>
-     <div class="lisan-exam-q"><b>٥.</b> أَنْتِ + بِنْتٌ <span class="lisan-exam-line"></span></div>
+    <section class="lisan-exam-section"><h3>٦. اُكْتُبْ بِاللُّغَةِ الْعَرَبِيَّةِ</h3>
+     <div class="lisan-exam-q">١. ഞാൻ വിദ്യാർത്ഥിയാണ്. <span class="lisan-exam-line"></span></div>
+     <div class="lisan-exam-q">٢. നീ ആൺകുട്ടിയാണ്. <span class="lisan-exam-line"></span></div>
+     <div class="lisan-exam-q">٣. നീ പെൺകുട്ടിയാണ്. <span class="lisan-exam-line"></span></div>
+     <small class="lisan-exam-mark">٢ × ٣ = ٦</small>
     </section>
     <footer class="lisan-exam-footer">بِالتَّوْفِيقِ وَالنَّجَاحِ</footer>
    `;
