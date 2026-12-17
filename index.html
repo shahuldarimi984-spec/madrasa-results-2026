@@ -1318,6 +1318,115 @@ function openClassThreeLisanLessons(){
    addClassThreeLessonSummary(page);box.append(page);return;
   }
 
+  if(title==='الدَّرْسُ الثَّامِنُ'){
+   const page=studyElement('section','study-diniyyat-detail ct3-lesson');
+   const colors=[
+    ['أَحْمَرُ','ചുവപ്പ്','🔴','red'],['أَخْضَرُ','പച്ച','🟢','green'],['أَصْفَرُ','മഞ്ഞ','🟡','yellow'],
+    ['أَزْرَقُ','നീല','🔵','blue'],['أَسْوَدُ','കറുപ്പ്','⚫','black'],['أَبْيَضُ','വെള്ള','⚪','white']
+   ];
+   page.innerHTML=`
+   <style>
+   .l8-wrap{max-width:920px;margin:12px auto;padding:clamp(10px,3vw,19px);border:1px solid #d8d0bd;border-radius:24px;background:linear-gradient(150deg,#fffdf7,#f0f7ef);color:#293a35;box-sizing:border-box;overflow:hidden}
+   .l8-wrap *{box-sizing:border-box;max-width:100%}
+   .l8-cover{position:relative;overflow:hidden;padding:20px 12px;border-radius:21px;text-align:center;background:linear-gradient(135deg,#dff2e5,#fff2d6,#e4efff);border:2px solid #c9d9c8}
+   .l8-scene{font-size:clamp(34px,8vw,60px);line-height:1.6;letter-spacing:5px}
+   .l8-kicker{font-weight:900;color:#547263;font-size:17px}
+   .l8-title{font:900 clamp(30px,8vw,43px)/1.7 serif;direction:rtl;color:#a92f65;text-shadow:1px 2px white}
+   .l8-meaning{font-size:18px;font-weight:900;color:#385b4a}
+   .l8-section{margin:23px 0 12px;padding:12px 10px;border-radius:15px;text-align:center;background:linear-gradient(90deg,#e3f0e8,#fff4df,#e7efff);border:1px solid #d7dfd5;color:#315c4b}
+   .l8-section .ar{font:800 23px/1.7 serif;direction:rtl}
+   .l8-dialogue{padding:14px;margin:10px 0;border-radius:15px;background:#fff;border:1px solid #e5ddca;box-shadow:0 3px 9px #314b3910}
+   .l8-dialogue .ar{font:23px/1.95 serif;direction:rtl;text-align:right}
+   .l8-dialogue .ml{font-size:16px;line-height:1.85;color:#48644e;text-align:right;margin-top:3px}
+   .l8-speaker{color:#b22d61;font-weight:900}
+   .l8-colorgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+   .l8-color{display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;background:white;border:1px solid #e2dacb}
+   .l8-swatch{width:45px;height:45px;flex:0 0 45px;border-radius:50%;border:2px solid #ddd;box-shadow:inset 0 0 0 4px #ffffff55}
+   .l8-color .ar{font:800 25px/1.5 serif;direction:rtl}
+   .l8-color .ml{font-weight:800;color:#51664f}
+   .l8-example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+   .l8-ex{padding:12px 9px;border-radius:14px;background:#fff;border:1px solid #e5ddca;text-align:center}
+   .l8-emoji{font-size:38px;line-height:1.4}
+   .l8-ex .ar{font:800 23px/1.7 serif;direction:rtl}
+   .l8-ex .ml{color:#526b56;font-weight:700}
+   .l8-line{padding:12px 10px;margin:9px 0;border-radius:13px;background:#fff;border-right:4px solid #c59b55}
+   .l8-line .ar{font:23px/1.8 serif;direction:rtl;text-align:right}
+   .l8-line .ml{color:#50674f;text-align:right;line-height:1.8}
+   .l8-blank{display:inline-block;min-width:90px;border-bottom:2px dotted #8a8170;height:22px}
+   .l8-answer{color:#d02e45;font-weight:900}
+   .l8-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+   .l8-pair div{padding:10px;border-radius:12px;background:white;border:1px solid #e4dccb;text-align:center}
+   .l8-pair .ar{font:800 23px/1.7 serif;direction:rtl}
+   .l8-note{padding:16px;margin-top:22px;border:2px solid #b9d2b8;border-radius:19px;background:linear-gradient(140deg,#e8f4e8,#fff6df);line-height:1.9}
+   .l8-note h2{text-align:center;color:#286044}
+   .l8-singular{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+   .l8-sg{padding:12px;background:#fff;border:1px solid #dce4d6;border-radius:14px;text-align:center}
+   .l8-sg .pic{font-size:35px}.l8-sg .ar{font:800 23px/1.7 serif;direction:rtl}.l8-sg .ml{font-weight:800;color:#526b54}
+   @media(max-width:480px){.l8-colorgrid,.l8-example,.l8-singular{grid-template-columns:1fr}.l8-dialogue .ar{font-size:20px}.l8-color .ar,.l8-ex .ar{font-size:22px}}
+   </style>
+   <div class="l8-wrap">
+    <header class="l8-cover"><div class="l8-kicker">لِسَانُ الْقُرْآنِ · الصَّفُّ الثَّالِثُ</div><div class="l8-kicker">الدَّرْسُ الثَّامِنُ · എട്ടാം പാഠം</div><div class="l8-scene">🌳 🐦 🌺 🌷 🧒🏻 🧒🏻 🌿</div><div class="l8-title">إِلَى الْحَدِيقَةِ</div><div class="l8-meaning">പൂന്തോട്ടത്തിലേക്ക്</div><div style="font-size:15px;color:#597260;font-weight:700;margin-top:7px">പൂക്കളും പക്ഷികളും നിറങ്ങളും പരിചയപ്പെടാം</div></header>
+    <div class="l8-section"><div class="ar">نَقْرَأُ الْحِوَارَ وَنَفْهَمُهُ</div><b>സംഭാഷണം വായിച്ച് അർത്ഥം മനസ്സിലാക്കാം</b></div>
+    <div class="l8-dialogue"><div class="ar">رَحَلَ شَبِيرٌ مَعَ صَدِيقِهِ أَنِيسٍ فِي يَوْمِ الْأَحَدِ إِلَى الْحَدِيقَةِ وَجَرَى بَيْنَهُمَا حِوَارٌ.</div><div class="ml">ഞായറാഴ്ച ശബീർ തന്റെ സുഹൃത്തായ അനീസിനോടൊപ്പം പൂന്തോട്ടത്തിലേക്ക് പോയി. അവർ തമ്മിൽ ഒരു സംഭാഷണം നടന്നു.</div></div>
+    <div class="l8-dialogue"><div class="ar"><span class="l8-speaker">شَبِيرٌ:</span> هَلْ تَرَى تِلْكَ الشَّجَرَةَ؟ عَلَيْهَا غُرَابٌ أَسْوَدُ وَطَائِرٌ أَبْيَضُ. أَعْجَبَنِي ذَلِكَ الْمَنْظَرُ.</div><div class="ml">ശബീർ: ആ മരത്തെ നീ കാണുന്നുണ്ടോ? അതിൽ ഒരു കറുത്ത കാക്കയും ഒരു വെളുത്ത പക്ഷിയുമുണ്ട്. ആ കാഴ്ച എനിക്ക് ഇഷ്ടമായി.</div></div>
+    <div class="l8-dialogue"><div class="ar"><span class="l8-speaker">أَنِيسٌ:</span> نَعَمْ، بَلْ أَعْجَبَنِي هَذَا الطَّائِرُ الْأَصْفَرُ وَذَلِكَ الزَّهْرُ الْأَزْرَقُ.</div><div class="ml">അനീസ്: അതെ. ഈ മഞ്ഞപ്പക്ഷിയും ആ നീലപൂവും ആണ് എനിക്ക് കൂടുതൽ ഇഷ്ടമായത്.</div></div>
+    <div class="l8-dialogue"><div class="ar"><span class="l8-speaker">شَبِيرٌ:</span> اُنْظُرْ، رَأَيْتُ طَمَاطِمَ أَحْمَرَ وَبَامِيَا أَخْضَرَ. هَذِهِ أَلْوَانٌ مُخْتَلِفَةٌ.</div><div class="ml">ശബീർ: നോക്കൂ, ഞാൻ ചുവന്ന തക്കാളിയും പച്ച വെണ്ടയ്ക്കയും കണ്ടു. ഇവ വ്യത്യസ്ത നിറങ്ങളാണ്.</div></div>
+    <div class="l8-dialogue"><div class="ar"><span class="l8-speaker">أَنِيسٌ:</span> كُلُّهَا مِنْ عَجَائِبِ خَلْقِ اللهِ تَعَالَى.</div><div class="ml">അനീസ്: ഇവയെല്ലാം അല്ലാഹു തആലായുടെ സൃഷ്ടിവൈഭവങ്ങളിൽ പെട്ടതാണ്.</div></div>
+    <div class="l8-dialogue"><div class="ar"><span class="l8-speaker">شَبِيرٌ:</span> عَلَيْنَا أَنْ نَشْكُرَ اللهَ، شُكْرًا لِلَّهِ.</div><div class="ml">ശബീർ: നാം അല്ലാഹുവിനോട് നന്ദി കാണിക്കണം. അല്ലാഹുവിന് സ്തുതി.</div></div>
+    <div class="l8-section"><div class="ar">أَسْمَاءُ الْأَلْوَانِ</div><b>നിറങ്ങളുടെ അറബി പേരുകൾ</b></div>
+    <div class="l8-colorgrid">${colors.map(c=>'<div class="l8-color"><span class="l8-swatch" style="background:'+c[2]+'"></span><div><div class="ar" style="color:'+c[3]+'">'+c[0]+'</div><div class="ml">'+c[1]+'</div></div></div>').join('')}</div>
+    <div class="l8-section"><div class="ar">نَقْرَأُ</div><b>വായിക്കാം · പദങ്ങൾ പഠിക്കാം</b></div>
+    <div class="l8-example">
+     <div class="l8-ex"><div class="l8-emoji">🥛</div><div class="ar">كُوبٌ أَبْيَضُ</div><div class="ml">വെളുത്ത ഗ്ലാസ്</div></div>
+     <div class="l8-ex"><div class="l8-emoji">🌊</div><div class="ar">بَحْرٌ أَزْرَقُ</div><div class="ml">നീലക്കടൽ</div></div>
+     <div class="l8-ex"><div class="l8-emoji">👕</div><div class="ar">قَمِيصٌ أَسْوَدُ</div><div class="ml">കറുത്ത കുപ്പായം</div></div>
+     <div class="l8-ex"><div class="l8-emoji">🍌</div><div class="ar">مَوْزٌ أَصْفَرُ</div><div class="ml">മഞ്ഞപ്പഴം</div></div>
+     <div class="l8-ex"><div class="l8-emoji">🍃</div><div class="ar">وَرَقٌ أَخْضَرُ</div><div class="ml">പച്ച ഇല</div></div>
+     <div class="l8-ex"><div class="l8-emoji">🍎</div><div class="ar">تُفَّاحٌ أَحْمَرُ</div><div class="ml">ചുവന്ന ആപ്പിൾ</div></div>
+    </div>
+    <div class="l8-section"><div class="ar">نُتَرْجِمُ · تَرْجِمْ</div><b>താഴെക്കൊടുത്ത അറബി വാക്യങ്ങളുടെ അർത്ഥം എഴുതാം</b></div>
+    <div class="l8-line"><div class="ar">قَلَمٌ أَحْمَرُ</div><div class="ml">ചുവന്ന പേന</div></div>
+    <div class="l8-line"><div class="ar">مَانْجَا أَخْضَرُ</div><div class="ml">പച്ച മാങ്ങ</div></div>
+    <div class="l8-line"><div class="ar">رَأَيْتُ فِيلًا أَسْوَدَ</div><div class="ml">ഞാൻ ഒരു കറുത്ത ആനയെ കണ്ടു.</div></div>
+    <div class="l8-line"><div class="ar">أَعْجَبَنِي ذَلِكَ الطَّائِرُ</div><div class="ml">ആ പക്ഷി എനിക്ക് ഇഷ്ടമായി.</div></div>
+    <div class="l8-section"><div class="ar">نَصِلُ بِالْمُنَاسِبِ</div><b>ചിത്രവും അനുയോജ്യമായ അറബി പദവും ചേർക്കാം</b></div>
+    <div class="l8-pair">
+     <div><div style="font-size:38px">🐎</div><div class="ar">حِصَانٌ أَبْيَضُ</div><div class="ml">വെളുത്ത കുതിര</div></div>
+     <div><div style="font-size:38px">🌺</div><div class="ar">زَهْرٌ أَحْمَرُ</div><div class="ml">ചുവന്ന പൂവ്</div></div>
+     <div><div style="font-size:38px">🖊️</div><div class="ar">قَلَمٌ أَزْرَقُ</div><div class="ml">നീല പേന</div></div>
+     <div><div style="font-size:38px">🦜</div><div class="ar">بَبَّغَاءٌ أَخْضَرُ</div><div class="ml">പച്ച തത്ത</div></div>
+     <div><div style="font-size:38px">🐤</div><div class="ar">طَائِرٌ أَصْفَرُ</div><div class="ml">മഞ്ഞപ്പക്ഷി</div></div>
+     <div><div style="font-size:38px">🐈‍⬛</div><div class="ar">قِطٌّ أَسْوَدُ</div><div class="ml">കറുത്ത പൂച്ച</div></div>
+    </div>
+    <div class="l8-section"><div class="ar">نَخْتَارُ وَنَكْتُبُ</div><b>ബ്രാക്കറ്റിൽ നൽകിയിരിക്കുന്ന പദങ്ങളിൽ നിന്ന് ശരിയായത് തിരഞ്ഞെടുത്ത് ഒഴിവിൽ എഴുതാം</b></div>
+    <div class="l8-line"><div class="ar">اُنْظُرْ، هَذَا ........ أَحْمَرُ.</div><div class="ml">(خِيَارٌ، ثُومٌ، طَمَاطِمُ)</div><div class="ml">നോക്കൂ, ഇത് ചുവന്ന ........ ആണ്.</div><div class="ml">ഉത്തരം: <span class="l8-answer">طَمَاطِمُ</span></div></div>
+    <div class="l8-line"><div class="ar">شَاهَدَ جَاسِمٌ بَبَّغَاءً ........</div><div class="ml">(أَحْمَرَ، أَسْوَدَ، أَخْضَرَ)</div><div class="ml">ജാസിം ഒരു ........ തത്തയെ കണ്ടു.</div><div class="ml">ഉത്തരം: <span class="l8-answer">أَخْضَرَ</span></div></div>
+    <div class="l8-line"><div class="ar">لَوْنُ الْغُرَابِ ........</div><div class="ml">(أَحْمَرُ، أَصْفَرُ، أَسْوَدُ)</div><div class="ml">കാക്കയുടെ നിറം ........ ആണ്.</div><div class="ml">ഉത്തരം: <span class="l8-answer">أَسْوَدُ</span></div></div>
+    <div class="l8-section"><div class="ar">نُلَاحِظُ الْمُفْرَدَ وَالْجَمْعَ</div><b>ഏകവചനവും ബഹുവചനവും ശ്രദ്ധിക്കാം</b></div>
+    <div class="l8-pair">
+     <div><div style="font-size:36px">🐦</div><div class="ar">طَائِرٌ</div><div class="ml">ഒരു പക്ഷി · ഏകവചനം</div></div>
+     <div><div style="font-size:36px">🐦 🐦 🐦</div><div class="ar">طُيُورٌ</div><div class="ml">പക്ഷികൾ · ബഹുവചനം</div></div>
+     <div><div style="font-size:36px">🌹</div><div class="ar">زَهْرٌ</div><div class="ml">ഒരു പൂവ് · ഏകവചനം</div></div>
+     <div><div style="font-size:36px">🌹 🌹 🌹</div><div class="ar">أَزْهَارٌ</div><div class="ml">പൂക്കൾ · ബഹുവചനം</div></div>
+     <div><div style="font-size:36px">🌳</div><div class="ar">شَجَرٌ</div><div class="ml">ഒരു മരം · ഏകവചനം</div></div>
+     <div><div style="font-size:36px">🌳 🌳 🌳</div><div class="ar">أَشْجَارٌ</div><div class="ml">മരങ്ങൾ · ബഹുവചനം</div></div>
+     <div><div style="font-size:36px">🧒🏻</div><div class="ar">صَدِيقٌ</div><div class="ml">ഒരു സുഹൃത്ത് · ഏകവചനം</div></div>
+     <div><div style="font-size:36px">🧒🏻 🧒🏻 🧒🏻</div><div class="ar">أَصْدِقَاءُ</div><div class="ml">സുഹൃത്തുക്കൾ · ബഹുവചനം</div></div>
+    </div>
+    <div class="l8-section"><div class="ar">نَقْرَأُ مِنَ الْقُرْآنِ الْكَرِيمِ</div><b>വിശുദ്ധ ഖുർആനിൽ നിന്ന് വായിക്കാം</b></div>
+    <div class="l8-dialogue"><div class="ar">حَتَّى يَتَبَيَّنَ لَكُمُ الْخَيْطُ الْأَبْيَضُ مِنَ الْخَيْطِ الْأَسْوَدِ</div><div class="ml">വെളുത്ത നൂൽ കറുത്ത നൂലിൽ നിന്ന് നിങ്ങൾക്ക് വ്യക്തമായി തിരിച്ചറിയുന്നതുവരെ.</div><small>സൂറത്തുൽ ബഖറ 2:187 (ഭാഗം)</small></div>
+    <div class="l8-dialogue"><div class="ar">الَّذِي جَعَلَ لَكُمْ مِنَ الشَّجَرِ الْأَخْضَرِ نَارًا</div><div class="ml">പച്ചമരത്തിൽ നിന്ന് നിങ്ങൾക്കായി തീ ഉണ്ടാക്കിയവൻ.</div><small>സൂറത്ത് യാസീൻ 36:80 (ഭാഗം)</small></div>
+    <div class="l8-section"><div class="ar">هَيَّا نَنْسَخُ أَسْمَاءَ الْأَلْوَانِ</div><b>നിറങ്ങളുടെ അറബി പേരുകൾ എഴുതിപ്പഠിക്കാം</b></div>
+    <div class="l8-colorgrid">${colors.map(c=>'<div class="l8-color"><span class="l8-swatch" style="background:'+c[2]+'"></span><div><div class="ar">'+c[0]+'</div><div class="ml">'+c[1]+'</div><div style="border-bottom:1px dotted #9b927f;width:100px;height:15px"></div></div></div>').join('')}</div>
+    <div class="l8-note"><h2>ഓർമ്മിക്കാം</h2><p><b>പ്രിയപ്പെട്ട വിദ്യാർത്ഥികളേ!</b> ഈ പാഠത്തിൽ നാം വിവിധ നിറങ്ങളുടെ അറബി പേരുകൾ പഠിച്ചു. ചുവപ്പ്, പച്ച, മഞ്ഞ, നീല, കറുപ്പ്, വെള്ള എന്നീ നിറങ്ങൾ അറബിയിൽ പറയാനും എഴുതാനും പരിശീലിക്കാം.</p>
+     <div class="l8-colorgrid">${colors.map(c=>'<div class="l8-color"><span class="l8-swatch" style="background:'+c[2]+'"></span><div><div class="ar">'+c[0]+'</div><div class="ml">'+c[1]+'</div></div></div>').join('')}</div>
+     <p><b>ഏകവചനവും ബഹുവചനവും:</b> ഒരു പക്ഷിയെ <b>طَائِرٌ</b> എന്നും നിരവധി പക്ഷികളെ <b>طُيُورٌ</b> എന്നും പറയുന്നു. ഒരു പൂവിനെ <b>زَهْرٌ</b> എന്നും പൂക്കളെ <b>أَزْهَارٌ</b> എന്നും പറയുന്നു. ഒരു മരത്തെ <b>شَجَرٌ</b> എന്നും മരങ്ങളെ <b>أَشْجَارٌ</b> എന്നും പറയുന്നു.</p>
+     <div class="l8-singular"><div class="l8-sg"><div class="pic">🐦</div><div class="ar">طَائِرٌ</div><div class="ml">ഒരു പക്ഷി</div></div><div class="l8-sg"><div class="pic">🐦 🐦 🐦</div><div class="ar">طُيُورٌ</div><div class="ml">പക്ഷികൾ</div></div><div class="l8-sg"><div class="pic">🌹</div><div class="ar">زَهْرٌ</div><div class="ml">ഒരു പൂവ്</div></div><div class="l8-sg"><div class="pic">🌹 🌹 🌹</div><div class="ar">أَزْهَارٌ</div><div class="ml">പൂക്കൾ</div></div></div>
+     <p><b>ശ്രദ്ധിക്കാം:</b> നിറങ്ങളുടെ അറബി പേരുകൾ ശരിയായി ഉച്ചരിക്കുക. ഏകവചനവും ബഹുവചനവും തമ്മിലുള്ള വ്യത്യാസം മനസ്സിലാക്കി ഉദാഹരണങ്ങളോടെ പഠിക്കുക. പ്രകൃതിയിലെ നിറങ്ങളും സൗന്ദര്യവും അല്ലാഹുവിന്റെ അനുഗ്രഹങ്ങളാണെന്ന് ഓർക്കുക.</p>
+    </div>
+   </div>`;
+   box.append(page);return;
+  }
   if(title!=='الدَّرْسُ الأَوَّلُ'){const p=studyElement('section','study-diniyyat-detail');p.innerHTML='<h3>'+title+'</h3><p>ഈ പാഠത്തിന്റെ ഉള്ളടക്കം അടുത്ത ഘട്ടത്തിൽ ചേർക്കാം.</p>';box.append(p);return}
   const page=studyElement('section','study-diniyyat-detail ct3-lesson');
   page.innerHTML='<style>'+
