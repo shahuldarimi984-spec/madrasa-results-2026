@@ -1427,6 +1427,81 @@ function openClassThreeLisanLessons(){
    </div>`;
    box.append(page);return;
   }
+  if(title==='الدَّرْسُ التَّاسِعُ'){
+   const page=studyElement('section','study-diniyyat-detail ct3-lesson');
+   const verbs=[['خَرَجَ','يَخْرُجُ','പുറപ്പെട്ടു','പുറപ്പെടുന്നു'],['دَخَلَ','يَدْخُلُ','പ്രവേശിച്ചു','പ്രവേശിക്കുന്നു'],['كَتَبَ','يَكْتُبُ','എഴുതി','എഴുതുന്നു'],['رَجَعَ','يَرْجِعُ','മടങ്ങി','മടങ്ങുന്നു'],['وَصَلَ','يَصِلُ','എത്തി','എത്തുന്നു'],['سَلَّمَ','يُسَلِّمُ','സലാം പറഞ്ഞു','സലാം പറയുന്നു'],['أَخَذَ','يَأْخُذُ','എടുത്തു','എടുക്കുന്നു'],['بَدَأَ','يَبْدَأُ','തുടങ്ങി','തുടങ്ങുന്നു'],['نَسَخَ','يَنْسَخُ','പകർത്തി എഴുതി','പകർത്തി എഴുതുന്നു']];
+   page.innerHTML=`
+   <style>
+   .l9-wrap{max-width:930px;margin:12px auto;padding:clamp(10px,3vw,19px);border:1px solid #d9cfbd;border-radius:24px;background:linear-gradient(145deg,#fffdf8,#f1f5f7);color:#2d3945;box-sizing:border-box;overflow:hidden}
+   .l9-wrap *{box-sizing:border-box;max-width:100%}
+   .l9-cover{padding:20px 12px;text-align:center;border-radius:21px;background:linear-gradient(135deg,#f8e7ef,#fff4db,#e4eff8);border:2px solid #e0c6c9}
+   .l9-kicker{font-weight:900;color:#6b6672;font-size:16px}
+   .l9-title{font:900 clamp(32px,8vw,46px)/1.7 serif;color:#b52e69;direction:rtl;text-shadow:1px 2px white}
+   .l9-meaning{font-size:19px;font-weight:900;color:#375b4b}
+   .l9-scene{font-size:clamp(35px,9vw,62px);line-height:1.6;margin:8px}
+   .l9-section{margin:22px 0 12px;padding:12px;border-radius:15px;text-align:center;background:linear-gradient(90deg,#f4e4ec,#fff5df,#e4eff5);border:1px solid #e2d5d4;color:#4c4c63}
+   .l9-section .ar{font:800 23px/1.7 serif;direction:rtl}
+   .l9-card{margin:10px 0;padding:14px;border-radius:15px;background:white;border:1px solid #e4ddcf;box-shadow:0 3px 10px #29384b0b}
+   .l9-ar{font:23px/1.95 serif;direction:rtl;text-align:right;color:#263c58}
+   .l9-ml{font-size:16px;line-height:1.85;color:#4e6754;text-align:right;margin-top:4px}
+   .l9-red{color:#c22d50;font-weight:900}
+   .l9-vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+   .l9-word{padding:11px 8px;text-align:center;border:1px solid #e5ddce;border-radius:13px;background:white}
+   .l9-word .ar{font:800 24px/1.6 serif;direction:rtl;color:#315d76}
+   .l9-word .ml{color:#53684f;font-weight:700}
+   .l9-table{width:100%;border-collapse:collapse;background:white;margin:10px 0}
+   .l9-table th,.l9-table td{border:1px solid #dcd3c4;padding:9px 5px;text-align:center}
+   .l9-table th{background:#f3e4eb;color:#75465a}
+   .l9-table .ar{font:800 22px/1.7 serif;direction:rtl}
+   .l9-ex{padding:13px;margin:10px 0;border-radius:14px;background:#f6f2fa;border:1px solid #ded6e8;line-height:1.9}
+   .l9-answer{color:#c42e4c;font-weight:900}
+   .l9-memory{margin-top:22px;padding:16px;border:2px solid #bdd2c0;border-radius:19px;background:linear-gradient(140deg,#e9f4e9,#fff5e2);line-height:1.95}
+   .l9-memory h2{text-align:center;color:#286147}
+   .l9-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+   .l9-col{padding:12px;border-radius:14px;background:white;border:1px solid #dfd8c8}
+   .l9-col h3{text-align:center;color:#a43d5e;margin:0 0 8px}
+   .l9-col .row{padding:7px 3px;border-bottom:1px dashed #e3dacb;text-align:center}
+   .l9-col .ar{font:800 21px/1.6 serif;direction:rtl}
+   @media(max-width:480px){.l9-vocab,.l9-columns{grid-template-columns:1fr}.l9-ar{font-size:20px}.l9-table .ar{font-size:19px}}
+   </style>
+   <div class="l9-wrap">
+    <header class="l9-cover"><div class="l9-kicker">لِسَانُ الْقُرْآنِ · الصَّفُّ الثَّالِثُ</div><div class="l9-kicker">الدَّرْسُ التَّاسِعُ · ഒമ്പതാം പാഠം</div><div class="l9-title">أَحْسَنْتَ يَا عَلِيُّ</div><div class="l9-meaning">നന്നായി ചെയ്തു, അലി!</div><div class="l9-scene">👨🏻‍🏫 📖 👦🏻 ✏️</div><div style="font-weight:700;color:#5c6870">ഉസ്താദിന്റെ അഭിനന്ദനവും അലിയുടെ പഠനവും</div></header>
+    <div class="l9-section"><div class="ar">نَقْرَأُ وَنَفْهَمُ</div><b>വായിക്കാം · അർത്ഥം മനസ്സിലാക്കാം</b></div>
+    <div class="l9-card"><div class="l9-ar"><span class="l9-red">خَرَجَ عَلِيٌّ</span> مِنَ الْبَيْتِ إِلَى الْمَدْرَسَةِ بِالْحَقِيبَةِ.</div><div class="l9-ml">അലി ബാഗുമായി വീട്ടിൽ നിന്ന് മദ്രസയിലേക്ക് പുറപ്പെട്ടു.</div></div>
+    <div class="l9-card"><div class="l9-ar"><span class="l9-red">وَصَلَ</span> إِلَى الْمَدْرَسَةِ مُبَكِّرًا، <span class="l9-red">دَخَلَ</span> فِي الصَّفِّ وَ<span class="l9-red">سَلَّمَ</span> عَلَى الْأُسْتَاذِ وَالزُّمَلَاءِ.</div><div class="l9-ml">അവൻ നേരത്തെ മദ്രസയിലെത്തി. ക്ലാസിൽ പ്രവേശിച്ച് ഉസ്താദിനും സഹപാഠികൾക്കും സലാം പറഞ്ഞു.</div></div>
+    <div class="l9-card"><div class="l9-ar"><span class="l9-red">أَخَذَ</span> الْكِتَابَ مِنَ الْحَقِيبَةِ، <span class="l9-red">بَدَأَ</span> الْأُسْتَاذُ الدَّرْسَ وَ<span class="l9-red">كَتَبَ</span> عَلَى السَّبُّورَةِ بِالطَّبْشُورِ.</div><div class="l9-ml">അവൻ ബാഗിൽ നിന്ന് പുസ്തകം എടുത്തു. ഉസ്താദ് പാഠം തുടങ്ങി, ചോക്കുകൊണ്ട് ബോർഡിൽ എഴുതി.</div></div>
+    <div class="l9-card"><div class="l9-ar"><span class="l9-red">نَسَخَ</span> عَلِيٌّ إِلَى الْكُرَّاسَةِ بِالْقَلَمِ.</div><div class="l9-ml">അലി പേനകൊണ്ട് നോട്ടുബുക്കിലേക്ക് പകർത്തി എഴുതി.</div></div>
+    <div class="l9-card"><div class="l9-ar">قَالَ الْأُسْتَاذُ: <span class="l9-red">أَحْسَنْتَ يَا عَلِيُّ!</span></div><div class="l9-ml">ഉസ്താദ് പറഞ്ഞു: “നന്നായി ചെയ്തു, അലി!”</div></div>
+    <div class="l9-section"><div class="ar">نَقْرَأُ الْكَلِمَاتِ</div><b>പ്രധാന പദങ്ങളും അവയുടെ അർത്ഥവും</b></div>
+    <div class="l9-vocab">${[['خَرَجَ','പുറപ്പെട്ടു'],['وَصَلَ','എത്തി'],['دَخَلَ','പ്രവേശിച്ചു'],['سَلَّمَ','സലാം പറഞ്ഞു'],['أَخَذَ','എടുത്തു'],['بَدَأَ','തുടങ്ങി'],['كَتَبَ','എഴുതി'],['نَسَخَ','പകർത്തി എഴുതി'],['الْحَقِيبَةُ','ബാഗ്'],['الْمَدْرَسَةُ','മദ്രസ / വിദ്യാലയം'],['الْأُسْتَاذُ','ഉസ്താദ്'],['الزُّمَلَاءُ','സഹപാഠികൾ'],['السَّبُّورَةُ','ബോർഡ്'],['الْكُرَّاسَةُ','നോട്ടുബുക്ക്']].map(x=>'<div class="l9-word"><div class="ar">'+x[0]+'</div><div class="ml">'+x[1]+'</div></div>').join('')}</div>
+    <div class="l9-section"><div class="ar">نُلَاحِظُ الْفِعْلَ الْمَاضِيَ وَالْمُضَارِعَ</div><b>മാളിയും മുദാരിഉം തിരിച്ചറിയാം</b></div>
+    <p style="text-align:center;color:#53634f">മാളി (الْمَاضِي): കഴിഞ്ഞുപോയ പ്രവൃത്തി · മുദാരി (الْمُضَارِع): ഇപ്പോൾ നടക്കുന്നതോ പതിവായി നടക്കുന്നതോ ആയ പ്രവൃത്തി</p>
+    <table class="l9-table"><tr><th>മാളി · الْمَاضِي</th><th>മലയാളം</th><th>മുദാരി · الْمُضَارِع</th><th>മലയാളം</th></tr>${verbs.map(v=>'<tr><td class="ar">'+v[0]+'</td><td>'+v[2]+'</td><td class="ar">'+v[1]+'</td><td>'+v[3]+'</td></tr>').join('')}</table>
+    <div class="l9-section"><div class="ar">نُكْمِلُ مِنَ الْقَوْسَيْنِ</div><b>ബ്രാക്കറ്റിൽ നൽകിയിരിക്കുന്നതിൽ നിന്ന് ശരിയായ പദം തിരഞ്ഞെടുത്ത് പൂരിപ്പിക്കാം</b></div>
+    <div class="l9-ex"><div class="l9-ar">خَرَجَ أَبِي ........ مَكَّةَ الْمُكَرَّمَةَ.</div><div class="l9-ml">(عَلَى – إِلَى – بِ)</div><div class="l9-ml">എന്റെ പിതാവ് മക്കയിലേക്ക് പുറപ്പെട്ടു.</div><div class="l9-answer">ഉത്തരം: إِلَى</div></div>
+    <div class="l9-ex"><div class="l9-ar">........ عَلِيٌّ إِلَى الْمَدْرَسَةِ.</div><div class="l9-ml">(وَصَلَ – وَصَلْتَ – تَصِلُ)</div><div class="l9-ml">അലി മദ്രസയിലെത്തി.</div><div class="l9-answer">ഉത്തരം: وَصَلَ</div></div>
+    <div class="l9-ex"><div class="l9-ar">رَجَعَتِ الْبِنْتُ ........ الْمَدْرَسَةِ.</div><div class="l9-ml">(مِنْ – بِ – عَلَى)</div><div class="l9-ml">പെൺകുട്ടി മദ്രസയിൽ നിന്ന് മടങ്ങി.</div><div class="l9-answer">ഉത്തരം: مِنْ</div></div>
+    <div class="l9-section"><div class="ar">نُكْمِلُ الْفِقْرَةَ بِالْأَفْعَالِ الْمَاضِيَةِ</div><b>നൽകിയ മാളി ക്രിയകൾ ഉപയോഗിച്ച് ഖണ്ഡിക പൂരിപ്പിക്കാം</b></div>
+    <div class="l9-ex"><div class="l9-ar">........ عَلِيٌّ مِنَ الْمَدْرَسَةِ، وَ........ إِلَى الْبَيْتِ، وَ........ عَلَى الْأُمِّ، وَ........ فِي غُرْفَتِهِ، وَ........ حَقِيبَتَهُ، ثُمَّ ........ الْفُطُورَ.</div><div class="l9-ml">(وَضَعَ – وَصَلَ – دَخَلَ – تَنَاوَلَ – رَجَعَ – سَلَّمَ)</div><div class="l9-ml">അലി മദ്രസയിൽ നിന്ന് മടങ്ങി, വീട്ടിലെത്തി, ഉമ്മയോട് സലാം പറഞ്ഞു, മുറിയിൽ പ്രവേശിച്ചു, ബാഗ് വെച്ചു, ശേഷം പ്രഭാതഭക്ഷണം കഴിച്ചു.</div><div class="l9-answer">ശരിയായ ക്രമം: رَجَعَ – وَصَلَ – سَلَّمَ – دَخَلَ – وَضَعَ – تَنَاوَلَ</div></div>
+    <div class="l9-section"><div class="ar">هَيَّا نَصِلُ بِالْمُنَاسِبِ</div><b>ശരിയായ പദങ്ങൾ യോജിപ്പിക്കാം</b></div>
+    <div class="l9-ex"><div class="l9-ar">خَرَجَ — إِلَى</div><div class="l9-ml">പുറപ്പെട്ടു — ലേക്ക്</div><div class="l9-ar">وَصَلَ — الْمَدْرَسَةُ</div><div class="l9-ml">എത്തി — മദ്രസ</div><div class="l9-ar">دَخَلَ — فِي الصَّفِّ</div><div class="l9-ml">പ്രവേശിച്ചു — ക്ലാസിൽ</div><div class="l9-ar">كَتَبَ — عَلَى السَّبُّورَةِ</div><div class="l9-ml">എഴുതി — ബോർഡിൽ</div></div>
+    <div class="l9-section"><div class="ar">نَقْرَأُ مِنَ الْقُرْآنِ الْكَرِيمِ</div><b>ഖുർആനിൽ നിന്ന് മാളി, മുദാരി ക്രിയകൾ കണ്ടെത്താം</b></div>
+    <div class="l9-card"><div class="l9-ar">إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ</div><div class="l9-ml">അല്ലാഹുവിന്റെ സഹായവും വിജയവും വന്നാൽ…</div><small>സൂറത്തുന്നസ്റ് 110:1 · جَاءَ — വന്നു</small></div>
+    <div class="l9-card"><div class="l9-ar">وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ</div><div class="l9-ml">അവരുടെ മേൽ കൂട്ടംകൂട്ടമായി പക്ഷികളെ അയച്ചു.</div><small>സൂറത്തുൽ ഫീൽ 105:3 · أَرْسَلَ — അയച്ചു</small></div>
+    <div class="l9-card"><div class="l9-ar">الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ</div><div class="l9-ml">സമ്പത്ത് ശേഖരിക്കുകയും അത് എണ്ണിക്കൊണ്ടിരിക്കുകയും ചെയ്തവൻ.</div><small>സൂറത്തുൽ ഹുമസ 104:2 · جَمَعَ — ശേഖരിച്ചു</small></div>
+    <div class="l9-card"><div class="l9-ar">تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ</div><div class="l9-ml">അബൂലഹബിന്റെ ഇരുകൈകളും നശിച്ചു; അവനും നശിച്ചു.</div><small>സൂറത്തുൽ മസദ് 111:1 · تَبَّتْ / تَبَّ — നശിച്ചു</small></div>
+    <div class="l9-card"><div class="l9-ar">أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ</div><div class="l9-ml">പ്രതിഫലദിനത്തെ നിഷേധിക്കുന്നവനെ നീ കണ്ടുവോ?</div><small>സൂറത്തുൽ മാഊൻ 107:1 · يُكَذِّبُ — നിഷേധിക്കുന്നു</small></div>
+    <div class="l9-card"><div class="l9-ar">مَا أَغْنَى عَنْهُ مَالُهُ وَمَا كَسَبَ</div><div class="l9-ml">അവന്റെ സമ്പത്തും അവൻ സമ്പാദിച്ചതും അവന് ഉപകരിച്ചില്ല.</div><small>സൂറത്തുൽ മസദ് 111:2 · أَغْنَى / كَسَبَ — ഉപകരിച്ചു / സമ്പാദിച്ചു</small></div>
+    <div class="l9-section"><div class="ar">هَيَّا نَنْسَخُ الْأَفْعَالَ الْمَاضِيَةَ</div><b>മാളി ക്രിയകൾ എഴുതിപ്പഠിക്കാം</b></div>
+    <div class="l9-card" style="text-align:center;font:800 26px/2 serif;direction:rtl">${verbs.map(v=>v[0]).join('　')}</div>
+    <div class="l9-memory"><h2>ഓർമ്മിക്കാം</h2><p><b>പ്രിയപ്പെട്ട വിദ്യാർത്ഥികളേ!</b> ഈ പാഠത്തിൽ മാളിയും മുദാരിഉം എന്ന രണ്ട് ക്രിയാരൂപങ്ങൾ പഠിച്ചു. മാളി കഴിഞ്ഞുപോയ പ്രവൃത്തിയെയും മുദാരി ഇപ്പോൾ നടക്കുന്നതോ പതിവായി നടക്കുന്നതോ ആയ പ്രവൃത്തിയെയും സൂചിപ്പിക്കുന്നു. ഈ വ്യത്യാസം മനസ്സിലാക്കിയാൽ അറബി വാക്യങ്ങളുടെ അർത്ഥം എളുപ്പത്തിൽ ഗ്രഹിക്കാം.</p>
+     <div class="l9-columns"><div class="l9-col"><h3>الْمَاضِي · മാളി</h3>${verbs.slice(0,6).map(v=>'<div class="row"><div class="ar">'+v[0]+'</div><b>'+v[2]+'</b></div>').join('')}</div><div class="l9-col"><h3>الْمُضَارِع · മുദാരി</h3>${verbs.slice(0,6).map(v=>'<div class="row"><div class="ar">'+v[1]+'</div><b>'+v[3]+'</b></div>').join('')}</div></div>
+     <p><b>ഉദാഹരണങ്ങൾ:</b> خَرَجَ — പുറപ്പെട്ടു; يَخْرُجُ — പുറപ്പെടുന്നു. فَتَحَ — തുറന്നു; يَفْتَحُ — തുറക്കുന്നു. كَتَبَ — എഴുതി; يَكْتُبُ — എഴുതുന്നു. رَجَعَ — മടങ്ങി; يَرْجِعُ — മടങ്ങുന്നു.</p>
+     <p><b>ശ്രദ്ധിക്കാം:</b> മാളി ക്രിയയും മുദാരി ക്രിയയും തമ്മിൽ കുഴയ്ക്കരുത്. ക്രിയയുടെ തുടക്കത്തിലും രൂപത്തിലും വരുന്ന മാറ്റം ശ്രദ്ധിക്കുക. മലയാള അർത്ഥവും അറബി രൂപവും ഒരുമിച്ച് ആവർത്തിച്ച് പഠിക്കുക.</p>
+    </div>
+   </div>`;
+   box.append(page);return;
+  }
   if(title!=='الدَّرْسُ الأَوَّلُ'){const p=studyElement('section','study-diniyyat-detail');p.innerHTML='<h3>'+title+'</h3><p>ഈ പാഠത്തിന്റെ ഉള്ളടക്കം അടുത്ത ഘട്ടത്തിൽ ചേർക്കാം.</p>';box.append(p);return}
   const page=studyElement('section','study-diniyyat-detail ct3-lesson');
   page.innerHTML='<style>'+
