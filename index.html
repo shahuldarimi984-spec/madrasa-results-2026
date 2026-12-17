@@ -932,7 +932,7 @@ function openClassThreeLisanLessons(){
  ['studyDiniyyatLessons','studyClassTwoLisanLessons','studyClassThreeLisanLessons','studySubjectExit'].forEach(id=>{const el=document.getElementById(id);if(el)el.remove()});
  const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.id='studySubjectExit';exit.type='button';
  const box=studyElement('div','study-lesson-resources');box.id='studyClassThreeLisanLessons';
- function showList(){box.innerHTML='';box.append(studyElement('h3','study-diniyyat-heading','لِسَانُ الْقُرْآنِ · മൂന്നാം ക്ലാസ്'));titles.forEach((t,i)=>{const q=studyElement('button','study-diniyyat-lesson',t);q.type='button';q.addEventListener('click',()=>showLesson(t));box.append(q);if(i===2||i===6){const e=studyElement('button','study-diniyyat-lesson lisan-model-exam-button',i===2?'الاِخْتِبَارُ النَّمُوذَجِيُّ الأَوَّلُ · Model Exam 1':'الاِخْتِبَارُ النَّمُوذَجِيُّ الثَّانِي · Model Exam 2');e.type='button';e.addEventListener('click',()=>showLesson(i===2?'Model Exam 1':'Model Exam 2'));box.append(e)}})}
+ function showList(){box.innerHTML='';box.append(studyElement('h3','study-diniyyat-heading','لِسَانُ الْقُرْآنِ · മൂന്നാം ക്ലാസ്'));titles.forEach((t,i)=>{const q=studyElement('button','study-diniyyat-lesson',t);q.type='button';q.addEventListener('click',()=>showLesson(t));box.append(q);if(i===2||i===6||i===9){const examTitle=i===2?'Model Exam 1':i===6?'Model Exam 2':'Model Exam 3';const examLabel=i===2?'الاِخْتِبَارُ النَّمُوذَجِيُّ الأَوَّلُ · Model Exam 1':i===6?'الاِخْتِبَارُ النَّمُوذَجِيُّ الثَّانِي · Model Exam 2':'الاِخْتِبَارُ النَّمُوذَجِيُّ الثَّالِثُ · Model Exam 3';const e=studyElement('button','study-diniyyat-lesson lisan-model-exam-button',examLabel);e.type='button';e.addEventListener('click',()=>showLesson(examTitle));box.append(e)}})}
  function showLesson(title){
   box.innerHTML='';const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.addEventListener('click',showList);box.append(back);
   if(title==='Model Exam 1'){
@@ -1254,7 +1254,68 @@ function openClassThreeLisanLessons(){
    </div>`;
    box.append(exam);return;
   }
-  if(title==='الدَّرْسُ السَّابِعُ'){
+if(title==='Model Exam 3'){
+   const exam=studyElement('section','study-diniyyat-detail ct3-lesson');
+   exam.innerHTML=`
+   <style>
+   .ct3-exam3{max-width:930px;margin:12px auto;padding:clamp(10px,3vw,20px);border:2px solid #b99a67;border-radius:22px;background:linear-gradient(145deg,#fffdf7,#f3f5ef);color:#302d27;box-sizing:border-box;overflow:hidden}
+   .ct3-exam3 *{box-sizing:border-box;max-width:100%}
+   .ct3-exam3-head{padding:20px 12px;text-align:center;border-radius:17px;background:linear-gradient(130deg,#244c46,#347d70,#bd8c55);color:white}
+   .ct3-exam3-head .ar{font:900 27px/1.8 serif;direction:rtl}.ct3-exam3-head h2{margin:5px;font-size:25px}.ct3-exam3-head p{margin:5px}
+   .ct3-exam3-meta{display:flex;gap:15px;justify-content:space-between;margin:15px 0}.ct3-exam3-meta span{flex:1;padding:8px 2px;border-bottom:1px solid #8e806a}
+   .ct3-exam3-q{margin:13px 0;padding:13px;border:1px solid #e0d5c2;border-radius:14px;background:#fff}
+   .ct3-exam3-q h3{margin:0 0 9px;color:#2e6655;font-size:16px;line-height:1.7}
+   .ct3-exam3-ar{font:22px/1.9 serif;direction:rtl;text-align:right}
+   .ct3-exam3-blank{display:block;height:30px;border-bottom:1px dotted #71695c;margin:3px 0 8px}
+   .ct3-exam3-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+   .ct3-exam3-chip{padding:8px;border:1px solid #e0d4bf;border-radius:10px;background:#fbf6ec;text-align:center;font:21px/1.6 serif;direction:rtl}
+   .ct3-exam3-note{margin-top:14px;padding:12px;background:#f4eee2;border-radius:12px;font-size:13px}
+   @media(max-width:480px){.ct3-exam3-grid{grid-template-columns:1fr}.ct3-exam3-ar{font-size:20px}.ct3-exam3-meta{display:block}}
+   </style>
+   <div class="ct3-exam3">
+    <header class="ct3-exam3-head"><div class="ar">لِسَانُ الْقُرْآنِ</div><h2>الاِخْتِبَارُ النَّمُوذَجِيُّ الثَّالِثُ</h2><p>മൂന്നാം ക്ലാസ് · പാഠങ്ങൾ ١–١٠</p><p><b>ആകെ മാർക്ക്: ٥٠</b></p></header>
+    <div class="ct3-exam3-meta"><span>പേര്: ................................</span><span>തീയതി: ........................</span></div>
+    <section class="ct3-exam3-q"><h3>١. അനുയോജ്യമായ പദം തിരഞ്ഞെടുത്ത് പൂരിപ്പിക്കുക (٥ × ١ = ٥)</h3>
+     <div class="ct3-exam3-ar">١. الْقِطُّ ........ الطَّاوِلَةِ.</div><div class="ct3-exam3-grid"><div class="ct3-exam3-chip">تَحْتَ</div><div class="ct3-exam3-chip">فَوْقَ</div></div><span class="ct3-exam3-blank"></span>
+     <div class="ct3-exam3-ar">٢. ........ عَلِيٌّ إِلَى الْمَدْرَسَةِ.</div><div class="ct3-exam3-grid"><div class="ct3-exam3-chip">وَصَلَ</div><div class="ct3-exam3-chip">تَصِلُ</div></div><span class="ct3-exam3-blank"></span>
+     <div class="ct3-exam3-ar">٣. هَذِهِ هَدِيَّةٌ .........</div><div class="ct3-exam3-grid"><div class="ct3-exam3-chip">لَكِ</div><div class="ct3-exam3-chip">مِنْ</div></div><span class="ct3-exam3-blank"></span>
+     <div class="ct3-exam3-ar">٤. ........ اللَّهِ إِنْ شَاءَ اللَّهُ.</div><div class="ct3-exam3-grid"><div class="ct3-exam3-chip">بَارَكَ</div><div class="ct3-exam3-chip">بَحْرٌ</div></div><span class="ct3-exam3-blank"></span>
+     <div class="ct3-exam3-ar">٥. أَحْمَرُ — മലയാള അർത്ഥം എഴുതുക.</div><span class="ct3-exam3-blank"></span>
+    </section>
+    <section class="ct3-exam3-q"><h3>٢. താഴെ കൊടുത്ത ക്രിയകളുടെ മുദാരി രൂപം എഴുതുക (٤ × ٢ = ٨)</h3>
+     <div class="ct3-exam3-ar">خَرَجَ — ....................</div><div class="ct3-exam3-ar">دَخَلَ — ....................</div><div class="ct3-exam3-ar">كَتَبَ — ....................</div><div class="ct3-exam3-ar">رَجَعَ — ....................</div>
+    </section>
+    <section class="ct3-exam3-q"><h3>٣. ഏകവചനത്തിന് അനുയോജ്യമായ ബഹുവചനം എഴുതുക (٤ × ١ = ٤)</h3>
+     <div class="ct3-exam3-ar">طَائِرٌ — ....................</div><div class="ct3-exam3-ar">زَهْرٌ — ....................</div><div class="ct3-exam3-ar">شَجَرٌ — ....................</div><div class="ct3-exam3-ar">صَدِيقٌ — ....................</div>
+    </section>
+    <section class="ct3-exam3-q"><h3>٤. താഴെ കൊടുത്ത അറബി വാക്കുകളുടെ മലയാള അർത്ഥം എഴുതുക (٥ × ١ = ٥)</h3>
+     <div class="ct3-exam3-ar">أَمَامَ — ................................</div><div class="ct3-exam3-ar">وَرَاءَ — ................................</div><div class="ct3-exam3-ar">الْحَقِيبَةُ — ................................</div><div class="ct3-exam3-ar">الْحَمْدُ لِلَّهِ — ................................</div><div class="ct3-exam3-ar">إِنْ شَاءَ اللَّهُ — ................................</div>
+    </section>
+    <section class="ct3-exam3-q"><h3>٥. താഴെ കൊടുത്ത മലയാള പദങ്ങളുടെ അറബി എഴുതുക (٥ × ١ = ٥)</h3>
+     <div>ചുവപ്പ് — ................................</div><div>പച്ച — ................................</div><div>പതിനൊന്ന് — ................................</div><div>നന്ദി — ................................</div><div>മദ്രസ — ................................</div>
+    </section>
+    <section class="ct3-exam3-q"><h3>٦. സംഖ്യകൾ അറബിയിൽ അക്ഷരങ്ങൾ ഉപയോഗിച്ച് എഴുതുക (٤ × ١ = ٤)</h3>
+     <div>١٢ — ................................</div><div>١٥ — ................................</div><div>١٨ — ................................</div><div>٢٠ — ................................</div>
+    </section>
+    <section class="ct3-exam3-q"><h3>٧. ഏകവചനവും ബഹുവചനവും വേർതിരിച്ച് എഴുതുക (٤ × ١ = ٤)</h3>
+     <div class="ct3-exam3-grid"><div class="ct3-exam3-chip">أَزْهَارٌ</div><div class="ct3-exam3-chip">طَائِرٌ</div><div class="ct3-exam3-chip">أَصْدِقَاءُ</div><div class="ct3-exam3-chip">زَهْرٌ</div></div><span class="ct3-exam3-blank"></span>
+    </section>
+    <section class="ct3-exam3-q"><h3>٨. താഴെ കൊടുത്ത അഭിവാദനങ്ങൾക്ക് അനുയോജ്യമായ മറുപടി എഴുതുക (٣ × ٢ = ٦)</h3>
+     <div class="ct3-exam3-ar">السَّلَامُ عَلَيْكُمْ — ................................</div><div class="ct3-exam3-ar">شُكْرًا — ................................</div><div class="ct3-exam3-ar">جَزَاكَ اللَّهُ خَيْرًا — ................................</div>
+    </section>
+    <section class="ct3-exam3-q"><h3>٩. താഴെ കൊടുത്ത വാക്യങ്ങൾ മലയാളത്തിലേക്ക് പരിഭാഷപ്പെടുത്തുക (٣ × ٢ = ٦)</h3>
+     <div class="ct3-exam3-ar">الْأُسْرَةُ تَجْلِسُ أَمَامَ الْمَائِدَةِ.</div><span class="ct3-exam3-blank"></span>
+     <div class="ct3-exam3-ar">خَرَجَ عَلِيٌّ مِنَ الْبَيْتِ إِلَى الْمَدْرَسَةِ.</div><span class="ct3-exam3-blank"></span>
+     <div class="ct3-exam3-ar">هَذِهِ هَدِيَّةٌ لَكِ.</div><span class="ct3-exam3-blank"></span>
+    </section>
+    <section class="ct3-exam3-q"><h3>١٠. താഴെ കൊടുത്ത മലയാള വാക്യങ്ങൾ അറബിയിലേക്ക് പരിഭാഷപ്പെടുത്തുക (١ × ٣ = ٣)</h3>
+     <div>എന്റെ ഉമ്മാ, നിങ്ങൾക്ക് സമാധാനം ഉണ്ടാകട്ടെ.</div><span class="ct3-exam3-blank"></span>
+    </section>
+    <div class="ct3-exam3-note">വിദ്യാർത്ഥിയുടെ പേര്, തീയതി എന്നിവ പൂരിപ്പിക്കുക. എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം എഴുതുക. ഈ ചോദ്യപേപ്പറിൽ ഉത്തരങ്ങൾ നൽകിയിട്ടില്ല.</div>
+   </div>`;
+   box.append(exam);return;
+  }
+    if(title==='الدَّرْسُ السَّابِعُ'){
    const page=studyElement('section','study-diniyyat-detail ct3-lesson');
    const nums=[
     ['١','وَاحِدٌ','ഒന്ന്','🍎'],['٢','اِثْنَانِ','രണ്ട്','🍎 🍎'],['٣','ثَلَاثَةٌ','മൂന്ന്','🍎 🍎 🍎'],['٤','أَرْبَعَةٌ','നാല്','🍎 🍎 🍎 🍎'],['٥','خَمْسَةٌ','അഞ്ച്','🍎 🍎 🍎 🍎 🍎'],['٦','سِتَّةٌ','ആറ്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['٧','سَبْعَةٌ','ഏഴ്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['٨','ثَمَانِيَةٌ','എട്ട്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['٩','تِسْعَةٌ','ഒൻപത്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١٠','عَشَرَةٌ','പത്ത്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١١','أَحَدَ عَشَرَ','പതിനൊന്ന്','🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎'],['١٢','اِثْنَا عَشَرَ','പന്ത്രണ്ട്','🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎'],['١٣','ثَلَاثَةَ عَشَرَ','പതിമൂന്ന്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١٤','أَرْبَعَةَ عَشَرَ','പതിനാല്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١٥','خَمْسَةَ عَشَرَ','പതിനഞ്ച്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١٦','سِتَّةَ عَشَرَ','പതിനാറ്','🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴'],['١٧','سَبْعَةَ عَشَرَ','പതിനേഴ്','🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴'],['١٨','ثَمَانِيَةَ عَشَرَ','പതിനെട്ട്','🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣'],['١٩','تِسْعَةَ عَشَرَ','പത്തൊൻപത്','🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢'],['٢٠','عِشْرُونَ','ഇരുപത്','🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵']
@@ -1498,6 +1559,65 @@ function openClassThreeLisanLessons(){
      <div class="l9-columns"><div class="l9-col"><h3>الْمَاضِي · മാളി</h3>${verbs.slice(0,6).map(v=>'<div class="row"><div class="ar">'+v[0]+'</div><b>'+v[2]+'</b></div>').join('')}</div><div class="l9-col"><h3>الْمُضَارِع · മുദാരി</h3>${verbs.slice(0,6).map(v=>'<div class="row"><div class="ar">'+v[1]+'</div><b>'+v[3]+'</b></div>').join('')}</div></div>
      <p><b>ഉദാഹരണങ്ങൾ:</b> خَرَجَ — പുറപ്പെട്ടു; يَخْرُجُ — പുറപ്പെടുന്നു. فَتَحَ — തുറന്നു; يَفْتَحُ — തുറക്കുന്നു. كَتَبَ — എഴുതി; يَكْتُبُ — എഴുതുന്നു. رَجَعَ — മടങ്ങി; يَرْجِعُ — മടങ്ങുന്നു.</p>
      <p><b>ശ്രദ്ധിക്കാം:</b> മാളി ക്രിയയും മുദാരി ക്രിയയും തമ്മിൽ കുഴയ്ക്കരുത്. ക്രിയയുടെ തുടക്കത്തിലും രൂപത്തിലും വരുന്ന മാറ്റം ശ്രദ്ധിക്കുക. മലയാള അർത്ഥവും അറബി രൂപവും ഒരുമിച്ച് ആവർത്തിച്ച് പഠിക്കുക.</p>
+    </div>
+   </div>`;
+   box.append(page);return;
+  }
+  if(title==='الدَّرْسُ الْعَاشِرُ'){
+   const page=studyElement('section','study-diniyyat-detail ct3-lesson');
+   const phrases=[['السَّلَامُ عَلَيْكُمْ','നിങ്ങൾക്ക് സമാധാനം ഉണ്ടാകട്ടെ'],['وَعَلَيْكُمُ السَّلَامُ','നിങ്ങൾക്കും സമാധാനം ഉണ്ടാകട്ടെ'],['الْحَمْدُ لِلَّهِ','അല്ലാഹുവിനാണ് സ്തുതി'],['أَحْسَنْتِ','നീ നന്നായി ചെയ്തു (പെൺകുട്ടിയോട്)'],['مَا شَاءَ اللَّهُ','അല്ലാഹു ഉദ്ദേശിച്ചത്; എത്ര മനോഹരം!'],['إِنْ شَاءَ اللَّهُ','അല്ലാഹു ഉദ്ദേശിച്ചാൽ'],['حَيَّاكِ اللَّهُ','അല്ലാഹു നിന്നെ ആദരിക്കട്ടെ (പെൺകുട്ടിയോട്)'],['بَارَكَ اللَّهُ فِيكِ','അല്ലാഹു നിനക്ക് അനുഗ്രഹം നൽകട്ടെ (പെൺകുട്ടിയോട്)'],['شُكْرًا','നന്ദി'],['جَزَاكِ اللَّهُ خَيْرًا','അല്ലാഹു നിനക്ക് ഉത്തമ പ്രതിഫലം നൽകട്ടെ (പെൺകുട്ടിയോട്)'],['حَيَّاكَ اللَّهُ','അല്ലാഹു നിന്നെ ആദരിക്കട്ടെ (ആൺകുട്ടിയോട്)'],['جَزَاكَ اللَّهُ خَيْرًا','അല്ലാഹു നിനക്ക് ഉത്തമ പ്രതിഫലം നൽകട്ടെ (ആൺകുട്ടിയോട്)']];
+   page.innerHTML=`
+   <style>
+   .l10-wrap{max-width:930px;margin:12px auto;padding:clamp(10px,3vw,20px);border:1px solid #e2c9d3;border-radius:25px;background:linear-gradient(145deg,#fffaf5,#f1f5fa);color:#33404c;box-sizing:border-box;overflow:hidden}
+   .l10-wrap *{box-sizing:border-box;max-width:100%}
+   .l10-cover{padding:20px 12px;text-align:center;border-radius:22px;background:linear-gradient(135deg,#f8dce9,#fff0d8,#e0edf7);border:2px solid #e6c4d4}
+   .l10-kicker{font-weight:900;color:#656173}.l10-title{font:900 clamp(34px,8vw,49px)/1.65 serif;color:#b32968;direction:rtl}
+   .l10-meaning{font-size:19px;font-weight:900;color:#365d4c}
+   .l10-scene{margin:12px auto;padding:18px 8px;border-radius:18px;background:linear-gradient(135deg,#f5e8dc,#e8f0e7);font-size:clamp(37px,9vw,65px);line-height:1.5}
+   .l10-caption{font-weight:700;color:#596b64}
+   .l10-section{margin:22px 0 12px;padding:12px;text-align:center;border-radius:15px;background:linear-gradient(90deg,#f3e0eb,#fff3dd,#e4eff5);border:1px solid #e2d6d7}
+   .l10-section .ar{font:800 23px/1.7 serif;direction:rtl;color:#4c4d65}
+   .l10-card{margin:10px 0;padding:14px;border-radius:15px;background:white;border:1px solid #e6ddcf;box-shadow:0 3px 10px #28394a0b}
+   .l10-ar{font:22px/1.9 serif;direction:rtl;text-align:right;color:#293e59}
+   .l10-ml{font-size:16px;line-height:1.85;color:#4c6755;text-align:right;margin-top:4px}
+   .l10-red{color:#c52d51;font-weight:900}
+   .l10-vocab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+   .l10-word{padding:12px 8px;text-align:center;border:1px solid #e6daca;border-radius:13px;background:#fff}
+   .l10-word .ar{font:800 22px/1.65 serif;direction:rtl;color:#bd3156}.l10-word .ml{font-size:14px;color:#4c6755;line-height:1.6}
+   .l10-memory{margin-top:22px;padding:16px;border:2px solid #bfd3c2;border-radius:19px;background:linear-gradient(140deg,#e9f4e9,#fff5e2);line-height:1.95}
+   .l10-memory h2{text-align:center;color:#286147}
+   .l10-usage{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+   .l10-use{padding:12px;border-radius:14px;background:white;border:1px solid #e2d9c9}
+   .l10-use .ar{font:800 21px/1.7 serif;direction:rtl;color:#bd3156}
+   @media(max-width:480px){.l10-vocab,.l10-usage{grid-template-columns:1fr}.l10-ar{font-size:20px}}
+   </style>
+   <div class="l10-wrap">
+    <header class="l10-cover"><div class="l10-kicker">لِسَانُ الْقُرْآنِ · الصَّفُّ الثَّالِثُ</div><div class="l10-kicker">الدَّرْسُ الْعَاشِرُ · പത്താം പാഠം</div><div class="l10-title">هَذِهِ هَدِيَّةٌ لَكِ</div><div class="l10-meaning">ഇതാ, നിനക്കുള്ള ഒരു സമ്മാനം!</div><div class="l10-scene">👳🏻‍♂️ 🎁 👧🏻 🧕🏻</div><div class="l10-caption">വിജയിച്ച കുട്ടിക്ക് ഉസ്താദും ഉമ്മയും സമ്മാനം നൽകുന്ന സന്തോഷനിമിഷം</div></header>
+    <div class="l10-section"><div class="ar">نَقْرَأُ وَنَفْهَمُ</div><b>വായിക്കാം · അർത്ഥം മനസ്സിലാക്കാം</b></div>
+    <div class="l10-card"><div class="l10-ar">ظَهَرَتْ نَتِيجَةُ الِامْتِحَانِ الْعَامِّ لِلصَّفِّ الثَّالِثِ، نَجَحَتْ جَنَّةُ بِعَلَامَاتٍ فَائِقَةٍ.</div><div class="l10-ml">മൂന്നാം ക്ലാസിലെ പൊതുപരീക്ഷയുടെ ഫലം പ്രസിദ്ധീകരിച്ചു. ജന്ന ഉന്നത മാർക്കോടെ വിജയിച്ചു.</div></div>
+    <div class="l10-card"><div class="l10-ar">فَأَسْرَعَتْ إِلَى أُمِّهَا.</div><div class="l10-ml">അവൾ വേഗത്തിൽ ഉമ്മയുടെ അടുത്തേക്ക് ഓടി.</div></div>
+    <div class="l10-card"><div class="l10-ar">جَنَّةُ: <span class="l10-red">السَّلَامُ عَلَيْكُمْ</span> يَا أُمِّي، <span class="l10-red">الْحَمْدُ لِلَّهِ</span>، نَجَحْتُ فِي الِامْتِحَانِ بِعَلَامَاتٍ فَائِقَةٍ.</div><div class="l10-ml">ജന്ന: ഉമ്മാ, നിങ്ങൾക്ക് സമാധാനം ഉണ്ടാകട്ടെ. അല്ലാഹുവിന് സ്തുതി! ഞാൻ പരീക്ഷയിൽ ഉന്നത മാർക്കോടെ വിജയിച്ചു.</div></div>
+    <div class="l10-card"><div class="l10-ar">الْأُمُّ: <span class="l10-red">وَعَلَيْكُمُ السَّلَامُ</span>، <span class="l10-red">مَا شَاءَ اللَّهُ</span>، <span class="l10-red">أَحْسَنْتِ</span> يَا ابْنَتِي، لَكِ هَدِيَّةٌ مِنِّي، <span class="l10-red">إِنْ شَاءَ اللَّهُ</span>.</div><div class="l10-ml">ഉമ്മ: നിനക്കും സമാധാനം. അല്ലാഹു ഉദ്ദേശിച്ചത്! മകളേ, നീ നന്നായി ചെയ്തു. അല്ലാഹു ഉദ്ദേശിച്ചാൽ എന്റെ വകയായി നിനക്കൊരു സമ്മാനമുണ്ട്.</div></div>
+    <div class="l10-card"><div class="l10-ar">جَنَّةُ: <span class="l10-red">حَيَّاكِ اللَّهُ</span>.</div><div class="l10-ml">ജന്ന: അല്ലാഹു ഉമ്മയെ ആദരിക്കട്ടെ.</div></div>
+    <div class="l10-card"><div class="l10-ar">فِي الْمَسَاءِ، جَاءَ أَبُوهَا بِالْهَدِيَّةِ.</div><div class="l10-ml">വൈകുന്നേരം അവളുടെ പിതാവ് സമ്മാനവുമായി വന്നു.</div></div>
+    <div class="l10-card"><div class="l10-ar">الْأَبُ: <span class="l10-red">السَّلَامُ عَلَيْكُمْ</span>.</div><div class="l10-ml">പിതാവ്: നിങ്ങൾക്ക് സമാധാനം ഉണ്ടാകട്ടെ.</div></div>
+    <div class="l10-card"><div class="l10-ar">جَنَّةُ: <span class="l10-red">وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ</span>.</div><div class="l10-ml">ജന്ന: നിങ്ങൾക്കും അല്ലാഹുവിന്റെ കാരുണ്യവും സമാധാനവും ഉണ്ടാകട്ടെ.</div></div>
+    <div class="l10-card"><div class="l10-ar">الْأَبُ: يَا ابْنَتِي، <span class="l10-red">بَارَكَ اللَّهُ فِيكِ</span>، أَنَا مَسْرُورٌ بِنَجَاحِكِ. هَذِهِ هَدِيَّةٌ لَكِ.</div><div class="l10-ml">പിതാവ്: മകളേ, അല്ലാഹു നിന്നെ അനുഗ്രഹിക്കട്ടെ. നിന്റെ വിജയത്തിൽ എനിക്ക് സന്തോഷമുണ്ട്. ഇതാ, നിനക്കുള്ള സമ്മാനം.</div></div>
+    <div class="l10-card"><div class="l10-ar">جَنَّةُ: شُكْرًا يَا أَبَتِ، <span class="l10-red">جَزَاكَ اللَّهُ خَيْرًا</span>.</div><div class="l10-ml">ജന്ന: ഉപ്പാ, നന്ദി. അല്ലാഹു ഉപ്പയ്ക്ക് ഉത്തമ പ്രതിഫലം നൽകട്ടെ.</div></div>
+    <div class="l10-section"><div class="ar">نَقْرَأُ التَّعْبِيرَاتِ الْمُهِمَّةَ</div><b>സംഭാഷണത്തിൽ പതിവായി ഉപയോഗിക്കുന്ന പദങ്ങൾ</b></div>
+    <div class="l10-vocab">${phrases.map(x=>'<div class="l10-word"><div class="ar">'+x[0]+'</div><div class="ml">'+x[1]+'</div></div>').join('')}</div>
+    <div class="l10-section"><div class="ar">نُلَاحِظُ النِّدَاءَ بِـ يَا</div><b>يا ഉപയോഗിച്ചുള്ള വിളികൾ</b></div>
+    <div class="l10-card"><div class="l10-ar">يَا أَبِي — يَا أُمِّي — يَا ابْنَتِي — يَا أُسْتَاذُ — يَا صَدِيقِي</div><div class="l10-ml">എന്റെ ഉപ്പാ — എന്റെ ഉമ്മാ — എന്റെ മകളേ — ഉസ്താദേ — എന്റെ സുഹൃത്തേ</div><p>ഒരു വ്യക്തിയെ വിളിക്കുമ്പോൾ പേരിനോ ബന്ധപ്പേരിനോ മുമ്പിൽ <b>يَا</b> ഉപയോഗിക്കുന്നു.</p></div>
+    <div class="l10-section"><div class="ar">نُكْمِلُ الْحِوَارَ</div><b>സംഭാഷണം പൂർത്തിയാക്കാം</b></div>
+    <div class="l10-card"><div class="l10-ar">الْأُسْتَاذُ: <span class="l10-red">السَّلَامُ عَلَيْكُمْ</span>.</div><div class="l10-ml">ഉസ്താദ്: നിങ്ങൾക്ക് സമാധാനം ഉണ്ടാകട്ടെ.</div><div class="l10-ar">الطَّالِبَةُ: <span class="l10-red">وَعَلَيْكُمُ السَّلَامُ</span>.</div><div class="l10-ml">വിദ്യാർത്ഥിനി: നിങ്ങൾക്കും സമാധാനം ഉണ്ടാകട്ടെ.</div><div class="l10-ar">الْأُسْتَاذُ: هَلْ نَجَحْتِ فِي الِامْتِحَانِ؟</div><div class="l10-ml">ഉസ്താദ്: നീ പരീക്ഷയിൽ വിജയിച്ചോ?</div><div class="l10-ar">الطَّالِبَةُ: <span class="l10-red">الْحَمْدُ لِلَّهِ</span>، نَجَحْتُ.</div><div class="l10-ml">വിദ്യാർത്ഥിനി: അല്ലാഹുവിന് സ്തുതി, ഞാൻ വിജയിച്ചു.</div><div class="l10-ar">الْأُسْتَاذُ: <span class="l10-red">مَا شَاءَ اللَّهُ</span>، أَحْسَنْتِ.</div><div class="l10-ml">ഉസ്താദ്: അല്ലാഹു ഉദ്ദേശിച്ചത്! നന്നായി ചെയ്തു.</div><div class="l10-ar">الطَّالِبَةُ: <span class="l10-red">شُكْرًا</span>، <span class="l10-red">جَزَاكَ اللَّهُ خَيْرًا</span>.</div><div class="l10-ml">വിദ്യാർത്ഥിനി: നന്ദി. അല്ലാഹു താങ്കൾക്ക് ഉത്തമ പ്രതിഫലം നൽകട്ടെ.</div></div>
+    <div class="l10-section"><div class="ar">نَقْرَأُ مِنَ الْقُرْآنِ الْكَرِيمِ</div><b>പാഠത്തിലെ ആശയവുമായി ബന്ധപ്പെട്ട ഖുർആൻ വാക്യങ്ങൾ</b></div>
+    <div class="l10-card"><div class="l10-ar">وَقُلِ الْحَمْدُ لِلَّهِ</div><div class="l10-ml">പറയുക: സ്തുതി അല്ലാഹുവിനാകുന്നു.</div><small>സൂറത്തുന്നംൽ 27:93 (ഭാഗം)</small></div>
+    <div class="l10-card"><div class="l10-ar">وَقَالُوا الْحَمْدُ لِلَّهِ الَّذِي هَدَانَا لِهَذَا</div><div class="l10-ml">അവർ പറയും: ഇതിലേക്ക് ഞങ്ങളെ വഴിനടത്തിയ അല്ലാഹുവിനാണ് സ്തുതി.</div><small>സൂറത്തുൽ അഅ്റാഫ് 7:43 (ഭാഗം)</small></div>
+    <div class="l10-card"><div class="l10-ar">وَمَا تَشَاءُونَ إِلَّا أَنْ يَشَاءَ اللَّهُ</div><div class="l10-ml">അല്ലാഹു ഉദ്ദേശിക്കുന്നതല്ലാതെ നിങ്ങൾ ഉദ്ദേശിക്കുന്നില്ല.</div><small>സൂറത്തുൽ ഇൻസാൻ 76:30 (ഭാഗം)</small></div>
+    <div class="l10-card"><div class="l10-ar">مَا شَاءَ اللَّهُ لَا قُوَّةَ إِلَّا بِاللَّهِ</div><div class="l10-ml">അല്ലാഹു ഉദ്ദേശിച്ചതാണ്; അല്ലാഹുവിലൂടെയല്ലാതെ യാതൊരു ശക്തിയുമില്ല.</div><small>സൂറത്തുൽ കഹ്ഫ് 18:39 (ഭാഗം)</small></div>
+    <div class="l10-memory"><h2>ഓർമ്മിക്കാം</h2><p><b>പ്രിയപ്പെട്ട വിദ്യാർത്ഥികളേ!</b> മറ്റുള്ളവരോട് സംസാരിക്കുമ്പോൾ നാം ഉപയോഗിക്കുന്ന മനോഹരമായ ഇസ്‌ലാമിക അഭിവാദനങ്ങളും നന്ദിവാക്കുകളും ഈ പാഠത്തിൽ പഠിച്ചു.</p>
+     <div class="l10-usage"><div class="l10-use"><div class="ar">السَّلَامُ عَلَيْكُمْ</div><b>കണ്ടുമുട്ടുമ്പോൾ ആദ്യം പറയുന്ന അഭിവാദനം.</b><p>ഒരാളെ കാണുമ്പോൾ “നിങ്ങൾക്ക് സമാധാനം ഉണ്ടാകട്ടെ” എന്ന് പറയാം.</p></div><div class="l10-use"><div class="ar">وَعَلَيْكُمُ السَّلَامُ</div><b>സലാമിന് മറുപടി.</b><p>ആരെങ്കിലും സലാം പറഞ്ഞാൽ “നിങ്ങൾക്കും സമാധാനം ഉണ്ടാകട്ടെ” എന്ന് മറുപടി നൽകണം.</p></div><div class="l10-use"><div class="ar">الْحَمْدُ لِلَّهِ</div><b>അല്ലാഹുവിന് സ്തുതി.</b><p>നന്മ ലഭിക്കുമ്പോഴും സന്തോഷകരമായ കാര്യം സംഭവിക്കുമ്പോഴും അല്ലാഹുവിനെ സ്തുതിച്ച് പറയുക.</p></div><div class="l10-use"><div class="ar">مَا شَاءَ اللَّهُ</div><b>അല്ലാഹു ഉദ്ദേശിച്ചത്!</b><p>മനോഹരമായതോ സന്തോഷം നൽകുന്നതോ കാണുമ്പോൾ പറയാം.</p></div><div class="l10-use"><div class="ar">إِنْ شَاءَ اللَّهُ</div><b>അല്ലാഹു ഉദ്ദേശിച്ചാൽ.</b><p>ഭാവിയിൽ ചെയ്യാൻ ഉദ്ദേശിക്കുന്ന കാര്യങ്ങൾ പറയുമ്പോൾ ഉപയോഗിക്കുക.</p></div><div class="l10-use"><div class="ar">شُكْرًا</div><b>നന്ദി.</b><p>ആരെങ്കിലും സഹായിക്കുകയോ സമ്മാനം നൽകുകയോ ചെയ്താൽ നന്ദി പറയുക.</p></div><div class="l10-use"><div class="ar">جَزَاكَ اللَّهُ خَيْرًا</div><b>അല്ലാഹു നിനക്ക് ഉത്തമ പ്രതിഫലം നൽകട്ടെ.</b><p>ആൺകുട്ടിയോടോ പുരുഷനോടോ പറയുന്ന രൂപം.</p></div><div class="l10-use"><div class="ar">جَزَاكِ اللَّهُ خَيْرًا</div><b>അല്ലാഹു നിനക്ക് ഉത്തമ പ്രതിഫലം നൽകട്ടെ.</b><p>പെൺകുട്ടിയോടോ സ്ത്രീയോടോ പറയുന്ന രൂപം.</p></div></div>
+     <p><b>ശ്രദ്ധിക്കാം:</b> أَحْسَنْتَ / جَزَاكَ പുരുഷനോട്; أَحْسَنْتِ / جَزَاكِ സ്ത്രീയോട്. സംസാരിക്കുന്ന വ്യക്തിയനുസരിച്ച് അവസാനത്തെ സ്വരചിഹ്നം മാറുന്നതു ശ്രദ്ധിക്കുക.</p>
     </div>
    </div>`;
    box.append(page);return;
