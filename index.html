@@ -1046,7 +1046,7 @@ function openClassThreeLisanLessons(){
   '<p><b>أَنْتَ</b> ആൺകുട്ടിയോട് “നീ” എന്നും <b>أَنْتِ</b> പെൺകുട്ടിയോട് “നീ” എന്നും പറയാൻ ഉപയോഗിക്കുന്നു. <b>أَنْتَ مُحَمَّدٌ</b> — നീ മുഹമ്മദാണ്. <b>أَنْتِ فَاطِمَةُ</b> — നീ ഫാതിമയാണ്.</p>'+
   '<p><b>هَذَا</b> ആൺലിംഗ പദത്തിനും <b>هَذِهِ</b> സ്ത്രീലിംഗ പദത്തിനും “ഇത്” എന്ന് പറയാൻ. <b>هَذَا قَلَمٌ</b> — ഇത് പേനയാണ്. <b>هَذِهِ هِرَّةٌ</b> — ഇത് പൂച്ചയാണ്.</p>'+
   '<p><b>فِي</b> ഉള്ളിൽ എന്നും <b>عَلَى</b> മുകളിൽ എന്നും സൂചിപ്പിക്കുന്നു. <b>مَنْ؟</b> ആളെക്കുറിച്ച് ആര് എന്നും <b>مَا؟</b> വസ്തുവിനെക്കുറിച്ച് എന്ത് എന്നും ചോദിക്കുന്നു. <b>أَيْنَ؟</b> സ്ഥലം ചോദിക്കാൻ എവിടെ എന്നാണ്. <b>ذَلِكَ</b>, <b>تِلْكَ</b> അകലെയുള്ള ആൺലിംഗ, സ്ത്രീലിംഗ വസ്തുക്കളെ സൂചിപ്പിക്കുന്നു.</p></div>';
-  box.append(page);
+  addClassThreeLessonSummary(page);box.append(page);
  }
  box.append(exit);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
  host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;showList();
