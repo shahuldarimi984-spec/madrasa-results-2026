@@ -1170,8 +1170,65 @@ function openClassThreeLisanLessons(){
   }
   if(title==='الدَّرْسُ السَّابِعُ'){
    const page=studyElement('section','study-diniyyat-detail ct3-lesson');
-   const nums=[['١','وَاحِدٌ','ഒന്ന്'],['٢','اِثْنَانِ','രണ്ട്'],['٣','ثَلَاثَةٌ','മൂന്ന്'],['٤','أَرْبَعَةٌ','നാല്'],['٥','خَمْسَةٌ','അഞ്ച്'],['٦','سِتَّةٌ','ആറ്'],['٧','سَبْعَةٌ','ഏഴ്'],['٨','ثَمَانِيَةٌ','എട്ട്'],['٩','تِسْعَةٌ','ഒൻപത്'],['١٠','عَشَرَةٌ','പത്ത്'],['١١','أَحَدَ عَشَرَ','പതിനൊന്ന്'],['١٢','اِثْنَا عَشَرَ','പന്ത്രണ്ട്'],['١٣','ثَلَاثَةَ عَشَرَ','പതിമൂന്ന്'],['١٤','أَرْبَعَةَ عَشَرَ','പതിനാല്'],['١٥','خَمْسَةَ عَشَرَ','പതിനഞ്ച്'],['١٦','سِتَّةَ عَشَرَ','പതിനാറ്'],['١٧','سَبْعَةَ عَشَرَ','പതിനേഴ്'],['١٨','ثَمَانِيَةَ عَشَرَ','പതിനെട്ട്'],['١٩','تِسْعَةَ عَشَرَ','പത്തൊൻപത്'],['٢٠','عِشْرُونَ','ഇരുപത്']];
-   page.innerHTML='<div class="ct3-heading"><h2>الدَّرْسُ السَّابِعُ</h2><div>ഏഴാം പാഠം · الأَعْدَادُ</div></div><div class="ct3-heading"><h2>١ മുതൽ ٢٠ വരെ</h2><div>അറബി അക്കങ്ങളും പേരുകളും</div></div><div class="ct3-vocab">'+nums.map(n=>'<div><b>'+n[0]+'</b><span class="ct3-ar" style="font-size:20px">'+n[1]+'</span><br>'+n[2]+'</div>').join('')+'</div><div class="ct3-memory"><h2>ഓർമ്മിക്കാം</h2><p>١ മുതൽ ٢٠ വരെയുള്ള അക്കങ്ങൾ ക്രമത്തിൽ വായിക്കുകയും അവയുടെ അറബി പേരുകൾ ഓർക്കുകയും ചെയ്യുക. ഓരോ അക്കവും കണ്ടാൽ അതിന്റെ പേര് പറയാനും പേര് കേട്ടാൽ അക്കം എഴുതാനും പരിശീലിക്കുക.</p><p><b>ശ്രദ്ധിക്കാം:</b> ١١ മുതൽ ١٩ വരെയുള്ള സംയുക്ത സംഖ്യകളുടെ ഉച്ചാരണം ശ്രദ്ധിക്കുക. അക്കങ്ങൾ വലത്തുനിന്ന് ഇടത്തേക്ക് വായിക്കുന്ന അറബി എഴുത്തുരീതി ഓർക്കുക.</p></div>';
+   const nums=[
+    ['١','وَاحِدٌ','ഒന്ന്','🍎'],['٢','اِثْنَانِ','രണ്ട്','🍎 🍎'],['٣','ثَلَاثَةٌ','മൂന്ന്','🍎 🍎 🍎'],['٤','أَرْبَعَةٌ','നാല്','🍎 🍎 🍎 🍎'],['٥','خَمْسَةٌ','അഞ്ച്','🍎 🍎 🍎 🍎 🍎'],['٦','سِتَّةٌ','ആറ്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['٧','سَبْعَةٌ','ഏഴ്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['٨','ثَمَانِيَةٌ','എട്ട്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['٩','تِسْعَةٌ','ഒൻപത്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١٠','عَشَرَةٌ','പത്ത്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١١','أَحَدَ عَشَرَ','പതിനൊന്ന്','🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎'],['١٢','اِثْنَا عَشَرَ','പന്ത്രണ്ട്','🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎'],['١٣','ثَلَاثَةَ عَشَرَ','പതിമൂന്ന്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١٤','أَرْبَعَةَ عَشَرَ','പതിനാല്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١٥','خَمْسَةَ عَشَرَ','പതിനഞ്ച്','⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐'],['١٦','سِتَّةَ عَشَرَ','പതിനാറ്','🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴'],['١٧','سَبْعَةَ عَشَرَ','പതിനേഴ്','🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴'],['١٨','ثَمَانِيَةَ عَشَرَ','പതിനെട്ട്','🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣 🟣'],['١٩','تِسْعَةَ عَشَرَ','പത്തൊൻപത്','🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢 🟢'],['٢٠','عِشْرُونَ','ഇരുപത്','🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵 🔵']
+   ];
+   const words=[['أَحَدَ عَشَرَ','പതിനൊന്ന്'],['اِثْنَا عَشَرَ','പന്ത്രണ്ട്'],['ثَلَاثَةَ عَشَرَ','പതിമൂന്ന്'],['أَرْبَعَةَ عَشَرَ','പതിനാല്'],['خَمْسَةَ عَشَرَ','പതിനഞ്ച്'],['سِتَّةَ عَشَرَ','പതിനാറ്'],['سَبْعَةَ عَشَرَ','പതിനേഴ്'],['ثَمَانِيَةَ عَشَرَ','പതിനെട്ട്'],['تِسْعَةَ عَشَرَ','പത്തൊൻപത്'],['عِشْرُونَ','ഇരുപത്']];
+   page.innerHTML=`
+   <style>
+   .l7cover{padding:22px 12px;text-align:center;border-radius:25px;background:linear-gradient(145deg,#fff1d2,#e4f2ff 55%,#fbe4ed);border:2px solid #d8bd8a;margin:10px 0 18px}
+   .l7small{font:800 22px/1.8 serif;color:#455d7a}.l7title{font:900 clamp(31px,8vw,44px)/1.7 serif;color:#b72e60;direction:rtl;text-shadow:1px 2px #fff}.l7meaning{font-size:18px;font-weight:800;color:#385b47}
+   .l7section{margin:23px 0 12px;padding:12px;border-radius:15px;background:linear-gradient(90deg,#e4efff,#fff7e7,#fbe8ef);border:1px solid #d8d7df;text-align:center;font-size:20px;font-weight:900;color:#354f72}
+   .l7grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+   .l7num{padding:12px 7px;border-radius:17px;background:#fff;border:1px solid #e6d9c2;box-shadow:0 3px 8px #26364b10;text-align:center}
+   .l7num .digit{font:900 34px/1.35 serif;color:#b52e49}.l7num .arabic{font:800 24px/1.8 serif;color:#263f67;direction:rtl}.l7num .mal{font-weight:800;color:#47644d;font-size:16px}
+   .l7objects{font-size:16px;line-height:1.7;margin-top:5px;overflow-wrap:anywhere}
+   .l7sentence{margin:10px 0;padding:13px;border-radius:15px;background:#fff;border:1px solid #e7dcca;border-right:5px solid #bc8a48}
+   .l7ar{font:25px/1.9 serif;text-align:right;direction:rtl;color:#263f60}.l7ml{font-size:17px;line-height:1.8;color:#47614b;text-align:right;margin-top:3px}.l7red{color:#cf3047;font-weight:900}
+   .l7table{width:100%;border-collapse:collapse;margin:10px 0;background:#fff}.l7table th,.l7table td{border:1px solid #d9d2c4;padding:8px 5px;text-align:center}.l7table th{background:#f4e8cf;color:#73512d}.l7table td.ar{font:800 19px/1.7 serif;direction:rtl}
+   .l7exercise{margin:12px 0;padding:14px;border-radius:16px;background:#f3f0fb;border:1px solid #d9d0e9;line-height:1.9}.l7answer{color:#c42c43;font-weight:900}
+   .l7count{display:grid;grid-template-columns:1fr 1fr;gap:8px}.l7count div{padding:10px 6px;border-radius:13px;background:#fff;border:1px solid #e4d8c4;text-align:center}.l7count .icons{font-size:21px;line-height:1.6;overflow-wrap:anywhere}
+   .l7memory{margin-top:22px;padding:17px;border-radius:20px;background:linear-gradient(145deg,#e8f4e9,#fff4dc);border:2px solid #b9d3b8;line-height:1.95}.l7memory h2{text-align:center;color:#276246}
+   @media(max-width:430px){.l7grid{grid-template-columns:1fr}.l7ar{font-size:22px}}
+   </style>
+   <div class="l7cover"><div class="l7small">الدَّرْسُ السَّابِعُ · ഏഴാം പാഠം</div><div class="l7title">عِشْرُونَ صَابِرُونَ</div><div class="l7meaning">ഇരുപത് ക്ഷമാശീലർ</div><div style="font-size:42px;margin-top:9px">🚂 🔢 🚃</div></div>
+   <div class="l7section">نَتَعَلَّمُ الْأَعْدَادَ · പതിനൊന്ന് മുതൽ ഇരുപത് വരെ പഠിക്കാം</div>
+   <div class="l7grid">${nums.slice(10).map(n=>'<div class="l7num"><div class="digit">'+n[0]+'</div><div class="arabic">'+n[1]+'</div><div class="mal">'+n[2]+'</div></div>').join('')}</div>
+   <div class="l7section">نَقْرَأُ وَنَفْهَمُ · വായിക്കാം, അർത്ഥം മനസ്സിലാക്കാം</div>
+   <div class="l7sentence"><div class="l7ar">إِنِّي رَأَيْتُ <span class="l7red">أَحَدَ عَشَرَ</span> كَوْكَبًا.</div><div class="l7ml">ഞാൻ പതിനൊന്ന് നക്ഷത്രങ്ങളെ കണ്ടു.</div></div>
+   <div class="l7sentence"><div class="l7ar">إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللهِ <span class="l7red">اثْنَا عَشَرَ</span> شَهْرًا.</div><div class="l7ml">അല്ലാഹുവിന്റെ അടുക്കൽ മാസങ്ങളുടെ എണ്ണം പന്ത്രണ്ട് മാസങ്ങളാണ്.</div></div>
+   <div class="l7sentence"><div class="l7ar">فِي الصَّفِّ <span class="l7red">ثَلَاثَةَ عَشَرَ</span> دَارِسًا.</div><div class="l7ml">ക്ലാസിൽ പതിമൂന്ന് വിദ്യാർത്ഥികളുണ്ട്.</div></div>
+   <div class="l7sentence"><div class="l7ar">لِلصَّلَاةِ <span class="l7red">أَرْبَعَةَ عَشَرَ</span> فَرْضًا.</div><div class="l7ml">നമസ്കാരത്തിന് പതിനാല് ഫർളുകളുണ്ട്.</div></div>
+   <div class="l7sentence"><div class="l7ar">عَلَى الشَّجَرَةِ <span class="l7red">خَمْسَةَ عَشَرَ</span> طَائِرًا.</div><div class="l7ml">മരത്തിൽ പതിനഞ്ച് പക്ഷികളുണ്ട്.</div></div>
+   <div class="l7sentence"><div class="l7ar">فِي الْكِتَابِ <span class="l7red">سِتَّةَ عَشَرَ</span> دَرْسًا.</div><div class="l7ml">പുസ്തകത്തിൽ പതിനാറ് പാഠങ്ങളുണ്ട്.</div></div>
+   <div class="l7sentence"><div class="l7ar">فِي السَّلَّةِ <span class="l7red">سَبْعَةَ عَشَرَ</span> مَانْجًا.</div><div class="l7ml">കുട്ടയിൽ പതിനേഴ് മാങ്ങകളുണ്ട്.</div></div>
+   <div class="l7sentence"><div class="l7ar">عَلَى الطَّاوِلَةِ <span class="l7red">ثَمَانِيَةَ عَشَرَ</span> كِتَابًا.</div><div class="l7ml">മേശപ്പുറത്ത് പതിനെട്ട് പുസ്തകങ്ങളുണ്ട്.</div></div>
+   <div class="l7sentence"><div class="l7ar">عَلَيْهَا <span class="l7red">تِسْعَةَ عَشَرَ</span>.</div><div class="l7ml">അതിൽ പത്തൊൻപതുണ്ട്.</div></div>
+   <div class="l7sentence"><div class="l7ar">إِنْ يَكُنْ مِنْكُمْ <span class="l7red">عِشْرُونَ</span> صَابِرُونَ.</div><div class="l7ml">നിങ്ങളിൽ ഇരുപത് ക്ഷമാശീലരുണ്ടെങ്കിൽ…</div></div>
+   <div class="l7section">نَقْرَأُ وَنُلَاحِظُ الْأَرْقَامَ · ١ മുതൽ ٢٠ വരെ അക്കങ്ങളും പേരുകളും</div>
+   <table class="l7table"><tr><th>അക്കം</th><th>അറബി പേര്</th><th>മലയാളം</th><th>അക്കം</th><th>അറബി പേര്</th></tr>${nums.map((n,i)=>'<tr><td>'+n[0]+'</td><td class="ar">'+n[1]+'</td><td>'+n[2]+'</td><td>'+(i+1)+'</td><td>'+n[0]+'</td></tr>').join('')}</table>
+   <div class="l7section">نَصِلُ بِالْمُنَاسِبِ · ശരിയായ അക്കവും പേരും ചേർക്കാം</div>
+   <div class="l7exercise"><p>عِشْرُونَ — <span class="l7answer">٢٠</span></p><p>خَمْسَةَ عَشَرَ — <span class="l7answer">١٥</span></p><p>ثَمَانِيَةٌ — <span class="l7answer">٨</span></p><p>ثَلَاثَةَ عَشَرَ — <span class="l7answer">١٣</span></p></div>
+   <div class="l7section">نَعُدُّ الْأَشْيَاءَ وَنَكْتُبُ عَدَدَهَا · ചിത്രങ്ങൾ എണ്ണി അക്കത്തിലും അക്ഷരത്തിലും എഴുതാം</div>
+   <div class="l7count">
+    <div><div class="icons">🍎 🍎 🍎 🍎 🍎<br/>🍎 🍎 🍎 🍎 🍎</div><b>١٠</b><br/><span class="l7answer">عَشَرَةٌ</span></div>
+    <div><div class="icons">⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐<br/>⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐</div><b>١٥</b><br/><span class="l7answer">خَمْسَةَ عَشَرَ</span></div>
+    <div><div class="icons">🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴<br/>🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴 🔴</div><b>٢٠</b><br/><span class="l7answer">عِشْرُونَ</span></div>
+    <div><div class="icons">📱 📱 📱 📱 📱 📱 📱</div><b>٧</b><br/><span class="l7answer">سَبْعَةٌ</span></div>
+    <div><div class="icons">☕ ☕ ☕ ☕ ☕ ☕ ☕<br/>☕ ☕ ☕ ☕ ☕ ☕</div><b>١٣</b><br/><span class="l7answer">ثَلَاثَةَ عَشَرَ</span></div>
+    <div><div class="icons">🟢 🟢 🟢 🟢 🟢 🟢<br/>🟢 🟢 🟢 🟢 🟢 🟢</div><b>١٢</b><br/><span class="l7answer">اِثْنَا عَشَرَ</span></div>
+   </div>
+   <div class="l7section">نَكْتُبُ بِالْحُرُوفِ · അക്കങ്ങൾ അക്ഷരങ്ങളിൽ എഴുതാം</div>
+   <div class="l7exercise"><p>٦ — <span class="l7answer">سِتَّةٌ</span></p><p>٧ — <span class="l7answer">سَبْعَةٌ</span></p><p>١٢ — <span class="l7answer">اِثْنَا عَشَرَ</span></p><p>١٩ — <span class="l7answer">تِسْعَةَ عَشَرَ</span></p></div>
+   <div class="l7section">نَكْتُبُ بِالْأَرْقَامِ · അറബി വാക്കുകൾ അക്കങ്ങളിൽ എഴുതാം</div>
+   <div class="l7exercise"><p>ثَلَاثَةٌ — <span class="l7answer">٣</span></p><p>عَشَرَةٌ — <span class="l7answer">١٠</span></p><p>أَحَدَ عَشَرَ — <span class="l7answer">١١</span></p><p>أَرْبَعَةَ عَشَرَ — <span class="l7answer">١٤</span></p></div>
+   <div class="l7section">نُكْمِلُ الْجَدْوَلَ · പട്ടിക പൂരിപ്പിക്കാം</div>
+   <table class="l7table"><tr><th>അക്കം</th><th>അറബി പേര്</th><th>അക്കം</th><th>അറബി പേര്</th></tr><tr><td>٩</td><td>تِسْعَةٌ</td><td>١١</td><td>أَحَدَ عَشَرَ</td></tr><tr><td>١٢</td><td>اِثْنَا عَشَرَ</td><td>١٥</td><td>خَمْسَةَ عَشَرَ</td></tr><tr><td>١٨</td><td>ثَمَانِيَةَ عَشَرَ</td><td>٢٠</td><td>عِشْرُونَ</td></tr></table>
+   <div class="l7section">نُتَرْجِمُ الْآتِيَةَ · താഴെക്കൊടുത്തവയുടെ അർത്ഥം എഴുതാം</div>
+   <div class="l7exercise"><p>قَلَمٌ وَاحِدٌ — <span class="l7answer">ഒരു പേന</span></p><p>تِسْعَةُ كُتُبٍ — <span class="l7answer">ഒൻപത് പുസ്തകങ്ങൾ</span></p><p>أَحَدَ عَشَرَ دَرْسًا — <span class="l7answer">പതിനൊന്ന് പാഠങ്ങൾ</span></p><p>خَمْسَةَ عَشَرَ أَرْنَبًا — <span class="l7answer">പതിനഞ്ച് മുയലുകൾ</span></p></div>
+   <div class="l7section">نَقْرَأُ مِنَ الْقُرْآنِ وَنَكْتَشِفُ الْأَعْدَادَ · ഖുർആനിൽ നിന്ന് വായിച്ച് സംഖ്യകൾ കണ്ടെത്താം</div>
+   <div class="l7sentence"><div class="l7ar">إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا</div><div class="l7ml">ഞാൻ പതിനൊന്ന് നക്ഷത്രങ്ങളെ കണ്ടു.</div><div class="l7ar">إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللهِ اثْنَا عَشَرَ شَهْرًا</div><div class="l7ml">അല്ലാഹുവിന്റെ അടുക്കൽ മാസങ്ങളുടെ എണ്ണം പന്ത്രണ്ടാണ്.</div><div class="l7ar">إِنْ يَكُنْ مِنْكُمْ عِشْرُونَ صَابِرُونَ</div><div class="l7ml">നിങ്ങളിൽ ഇരുപത് ക്ഷമാശീലരുണ്ടെങ്കിൽ…</div></div>
+   <div class="l7memory"><h2>ഓർമ്മിക്കാം</h2><p><b>പ്രിയപ്പെട്ട വിദ്യാർത്ഥികളേ,</b> ഒന്ന് മുതൽ പത്ത് വരെയുള്ള അക്കങ്ങൾ നാം മുമ്പ് പഠിച്ചിട്ടുണ്ട്. ഈ വർഷം പതിനൊന്ന് മുതൽ ഇരുപത് വരെയുള്ള അക്കങ്ങളും അവയുടെ അറബി പേരുകളും പഠിച്ചു.</p><p>ഒന്ന് മുതൽ ഇരുപത് വരെയുള്ള അക്കങ്ങൾ ക്രമത്തിൽ വീണ്ടും വായിക്കാം. ഓരോ അക്കവും കണ്ടാൽ അതിന്റെ അറബി പേര് പറയുകയും അറബി പേര് കേട്ടാൽ അക്കം എഴുതുകയും പരിശീലിക്കാം.</p><table class="l7table"><tr><th>അക്കം</th><th>അറബി</th><th>അർത്ഥം</th><th>അക്കം</th><th>അറബി</th></tr>${nums.map((n,i)=>'<tr><td>'+n[0]+'</td><td class="ar">'+n[1]+'</td><td>'+n[2]+'</td><td>'+(i+1)+'</td><td>'+n[0]+'</td></tr>').join('')}</table><p><b>ശ്രദ്ധിക്കാം:</b> പതിനൊന്ന് മുതൽ പത്തൊൻപത് വരെ പദങ്ങളുടെ അവസാനം عَشَرَ വരുന്നു. ഇരുപതിന് عِشْرُونَ എന്നാണ് പറയുന്നത്. അക്കം, അറബി പേര്, മലയാളം അർത്ഥം എന്നിവ ഒരുമിച്ച് പഠിക്കണം.</p></div>`;
    addClassThreeLessonSummary(page);box.append(page);return;
   }
 
