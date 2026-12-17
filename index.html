@@ -903,6 +903,30 @@ function setStudySubjects(cls){
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
 
 function openClassThreeLisanLessons(){
+
+ function addClassThreeLessonSummary(page){
+  const summaries={
+   'lisan1-page':{head:'ഓർമ്മിക്കാം · പാഠത്തിന്റെ പ്രധാന ആശയം',body:'ഈ പാഠത്തിലെ പ്രധാന അറബി വാക്കുകളും വാക്യങ്ങളും വായിച്ച് അർത്ഥം മനസ്സിലാക്കുക. ഓരോ വാക്കും ശരിയായ സാഹചര്യത്തിൽ ഉപയോഗിക്കാൻ പരിശീലിക്കുക.',points:['പാഠത്തിലെ പുതിയ പദങ്ങൾ തിരിച്ചറിയുക.','അറബി വാക്യം വായിച്ച് മലയാള അർത്ഥം പറയുക.','ഉദാഹരണങ്ങൾ നോക്കി സ്വയം വാക്യങ്ങൾ പറയാൻ ശ്രമിക്കുക.']},
+   'lisan2-page':{head:'ഓർമ്മിക്കാം · പാഠത്തിന്റെ പ്രധാന ആശയം',body:'ഈ പാഠത്തിൽ പഠിച്ച ചോദ്യരൂപങ്ങളും ഉത്തരങ്ങളും ആവർത്തിച്ച് പഠിക്കാം.',points:['ചോദ്യവും ഉത്തരവും തിരിച്ചറിയുക.','പുതിയ പദങ്ങളുടെ അർത്ഥം പഠിക്കുക.','വായിച്ചും എഴുതിയും പരിശീലിക്കുക.']},
+   'lisan3-page':{head:'ഓർമ്മിക്കാം · പാഠത്തിന്റെ പ്രധാന ആശയം',body:'പാഠത്തിലെ അറബി പ്രയോഗങ്ങൾ മനസ്സിലാക്കി ശരിയായ സന്ദർഭത്തിൽ ഉപയോഗിക്കാൻ പഠിക്കാം.',points:['പ്രധാന പദങ്ങൾ ഓർക്കുക.','അറബി വാക്യങ്ങളുടെ അർത്ഥം പറയുക.','ഉദാഹരണങ്ങൾ ഉപയോഗിച്ച് പരിശീലിക്കുക.']},
+   'lisan4-page':{head:'ഓർമ്മിക്കാം · مَا وَمَنْ',body:'مَا (മാ) എന്നാൽ “എന്ത്?” എന്നും مَنْ (മൻ) എന്നാൽ “ആര്?” എന്നും അർത്ഥം. വസ്തുവിനെക്കുറിച്ച് ചോദിക്കുമ്പോൾ مَا എന്നും വ്യക്തിയെക്കുറിച്ച് ചോദിക്കുമ്പോൾ مَنْ എന്നും ഉപയോഗിക്കുന്നു.',points:['مَا هَذَا؟ — ഇത് എന്താണ്?','مَنْ هَذَا؟ — ഇത് ആരാണ്?','ചോദ്യത്തിന് അനുയോജ്യമായ ഉത്തരം പറയുക.']},
+   'lisan5-page':{head:'ഓർമ്മിക്കാം · نَزُورُ الْجَدَّ',body:'നബീൽ കുടുംബത്തോടൊപ്പം വല്ലിപ്പയെ സന്ദർശിക്കുന്ന സംഭാഷണമാണ് ഈ പാഠത്തിന്റെ ആശയം. ആഴ്ചയിലെ ദിവസങ്ങൾ, അഭിവാദ്യം, ചേർന്നുവരുന്ന ളമീറുകൾ, വേർപെട്ട ളമീറുകൾ എന്നിവ പഠിക്കാം.',points:['الأَحَدُ മുതൽ السَّبْتُ വരെ ഏഴ് ദിവസങ്ങൾ പഠിക്കുക.','جَدُّكَ — നിന്റെ വല്ലിപ്പ (ആൺകുട്ടിയോട്); جَدُّكِ — നിന്റെ വല്ലിപ്പ (പെൺകുട്ടിയോട്).','أَنَا، أَنْتَ، أَنْتِ، هُوَ، هِيَ، نَحْنُ എന്നിവ വേർപെട്ട ളമീറുകളാണ്.']},
+   'lisan6-page':{head:'ഓർമ്മിക്കാം · أَمَامَ الْمَائِدَةِ',body:'ഭക്ഷണമേശയ്ക്കു ചുറ്റുമുള്ള കുടുംബാംഗങ്ങളെയും വസ്തുക്കളുടെ സ്ഥാനങ്ങളെയും കുറിച്ചാണ് ഈ പാഠം. ഒരു വസ്തു എവിടെയാണെന്ന് അറബിയിൽ പറയാൻ ദിശാസൂചക പദങ്ങൾ പഠിക്കാം.',points:['أَمَامَ — മുമ്പിൽ; وَرَاءَ — പിന്നിൽ.','يَمِينٌ — വലത്; شِمَالٌ — ഇടത്.','فَوْقَ — മുകളിൽ; تَحْتَ — താഴെ.']},
+   'lisan7-page':{head:'ഓർമ്മിക്കാം · الأَعْدَادُ ١–٢٠',body:'ഒന്ന് മുതൽ ഇരുപത് വരെയുള്ള അറബി അക്കങ്ങളും അവയുടെ അറബി പേരുകളും പഠിക്കുകയാണ് ഈ പാഠത്തിന്റെ പ്രധാന ആശയം. വസ്തുക്കൾ എണ്ണി അക്കത്തിലും അക്ഷരത്തിലും എഴുതാൻ പരിശീലിക്കുക.',points:['١–١٠ അക്കങ്ങളും പേരുകളും ആവർത്തിക്കുക.','١١–٢٠ അക്കങ്ങളും പേരുകളും പഠിക്കുക.','വസ്തുക്കൾ എണ്ണി അറബി അക്കത്തിലും വാക്കുകളിലും എഴുതുക.']},
+   'lisan8-page':{head:'ഓർമ്മിക്കാം · പാഠത്തിന്റെ പ്രധാന ആശയം',body:'ي ചേർന്നാൽ “എന്റെ” എന്ന അർത്ഥം ലഭിക്കുന്ന പ്രയോഗങ്ങൾ ഈ പാഠത്തിൽ പഠിക്കുന്നു.',points:['كِتَابِي — എന്റെ പുസ്തകം.','قَلَمِي — എന്റെ പേന.','പുതിയ പദങ്ങൾ വാക്യങ്ങളിൽ ഉപയോഗിക്കുക.']},
+   'lisan9-page':{head:'ഓർമ്മിക്കാം · الأَعْدَادُ ١–١٠',body:'എണ്ണങ്ങളും عِنْدِي (എന്റെ കൈവശമുണ്ട് / എനിക്കുണ്ട്) എന്ന പ്രയോഗവും പഠിക്കാം.',points:['عِنْدِي قَلَمٌ وَاحِدٌ — എനിക്ക് ഒരു പേനയുണ്ട്.','١ മുതൽ ١٠ വരെ എണ്ണുക.','എണ്ണവും വസ്തുവിന്റെ പേരും ചേർത്ത് പറയുക.']},
+   'lisan10-page':{head:'ഓർമ്മിക്കാം · اِسْمِي',body:'സ്വന്തം പേര് പരിചയപ്പെടുത്തുകയും പഠിക്കുന്ന ക്ലാസിനെയും സ്വന്തം വസ്തുക്കളെയും കുറിച്ച് ലളിതമായ അറബി വാക്യങ്ങൾ പറയുകയും ചെയ്യാം.',points:['اِسْمِي ... — എന്റെ പേര് ...','أَنَا دَارِسٌ — ഞാൻ വിദ്യാർത്ഥിയാണ്.','هَذَا قَلَمِي — ഇത് എന്റെ പേനയാണ്.']}
+  };
+  const key=[...page.classList].find(c=>summaries[c]);
+  if(!key||page.querySelector('.ct3-summary-box'))return;
+  const d=summaries[key],section=document.createElement('section');
+  section.className='ct3-summary-box';
+  section.innerHTML='<style>.ct3-summary-box{margin:18px 0;padding:16px;border:2px solid #c5a56c;border-radius:16px;background:linear-gradient(135deg,#fffaf0,#f5f8f2);color:#28384e}.ct3-summary-box h3{margin:0 0 9px;color:#244a3d;font-size:1.2rem}.ct3-summary-box p{line-height:1.85;margin:7px 0}.ct3-summary-box ul{margin:8px 0;padding-right:22px;line-height:1.9}.ct3-summary-box .ct3-warning{margin-top:10px;padding:9px;border-radius:9px;background:#fff0df;color:#7c432b;font-weight:600}</style><h3></h3><p></p><ul></ul><div class="ct3-warning">ശ്രദ്ധിക്കാം: അറബി പദങ്ങളുടെ ഉച്ചാരണം ശ്രദ്ധിച്ച് വായിക്കുക. ളമീറുകളുടെ രൂപം തെറ്റിക്കാതെ പഠിക്കുക.</div>';
+  section.querySelector('h3').textContent=d.head;section.querySelector('p').textContent=d.body;
+  const ul=section.querySelector('ul');d.points.forEach(v=>{const li=document.createElement('li');li.textContent=v;ul.append(li)});
+  page.append(section);
+ }
+
  const titles=['الدَّرْسُ الأَوَّلُ','الدَّرْسُ الثَّانِي','الدَّرْسُ الثَّالِثُ','الدَّرْسُ الرَّابِعُ','الدَّرْسُ الْخَامِسُ','الدَّرْسُ السَّادِسُ','الدَّرْسُ السَّابِعُ','الدَّرْسُ الثَّامِنُ','الدَّرْسُ التَّاسِعُ','الدَّرْسُ الْعَاشِرُ'];
  const host=document.querySelector('#studySubjectView .subject-grid');
  ['studyDiniyyatLessons','studyClassTwoLisanLessons','studyClassThreeLisanLessons','studySubjectExit'].forEach(id=>{const el=document.getElementById(id);if(el)el.remove()});
@@ -960,7 +984,7 @@ function openClassThreeLisanLessons(){
    '<tr><td class="ct3-ar">سَمِعَتْ</td><td>അവൾ കേട്ടു</td><td class="ct3-ar">تَسْمَعُ</td><td>അവൾ കേൾക്കും</td></tr>'+
    '<tr><td class="ct3-ar">دَخَلَ</td><td>അവൻ പ്രവേശിച്ചു</td><td class="ct3-ar">يَدْخُلُ</td><td>അവൻ പ്രവേശിക്കും</td></tr>'+
    '<tr><td class="ct3-ar">جَلَسَ</td><td>അവൻ ഇരുന്നു</td><td class="ct3-ar">يَجْلِسُ</td><td>അവൻ ഇരിക്കും</td></tr></table><p>ഇടത് ഭാഗത്ത് കഴിഞ്ഞുപോയ പ്രവൃത്തിയും വലത് ഭാഗത്ത് ഇപ്പോഴോ ഭാവിയിലോ നടക്കുന്ന പ്രവൃത്തിയും നോക്കി വ്യത്യാസം മനസ്സിലാക്കുക.</p></div>';
-   box.append(page);return;
+   addClassThreeLessonSummary(page);box.append(page);return;
   }
   if(title==='الدَّرْسُ الثَّالِثُ'){
    const page=studyElement('section','study-diniyyat-detail ct3-lesson');
@@ -982,7 +1006,7 @@ function openClassThreeLisanLessons(){
    '<div class="ct3-heading"><h2>പദങ്ങളുടെ ഏകവചനവും ബഹുവചനവും</h2></div><table class="ct3-table"><tr><th>ഏകവചനം</th><th>ബഹുവചനം</th></tr><tr><td class="ct3-ar">صَدِيقٌ – സുഹൃത്ത്</td><td class="ct3-ar">أَصْدِقَاءُ – സുഹൃത്തുക്കൾ</td></tr><tr><td class="ct3-ar">قَلَمٌ – പേന</td><td class="ct3-ar">أَقْلَامٌ – പേനകൾ</td></tr><tr><td class="ct3-ar">لَوْنٌ – നിറം</td><td class="ct3-ar">أَلْوَانٌ – നിറങ്ങൾ</td></tr><tr><td class="ct3-ar">طَالِبٌ – വിദ്യാർത്ഥി</td><td class="ct3-ar">طُلَّابٌ – വിദ്യാർത്ഥികൾ</td></tr><tr><td class="ct3-ar">وَرَقٌ – കടലാസ്</td><td class="ct3-ar">أَوْرَاقٌ – കടലാസുകൾ</td></tr><tr><td class="ct3-ar">طَالِبَةٌ – വിദ്യാർത്ഥിനി</td><td class="ct3-ar">طَالِبَاتٌ – വിദ്യാർത്ഥിനികൾ</td></tr></table>'+
    '<div class="ct3-heading"><h2>പരിശീലിക്കാം</h2></div><div class="ct3-line"><b>ശരിയായ ളമീർ ചേർക്കുക</b><p class="ct3-ar">…… يَا سَالِمُ <span class="ct3-answer">أَنْتَ</span></p><p class="ct3-ar">…… يَا فَاطِمَةُ <span class="ct3-answer">أَنْتِ</span></p><p class="ct3-ar">…… طَالِبَانِ <span class="ct3-answer">هُمَا</span></p><p class="ct3-ar">…… طَالِبَاتٌ <span class="ct3-answer">هُنَّ</span></p></div>'+
    '<div class="ct3-memory"><h2>ഓർമ്മിക്കാം</h2><p>പ്രിയപ്പെട്ട വിദ്യാർത്ഥികളേ, ഒരാളെക്കുറിച്ചോ ഒന്നിലധികം ആളുകളെക്കുറിച്ചോ സംസാരിക്കുമ്പോൾ അവരുടെ പേരിനു പകരം ഉപയോഗിക്കുന്ന പദങ്ങളാണ് ദമീറുകൾ (الضَّمَائِرُ).</p><p><b>സംസാരിക്കുന്നയാളെ സൂചിപ്പിക്കുന്നത്:</b> أَنَا – ഞാൻ; نَحْنُ – ഞങ്ങൾ / നമ്മൾ.</p><p><b>നമ്മൾ നേരിട്ട് സംസാരിക്കുന്നയാളെ സൂചിപ്പിക്കുന്നത്:</b> أَنْتَ – ഒരു ആൺകുട്ടിയോട് “നീ”; أَنْتِ – ഒരു പെൺകുട്ടിയോട് “നീ”; أَنْتُمَا – രണ്ടുപേരോട്; أَنْتُمْ – ആൺകുട്ടികളോടോ പുരുഷന്മാരോടോ; أَنْتُنَّ – പെൺകുട്ടികളോടോ സ്ത്രീകളോടോ.</p><p><b>നമ്മൾ സംസാരിക്കാതെ മറ്റൊരാളെക്കുറിച്ച് പറയുമ്പോൾ:</b> هُوَ – അവൻ; هِيَ – അവൾ; هُمَا – അവർ രണ്ടുപേർ; هُمْ – അവർ (ആൺകുട്ടികൾ / പുരുഷന്മാർ); هُنَّ – അവർ (പെൺകുട്ടികൾ / സ്ത്രീകൾ).</p><p>ഓർക്കുക: ഒരാൾ, രണ്ടുപേർ, ഒന്നിലധികം പേർ എന്ന വ്യത്യാസവും ആൺ–പെൺ വ്യത്യാസവും അറബിയിൽ ളമീർ തിരഞ്ഞെടുക്കുമ്പോൾ ശ്രദ്ധിക്കണം. ഒരാൾക്ക് أَنْتَ / أَنْتِ; രണ്ടുപേർക്ക് أَنْتُمَا; പല ആൺകുട്ടികൾക്ക് أَنْتُمْ; പല പെൺകുട്ടികൾക്ക് أَنْتُنَّ. ഇതേ രീതിയിൽ അവൻ/അവൾ/അവർ എന്നതിലും വ്യത്യാസമുണ്ട്.</p></div>';
-   box.append(page);return;
+   addClassThreeLessonSummary(page);box.append(page);return;
   }
   if(title!=='الدَّرْسُ الأَوَّلُ'){const p=studyElement('section','study-diniyyat-detail');p.innerHTML='<h3>'+title+'</h3><p>ഈ പാഠത്തിന്റെ ഉള്ളടക്കം അടുത്ത ഘട്ടത്തിൽ ചേർക്കാം.</p>';box.append(p);return}
   const page=studyElement('section','study-diniyyat-detail ct3-lesson');
