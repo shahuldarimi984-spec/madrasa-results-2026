@@ -641,8 +641,15 @@ button{font:inherit;cursor:pointer}
 .l4-memory .ana,.l4-focus-words b{color:#d62849}
 @media(max-width:520px){.l4-lesson-grid{gap:8px}.l4-card{padding:9px}.l4-picture{font-size:48px}.l4-ar{font-size:20px}.l4-answer{font-size:19px}.l4-ml{font-size:12px}}
 
-/* Responsive containment for all Class 7 Lisan lesson pages */
+/* Class 7 Lisan: true mobile-safe cards; preserve whole Arabic words */
+#studyGuideSection #studyClassSevenLisanLessons{
+  display:block;width:100%;max-width:100%;min-width:0;
+  padding:0;margin:12px 0;overflow:visible;
+}
 #studyGuideSection #studyClassSevenLisanLessons,
+#studyGuideSection #studyClassSevenLisanLessons *{
+  box-sizing:border-box;min-width:0;
+}
 #studyGuideSection #studyClassSevenLisanLessons .lisan1-page,
 #studyGuideSection #studyClassSevenLisanLessons .s7l1,
 #studyGuideSection #studyClassSevenLisanLessons .s7l2,
@@ -653,20 +660,9 @@ button{font:inherit;cursor:pointer}
 #studyGuideSection #studyClassSevenLisanLessons .s7l8,
 #studyGuideSection #studyClassSevenLisanLessons .s7l9,
 #studyGuideSection #studyClassSevenLisanLessons .s7l10{
-  box-sizing:border-box; width:100%; max-width:100%; min-width:0;
-}
-#studyGuideSection #studyClassSevenLisanLessons{overflow-x:hidden;}
-#studyGuideSection #studyClassSevenLisanLessons .lisan1-page{overflow-x:hidden;}
-#studyGuideSection #studyClassSevenLisanLessons .s7l1,
-#studyGuideSection #studyClassSevenLisanLessons .s7l2,
-#studyGuideSection #studyClassSevenLisanLessons .s7l4,
-#studyGuideSection #studyClassSevenLisanLessons .s7l5,
-#studyGuideSection #studyClassSevenLisanLessons .s7l6,
-#studyGuideSection #studyClassSevenLisanLessons .s7l7,
-#studyGuideSection #studyClassSevenLisanLessons .s7l8,
-#studyGuideSection #studyClassSevenLisanLessons .s7l9,
-#studyGuideSection #studyClassSevenLisanLessons .s7l10{
-  overflow-wrap:anywhere; word-wrap:break-word;
+  display:block;width:100%;max-width:100%;min-width:0;
+  margin-inline:auto;padding:clamp(10px,3vw,15px);
+  overflow:visible;overflow-wrap:break-word;word-break:normal;
 }
 #studyGuideSection #studyClassSevenLisanLessons .hero,
 #studyGuideSection #studyClassSevenLisanLessons .chunk,
@@ -675,19 +671,44 @@ button{font:inherit;cursor:pointer}
 #studyGuideSection #studyClassSevenLisanLessons .exercise,
 #studyGuideSection #studyClassSevenLisanLessons .practice,
 #studyGuideSection #studyClassSevenLisanLessons .remember,
-#studyGuideSection #studyClassSevenLisanLessons .note{
-  box-sizing:border-box; max-width:100%; min-width:0;
+#studyGuideSection #studyClassSevenLisanLessons .note,
+#studyGuideSection #studyClassSevenLisanLessons .example,
+#studyGuideSection #studyClassSevenLisanLessons .vocab,
+#studyGuideSection #studyClassSevenLisanLessons .word{
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
 }
 #studyGuideSection #studyClassSevenLisanLessons .hero h2{
-  max-width:100%; overflow-wrap:anywhere; font-size:clamp(21px,5vw,29px); line-height:1.65;
+  max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal;
+  font-size:clamp(21px,5vw,29px);line-height:1.65;
 }
 #studyGuideSection #studyClassSevenLisanLessons .ar,
 #studyGuideSection #studyClassSevenLisanLessons .arabic{
-  max-width:100%; white-space:normal; overflow-wrap:anywhere; word-break:normal;
+  display:block;width:100%;max-width:100%;min-width:0;
+  direction:rtl;white-space:normal;overflow-wrap:break-word;word-break:normal;
+  hyphens:none;line-height:2;
 }
-#studyGuideSection #studyClassSevenLisanLessons table{width:100%; max-width:100%; table-layout:fixed;}
+#studyGuideSection #studyClassSevenLisanLessons .word,
+#studyGuideSection #studyClassSevenLisanLessons .vocab{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+#studyGuideSection #studyClassSevenLisanLessons table{
+  width:100%;max-width:100%;table-layout:auto;border-collapse:collapse;
+}
 #studyGuideSection #studyClassSevenLisanLessons td,
-#studyGuideSection #studyClassSevenLisanLessons th{overflow-wrap:anywhere;}
+#studyGuideSection #studyClassSevenLisanLessons th{
+  min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal;
+}
+#studyGuideSection .study-diniyyat-detail{
+  width:100%;max-width:100%;min-width:0;padding:clamp(10px,3vw,18px);
+  overflow:visible;
+}
+@media(max-width:380px){
+  #studyGuideSection #studyClassSevenLisanLessons .word,
+  #studyGuideSection #studyClassSevenLisanLessons .vocab{grid-template-columns:minmax(0,1fr)}
+  #studyGuideSection #studyClassSevenLisanLessons table{font-size:13px}
+  #studyGuideSection #studyClassSevenLisanLessons td,
+  #studyGuideSection #studyClassSevenLisanLessons th{padding:5px 4px}
+}
 </style>
 </head>
 <body>
@@ -2292,7 +2313,7 @@ function openClassSevenLisanLessons(){
    <div class="s7l6">
     <div class="hero"><small>الدَّرْسُ السَّادِسُ</small><h2>نَحْنُ امْرَأَتَانِ</h2><div>നഹ്നു ഇംറഅത്താനി · ഞങ്ങൾ രണ്ട് സ്ത്രീകളാണ്</div></div>
     <h3>📖 പാഠഭാഗം · النَّصُّ</h3>
-    <div class="legend"><span><b class="dual">പച്ച</b> · رفع-ൽ വരുന്ന തസ്നിയ</span><span><b class="dual-nasb">ചുവപ്പ്</b> · نصب / جر-ൽ വരുന്ന തസ്നിയ</span></div>
+    
     <div class="chunk"><div class="ar">خَرَجَ مُوسَى عَلَيْهِ السَّلَامُ مِنْ مِصْرَ إِلَى مَدْيَنَ</div><div class="ml">മൂസാ നബി (അ) ഈജിപ്തിൽനിന്ന് മദ്‌യനിലേക്ക് പുറപ്പെട്ടു.</div></div>
     <div class="chunk"><div class="ar">فِرَارًا مِنْ فِرْعَوْنَ وَجُنُودِهِ</div><div class="ml">ഫിർഔനിൽനിന്നും അവന്റെ സൈന്യത്തിൽനിന്നും രക്ഷപ്പെട്ടുകൊണ്ട്.</div></div>
     <div class="chunk"><div class="ar">وَلَمَّا وَصَلَ إِلَى بِئْرٍ فِي مَدْيَنَ</div><div class="ml">അദ്ദേഹം മദ്‌യനിലെ ഒരു കിണറിനടുത്തെത്തിയപ്പോൾ.</div></div>
@@ -2406,7 +2427,6 @@ function openClassSevenLisanLessons(){
 .s7l8 .small{font-size:15px;color:#52657a}.s7l8 .tablewrap{overflow-x:auto}.s7l8 table{width:100%;border-collapse:collapse;background:#fff;margin:8px 0}.s7l8 td,.s7l8 th{border:1px solid #e4d8e0;padding:8px;text-align:center}\
 </style><div class='s7l8'>\
 <div class='hero'><small>الدَّرْسُ الثَّامِنُ · എട്ടാം പാഠം</small><h2>الْوَالِدَاتُ مُجْتَهِدَاتٌ</h2><div>മാതാക്കൾ അധ്വാനശീലരാണ്</div></div>\
-<div class='legend'><span class='green'>പച്ച · جَمْعُ الْمُؤَنَّثِ السَّالِمُ (റഫ്അ്)</span><span class='red'>ചുവപ്പ് · നസ്ബ് / ജർ</span></div>\
 <h3>📖 പാഠഭാഗം · ചെറിയ ഭാഗങ്ങളും അർത്ഥവും</h3>\
 <div class='chunk'><span class='tag'>ഭാഗം 1</span><div class='ar'><span class='green'>الْوَالِدَاتُ</span> <span class='green'>مُجْتَهِدَاتٌ</span> لَيْلًا وَنَهَارًا.</div><p>മാതാക്കൾ രാവും പകലും അധ്വാനിക്കുന്നവരാണ്.</p></div>\
 <div class='chunk'><span class='tag'>ഭാഗം 2</span><div class='ar'>يَجْهَدْنَ <span class='red'>يَقِظَاتٍ</span> قَبْلَ الْفَجْرِ وَ<span class='red'>مُصَلِّيَاتٍ</span> صَلَاةَ التَّهَجُّدِ وَالصُّبْحِ.</div><p>അവർ പുലരിക്ക് മുമ്പ് ഉണരുകയും തഹജ്ജുദും സുബ്ഹ് നമസ്കാരവും നിർവഹിക്കുകയും ചെയ്യുന്നു.</p></div>\
