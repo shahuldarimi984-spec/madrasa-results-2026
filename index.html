@@ -1713,9 +1713,61 @@ function openClassSevenLisanLessons(){
   box.innerHTML='';
   const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);box.append(back);
   const page=studyElement('section','lisan1-page');
-  const heading=studyElement('h2','',title);
-  const note=studyElement('p','','ഈ പാഠത്തിന്റെ ഉള്ളടക്കം പിന്നീട് ചേർക്കുന്നതാണ്.');note.style.lineHeight='1.9';
-  page.append(heading,note);box.append(page);
+  if(title==='الدَّرْسُ الأَوَّلُ'){
+   page.innerHTML=`
+   <style>
+   .s7l1{padding:13px;border-radius:20px;background:linear-gradient(145deg,#fff8e8,#eef8ff 55%,#f5efff);color:#263d58;line-height:1.9}
+   .s7l1 .hero{padding:20px 10px;text-align:center;border-radius:18px;background:linear-gradient(130deg,#9d2865,#df6593);color:#fff}
+   .s7l1 .hero small{display:block;font-size:16px;font-weight:900}.s7l1 .hero h2{margin:4px 0;color:#fff;font-size:29px}
+   .s7l1 h3{margin:19px 0 9px;padding:8px 12px;border-radius:12px;background:#e4f1ff;color:#174b78;font-size:19px}
+   .s7l1 .arabic{direction:rtl;text-align:right;font-family:"Noto Naskh Arabic",serif;font-size:22px;font-weight:750;line-height:2.05;color:#172b4d}
+   .s7l1 .chunk{margin:10px 0;padding:12px;border:1px solid #dce7f2;border-radius:14px;background:#fff}
+   .s7l1 .meaning{margin-top:5px;color:#385f47;font-weight:750}
+   .s7l1 .word{display:grid;grid-template-columns:1fr 1fr;gap:7px}.s7l1 .word div{padding:8px;border-radius:10px;background:#fff;border:1px solid #e3eaf1}
+   .s7l1 .word b{display:block;direction:rtl;text-align:right;font-size:20px;color:#9a3268}
+   .s7l1 .tip{padding:12px;border-radius:13px;background:#fff3d5;border:1px solid #f0d38c}
+   .s7l1 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}.s7l1 th,.s7l1 td{border:1px solid #d6dfeb;padding:7px;text-align:center}.s7l1 th{background:#e8f2fc;color:#174b78}
+   .s7l1 .practice{margin:10px 0;padding:12px;border-radius:14px;background:#fff;border:1px solid #e0e7ef}
+   .s7l1 .practice .arabic{font-size:19px}.s7l1 .blank{letter-spacing:2px;color:#8b98a8}
+   </style>
+   <div class="s7l1">
+    <div class="hero"><small>الدَّرْسُ الأَوَّلُ</small><h2>صَبَاحُ الْعِيدِ</h2><div>സ്വബാഹുൽ ഈദ് · പെരുന്നാൾ പ്രഭാതം</div></div>
+    <h3>📖 പാഠഭാഗം · النَّصُّ</h3>
+    <div class="chunk"><div class="arabic">فِي صَبَاحِ يَوْمِ الْعِيدِ اسْتَيْقَظَ صَالِحٌ وَأُخْتُهُ صَالِحَةُ قَبْلَ الْفَجْرِ، وَقَالَا: الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.</div><div class="meaning">പെരുന്നാൾ ദിവസത്തെ രാവിലെ സ്വാലിഹും അവന്റെ സഹോദരി സ്വാലിഹയും സുബ്ഹിക്ക് മുമ്പ് ഉണർന്നു. അവർ പറഞ്ഞു: “ഞങ്ങളെ മരണത്തിന് ശേഷം ജീവിപ്പിച്ച അല്ലാഹുവിനാണ് സ്തുതി. അവങ്കലേക്കാണ് മടങ്ങിച്ചെല്ലുന്നത്.”</div></div>
+    <div class="chunk"><div class="arabic">ثُمَّ تَوَضَّأَ صَالِحٌ وَخَرَجَ إِلَى الْمَسْجِدِ مَعَ أَبِيهِ، وَصَلَّيَا الصُّبْحَ فِي جَمَاعَةٍ، وَقَرَأَ الْقُرْآنَ، ثُمَّ رَجَعَا إِلَى الْبَيْتِ.</div><div class="meaning">പിന്നീട് സ്വാലിഹ് വുളൂഅ് ചെയ്തു. പിതാവിനോടൊപ്പം പള്ളിയിലേക്ക് പോയി. ഇരുവരും ജമാഅത്തായി സുബ്ഹി നമസ്കരിച്ചു. സ്വാലിഹ് ഖുർആൻ ഓതി. ശേഷം അവർ വീട്ടിലേക്ക് മടങ്ങി.</div></div>
+    <div class="chunk"><div class="arabic">وَصَلَّتْ صَالِحَةُ فِي بَيْتِهَا مَعَ أُمِّهَا، وَقَرَأَتَا الْقُرْآنَ، ثُمَّ ذَهَبَ الْجَمِيعُ إِلَى الْمَطْبَخِ، وَصَنَعَتِ الْأُمُّ طَعَامًا لَذِيذًا، وَسَاعَدَهَا صَالِحٌ وَأُخْتُهُ.</div><div class="meaning">സ്വാലിഹയുടെ സഹോദരി സ്വാലിഹ, ഉമ്മയോടൊപ്പം വീട്ടിൽ നമസ്കരിച്ചു. ഇരുവരും ഖുർആൻ ഓതി. പിന്നീട് എല്ലാവരും അടുക്കളയിലേക്ക് പോയി. ഉമ്മ രുചികരമായ ഭക്ഷണം ഉണ്ടാക്കി. സ്വാലിഹും സഹോദരിയും ഉമ്മയെ സഹായിച്ചു.</div></div>
+    <div class="chunk"><div class="arabic">ثُمَّ اغْتَسَلَ صَالِحٌ لِلْعِيدِ، وَلَبِسَ مَلَابِسَهُ الْجَدِيدَةَ، وَخَرَجَ إِلَى الْمَسْجِدِ مَعَ أَبِيهِ وَهُمَا يُكَبِّرَانِ. وَبَعْدَ صَلَاةِ الْعِيدِ لَقِيَ صَالِحٌ أَصْدِقَاءَهُ، وَسَلَّمَ عَلَيْهِمْ، وَتَبَادَلُوا التَّهَانِيَ. ثُمَّ زَارَ صَالِحٌ قَبْرَ جَدِّهِ وَجَدَّتِهِ مَعَ أَبِيهِ، وَبَعْدَ ذَلِكَ رَجَعَا إِلَى الْبَيْتِ.</div><div class="meaning">പിന്നീട് സ്വാലിഹ് പെരുന്നാളിനായി കുളിച്ചു. പുതിയ വസ്ത്രങ്ങൾ ധരിച്ചു. തക്ബീർ ചൊല്ലിക്കൊണ്ട് പിതാവിനൊപ്പം പള്ളിയിലേക്ക് പോയി. പെരുന്നാൾ നമസ്കാരത്തിന് ശേഷം സുഹൃത്തുക്കളെ കണ്ടു, അവർക്ക് സലാം പറഞ്ഞു. പരസ്പരം പെരുന്നാൾ ആശംസകൾ കൈമാറി. ശേഷം പിതാവിനോടൊപ്പം മുത്തച്ഛന്റെയും മുത്തശ്ശിയുടെയും ഖബർ സന്ദർശിച്ചു. അതിനുശേഷം ഇരുവരും വീട്ടിലേക്ക് മടങ്ങി.</div></div>
+    <div class="chunk"><div class="arabic">وَاغْتَسَلَتْ صَالِحَةُ، وَصَبَغَتْ يَدَيْهَا بِالْحِنَّاءِ، وَلَبِسَتِ الْمَلَابِسَ الْجَدِيدَةَ، وَسَاعَدَتْ أُمَّهَا فِي تَرْتِيبِ الْمَائِدَةِ.</div><div class="meaning">സ്വാലിഹയും കുളിച്ചു. കൈകളിൽ മൈലാഞ്ചി ഇട്ടു. പുതിയ വസ്ത്രങ്ങൾ ധരിച്ചു. ഭക്ഷണമേശ ഒരുക്കുന്നതിൽ ഉമ്മയെ സഹായിച്ചു.</div></div>
+    <div class="chunk"><div class="arabic">حَضَرَ جَمِيعُ أَعْضَاءِ الْأُسْرَةِ حَوْلَ الْمَائِدَةِ، وَتَنَاوَلُوا الطَّعَامَ، ثُمَّ زَارَ صَالِحٌ وَأُخْتُهُ الْأَقَارِبَ مَعَ الْأَبَوَيْنِ، فَأَعْطَى الْعَمُّ صَالِحًا وَأُخْتَهُ عِيدِيَّةً جَمِيلَةً، وَأَعْطَاهُمَا الْخَالُ مِائَةَ رُوبِيَّةٍ.</div><div class="meaning">കുടുംബത്തിലെ എല്ലാവരും ഭക്ഷണമേശയ്ക്കു ചുറ്റും ഒത്തുകൂടി ഭക്ഷണം കഴിച്ചു. പിന്നീട് സ്വാലിഹും സഹോദരിയും മാതാപിതാക്കളോടൊപ്പം ബന്ധുവീടുകൾ സന്ദർശിച്ചു. പിതാവിന്റെ സഹോദരൻ (അമ്മാവൻ) സ്വാലിഹിനും സഹോദരിക്കും മനോഹരമായ പെരുന്നാൾ സമ്മാനം നൽകി. മാതാവിന്റെ സഹോദരൻ (മാമൻ) അവർക്ക് നൂറ് രൂപയും നൽകി.</div></div>
+    <h3>🧩 പദാർത്ഥങ്ങൾ · الْمُفْرَدَاتُ</h3>
+    <div class="word">
+     <div><b>اسْتَيْقَظَ</b>ഉണർന്നു</div><div><b>تَوَضَّأَ</b>വുളൂഅ് ചെയ്തു</div>
+     <div><b>جَمَاعَةٌ</b>ജമാഅത്ത്</div><div><b>الْمَطْبَخُ</b>അടുക്കള</div>
+     <div><b>لَذِيذٌ</b>രുചികരമായ</div><div><b>اغْتَسَلَ</b>കുളിച്ചു</div>
+     <div><b>مَلَابِسُ</b>വസ്ത്രങ്ങൾ</div><div><b>يُكَبِّرَانِ</b>ഇരുവരും തക്ബീർ ചൊല്ലുന്നു</div>
+     <div><b>لَقِيَ</b>കണ്ടുമുട്ടി</div><div><b>تَبَادَلُوا التَّهَانِيَ</b>ആശംസകൾ കൈമാറി</div>
+     <div><b>زَارَ</b>സന്ദർശിച്ചു</div><div><b>الْحِنَّاءُ</b>മൈലാഞ്ചി</div>
+     <div><b>الْمَائِدَةُ</b>ഭക്ഷണമേശ</div><div><b>الْأَقَارِبُ</b>ബന്ധുക്കൾ</div>
+     <div><b>عِيدِيَّةٌ</b>പെരുന്നാൾ സമ്മാനം</div><div><b>الْعَمُّ</b>പിതാവിന്റെ സഹോദരൻ</div>
+     <div><b>الْخَالُ</b>മാതാവിന്റെ സഹോദരൻ</div><div><b>النُّشُورُ</b>മരണാനന്തരമുള്ള ഉയിർത്തെഴുന്നേൽപ്പ്</div>
+    </div>
+    <h3>📚 വ്യാകരണം · الْفِعْلُ وَالْفَاعِلُ وَالْمَفْعُولُ بِهِ</h3>
+    <div class="tip"><b>الْفِعْلُ – ക്രിയ:</b> ഒരു പ്രവൃത്തി നടന്നതിനെ സൂചിപ്പിക്കുന്ന പദം. ഉദാ: صَنَعَتْ – ഉണ്ടാക്കി.<br><b>الْفَاعِلُ – കർത്താവ്:</b> ആ പ്രവൃത്തി ചെയ്ത ആളെ/വസ്തുവിനെ സൂചിപ്പിക്കുന്നു. ഉദാ: الْأُمُّ – ഉമ്മ.<br><b>الْمَفْعُولُ بِهِ – കർമം:</b> പ്രവൃത്തി ഏതിന്മേലാണ് നടന്നത് എന്ന് സൂചിപ്പിക്കുന്നു. ഉദാ: طَعَامًا – ഭക്ഷണം.<br><b>മുഴുവൻ വാക്യം:</b> صَنَعَتِ الْأُمُّ طَعَامًا – ഉമ്മ ഭക്ഷണം ഉണ്ടാക്കി.</div>
+    <h3>✍️ പരിശീലനങ്ങൾ · التَّدْرِيبَاتُ</h3>
+    <div class="practice"><b>1. വായിച്ച് ക്രിയ, കർത്താവ്, കർമം എന്നിവ മനസ്സിലാക്കുക.</b><div class="arabic">صَنَعَتِ الْأُمُّ طَعَامًا</div><div class="arabic">لَقِيَ صَالِحٌ الْأَصْدِقَاءَ</div><div class="arabic">لَبِسَتْ صَالِحَةُ الْمَلَابِسَ</div><div class="arabic">حَضَرَ الْجَمِيعُ</div><div class="arabic">ذَهَبَ الْجَمِيعُ</div></div>
+    <div class="practice"><b>2. ക്രിയ, കർത്താവ്, കർമം എന്നിവ കണ്ടെത്തി പട്ടികയിൽ എഴുതുക.</b><div class="arabic">قَرَأَ الْأَبُ الْقُرْآنَ</div><div class="arabic">أَكَلَ خَالِدٌ الْكَعْكَ</div><div class="arabic">زَارَ الطِّفْلُ الْجَدَّ</div><div class="arabic">زَرَعَ مُحَمَّدٌ الْبَقْلَ</div><div class="arabic">رَجَعَتِ الْبِنْتُ مِنَ الْمَدْرَسَةِ</div></div>
+    <div class="practice"><b>3. കൊടുത്തിരിക്കുന്നതിൽ നിന്ന് അനുയോജ്യമായ പദം തിരഞ്ഞെടുത്ത് ഒഴിവ് പൂരിപ്പിക്കുക.</b><div class="arabic">١) زَارَ عَلِيٌّ ............ (الْجَدَّ / الْجَدَّةَ / الْأَصْدِقَاءَ)</div><div class="arabic">٢) أَكَلَ ............ السَّمَكَ. (الطِّفْلُ / الْقِطُّ / يَأْكُلُ)</div><div class="arabic">٣) ............ الْوَلَدُ الْبِطِّيخَ. (الْأُمُّ / التَّاجِرُ / قَطَعَ)</div></div>
+    <div class="practice"><b>4. ബ്രാക്കറ്റിലുള്ളതിൽ നിന്ന് കർത്താവിനെ കണ്ടെത്തി ഒഴിവ് പൂരിപ്പിക്കുക.</b><div class="arabic">١) غَسَلَ ............ الثِّيَابَ. (الْأَبُ / الْأُمُّ / الْأُخْتُ)</div><div class="arabic">٢) نَجَحَتْ ............ فِي الِامْتِحَانِ. (مِدْلَاجٌ / جَابِرٌ / خَدِيجَةُ)</div><div class="arabic">٣) تَقْرَأُ ............ الْجَرِيدَةَ. (الْجَدُّ / الْجَدَّةُ / الْأُسْتَاذُ)</div></div>
+    <div class="practice"><b>5. താഴെക്കൊടുത്ത ആയത്തുകൾ വായിച്ച് ക്രിയ, കർത്താവ്, കർമം എന്നിവ കണ്ടെത്തുക.</b><div class="arabic">﴿وَقَتَلَ دَاوُودُ جَالُوتَ﴾</div><div class="arabic">﴿لَا يُخْلِفُ اللَّهُ الْمِيعَادَ﴾</div><div class="arabic">﴿أَعَدَّ اللَّهُ لَهُمْ مَغْفِرَةً﴾</div></div>
+    <div class="practice"><b>6. ബന്ധുക്കളുടെ പേരുകൾക്ക് അർത്ഥം എഴുതുക.</b><div class="arabic">جَدٌّ – جَدَّةٌ – عَمٌّ – عَمَّةٌ – خَالٌ – خَالَةٌ – حَفِيدٌ – سِبْطٌ</div><div class="meaning">മുത്തച്ഛൻ · മുത്തശ്ശി · പിതാവിന്റെ സഹോദരൻ · പിതാവിന്റെ സഹോദരി · മാതാവിന്റെ സഹോദരൻ · മാതാവിന്റെ സഹോദരി · പേരക്കുട്ടി (ആൺ) · മകളുടെ മകൻ / കൊച്ചുമകൻ</div></div>
+    <div class="tip"><b>ഓർമ്മിക്കാം:</b> ഈ പാഠത്തിൽ പെരുന്നാൾ ദിനത്തിലെ നല്ല ശീലങ്ങളാണ് പറയുന്നത് — നേരത്തെ ഉണരുക, നമസ്കരിക്കുക, ഖുർആൻ ഓതുക, കുടുംബത്തെ സഹായിക്കുക, ബന്ധുക്കളെ സന്ദർശിക്കുക, ആശംസകൾ കൈമാറുക.</div>
+   </div>`;
+  }else{
+   const heading=studyElement('h2','',title);
+   const note=studyElement('p','','ഈ പാഠത്തിന്റെ ഉള്ളടക്കം പിന്നീട് ചേർക്കുന്നതാണ്.');note.style.lineHeight='1.9';
+   page.append(heading,note);
+  }
+  box.append(page);
  }
  box.append(exit);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
  host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;showList();
