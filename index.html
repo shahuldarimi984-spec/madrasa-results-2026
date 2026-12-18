@@ -898,7 +898,7 @@ function setStudySubjects(cls){
  const grid=document.querySelector('#studySubjectView .subject-grid');
  grid.classList.toggle('class-one-layout',cls==='STD 1');
  grid.innerHTML=subjects.map(s=>'<button type="button" class="subject-card '+s.key+'" data-subject="'+s.key+'"><span class="subject-icon">▣</span><strong lang="ar" dir="rtl">'+s.ar+'</strong><b>'+s.en+'</b></button>').join('');
- grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(cls==='STD 2'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class2HifzMonths)}else if(cls==='STD 3'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class3HifzMonths)}else if(cls==='STD 4'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class4HifzMonths)}else if(cls==='STD 5'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class5HifzMonths)}else if(cls==='STD 6'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class6HifzMonths)}else if(cls==='STD 7'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class7HifzMonths)}else if(cls==='STD 8'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class8HifzMonths)}else if(['STD 2','STD 3','STD 4','STD 5','STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 2'?class2QuranMonths:cls==='STD 3'?class3QuranMonths:cls==='STD 4'?class4QuranMonths:cls==='STD 5'?class5QuranMonths:cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else if(cls==='STD 1'&&btn.dataset.subject==='diniyyat'){openClassOneDiniyyatLessons()}else if(cls==='STD 2'&&btn.dataset.subject==='lisan'){openClassTwoLisanLessons()}else if(cls==='STD 3'&&btn.dataset.subject==='lisan'){openClassThreeLisanLessons()}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
+ grid.querySelectorAll('.subject-card').forEach(btn=>btn.addEventListener('click',()=>{const label=btn.querySelector('b')?.textContent||btn.dataset.subject;const qg=document.getElementById('class8QuranGuide');if(qg)qg.remove();const oldResources=document.getElementById('studyLessonResources');if(oldResources)oldResources.remove();const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();grid.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;if(cls==='STD 2'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class2HifzMonths)}else if(cls==='STD 3'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class3HifzMonths)}else if(cls==='STD 4'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class4HifzMonths)}else if(cls==='STD 5'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class5HifzMonths)}else if(cls==='STD 6'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class6HifzMonths)}else if(cls==='STD 7'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class7HifzMonths)}else if(cls==='STD 8'&&btn.dataset.subject==='hifz'){openClassHifzGuide(cls,class8HifzMonths)}else if(['STD 2','STD 3','STD 4','STD 5','STD 6','STD 7','STD 8'].includes(cls)&&btn.dataset.subject==='quran'){openClass8QuranGuide(cls,cls==='STD 2'?class2QuranMonths:cls==='STD 3'?class3QuranMonths:cls==='STD 4'?class4QuranMonths:cls==='STD 5'?class5QuranMonths:cls==='STD 6'?class6QuranMonths:cls==='STD 7'?class7QuranMonths:class8QuranMonths)}else if(cls==='STD 1'&&btn.dataset.subject==='diniyyat'){openClassOneDiniyyatLessons()}else if(cls==='STD 2'&&btn.dataset.subject==='lisan'){openClassTwoLisanLessons()}else if(cls==='STD 3'&&btn.dataset.subject==='lisan'){openClassThreeLisanLessons()}else if(cls==='STD 7'&&btn.dataset.subject==='lisan'){openClassSevenLisanLessons()}else{loadStudyGuideLessons(cls,btn.dataset.subject,label)}}));
 }
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
 
@@ -1682,6 +1682,45 @@ if(title==='Model Exam 3'){
  box.append(exit);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
  host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;showList();
 }
+function openClassSevenLisanLessons(){
+ const lessons=['الدَّرْسُ الأَوَّلُ','الدَّرْسُ الثَّانِي','الدَّرْسُ الثَّالِثُ','الدَّرْسُ الرَّابِعُ','الدَّرْسُ الْخَامِسُ','الدَّرْسُ السَّادِسُ','الدَّرْسُ السَّابِعُ','الدَّرْسُ الثَّامِنُ','الدَّرْسُ التَّاسِعُ','الدَّرْسُ الْعَاشِرُ'];
+ const host=document.querySelector('#studySubjectView .subject-grid');
+ const old=document.getElementById('studyClassSevenLisanLessons');if(old)old.remove();
+ const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();
+ const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.id='studySubjectExit';exit.type='button';
+ const box=studyElement('div','study-lesson-resources');box.id='studyClassSevenLisanLessons';
+ function showList(){
+  box.innerHTML='';
+  box.append(studyElement('h3','study-diniyyat-heading','ഏഴാം ക്ലാസ് · لِسَانُ الْقُرْآنِ'));
+  lessons.forEach((title,index)=>{
+   const b=studyElement('button','study-diniyyat-lesson',title);b.type='button';
+   b.addEventListener('click',()=>showLesson(title));box.append(b);
+   if(index===2){
+    const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','Model Question Paper 1 · نَمُوذَجُ الْأَسْئِلَةِ');exam.type='button';
+    exam.addEventListener('click',()=>showLesson('Model Question Paper 1'));box.append(exam);
+   }
+   if(index===6){
+    const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','Model Question Paper 2 · نَمُوذَجُ الْأَسْئِلَةِ');exam.type='button';
+    exam.addEventListener('click',()=>showLesson('Model Question Paper 2'));box.append(exam);
+   }
+   if(index===9){
+    const exam=studyElement('button','study-diniyyat-lesson lisan-model-exam-button','Model Question Paper 3 · نَمُوذَجُ الْأَسْئِلَةِ');exam.type='button';
+    exam.addEventListener('click',()=>showLesson('Model Question Paper 3'));box.append(exam);
+   }
+  });
+ }
+ function showLesson(title){
+  box.innerHTML='';
+  const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);box.append(back);
+  const page=studyElement('section','lisan1-page');
+  const heading=studyElement('h2','',title);
+  const note=studyElement('p','','ഈ പാഠത്തിന്റെ ഉള്ളടക്കം പിന്നീട് ചേർക്കുന്നതാണ്.');note.style.lineHeight='1.9';
+  page.append(heading,note);box.append(page);
+ }
+ box.append(exit);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false});
+ host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;showList();
+}
+
 function openClassTwoLisanLessons(){
  const titles=Array.from({length:10},(_,i)=>'പാഠം '+(i+1));
  const host=document.querySelector('#studySubjectView .subject-grid');
