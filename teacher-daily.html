@@ -19,6 +19,19 @@
 <header><h1>Azazul Uloom Madrasa</h1><p>Teacher Dashboard · Daily Work</p></header><main>
 <section class="panel" id="loginPanel"><h2>Teacher Login</h2><p class="small">Sign in using your authorized teacher account.</p><label for="email">Email</label><input id="email" type="email" autocomplete="username"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><button class="primary" id="loginBtn">Sign In</button><p id="loginStatus" role="status" aria-live="polite"></p></section>
 <section class="hidden" id="app">
+<section class="panel hidden" id="maintenanceAdminPanel">
+<h2>🔐 ആപ്പ് നിയന്ത്രണം · ADMIN CONTROL</h2>
+<p class="small">പ്രധാന അധ്യാപകന്റെ അക്കൗണ്ട് സ്ഥിരീകരിച്ചാൽ മാത്രം ഈ നിയന്ത്രണം ലഭ്യമാകും.</p>
+<button class="primary" id="maintenanceAdminToggle" type="button">ADMIN CONTROL തുറക്കുക</button>
+<div id="maintenanceAdminActions" class="hidden">
+<button class="gold-button" id="maintenanceLockBtn" type="button">ആപ്പ് ലോക്ക് ചെയ്യുക</button>
+<button class="primary" id="maintenanceUnlockBtn" type="button">ആപ്പ് എല്ലാവർക്കും തുറക്കുക</button>
+<label for="maintenanceNewPassword">പുതിയ പരിപാലന പാസ്‌വേഡ്</label>
+<input id="maintenanceNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ">
+<button class="secondary" id="maintenanceSetPasswordBtn" type="button">പാസ്‌വേഡ് മാറ്റുക</button>
+<p id="maintenanceAdminStatus" role="status" aria-live="polite"></p>
+</div>
+</section>
 <section class="panel hidden" id="galleryAdminPanel">
 <h2>📸 മദ്രസ ചിത്രശേഖരം · Photo Gallery</h2>
 <p class="small">പ്രധാന അധ്യാപകന് മാത്രം ചിത്രങ്ങൾ ചേർക്കാനും നീക്കം ചെയ്യാനും കഴിയും. ഇവിടെ ചേർക്കുന്ന ചിത്രങ്ങൾ പ്രധാന പേജിലെ “ക്യാമറ കണ്ണിലൂടെ” ഗാലറിയിൽ സ്വയം പ്രത്യക്ഷപ്പെടും.</p>
@@ -84,6 +97,56 @@ function classesForTeacher(){return [...new Map(targets.map(t=>[String(t.class_c
 function audienceUI(){let a=$('audience').value;$('classWrap').classList.toggle('hidden',a==='ALL');$('studentWrap').classList.toggle('hidden',a!=='STUDENT');if(a==='ALL'){$('classCode').value='';setOptions($('studentKey'),[],'Select Class First',x=>x.student_name,x=>x.student_key);$('studentKey').disabled=true}if(a==='CLASS')$('studentKey').value='';if(a==='STUDENT')fillStudents()}
 function fillStudents(){let c=$('classCode').value,l=studentsForClass(c);setOptions($('studentKey'),l,c?(l.length?'Select Student':'No Active Students'):'Select Class First',x=>x.student_name,x=>x.student_key);$('studentKey').disabled=!c||!l.length}
 async function loadProfile(){let {data:{user},error}=await db.auth.getUser();if(error||!user)throw Error('Please sign in again');let {data,error:e}=await db.rpc('daily_work_teacher_get_profile');if(e)throw e;let p=Array.isArray(data)?data[0]:data;if(!p)throw Error('This account does not have active teacher access');if(!['HEAD_TEACHER','CLASS_TEACHER'].includes(p.role))throw Error('Invalid teacher role');teacher=p;$('teacherName').textContent=p.display_name||'Teacher';$('teacherRole').textContent=p.role==='HEAD_TEACHER'?'Head Teacher':'Class Teacher';$('teacherScope').textContent=p.role==='HEAD_TEACHER'?'Message access for all classes':'Message access for your assigned classes';$('audience').querySelector('option[value="ALL"]').disabled=p.role!=='HEAD_TEACHER';if(p.role==='CLASS_TEACHER')$('audience').value='CLASS';$('grandPanel').classList.toggle('hidden',p.role!=='HEAD_TEACHER')}
+
+const MAINTENANCE_API=SUPABASE_URL+'/functions/v1/aum-maintenance';
+async function maintenanceAdminCall(action,extra={}){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session?.access_token)throw Error('വീണ്ടും ലോഗിൻ ചെയ്യുക.');
+ const response=await fetch(MAINTENANCE_API,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action,...extra})});
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error(result.error||'അഭ്യർത്ഥന പൂർത്തിയാക്കാനായില്ല.');
+ return result;
+}
+async function setupMaintenanceAdmin(){
+ const panel=$('maintenanceAdminPanel');
+ panel.classList.add('hidden');
+ if(!teacher||teacher.role!=='HEAD_TEACHER')return;
+ try{
+  await maintenanceAdminCall('admin_check');
+  panel.classList.remove('hidden');
+  if(panel.dataset.ready==='1')return;
+  panel.dataset.ready='1';
+  $('maintenanceAdminToggle').addEventListener('click',()=>{
+   const actions=$('maintenanceAdminActions');
+   actions.classList.toggle('hidden');
+   $('maintenanceAdminToggle').textContent=actions.classList.contains('hidden')?'ADMIN CONTROL തുറക്കുക':'ADMIN CONTROL അടയ്ക്കുക';
+  });
+  async function runMaintenanceAction(action,extra={}){
+   const status=$('maintenanceAdminStatus');
+   status.className='';status.textContent='മാറ്റം സംരക്ഷിക്കുന്നു...';
+   try{
+    const result=await maintenanceAdminCall(action,extra);
+    status.className='good';
+    status.textContent=action==='lock'?'ആപ്പ് ലോക്ക് ചെയ്തു. എല്ലാവർക്കും പരിപാലന സ്ക്രീൻ കാണും.':action==='unlock'?'ആപ്പ് എല്ലാവർക്കുമായി തുറന്നു.':'പാസ്‌വേഡ് വിജയകരമായി മാറ്റി.';
+    if(action==='lock'){
+     const gateStatus=await fetch(MAINTENANCE_API,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({action:'status'})}).then(r=>r.json());
+     if(gateStatus.is_locked)setTimeout(()=>location.reload(),1500);
+    }
+    if(action==='unlock')$('maintenanceNewPassword').value='';
+   }catch(error){status.className='bad';status.textContent=error.message||'മാറ്റം പരാജയപ്പെട്ടു.';}
+  }
+  $('maintenanceLockBtn').addEventListener('click',()=>runMaintenanceAction('lock'));
+  $('maintenanceUnlockBtn').addEventListener('click',()=>runMaintenanceAction('unlock'));
+  $('maintenanceSetPasswordBtn').addEventListener('click',()=>{
+   const password=$('maintenanceNewPassword').value;
+   if(password.length<8){$('maintenanceAdminStatus').className='bad';$('maintenanceAdminStatus').textContent='കുറഞ്ഞത് 8 അക്ഷരങ്ങളുള്ള പാസ്‌വേഡ് നൽകുക.';return;}
+   runMaintenanceAction('set_password',{password});
+  });
+ }catch(error){
+  panel.classList.add('hidden');
+ }
+}
+
 async function loadTargets(){let {data,error}=await db.rpc('daily_work_teacher_get_targets');if(error)throw error;targets=data||[];classMap.clear();studentMap.clear();targets.forEach(t=>{classMap.set(t.class_code,t.class_name);if(t.student_key)studentMap.set(t.student_key,t.student_name)});let c=classesForTeacher();setOptions($('classCode'),c,'Select Class',classLabel,x=>x.class_code);if(!c.length)throw Error('No classes are assigned to this teacher account')}
 let enteringApp=false;
 function withTeacherTimeout(promise,label){
@@ -94,6 +157,7 @@ async function enterApp(){
  try{
   say('loginStatus','അധ്യാപക അക്കൗണ്ട് പരിശോധിക്കുന്നു...');
   await withTeacherTimeout(loadProfile(),'Teacher profile');
+  await setupMaintenanceAdmin();
   say('loginStatus','ക്ലാസ് വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...');
   await withTeacherTimeout(loadTargets(),'Class details');
   setupReportClasses();setupStudyAdmin();setupGalleryAdmin();audienceUI();
