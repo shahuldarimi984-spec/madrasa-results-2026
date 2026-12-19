@@ -15,8 +15,8 @@ header .eyebrow{font-size:12px;letter-spacing:2px;color:#f3d99f;font-weight:800}
 header h1{margin:8px 0 4px;font-size:clamp(24px,5vw,34px);color:#ffe3a1}
 header p{margin:0;font-size:14px;color:#e8edf5}
 main{width:min(920px,100%);margin:auto;padding:18px}
-main.org-mode .intro,main.org-mode .grid,main.org-mode .toolbar>span,main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span,main.hospital-mode .intro,main.hospital-mode .grid,main.hospital-mode .toolbar>span,main.travel-mode .intro,main.travel-mode .grid,main.travel-mode .toolbar>span{display:none}
-main.org-mode .detail,main.school-mode .detail,main.gov-mode .detail,main.hospital-mode .detail,main.travel-mode .detail{margin-top:0}
+main.org-mode .intro,main.org-mode .grid,main.org-mode .toolbar>span,main.school-mode .intro,main.school-mode .grid,main.school-mode .toolbar>span,main.gov-mode .intro,main.gov-mode .grid,main.gov-mode .toolbar>span,main.hospital-mode .intro,main.hospital-mode .grid,main.hospital-mode .toolbar>span,main.travel-mode .intro,main.travel-mode .grid,main.travel-mode .toolbar>span,main.network-mode .intro,main.network-mode .grid,main.network-mode .toolbar>span{display:none}
+main.org-mode .detail,main.school-mode .detail,main.gov-mode .detail,main.hospital-mode .detail,main.travel-mode .detail,main.network-mode .detail{margin-top:0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
 .toolbar a{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;padding:10px 15px;border-radius:11px;font-weight:750;font-size:14px}
 .intro{background:#fff;border:1px solid #e7dcc5;border-radius:17px;padding:17px 19px;box-shadow:0 8px 24px #172b4d0b;margin-bottom:18px;line-height:1.8}
@@ -558,10 +558,80 @@ function showSchoolList(){
   document.getElementById("backSchoolList").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".school-list").style.display="";document.getElementById("detailTitle").textContent="School Directory";});
  }));
 }
+
+function showNetworkDirectory(){
+ const main=document.querySelector("main");
+ main.classList.add("network-mode");
+ const title=document.getElementById("detailTitle");
+ const content=document.getElementById("detailContent");
+ title.textContent="PANAKKODE NETWORK";
+ const groups=[
+  {name:"MAHALL COMMITTEE",people:[
+   ["PRESIDENT","V.T. Abdu Rahman Master","+919846253502"],
+   ["SECRETARY","V.K. Abdul Khader Haji","+919846028299"],
+   ["TREASURER","V.T. Ahmed Kutty Haji","9447382169"]
+  ]},
+  {name:"JIW COMMITTEE",people:[
+   ["PRESIDENT","Abdu Haji","+919846028299"],
+   ["SECRETARY","V.T. Ahmad Shareef Master","9447426139"],
+   ["TREASURER","Hussainkutty K","+918086757545"]
+  ]},
+  {name:"MAHALL KHATEEB & MUDARRIS",people:[
+   ["KHATEEB & MUDARRIS","Cheriya Muhammed Haithami","+919846270246"]
+  ]},
+  {name:"JI ENGLISH SCHOOL",people:[
+   ["CHAIRMAN","K.P. Muhammed","+919072000170"],
+   ["CONVENOR","K.T. Abdul Basheer","+919961300767"],
+   ["MANAGER","Ahmad Saleem T.V.","+971528486608"],
+   ["PRINCIPAL","Abdul Khader T.D.","+919496029780"]
+  ]},
+  {name:"SNEHA DUBAI",people:[
+   ["MEMBER","Haneefa Vadikkal","+971502598017"]
+  ]},
+  {name:"ANSARUL MADEENA",people:[
+   ["PRESIDENT","Abdu Haji","+919846028299"],
+   ["SECRETARY","Muhammed Ali Master","+919961495658"]
+  ]},
+  {name:"PYVS",people:[
+   ["PRESIDENT","Anas Poyil","+919744220823"],
+   ["SECRETARY","Jamshid C.K.","9961458333"],
+   ["TREASURER","Jamal V.K.","+919747405458"]
+  ]}
+ ];
+ const style=`
+ <style>
+ .network-list{list-style:none;padding:0;margin:10px 0}
+ .network-list li{margin:8px 0}
+ .network-select{display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:#fff;border:1px solid #e5dccb;border-radius:12px;text-align:left;font:inherit;color:#172b4d;cursor:pointer;font-weight:800}
+ .network-select:hover,.network-select:focus{border-color:#c9a45c;background:#fffdf7}
+ .network-no{flex:0 0 32px;height:32px;border-radius:9px;background:#f5eddb;display:grid;place-items:center;color:#76551b}
+ .network-panel{display:none;margin-top:14px;padding:15px;border:1px solid #e6dcc8;border-radius:14px;background:#fffdf7}
+ .network-panel.active{display:block}
+ .network-panel h3{margin:12px 0;color:#172b4d;font-size:17px}
+ .network-person{padding:12px 2px;border-bottom:1px solid #eee7da}
+ .network-person:last-child{border-bottom:0}
+ .network-role{display:block;color:#8b6b32;font-size:11px;font-weight:850;letter-spacing:1px;margin-bottom:3px}
+ .network-person strong{display:block;color:#172b4d;font-size:15px;margin-bottom:5px}
+ .network-person a{color:#174f8a;text-decoration:none;font-weight:750;font-size:14px}
+ .network-back{border:0;border-radius:9px;background:#172b4d;color:#fff;padding:9px 12px;font-weight:700;cursor:pointer;margin-bottom:8px}
+ </style>`;
+ content.innerHTML=style+'<p class="notice">Select a group to view its office-bearers and contact numbers.</p><ol class="network-list">'+groups.map((g,i)=>'<li><button type="button" class="network-select" data-network-index="'+i+'"><span class="network-no">'+(i+1)+'</span><span>'+g.name+'</span><span class="arrow">›</span></button></li>').join("")+'</ol><section class="network-panel" id="networkPanel"></section>';
+ content.querySelectorAll(".network-select").forEach(button=>button.addEventListener("click",()=>{
+  const group=groups[Number(button.dataset.networkIndex)];
+  content.querySelector(".network-list").style.display="none";
+  const panel=document.getElementById("networkPanel");
+  panel.innerHTML='<button type="button" class="network-back" id="backNetworkGroups">← BACK TO PANAKKODE NETWORK</button><h3>'+group.name+'</h3>'+group.people.map(p=>'<div class="network-person"><span class="network-role">'+p[0]+'</span><strong>'+p[1]+'</strong><a href="tel:'+p[2]+'">'+p[2]+'</a></div>').join("");
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("backNetworkGroups").addEventListener("click",()=>{panel.classList.remove("active");panel.innerHTML="";content.querySelector(".network-list").style.display="";title.textContent="PANAKKODE NETWORK";});
+ }));
+}
+
 document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=>{
  const item=info[btn.dataset.id];document.getElementById("detailTitle").textContent=item[0];
  const content=document.getElementById("detailContent");
- if(btn.dataset.id==="org"){showOrganizationDirectory();}
+ if(btn.dataset.id==="network"){showNetworkDirectory();}
+ else if(btn.dataset.id==="org"){showOrganizationDirectory();}
  else if(btn.dataset.id==="schools"){showSchoolList();}
  else if(btn.dataset.id==="gov"){showGovernmentList();}
  else if(btn.dataset.id==="hospital"){showHospitalList();}
@@ -570,7 +640,7 @@ document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=
  detail.classList.add("active");
  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }));
-document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("org-mode","school-mode","gov-mode","hospital-mode","travel-mode");});
+document.getElementById("closeDetail").addEventListener("click",()=>{detail.classList.remove("active");document.querySelector("main").classList.remove("org-mode","school-mode","gov-mode","hospital-mode","travel-mode","network-mode");});
 </script>
 </body>
 </html>
