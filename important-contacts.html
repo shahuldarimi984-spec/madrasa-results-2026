@@ -628,10 +628,17 @@ function showNetworkDirectory(){
 }
 
 document.querySelectorAll(".card").forEach(btn=>btn.addEventListener("click",()=>{
- const item=info[btn.dataset.id];document.getElementById("detailTitle").textContent=item[0];
  const content=document.getElementById("detailContent");
- if(btn.dataset.id==="network"){showNetworkDirectory();}
- else if(btn.dataset.id==="org"){showOrganizationDirectory();}
+ if(btn.dataset.id==="network"){
+  showNetworkDirectory();
+  detail.classList.add("active");
+  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+  return;
+ }
+ const item=info[btn.dataset.id];
+ if(!item)return;
+ document.getElementById("detailTitle").textContent=item[0];
+ if(btn.dataset.id==="org"){showOrganizationDirectory();}
  else if(btn.dataset.id==="schools"){showSchoolList();}
  else if(btn.dataset.id==="gov"){showGovernmentList();}
  else if(btn.dataset.id==="hospital"){showHospitalList();}
