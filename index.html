@@ -720,6 +720,12 @@ button{font:inherit;cursor:pointer}
 .study-diniyyat-detail th,.study-diniyyat-detail td{overflow-wrap:anywhere;word-break:normal}
 .study-diniyyat-detail img,.study-diniyyat-detail svg{max-width:100%;height:auto}
 .study-diniyyat-detail pre{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* AUM EDU HUB install button */
+#aumInstallButton{display:flex;align-items:center;justify-content:center;gap:9px;width:min(88%,420px);margin:14px auto 22px;padding:13px 18px;border:2px solid #f0d58c;border-radius:13px;background:linear-gradient(135deg,#176b58,#0c493e);color:#fff;font:850 15px/1.35 system-ui,"Noto Sans Malayalam",sans-serif;letter-spacing:.2px;box-shadow:0 4px 13px #07182b30;cursor:pointer;touch-action:manipulation}
+#aumInstallButton:active{transform:scale(.98)}
+#aumInstallButton[hidden]{display:none!important}
+#aumInstallButton .install-icon{font-size:21px;line-height:1}
 </style>
 </head>
 <body>
@@ -740,6 +746,7 @@ button{font:inherit;cursor:pointer}
     <a class="portal-tile" id="aumEventsLink" href="aum-events.html"><span class="tile-icon" aria-hidden="true">📅</span><span class="tile-label">AUM EVENTS<small>പരിപാടികൾ · ഓർമ്മപ്പെടുത്തൽ</small></span></a>
   </nav> <div class="home-slogan-cover" aria-hidden="true"></div>
   <div class="home-footer-center">ASASUL ULOOM HIGHER SECONDARY MADRASA</div>
+  <button id="aumInstallButton" type="button"><span class="install-icon" aria-hidden="true">📲</span><span>INSTALL APP · ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</span></button>
 </div>
 <div id="content">
   <div class="topline"></div>
@@ -4361,6 +4368,43 @@ if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('contro
 })();
 
 </script>
+
+<script>
+/* Install AUM EDU HUB as an app when the browser supports PWA installation. */
+(function(){
+  const button=document.getElementById('aumInstallButton');
+  if(!button)return;
+  let installPrompt=null;
+  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  function updateButton(){button.hidden=isStandalone();}
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault();
+    installPrompt=event;
+    updateButton();
+  });
+  window.addEventListener('appinstalled',()=>{
+    installPrompt=null;
+    button.hidden=true;
+  });
+  button.addEventListener('click',async()=>{
+    if(isStandalone()){button.hidden=true;return;}
+    if(installPrompt){
+      const promptEvent=installPrompt;
+      installPrompt=null;
+      promptEvent.prompt();
+      try{
+        const choice=await promptEvent.userChoice;
+        if(choice&&choice.outcome==='accepted')button.hidden=true;
+      }catch(error){console.warn('AUM EDU HUB install prompt:',error);}
+      return;
+    }
+    alert('AUM EduHub ഇൻസ്റ്റാൾ ചെയ്യാൻ:\n\n1. ഈ പേജ് Chrome-ൽ തുറക്കുക.\n2. മുകളിലെ മൂന്ന് കുത്തുകൾ അമർത്തുക.\n3. “Install app” അല്ലെങ്കിൽ “Add to Home screen” തിരഞ്ഞെടുക്കുക.\n4. Install / Add അമർത്തി സ്ഥിരീകരിക്കുക.\n\nWhatsApp-ൽ തുറന്നതാണെങ്കിൽ ആദ്യം “Open in Chrome” തിരഞ്ഞെടുക്കുക.');
+  });
+  updateButton();
+  window.matchMedia('(display-mode: standalone)').addEventListener?.('change',updateButton);
+})();
+</script>
+
 </body>
 </html>
 
