@@ -727,6 +727,11 @@ button{font:inherit;cursor:pointer}
 #aumInstallButton[hidden]{display:none!important}
 #aumInstallButton .install-icon{font-size:21px;line-height:1}
 </style>
+<style id="aum-install-home-position">/* Place the install action inside the home artwork, immediately below the book/message panel. */
+#aumInstallButton{position:absolute;z-index:8;top:85.05%;left:50%;transform:translateX(-50%);width:min(58%,360px);height:32px;min-height:32px;margin:0;padding:5px 10px;border:2px solid #f5d98d;border-radius:999px;background:linear-gradient(135deg,#176b58,#0c493e);color:#fff;font:900 clamp(10px,2.4vw,14px)/1.1 system-ui,sans-serif;letter-spacing:.45px;box-shadow:0 2px 8px #07182b70;white-space:nowrap;}
+#aumInstallButton:active{transform:translateX(-50%) scale(.98)}
+@media(max-width:480px){#aumInstallButton{top:85.05%;width:62%;height:30px;min-height:30px;padding:4px 7px;font-size:clamp(9px,2.7vw,11px)}}
+</style>
 </head>
 <body>
 <div class="aum-brandbar" aria-label="AUM EDU HUB PANAKKODE"><img src="emblem-panakkode.jpg" alt="Asasul Uloom Madrasa original emblem"><div><div class="aum-brandname">AUM EDU HUB</div><div class="aum-place">PANAKKODE</div></div></div>
@@ -746,7 +751,7 @@ button{font:inherit;cursor:pointer}
     <a class="portal-tile" id="aumEventsLink" href="aum-events.html"><span class="tile-icon" aria-hidden="true">📅</span><span class="tile-label">AUM EVENTS<small>പരിപാടികൾ · ഓർമ്മപ്പെടുത്തൽ</small></span></a>
   </nav> <div class="home-slogan-cover" aria-hidden="true"></div>
   <div class="home-footer-center">ASASUL ULOOM HIGHER SECONDARY MADRASA</div>
-  <button id="aumInstallButton" type="button"><span class="install-icon" aria-hidden="true">📲</span><span>INSTALL APP · ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</span></button>
+  <button id="aumInstallButton" type="button"><span>CLICK HERE TO INSTALL</span></button>
 </div>
 <div id="content">
   <div class="topline"></div>
