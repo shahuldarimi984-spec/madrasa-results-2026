@@ -24,8 +24,8 @@
 <p class="small">പ്രധാന അധ്യാപകന്റെ അക്കൗണ്ട് സ്ഥിരീകരിച്ചാൽ മാത്രം ഈ നിയന്ത്രണം ലഭ്യമാകും.</p>
 <button class="primary" id="maintenanceAdminToggle" type="button">ADMIN CONTROL തുറക്കുക</button>
 <div id="maintenanceAdminActions" class="hidden">
-<button class="gold-button" id="maintenanceLockBtn" type="button">ആപ്പ് ലോക്ക് ചെയ്യുക</button>
-<button class="primary" id="maintenanceUnlockBtn" type="button">ആപ്പ് എല്ലാവർക്കും തുറക്കുക</button>
+<button id="maintenanceLockBtn" type="button" style="width:100%;margin-top:10px;background:#dc3545;color:#fff">ആപ്പ് ലോക്ക് ചെയ്യുക</button>
+<button id="maintenanceUnlockBtn" type="button" style="width:100%;margin-top:10px;background:#198754;color:#fff">ആപ്പ് എല്ലാവർക്കും തുറക്കുക</button>
 <label for="maintenanceNewPassword">പുതിയ പരിപാലന പാസ്‌വേഡ്</label>
 <input id="maintenanceNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="കുറഞ്ഞത് 8 അക്ഷരങ്ങൾ">
 <button class="secondary" id="maintenanceSetPasswordBtn" type="button">പാസ്‌വേഡ് മാറ്റുക</button>
@@ -114,6 +114,17 @@ async function setupMaintenanceAdmin(){
  try{
   await maintenanceAdminCall('admin_check');
   panel.classList.remove('hidden');
+  async function refreshMaintenanceButtonColors(){
+   const response=await fetch(MAINTENANCE_API,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({action:'status'})});
+   const state=await response.json();
+   const locked=!!state.is_locked;
+   const lockButton=$('maintenanceLockBtn'),unlockButton=$('maintenanceUnlockBtn');
+   lockButton.style.background=locked?'#198754':'#dc3545';
+   unlockButton.style.background=locked?'#dc3545':'#198754';
+   lockButton.setAttribute('aria-pressed',String(locked));
+   unlockButton.setAttribute('aria-pressed',String(!locked));
+  }
+  await refreshMaintenanceButtonColors();
   if(panel.dataset.ready==='1')return;
   panel.dataset.ready='1';
   $('maintenanceAdminToggle').addEventListener('click',()=>{
@@ -128,6 +139,7 @@ async function setupMaintenanceAdmin(){
     const result=await maintenanceAdminCall(action,extra);
     status.className='good';
     status.textContent=action==='lock'?'ആപ്പ് ലോക്ക് ചെയ്തു. എല്ലാവർക്കും പരിപാലന സ്ക്രീൻ കാണും.':action==='unlock'?'ആപ്പ് എല്ലാവർക്കുമായി തുറന്നു.':'പാസ്‌വേഡ് വിജയകരമായി മാറ്റി.';
+    if(action==='lock'||action==='unlock')await refreshMaintenanceButtonColors();
     if(action==='lock'){
      const gateStatus=await fetch(MAINTENANCE_API,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({action:'status'})}).then(r=>r.json());
      if(gateStatus.is_locked)setTimeout(()=>location.reload(),1500);
