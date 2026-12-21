@@ -753,6 +753,63 @@ button{font:inherit;cursor:pointer}
 #aumInstallButton:active{transform:translateX(-50%) scale(.98)}
 @media(max-width:480px){#aumInstallButton{top:85.05%;width:62%;height:30px;min-height:30px;padding:4px 7px;font-size:clamp(9px,2.7vw,11px)}}
 </style>
+
+<style id="arabic-mobile-viewport-fit-v1">
+/* Keep enlarged Arabic lesson text fully inside the phone screen. */
+#studyGuideSection,
+#studyGuideSection *{
+  box-sizing:border-box;
+  min-width:0;
+}
+#studyGuideSection .study-diniyyat-detail,
+#studyGuideSection [class*="lesson"],
+#studyGuideSection [class*="Lesson"],
+#studyGuideSection .chunk,
+#studyGuideSection .grammar-card,
+#studyGuideSection .practice,
+#studyGuideSection .example,
+#studyGuideSection .vocab,
+#studyGuideSection .word,
+#studyGuideSection .hero,
+#studyGuideSection .card{
+  max-width:100%;
+}
+#studyGuideSection [dir="rtl"],
+#studyGuideSection .arabic,
+#studyGuideSection .ar,
+#studyGuideSection .l7ar,
+#studyGuideSection .l8-ar,
+#studyGuideSection .friends-arabic,
+#studyGuideSection .l7sentence,
+#studyGuideSection .s7l1{
+  max-width:100%;
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  hyphens:none;
+}
+#studyGuideSection table{
+  width:100%;
+  max-width:100%;
+  table-layout:fixed;
+}
+#studyGuideSection td,
+#studyGuideSection th{
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  #studyGuideSection .study-diniyyat-detail,
+  #studyGuideSection [class*="lesson"],
+  #studyGuideSection [class*="Lesson"]{
+    width:100%;
+    max-width:100%;
+    margin-inline:auto;
+  }
+}
+</style>
 </head>
 <body>
 <div class="aum-brandbar" aria-label="AUM EDU HUB PANAKKODE"><img src="emblem-panakkode.jpg" alt="Asasul Uloom Madrasa original emblem"><div><div class="aum-brandname">AUM EDU HUB</div><div class="aum-place">PANAKKODE</div></div></div>
