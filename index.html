@@ -1785,7 +1785,7 @@ function openPlusTwoDuroosLessons(){
  const showLesson=(title,index)=>{
   box.innerHTML='';const back=studyElement('button','qg-exit','← പാഠങ്ങളുടെ പട്ടിക');back.type='button';back.addEventListener('click',showList);box.append(back);
   const page=studyElement('section','lisan1-page plus-two-duroos-note');
-  if(index!==0){page.innerHTML='<h2 class="study-diniyyat-heading">'+title+'</h2><p class="subject-note">ഈ പാഠത്തിന്റെ നോട്ടുകൾ പിന്നീട് ചേർക്കുന്നതാണ്.</p>';box.append(page);return;}
+  if(title!==lessons[0]){page.innerHTML='<h2 class="study-diniyyat-heading">'+title+'</h2><p class="subject-note">ഈ പാഠത്തിന്റെ നോട്ടുകൾ പിന്നീട് ചേർക്കുന്നതാണ്.</p>';box.append(page);return;}
   const parts=[
 ['الدَّرْسُ الْأَوَّلُ','لِقَاءُ اللَّهِ تَعَالَى','അല്ലാഹുവുമായുള്ള ദർശനം'],
 ['يَرَى الْمُؤْمِنُونَ رَبَّهُمْ سُبْحَانَهُ وَتَعَالَى فِي الْآخِرَةِ، وَهِيَ ثَابِتَةٌ بِالْقُرْآنِ وَالسُّنَّةِ وَالْإِجْمَاعِ.','പരലോകത്ത് സത്യവിശ്വാസികൾ തങ്ങളുടെ രക്ഷിതാവായ അല്ലാഹുവിനെ ദർശിക്കും. ഇത് ഖുർആൻ, സുന്നത്ത്, ഇജ്മാഅ് എന്നിവകൊണ്ട് സ്ഥിരപ്പെട്ടതാണ്.'],
