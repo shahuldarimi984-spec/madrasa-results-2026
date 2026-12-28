@@ -1088,11 +1088,46 @@ function openPlusTwoThafseerLessons(){
  const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.id='studySubjectExit';exit.type='button';
  const box=studyElement('div','study-lesson-resources');box.id='studyPlusTwoThafseerLessons';
  const css=studyElement('style','');
- css.textContent='.pt-thafseer-page{max-width:900px;margin:12px auto;padding:14px;background:linear-gradient(145deg,#fffaf0,#f1f7ff 55%,#f3fff7);border:1px solid #e2d8c5;border-radius:18px;color:#24364b}.pt-thafseer-page .hero{text-align:center;padding:18px 12px;border-radius:15px;background:linear-gradient(130deg,#172b4d,#315b82);color:#fff;margin-bottom:14px}.pt-thafseer-page .hero h2{margin:7px 0;color:#fff;font-size:27px}.pt-thafseer-page .hero p{margin:4px 0;color:#fff1ce;font-weight:850}.pt-thafseer-page .subhead{padding:11px;margin:17px 0 10px;text-align:center;border-radius:12px;background:#e9f2ff;color:#173c66;font-weight:950;font-size:19px}.pt-thafseer-page .part,.pt-thafseer-page .qa{padding:13px 12px;margin:10px 0;border-radius:13px;background:#fff;border:1px solid #d9e4ee;box-shadow:0 3px 9px #17345f0d}.pt-thafseer-page .ar{font-family:\"Noto Naskh Arabic\",serif;font-size:clamp(21px,5.8vw,27px);font-weight:900;line-height:2;text-align:right;color:#17613e;margin:0 0 6px;direction:rtl}.pt-thafseer-page .meaning{font-size:16px;line-height:1.9;font-weight:700;color:#28394c;margin:0}.pt-thafseer-page .answer-ar{color:#98620c}.pt-thafseer-page .vocab{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 11px;border-radius:10px;background:#fff;margin:7px 0;border:1px solid #e4e8ed}.pt-thafseer-page .vocab b{font:900 23px/1.6 \"Noto Naskh Arabic\",serif;direction:rtl;color:#17613e}.pt-thafseer-page .note{padding:12px;border-radius:12px;background:#fff3d7;color:#704e16;font-weight:750;line-height:1.8;margin:10px 0}.pt-thafseer-page .qa h4{margin:0 0 8px;color:#173c66}.pt-thafseer-page .qa .ar{font-size:22px}.pt-thafseer-page .small-label{font-weight:900;color:#9a6b20;margin:8px 0 3px}';
- const showList=()=>{box.innerHTML='';box.append(css);const h=studyElement('h3','study-diniyyat-heading','تَفْسِيرُ الْقُرْآنِ');h.dir='rtl';box.append(h);titles.forEach((t,i)=>{const b=studyElement('button','study-diniyyat-lesson',t);b.type='button';b.dir='rtl';b.lang='ar';b.addEventListener('click',()=>{if(i===0)showLessonOne();else if(i===1)showLessonTwo();else if(i===2)showLessonThree();else if(i===3)showLessonFour();else if(i===4)showLessonFive();else if(i===5)showLessonSix();else if(i===6)showLessonSeven();else if(i===7)showLessonEight();else if(i===8)showLessonNine();else if(i===9)showLessonTen();else showPlaceholder(t);});box.append(b);});};
+ css.textContent='.pt-thafseer-page{max-width:900px;margin:12px auto;padding:14px;background:linear-gradient(145deg,#fffaf0,#f1f7ff 55%,#f3fff7);border:1px solid #e2d8c5;border-radius:18px;color:#24364b}.pt-thafseer-page .hero{text-align:center;padding:18px 12px;border-radius:15px;background:linear-gradient(130deg,#172b4d,#315b82);color:#fff;margin-bottom:14px}.pt-thafseer-page .hero h2{margin:7px 0;color:#fff;font-size:27px}.pt-thafseer-page .hero p{margin:4px 0;color:#fff1ce;font-weight:850}.pt-thafseer-page .subhead{padding:11px;margin:17px 0 10px;text-align:center;border-radius:12px;background:#e9f2ff;color:#173c66;font-weight:950;font-size:19px}.pt-thafseer-page .part,.pt-thafseer-page .qa{padding:13px 12px;margin:10px 0;border-radius:13px;background:#fff;border:1px solid #d9e4ee;box-shadow:0 3px 9px #17345f0d}.pt-thafseer-page .ar{font-family:\"Noto Naskh Arabic\",serif;font-size:clamp(21px,5.8vw,27px);font-weight:900;line-height:2;text-align:right;color:#17613e;margin:0 0 6px;direction:rtl}.pt-thafseer-page .meaning{font-size:16px;line-height:1.9;font-weight:700;color:#28394c;margin:0}.pt-thafseer-page .answer-ar{color:#98620c}.pt-thafseer-page .vocab{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 11px;border-radius:10px;background:#fff;margin:7px 0;border:1px solid #e4e8ed}.pt-thafseer-page .vocab b{font:900 23px/1.6 \"Noto Naskh Arabic\",serif;direction:rtl;color:#17613e}.pt-thafseer-page .note{padding:12px;border-radius:12px;background:#fff3d7;color:#704e16;font-weight:750;line-height:1.8;margin:10px 0}.pt-thafseer-page .qa h4{margin:0 0 8px;color:#173c66}.pt-thafseer-page .qa .ar{font-size:22px}.pt-thafseer-page .small-label{font-weight:900;color:#9a6b20;margin:8px 0 3px}.pt-thafseer-page .exercise-category-btn{display:block;width:100%;margin:9px 0;padding:14px;border:1px solid #d9e4ee;border-radius:12px;background:#fff;color:#173c66;font:900 21px/1.7 serif;text-align:center;cursor:pointer}.pt-thafseer-page .exercise-question-card{padding:12px;margin:10px 0;border:1px solid #d9e4ee;border-radius:13px;background:#fff}.pt-thafseer-page .exercise-question-btn{display:block;width:100%;padding:8px;border:0;border-radius:9px;background:#edf4fb;color:#17613e;font:900 22px/2 serif;text-align:right;cursor:pointer}.pt-thafseer-page .exercise-answer-box{padding:10px 4px 2px}.pt-thafseer-page .exercise-answer-box[hidden]{display:none}.pt-thafseer-page .exercise-source{margin:8px 0 0;padding:8px;border-radius:8px;background:#fff3d7;color:#704e16;font:900 18px/1.8 serif;text-align:right}';
+
+ let collectingExerciseBank=false,exerciseBankBuilt=false,exerciseBank=[],activeExerciseCategory=null;
+ const normalizeExerciseArabic=x=>String(x||'').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/\\s+/g,' ').trim();
+ const exerciseHeading=t=>{
+  const raw=String(t||'').split('·')[0].trim().replace(/^[٠-٩0-9]+[.)،-]?\\s*/,'').trim();
+  const n=normalizeExerciseArabic(raw);
+  if(!n||/^(التفسير|تكملة التفسير|فضل سورة|احاديث)/.test(n))return null;
+  return {label:raw,key:n};
+ };
+ const exerciseBack=(label,fn)=>{const b=studyElement('button','qg-exit',label);b.type='button';b.dir='rtl';b.addEventListener('click',fn);return b;};
+ const showExerciseCategories=()=>{
+  box.innerHTML='';box.append(css);box.append(exerciseBack('← الدُّرُوسُ',showList));
+  const page=studyElement('article','pt-thafseer-page');
+  const hero=studyElement('header','hero'),h=studyElement('h2','','الْأَسْئِلَةُ وَالْأَجْوِبَةُ');h.dir='rtl';hero.append(h);page.append(hero);
+  const categories=[],seen=new Set();
+  exerciseBank.forEach(x=>{if(!seen.has(x.categoryKey)){seen.add(x.categoryKey);categories.push({key:x.categoryKey,label:x.category});}});
+  categories.forEach(cat=>{const btn=studyElement('button','exercise-category-btn',cat.label);btn.type='button';btn.dir='rtl';btn.lang='ar';btn.addEventListener('click',()=>showExerciseQuestions(cat));page.append(btn);});
+  if(!categories.length)page.append(studyElement('p','meaning','لَا تُوجَدُ أَسْئِلَةٌ مُضَافَةٌ بَعْدُ.'));
+  box.append(page);
+ };
+ const showExerciseQuestions=cat=>{
+  box.innerHTML='';box.append(css);box.append(exerciseBack('← أَنْوَاعُ الْأَسْئِلَةِ',showExerciseCategories));
+  const page=studyElement('article','pt-thafseer-page');
+  const hero=studyElement('header','hero'),h=studyElement('h2','',cat.label);h.dir='rtl';hero.append(h);page.append(hero);
+  exerciseBank.filter(x=>x.categoryKey===cat.key).forEach(item=>{
+   const card=studyElement('section','qa exercise-question-card');
+   const q=studyElement('button','exercise-question-btn',item.question);q.type='button';q.dir='rtl';q.lang='ar';
+   const answerBox=studyElement('div','exercise-answer-box');answerBox.hidden=true;
+   const ans=studyElement('p','ar answer-ar',item.answer);ans.dir='rtl';ans.lang='ar';
+   const source=studyElement('p','exercise-source','الدَّرْسُ: '+(titles[item.lesson-1]||('الدَّرْسُ '+item.lesson)));source.dir='rtl';source.lang='ar';
+   answerBox.append(ans,source);q.addEventListener('click',()=>{answerBox.hidden=!answerBox.hidden;});
+   card.append(q,answerBox);page.append(card);
+  });
+  box.append(page);
+ };
+ const showList=()=>{box.innerHTML='';box.append(css);const h=studyElement('h3','study-diniyyat-heading','تَفْسِيرُ الْقُرْآنِ');h.dir='rtl';box.append(h);titles.forEach((t,i)=>{const b=studyElement('button','study-diniyyat-lesson',t);b.type='button';b.dir='rtl';b.lang='ar';b.addEventListener('click',()=>{if(i===0)showLessonOne();else if(i===1)showLessonTwo();else if(i===2)showLessonThree();else if(i===3)showLessonFour();else if(i===4)showLessonFive();else if(i===5)showLessonSix();else if(i===6)showLessonSeven();else if(i===7)showLessonEight();else if(i===8)showLessonNine();else if(i===9)showLessonTen();else showPlaceholder(t);});box.append(b);});const all=studyElement('button','study-diniyyat-lesson','الْأَسْئِلَةُ وَالْأَجْوِبَةُ');all.type='button';all.dir='rtl';all.lang='ar';all.addEventListener('click',showExerciseCategories);box.append(all);};
  const addPart=(page,ar,ml)=>{const c=studyElement('section','part');const a=studyElement('p','ar',ar);a.lang='ar';a.dir='rtl';const m=studyElement('p','meaning',ml);c.append(a,m);page.append(c);};
- const addSub=(page,t)=>{const h=studyElement('h3','subhead',t);page.append(h);};
- const addQA=(page,arq,mlq,ara,mla)=>{const c=studyElement('section','qa');const q=studyElement('p','ar',arq);q.dir='rtl';q.lang='ar';const qm=studyElement('p','meaning',mlq);const lab=studyElement('p','small-label','ഉത്തരം');const a=studyElement('p','ar answer-ar',ara);a.dir='rtl';a.lang='ar';const am=studyElement('p','meaning',mla);c.append(q,qm,lab,a,am);page.append(c);};
+ const addSub=(page,t)=>{const h=studyElement('h3','subhead',t);page.append(h);if(collectingExerciseBank){const parsed=exerciseHeading(t);activeExerciseCategory=parsed;}};
+ const addQA=(page,arq,mlq,ara,mla)=>{if(collectingExerciseBank&&activeExerciseCategory){const lesson=Number(String(page.id||'').replace('plusTwoThafseerLesson',''));if(lesson>=1&&lesson<=10)exerciseBank.push({lesson,category:activeExerciseCategory.label,categoryKey:activeExerciseCategory.key,question:arq,answer:ara});}const c=studyElement('section','qa');const q=studyElement('p','ar',arq);q.dir='rtl';q.lang='ar';const qm=studyElement('p','meaning',mlq);const lab=studyElement('p','small-label','ഉത്തരം');const a=studyElement('p','ar answer-ar',ara);a.dir='rtl';a.lang='ar';const am=studyElement('p','meaning',mla);c.append(q,qm,lab,a,am);page.append(c);};
  const showLessonOne=()=>{
   box.innerHTML='';box.append(css);
   const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.dir='rtl';back.addEventListener('click',showList);box.append(back);
@@ -1641,9 +1676,17 @@ function openPlusTwoThafseerLessons(){
   addQA(page,'أَفْئِدَةً','ഹൃദയങ്ങൾ.','الْقُلُوبُ.','ഹൃദയങ്ങൾ.');
   box.append(page);
  };
+
+ const buildExerciseBank=()=>{
+  if(exerciseBankBuilt)return;
+  collectingExerciseBank=true;
+  try{[showLessonOne,showLessonTwo,showLessonThree,showLessonFour,showLessonFive,showLessonSix,showLessonSeven,showLessonEight,showLessonNine,showLessonTen].forEach(fn=>fn());}
+  finally{collectingExerciseBank=false;activeExerciseCategory=null;}
+  exerciseBankBuilt=true;
+ };
  const showPlaceholder=(title)=>{box.innerHTML='';box.append(css);const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.dir='rtl';back.addEventListener('click',showList);box.append(back);const p=studyElement('section','pt-thafseer-page');const h=studyElement('h2','hero',title);h.dir='rtl';p.append(h,studyElement('p','meaning','ഈ പാഠഭാഗം ലഭിക്കുന്നതനുസരിച്ച് ഇവിടെ ചേർക്കുന്നതാണ്.'));box.append(p);};
  box.append(exit);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false;});
- host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;showList();
+ host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;buildExerciseBank();showList();
 }
 
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
