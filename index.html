@@ -1089,7 +1089,7 @@ function openPlusTwoThafseerLessons(){
  const box=studyElement('div','study-lesson-resources');box.id='studyPlusTwoThafseerLessons';
  const css=studyElement('style','');
  css.textContent='.pt-thafseer-page{max-width:900px;margin:12px auto;padding:14px;background:linear-gradient(145deg,#fffaf0,#f1f7ff 55%,#f3fff7);border:1px solid #e2d8c5;border-radius:18px;color:#24364b}.pt-thafseer-page .hero{text-align:center;padding:18px 12px;border-radius:15px;background:linear-gradient(130deg,#172b4d,#315b82);color:#fff;margin-bottom:14px}.pt-thafseer-page .hero h2{margin:7px 0;color:#fff;font-size:27px}.pt-thafseer-page .hero p{margin:4px 0;color:#fff1ce;font-weight:850}.pt-thafseer-page .subhead{padding:11px;margin:17px 0 10px;text-align:center;border-radius:12px;background:#e9f2ff;color:#173c66;font-weight:950;font-size:19px}.pt-thafseer-page .part,.pt-thafseer-page .qa{padding:13px 12px;margin:10px 0;border-radius:13px;background:#fff;border:1px solid #d9e4ee;box-shadow:0 3px 9px #17345f0d}.pt-thafseer-page .ar{font-family:\"Noto Naskh Arabic\",serif;font-size:clamp(21px,5.8vw,27px);font-weight:900;line-height:2;text-align:right;color:#17613e;margin:0 0 6px;direction:rtl}.pt-thafseer-page .meaning{font-size:16px;line-height:1.9;font-weight:700;color:#28394c;margin:0}.pt-thafseer-page .answer-ar{color:#98620c}.pt-thafseer-page .vocab{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 11px;border-radius:10px;background:#fff;margin:7px 0;border:1px solid #e4e8ed}.pt-thafseer-page .vocab b{font:900 23px/1.6 \"Noto Naskh Arabic\",serif;direction:rtl;color:#17613e}.pt-thafseer-page .note{padding:12px;border-radius:12px;background:#fff3d7;color:#704e16;font-weight:750;line-height:1.8;margin:10px 0}.pt-thafseer-page .qa h4{margin:0 0 8px;color:#173c66}.pt-thafseer-page .qa .ar{font-size:22px}.pt-thafseer-page .small-label{font-weight:900;color:#9a6b20;margin:8px 0 3px}';
- const showList=()=>{box.innerHTML='';box.append(css);const h=studyElement('h3','study-diniyyat-heading','تَفْسِيرُ الْقُرْآنِ');h.dir='rtl';box.append(h);titles.forEach((t,i)=>{const b=studyElement('button','study-diniyyat-lesson',t);b.type='button';b.dir='rtl';b.lang='ar';b.addEventListener('click',()=>{if(i===0)showLessonOne();else if(i===1)showLessonTwo();else if(i===2)showLessonThree();else if(i===3)showLessonFour();else if(i===4)showLessonFive();else if(i===5)showLessonSix();else if(i===7)showLessonEight();else showPlaceholder(t);});box.append(b);});};
+ const showList=()=>{box.innerHTML='';box.append(css);const h=studyElement('h3','study-diniyyat-heading','تَفْسِيرُ الْقُرْآنِ');h.dir='rtl';box.append(h);titles.forEach((t,i)=>{const b=studyElement('button','study-diniyyat-lesson',t);b.type='button';b.dir='rtl';b.lang='ar';b.addEventListener('click',()=>{if(i===0)showLessonOne();else if(i===1)showLessonTwo();else if(i===2)showLessonThree();else if(i===3)showLessonFour();else if(i===4)showLessonFive();else if(i===5)showLessonSix();else if(i===6)showLessonSeven();else if(i===7)showLessonEight();else if(i===8)showLessonNine();else showPlaceholder(t);});box.append(b);});};
  const addPart=(page,ar,ml)=>{const c=studyElement('section','part');const a=studyElement('p','ar',ar);a.lang='ar';a.dir='rtl';const m=studyElement('p','meaning',ml);c.append(a,m);page.append(c);};
  const addSub=(page,t)=>{const h=studyElement('h3','subhead',t);page.append(h);};
  const addQA=(page,arq,mlq,ara,mla)=>{const c=studyElement('section','qa');const q=studyElement('p','ar',arq);q.dir='rtl';q.lang='ar';const qm=studyElement('p','meaning',mlq);const lab=studyElement('p','small-label','ഉത്തരം');const a=studyElement('p','ar answer-ar',ara);a.dir='rtl';a.lang='ar';const am=studyElement('p','meaning',mla);c.append(q,qm,lab,a,am);page.append(c);};
@@ -1514,6 +1514,32 @@ function openPlusTwoThafseerLessons(){
  ['لَغْوٌ','വ്യർഥവും പ്രയോജനമില്ലാത്തതുമായ സംസാരം.','كَلَامٌ بَاطِلٌ لَا فَائِدَةَ فِيهِ.','പ്രയോജനമില്ലാത്ത അസത്യമായ സംസാരം.']
  ]}
  ],[]);
+ const showLessonSeven=()=>{
+  box.innerHTML='';box.append(css);
+  const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.dir='rtl';back.addEventListener('click',showList);box.append(back);
+  const page=studyElement('article','pt-thafseer-page');page.id='plusTwoThafseerLesson7';
+  const hero=studyElement('header','hero');const title=studyElement('h2','','الدَّرْسُ السَّابِعُ');title.dir='rtl';const surah=studyElement('p','','سُورَةُ الْوَاقِعَةِ · ٢');surah.dir='rtl';hero.append(title,surah);page.append(hero);
+  page.append(studyElement('div','note','التَّدْرِيبَاتُ فَقَطْ · ഈ പാഠത്തിൽ ലഭിച്ച പരിശീലനങ്ങൾ മാത്രമാണ് ചേർത്തിരിക്കുന്നത്. പാഠഭാഗം ലഭിക്കാത്തതിനാൽ തഫ്സീർ ഭാഗം ചേർത്തിട്ടില്ല.'));
+  addSub(page,'١) بَيِّنْ · വിവരിക്കുക');
+  addQA(page,'أَحْوَالُ أَصْحَابِ الْيَمِينِ فِي الْآخِرَةِ','പരലോകത്ത് വലതുപക്ഷക്കാരുടെ അവസ്ഥ വിവരിക്കുക.','فِي سِدْرٍ مَخْضُودٍ، وَطَلْحٍ مَنْضُودٍ، وَظِلٍّ مَمْدُودٍ، وَمَاءٍ مَسْكُوبٍ، وَفَاكِهَةٍ كَثِيرَةٍ، وَفُرُشٍ مَرْفُوعَةٍ، وَحُورٍ عِينٍ، أَبْكَارٍ عُرُبٍ أَتْرَابٍ.','മുള്ളുകൾ നീക്കംചെയ്ത ഇലന്തമരങ്ങൾ, അടുക്കിവെച്ച പഴക്കുലകൾ, നീണ്ട നിഴൽ, ഒഴുകുന്ന വെള്ളം, ധാരാളം പഴവർഗങ്ങൾ, ഉയർത്തപ്പെട്ട വിരിപ്പുകൾ, കന്യകമാരായ സ്നേഹവതികളും സമപ്രായക്കാരുമായ ഹൂറുൽ ഈനുകൾ എന്നിവയിലായിരിക്കും അവർ.');
+  addQA(page,'أَحْوَالُ أَصْحَابِ الشِّمَالِ فِي الْآخِرَةِ','പരലോകത്ത് ഇടതുപക്ഷക്കാരുടെ അവസ്ഥ വിവരിക്കുക.','فِي سَمُومٍ وَحَمِيمٍ، وَظِلٍّ مِنْ يَحْمُومٍ، لَا بَارِدٍ وَلَا كَرِيمٍ، وَقَدْ كَانُوا فِي الدُّنْيَا مُتْرَفِينَ، مُصِرِّينَ عَلَى الْحِنْثِ الْعَظِيمِ.','ചുട്ടുപൊള്ളിക്കുന്ന കാറ്റിലും തിളച്ച വെള്ളത്തിലും, തണുപ്പോ ആശ്വാസമോ നൽകാത്ത കറുത്ത പുകയുടെ നിഴലിലുമായിരിക്കും അവർ. ഇഹലോകത്ത് സുഖലോലുപരായി ജീവിക്കുകയും വലിയ പാപത്തിൽ ഉറച്ചുനിൽക്കുകയും ചെയ്തവരായിരുന്നു അവർ.');
+  addQA(page,'مَا يَأْكُلُهُ الضَّالُّونَ الْمُكَذِّبُونَ؟','സത്യനിഷേധികളായ വഴിതെറ്റിയവർ എന്താണ് ഭക്ഷിക്കുക?','يَأْكُلُونَ مِنْ شَجَرٍ مِنْ زَقُّومٍ، فَمَالِئُونَ مِنْهَا الْبُطُونَ.','സഖ്ഖൂം മരത്തിൽനിന്നാണ് അവർ ഭക്ഷിക്കുക; അതുകൊണ്ട് അവരുടെ വയറുകൾ നിറയ്ക്കുകയും ചെയ്യും.');
+  addSub(page,'٢) اكْتُبِ الْمَعْنَىٰ بِالْعَرَبِيَّةِ · അറബിയിൽ അർത്ഥം എഴുതുക');
+  addQA(page,'سِدْرٌ مَخْضُودٌ','മുള്ളുകൾ നീക്കംചെയ്ത ഇലന്തമരം.','شَجَرُ النَّبْقِ الَّذِي قُطِعَ شَوْكُهُ، وَجُعِلَ مَكَانَ كُلِّ شَوْكَةٍ ثَمَرَةٌ.','മുള്ളുകൾ മുറിച്ചുമാറ്റി ഓരോ മുള്ളിനും പകരം പഴം നൽകിയ ഇലന്തമരം.');
+  addQA(page,'طَلْحٌ مَنْضُودٌ','പഴങ്ങൾ അടുക്കിവെച്ച വാഴമരം.','شَجَرُ الْمَوْزِ الَّذِي تَرَاكَمَ ثَمَرُهُ.','പഴങ്ങൾ ഒന്നിനുമേൽ ഒന്നായി അടുക്കിയിരിക്കുന്ന വാഴമരം.');
+  addQA(page,'مَاءٌ مَسْكُوبٌ','ഒഴുകിക്കൊണ്ടിരിക്കുന്ന വെള്ളം.','جَارٍ دَائِمًا عَلَىٰ وَجْهِ الْأَرْضِ، لَيْسَ فِي حُفَرٍ.','ഭൂമിയുടെ ഉപരിതലത്തിലൂടെ കുഴികളിലല്ലാതെ എപ്പോഴും ഒഴുകിക്കൊണ്ടിരിക്കുന്ന വെള്ളം.');
+  addQA(page,'عُرُبٌ','ഭർത്താക്കന്മാരോട് സ്നേഹമുള്ളവർ.','مُتَحَبِّبَاتٌ إِلَىٰ أَزْوَاجِهِنَّ.','തങ്ങളുടെ ഭർത്താക്കന്മാരോട് സ്നേഹവും അടുപ്പവും പുലർത്തുന്നവർ.');
+  addQA(page,'أَتْرَابٌ','സമപ്രായക്കാർ.','مُسْتَوِيَاتٌ فِي السِّنِّ.','പ്രായത്തിൽ ഒരുപോലെയുള്ളവർ.');
+  addQA(page,'حِنْثٌ','വലിയ പാപം.','الذَّنْبُ الْعَظِيمُ.','വലിയ കുറ്റം അല്ലെങ്കിൽ പാപം.');
+  addSub(page,'٣) فَسِّرْ · വിശദീകരിക്കുക');
+  addQA(page,'إِنَّهُمْ كَانُوا قَبْلَ ذَٰلِكَ مُتْرَفِينَ.','അവർ അതിനു മുമ്പ് സുഖലോലുപരായിരുന്നു എന്നതിന്റെ വിശദീകരണം.','مُتَنَعِّمِينَ غَيْرَ مُتْعَبِينَ فِي الطَّاعَةِ.','അനുഗ്രഹങ്ങളിൽ സുഖിച്ചു ജീവിച്ചിരുന്ന അവർ അല്ലാഹുവിനെ അനുസരിക്കുന്നതിൽ പ്രയത്നിച്ചിരുന്നില്ല.');
+  addQA(page,'أَفَرَأَيْتُمْ مَا تُمْنُونَ؟','നിങ്ങൾ പുറപ്പെടുവിക്കുന്ന ബീജത്തെക്കുറിച്ച് ചിന്തിച്ചുനോക്കിയിട്ടുണ്ടോ?','أَخْبِرُونِي عَنِ الْمَنِيِّ الَّذِي تَصُبُّونَهُ فِي الرَّحِمِ.','നിങ്ങൾ ഗർഭാശയത്തിൽ നിക്ഷേപിക്കുന്ന ബീജത്തെക്കുറിച്ച് എനിക്ക് പറഞ്ഞുതരൂ.');
+  addSub(page,'٤) أَجِبْ · ഉത്തരം എഴുതുക');
+  addQA(page,'أَيْنَ تَنْبُتُ الزَّقُّومُ فِي الدُّنْيَا وَالْآخِرَةِ؟','ഇഹലോകത്തും പരലോകത്തും സഖ്ഖൂം എവിടെയാണ് വളരുന്നത്?','تَنْبُتُ فِي الدُّنْيَا بِتِهَامَةَ، وَفِي الْآخِرَةِ فِي الْجَحِيمِ.','ഇഹലോകത്ത് തിഹാമയിലാണ് വളരുന്നത്; പരലോകത്ത് നരകത്തിലും.');
+  addQA(page,'الْيَحْمُومُ، مَا هُوَ؟','യഹ്മൂം എന്താണ്?','دُخَانٌ شَدِيدُ السَّوَادِ.','കടുത്ത കറുപ്പുള്ള പുക.');
+  addQA(page,'الْهِيمُ، مَا هِيَ؟','ഹീം എന്നതുകൊണ്ട് ഉദ്ദേശിക്കുന്നത് എന്താണ്?','الْإِبِلُ الْعِطَاشُ.','ദാഹിച്ചൊരുങ്ങിയ ഒട്ടകങ്ങൾ.');
+  box.append(page);
+ };
  const showLessonEight=()=>{
   box.innerHTML='';box.append(css);
   const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.dir='rtl';back.addEventListener('click',showList);box.append(back);
@@ -1563,6 +1589,33 @@ function openPlusTwoThafseerLessons(){
   addQA(page,'مَدِينِينَ','പ്രതിഫലം നൽകപ്പെടുന്നവർ.','مَجْزِيُّونَ بِأَعْمَالِهِمْ.','കർമങ്ങൾക്കനുസരിച്ച് പ്രതിഫലം നൽകപ്പെടുന്നവർ.');
   addQA(page,'مُقْوِينَ','യാത്രക്കാർ.','الْمُسَافِرُونَ.','യാത്ര ചെയ്യുന്നവർ.');
   addQA(page,'تَفَكَّهُونَ','അത്ഭുതപ്പെടുകയും പരിതപിക്കുകയും ചെയ്യുന്നവർ.','تَتَعَجَّبُونَ وَتَتَحَسَّرُونَ.','അത്ഭുതപ്പെടുകയും നഷ്ടത്തെക്കുറിച്ച് പരിതപിക്കുകയും ചെയ്യുന്നവർ.');
+  box.append(page);
+ };
+ const showLessonNine=()=>{
+  box.innerHTML='';box.append(css);
+  const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.dir='rtl';back.addEventListener('click',showList);box.append(back);
+  const page=studyElement('article','pt-thafseer-page');page.id='plusTwoThafseerLesson9';
+  const hero=studyElement('header','hero');const title=studyElement('h2','','الدَّرْسُ التَّاسِعُ');title.dir='rtl';const surah=studyElement('p','','سُورَةُ الْمُلْكِ');surah.dir='rtl';hero.append(title,surah);page.append(hero);
+  page.append(studyElement('div','note','التَّدْرِيبَاتُ فَقَطْ · ഒമ്പതാം പാഠത്തിലെ പരിശീലനങ്ങൾ മാത്രമാണ് ചേർത്തിരിക്കുന്നത്. പാഠഭാഗം ലഭിക്കുമ്പോൾ പിന്നീട് ചേർക്കാം.'));
+  addSub(page,'١) أَجِبْ · ഉത്തരം എഴുതുക');
+  addQA(page,'مَاذَا قَالَ النَّبِيُّ ﷺ عَنْ سُورَةِ الْمُلْكِ؟','സൂറത്തുൽ മുൽക്കിനെക്കുറിച്ച് നബി ﷺ എന്താണ് പറഞ്ഞത്?','إِنَّ سُورَةً مِنْ كِتَابِ اللَّهِ مَا هِيَ إِلَّا ثَلَاثُونَ آيَةً، شَفَعَتْ لِرَجُلٍ يَوْمَ الْقِيَامَةِ، فَأَخْرَجَتْهُ مِنَ النَّارِ وَأَدْخَلَتْهُ الْجَنَّةَ، وَهِيَ سُورَةُ تَبَارَكَ.','അല്ലാഹുവിന്റെ ഗ്രന്ഥത്തിലെ മുപ്പത് ആയത്തുകളുള്ള ഒരു സൂറത്ത് ഒരാൾക്കുവേണ്ടി ഖിയാമത്ത് നാളിൽ ശുപാർശ ചെയ്തു. അങ്ങനെ അയാളെ നരകത്തിൽനിന്ന് പുറത്താക്കി സ്വർഗത്തിൽ പ്രവേശിപ്പിച്ചു. അതാണ് തബാറകിന്റെ സൂറത്ത്.');
+  addQA(page,'لِمَ خَلَقَ اللَّهُ الْمَوْتَ وَالْحَيَاةَ؟','അല്ലാഹു മരണത്തെയും ജീവിതത്തെയും സൃഷ്ടിച്ചത് എന്തിനാണ്?','لِيَخْتَبِرَكُمْ فِي الْحَيَاةِ، أَيُّكُمْ أَحْسَنُ عَمَلًا.','ജീവിതത്തിൽ നിങ്ങളിൽ ആരാണ് ഏറ്റവും നല്ല കർമം ചെയ്യുന്നവൻ എന്ന് പരീക്ഷിക്കാനാണ്.');
+  addQA(page,'كَيْفَ خَلَقَ اللَّهُ السَّمَاوَاتِ؟','അല്ലാഹു ആകാശങ്ങളെ എങ്ങനെയാണ് സൃഷ്ടിച്ചത്?','خَلَقَهَا سَبْعَ سَمَاوَاتٍ طِبَاقًا، بَعْضُهَا فَوْقَ بَعْضٍ، مَا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِنْ تَفَاوُتٍ.','അവൻ ഏഴ് ആകാശങ്ങളായി അടുക്കുകളായി, ഒന്നിനു മീതെ ഒന്നായി സൃഷ്ടിച്ചു. പരമകാരുണികന്റെ സൃഷ്ടിപ്പിൽ യാതൊരു പൊരുത്തക്കേടും നീ കാണുകയില്ല.');
+  addQA(page,'بِمَ يُجِيبُ الْكُفَّارُ سُؤَالَ: أَلَمْ يَأْتِكُمْ نَذِيرٌ؟','“നിങ്ങൾക്ക് ഒരു താക്കീതുകാരൻ വന്നില്ലേ?” എന്ന ചോദ്യത്തിന് സത്യനിഷേധികൾ എന്താണ് മറുപടി പറയുക?','قَالُوا: بَلَىٰ، قَدْ جَاءَنَا نَذِيرٌ، فَكَذَّبْنَا وَقُلْنَا: مَا نَزَّلَ اللَّهُ مِنْ شَيْءٍ، إِنْ أَنْتُمْ إِلَّا فِي ضَلَالٍ كَبِيرٍ.','അവർ പറയും: അതെ, ഞങ്ങളുടെ അടുത്ത് താക്കീതുകാരൻ വന്നിരുന്നു. എന്നാൽ ഞങ്ങൾ അദ്ദേഹത്തെ നിഷേധിക്കുകയും അല്ലാഹു യാതൊന്നും അവതരിപ്പിച്ചിട്ടില്ലെന്നും നിങ്ങൾ വലിയ വഴികേടിലാണെന്നും പറയുകയും ചെയ്തു.');
+  addSub(page,'٢) فَسِّرْ · വിശദീകരിക്കുക');
+  addQA(page,'لَوْ كُنَّا نَسْمَعُ أَوْ نَعْقِلُ.','ഞങ്ങൾ കേൾക്കുകയോ ചിന്തിച്ച് മനസ്സിലാക്കുകയോ ചെയ്തിരുന്നെങ്കിൽ എന്നതിന്റെ വിശദീകരണം.','سَمَاعَ تَفَهُّمٍ أَوْ عَقْلَ تَفَكُّرٍ.','കാര്യങ്ങൾ ഗ്രഹിച്ചുകൊണ്ടുള്ള കേൾവിയോ ചിന്തിച്ചുമനസ്സിലാക്കുന്ന ബുദ്ധിയോ ഉണ്ടായിരുന്നെങ്കിൽ.');
+  addQA(page,'فَسُحْقًا لِأَصْحَابِ السَّعِيرِ.','നരകാഗ്നിക്കാരുടെ നാശം എന്നതിന്റെ വിശദീകരണം.','فَبُعْدًا مِنْ رَحْمَةِ اللَّهِ لِأَصْحَابِ السَّعِيرِ.','നരകാഗ്നിക്കാർക്ക് അല്ലാഹുവിന്റെ കാരുണ്യത്തിൽനിന്ന് അകൽച്ചയും നാശവും ഉണ്ടാകട്ടെ.');
+  addQA(page,'فَإِذَا هِيَ تَمُورُ.','അപ്പോൾ അത് ഇളകിമറിയും എന്നതിന്റെ വിശദീകരണം.','تَتَحَرَّكُ بِكُمْ وَتَرْتَفِعُ فَوْقَكُمْ.','അത് നിങ്ങളോടൊപ്പം ഇളകുകയും നിങ്ങളുടെ മുകളിലേക്ക് ഉയരുകയും ചെയ്യും.');
+  addSub(page,'٣) اكْتُبِ الْمَعْنَىٰ بِالْعَرَبِيَّةِ · അറബിയിൽ അർത്ഥം എഴുതുക');
+  addQA(page,'تَفَاوُتٌ','പൊരുത്തക്കേട്.','عَدَمُ تَنَاسُبٍ.','അനുപാതമില്ലായ്മ അല്ലെങ്കിൽ പൊരുത്തക്കേട്.');
+  addQA(page,'فُطُورٌ','വിള്ളലുകളും പിളർപ്പുകളും.','صُدُوعٌ وَشُقُوقٌ.','വിള്ളലുകളും പിളർപ്പുകളും.');
+  addQA(page,'حَسِيرٌ','കുറവുകൾ കാണാൻ കഴിയാതെ തളർന്നുപോയത്.','مُنْقَطِعٌ عَنْ رُؤْيَةِ خَلَلٍ.','കുറവുകൾ കണ്ടെത്താൻ കഴിയാതെ തളർന്നത്.');
+  addQA(page,'شَهِيقٌ','കഴുതയുടെ ശബ്ദം പോലെയുള്ള മോശമായ ശബ്ദം.','صَوْتٌ مُنْكَرٌ كَصَوْتِ الْحِمَارِ.','കഴുതയുടെ ശബ്ദം പോലെയുള്ള അരോചകമായ ശബ്ദം.');
+  addQA(page,'فَوْجٌ','ഒരു സംഘം.','جَمَاعَةٌ مِنْهُمْ.','അവരിൽപ്പെട്ട ഒരു കൂട്ടം.');
+  addQA(page,'ذَلُولٌ','നടക്കാൻ എളുപ്പമുള്ളത്.','سَهْلَةٌ لِلْمَشْيِ فِيهَا.','അതിലൂടെ നടക്കാൻ എളുപ്പമുള്ളത്.');
+  addQA(page,'مَنَاكِبُ','വശങ്ങൾ.','جَوَانِبُهَا.','അതിന്റെ വശങ്ങൾ.');
+  addQA(page,'نُشُورٌ','പ്രതിഫലത്തിനായി ഖബറുകളിൽനിന്ന് പുറത്തുകൊണ്ടുവരൽ.','الْإِخْرَاجُ مِنَ الْقُبُورِ لِلْجَزَاءِ.','പ്രതിഫലം നൽകപ്പെടുന്നതിനായി ഖബറുകളിൽനിന്ന് ഉയിർത്തെഴുന്നേൽപ്പിക്കൽ.');
+  addQA(page,'تَمُورُ','ഇളകുകയും ഉയരുകയും ചെയ്യുന്നു.','تَتَحَرَّكُ وَتَرْتَفِعُ.','ഇളകുകയും ഉയരുകയും ചെയ്യുന്നു.');
   box.append(page);
  };
  const showPlaceholder=(title)=>{box.innerHTML='';box.append(css);const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.dir='rtl';back.addEventListener('click',showList);box.append(back);const p=studyElement('section','pt-thafseer-page');const h=studyElement('h2','hero',title);h.dir='rtl';p.append(h,studyElement('p','meaning','ഈ പാഠഭാഗം ലഭിക്കുന്നതനുസരിച്ച് ഇവിടെ ചേർക്കുന്നതാണ്.'));box.append(p);};
