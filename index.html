@@ -1103,6 +1103,7 @@ function openPlusTwoThafseerLessons(){
  };
  const exerciseBack=(label,fn)=>{const b=studyElement('button','qg-exit',label);b.type='button';b.dir='rtl';b.addEventListener('click',fn);return b;};
  const showExerciseCategories=()=>{
+  buildExerciseBank();
   box.innerHTML='';box.append(css);box.append(exerciseBack('← الدُّرُوسُ',showList));
   const page=studyElement('article','pt-thafseer-page');
   const hero=studyElement('header','hero'),h=studyElement('h2','','الْأَسْئِلَةُ وَالْأَجْوِبَةُ');h.dir='rtl';hero.append(h);page.append(hero);
@@ -1689,7 +1690,7 @@ function openPlusTwoThafseerLessons(){
  };
  const showPlaceholder=(title)=>{box.innerHTML='';box.append(css);const back=studyElement('button','qg-exit','← الدُّرُوسُ');back.type='button';back.dir='rtl';back.addEventListener('click',showList);box.append(back);const p=studyElement('section','pt-thafseer-page');const h=studyElement('h2','hero',title);h.dir='rtl';p.append(h,studyElement('p','meaning','ഈ പാഠഭാഗം ലഭിക്കുന്നതനുസരിച്ച് ഇവിടെ ചേർക്കുന്നതാണ്.'));box.append(p);};
  box.append(exit);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false;});
- host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;buildExerciseBank();showList();
+ host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;showList();
 }
 
 function studyElement(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
