@@ -1089,11 +1089,14 @@ function openPlusTwoFiqhLessons(){
   'الدَّرْسُ الْحَادِيَ عَشَرَ','الدَّرْسُ الثَّانِيَ عَشَرَ','الدَّرْسُ الثَّالِثَ عَشَرَ','الدَّرْسُ الرَّابِعَ عَشَرَ','الدَّرْسُ الْخَامِسَ عَشَرَ',
   'الدَّرْسُ السَّادِسَ عَشَرَ','الدَّرْسُ السَّابِعَ عَشَرَ','الدَّرْسُ الثَّامِنَ عَشَرَ','الدَّرْسُ التَّاسِعَ عَشَرَ','الدَّرْسُ الْعِشْرُونَ'
  ];
- const host=document.querySelector('#studySubjectView .subject-grid');
+ const view=document.getElementById('studySubjectView');
+ const host=view?.querySelector('.subject-grid');
+ if(!view||!host){console.error('PLUS TWO Fiqh view not found');return;}
  const old=document.getElementById('studyPlusTwoFiqhLessons');if(old)old.remove();
  const oldExit=document.getElementById('studySubjectExit');if(oldExit)oldExit.remove();
  const exit=studyElement('button','qg-exit','← വിഷയങ്ങൾ');exit.id='studySubjectExit';exit.type='button';
  const box=studyElement('div','study-lesson-resources');box.id='studyPlusTwoFiqhLessons';
+ box.hidden=false;box.style.cssText='display:grid!important;visibility:visible!important;width:100%;position:relative;z-index:2;';
  const showList=()=>{
   box.innerHTML='';
   box.append(studyElement('h3','study-diniyyat-heading','PLUS TWO · الْفِقْهُ'));
@@ -1118,7 +1121,11 @@ function openPlusTwoFiqhLessons(){
   const heading=document.querySelector('#studySubjectView .subject-view-heading');if(heading)heading.hidden=false;
   if(studySubjectNote){studySubjectNote.hidden=false;studySubjectNote.textContent='ഒരു വിഷയം തിരഞ്ഞെടുക്കുക';}
  });
- host.after(exit,box);
+ host.hidden=true;
+ const heading=view.querySelector('.subject-view-heading');if(heading)heading.hidden=true;
+ if(studySubjectNote)studySubjectNote.hidden=true;
+ host.insertAdjacentElement('afterend',exit);
+ exit.insertAdjacentElement('afterend',box);
  showList();
 }
 
