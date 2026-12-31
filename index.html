@@ -2992,21 +2992,36 @@ if(title!==lessons[0]){page.innerHTML='<h2 class="study-diniyyat-heading">'+titl
   const groups=[{label:'أَجِبْ عَنِ الْأَسْئِلَةِ',items:reviewData.qa},{label:'أَكْمِلِ الْفَرَاغَاتِ',items:reviewData.fills},{label:'مَعَانِي الْكَلِمَاتِ',items:reviewData.words},{label:'مَعْنَى الْحَدِيثِ وَكِتَابَتُهُ',items:reviewData.hadith}];
   const tabs=document.createElement('div');tabs.style.cssText='display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px;justify-content:center';
   const list=document.createElement('div');
+  const printBtn=document.createElement('button');
+  printBtn.type='button';printBtn.textContent='PDF ഡൗൺലോഡ് / പ്രിന്റ്';
+  printBtn.style.cssText='display:block;margin:12px auto;padding:11px 18px;border:0;border-radius:10px;background:#176b50;color:#fff;font:600 15px inherit;cursor:pointer';
+  printBtn.addEventListener('click',()=>window.print());
   const renderGroup=(g,active)=>{
    [...tabs.children].forEach(b=>{b.style.background='#f4f6f9';b.style.color='#172b4d';b.style.borderColor='#d8e0e8';});
    if(active){active.style.background='#172b4d';active.style.color='#fff';active.style.borderColor='#c9a45c';}
    list.innerHTML='';const count=document.createElement('p');count.textContent='عَدَدُ الْأَسْئِلَةِ: '+g.items.length;count.style.cssText='text-align:center;color:#64748b;font-size:13px;margin:0 0 10px';list.append(count);
    g.items.forEach((item,i)=>{
-    const card=document.createElement('section');card.style.cssText='border:1px solid #dce3ea;border-radius:13px;margin:9px 0;padding:10px;background:#fff';
-    const q=document.createElement('button');q.type='button';q.textContent=(i+1)+'. '+item.q;q.setAttribute('dir','rtl');q.style.cssText='display:block;width:100%;border:0;background:transparent;color:#172b4d;text-align:right;font-size:17px;line-height:2;padding:4px 2px;cursor:pointer;font-family:inherit';
-    const answer=document.createElement('div');answer.hidden=true;answer.style.cssText='border-top:1px solid #e5eaf0;margin-top:7px;padding:9px 3px 2px';
-    const ans=document.createElement('p');ans.textContent=item.a;ans.setAttribute('dir','rtl');ans.style.cssText='font-size:17px;line-height:2;text-align:right;color:#14634a;margin:0';
-    const src=document.createElement('p');src.textContent='('+item.lesson+')';src.setAttribute('dir','rtl');src.style.cssText='font-size:13px;text-align:right;color:#8a6427;margin:7px 0 0';
-    answer.append(ans,src);q.addEventListener('click',()=>{answer.hidden=!answer.hidden;});card.append(q,answer);list.append(card);
+    const card=document.createElement('section');card.style.cssText='display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border:1px solid #dce3ea;border-radius:13px;margin:9px 0;padding:12px;background:#fff;break-inside:avoid';
+    const ml=document.createElement('div');ml.style.cssText='direction: ltr;text-align:left;border-right:1px solid #e5eaf0;padding-right:8px;font-size:15px;line-height:1.9;color:#14634a';
+    const mlTitle=document.createElement('strong');mlTitle.textContent='മലയാളം';mlTitle.style.cssText='display:block;color:#8a6427;margin-bottom:6px';
+    const mlText=document.createElement('div');
+    const arabic=document.createElement('div');arabic.setAttribute('dir','rtl');arabic.style.cssText='text-align:right;font-size:16px;line-height:2;color:#172b4d';
+    const arTitle=document.createElement('strong');arTitle.textContent='العَرَبِيَّةُ';arTitle.style.cssText='display:block;color:#8a6427;margin-bottom:6px';
+    const arText=document.createElement('div');arText.textContent=(i+1)+'. '+item.q+'\n'+(item.a||'');
+    const hasMalayalam=typeof item.ml==='string'||typeof item.malayalam==='string';
+    const isWords=g.label==='مَعَانِي الْكَلِمَاتِ';
+    const isHadith=g.label==='مَعْنَى الْحَدِيثِ وَكِتَابَتُهُ';
+    if(hasMalayalam) mlText.textContent=item.ml||item.malayalam;
+    else if(isWords) mlText.textContent=item.a||'';
+    else if(isHadith) mlText.textContent=item.a||'';
+    else mlText.textContent='ഈ ചോദ്യത്തിന്റെ മലയാളം അർത്ഥം ചേർത്തിട്ടില്ല.';
+    ml.append(mlTitle,mlText);arabic.append(arTitle,arText);
+    const src=document.createElement('p');src.textContent='('+item.lesson+')';src.style.cssText='grid-column:1/-1;font-size:12px;text-align:right;color:#8a6427;margin:4px 0 0';
+    card.append(ml,arabic,src);list.append(card);
    });
   };
-  groups.forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g.label;b.style.cssText='border:1px solid #d8e0e8;border-radius:18px;padding:8px 12px;background:#f4f6f9;color:#172b4d;font-size:13px;font-family:inherit;cursor:pointer';b.addEventListener('click',()=>renderGroup(g,b));tabs.append(b);});
-  page.append(tabs,list);box.append(page);renderGroup(groups[0],tabs.firstChild);
+    groups.forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g.label;b.style.cssText='border:1px solid #d8e0e8;border-radius:18px;padding:8px 12px;background:#f4f6f9;color:#172b4d;font-size:13px;font-family:inherit;cursor:pointer';b.addEventListener('click',()=>renderGroup(g,b));tabs.append(b);});
+  page.append(printBtn,tabs,list);box.append(page);renderGroup(groups[0],tabs.firstChild);
  };
  box.append(exit);exit.addEventListener('click',()=>{box.remove();exit.remove();host.hidden=false;document.querySelector('#studySubjectView .subject-view-heading').hidden=false;studySubjectNote.hidden=false;});
  host.after(box);host.hidden=true;document.querySelector('#studySubjectView .subject-view-heading').hidden=true;studySubjectNote.hidden=true;showList();
