@@ -2994,14 +2994,14 @@ if(title!==lessons[0]){page.innerHTML='<h2 class="study-diniyyat-heading">'+titl
   const list=document.createElement('div');
   const printBtn=document.createElement('button');
   printBtn.type='button';printBtn.textContent='PDF ഡൗൺലോഡ് / പ്രിന്റ്';
-  printBtn.style.cssText='display:block;margin:12px auto;padding:11px 18px;border:0;border-radius:10px;background:#176b50;color:#fff;font:600 15px inherit;cursor:pointer';
-  printBtn.addEventListener('click',()=>window.print());
+  printBtn.style.cssText='display:block;margin:12px auto;padding:11px 18px;border:0;border-radius:10px;background:#176b50;color:#fff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer';
+  printBtn.addEventListener('click',()=>{let ps=document.getElementById('duroosReviewPrintStyle');if(!ps){ps=document.createElement('style');ps.id='duroosReviewPrintStyle';ps.textContent='@media print{body *{visibility:hidden!important}#studyPlusTwoDuroosLessons,#studyPlusTwoDuroosLessons *{visibility:visible!important}#studyPlusTwoDuroosLessons{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:10px!important;background:#fff!important}#studyPlusTwoDuroosLessons button{display:none!important}.plus-two-duroos-review-card{break-inside:avoid!important;page-break-inside:avoid!important}}';document.head.append(ps);}window.print();});
   const renderGroup=(g,active)=>{
    [...tabs.children].forEach(b=>{b.style.background='#f4f6f9';b.style.color='#172b4d';b.style.borderColor='#d8e0e8';});
    if(active){active.style.background='#172b4d';active.style.color='#fff';active.style.borderColor='#c9a45c';}
    list.innerHTML='';const count=document.createElement('p');count.textContent='عَدَدُ الْأَسْئِلَةِ: '+g.items.length;count.style.cssText='text-align:center;color:#64748b;font-size:13px;margin:0 0 10px';list.append(count);
    g.items.forEach((item,i)=>{
-    const card=document.createElement('section');card.style.cssText='display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border:1px solid #dce3ea;border-radius:13px;margin:9px 0;padding:12px;background:#fff;break-inside:avoid';
+    const card=document.createElement('section');card.className='plus-two-duroos-review-card';card.style.cssText='display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border:1px solid #dce3ea;border-radius:13px;margin:9px 0;padding:12px;background:#fff;break-inside:avoid';
     const ml=document.createElement('div');ml.style.cssText='direction: ltr;text-align:left;border-right:1px solid #e5eaf0;padding-right:8px;font-size:15px;line-height:1.9;color:#14634a';
     const mlTitle=document.createElement('strong');mlTitle.textContent='മലയാളം';mlTitle.style.cssText='display:block;color:#8a6427;margin-bottom:6px';
     const mlText=document.createElement('div');
